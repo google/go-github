@@ -182,6 +182,7 @@ func TestActionsService_CreateOrganizationRunnerGroup(t *testing.T) {
 
 	mux.HandleFunc("/orgs/o/actions/runner-groups", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{"name":"octo-runner-group","visibility":"selected","allows_public_repositories":true,"restricted_to_workflows":false,"selected_workflows":[],"network_configuration_id":"EC486D5D793175D7E3B29C27318D5C1AAE49A7833FC85F2E82C3D2C54AC7D3BA"}`)
 		fmt.Fprint(w, `{"id":2,"name":"octo-runner-group","visibility":"selected","default":false,"selected_repositories_url":"https://api.github.com/orgs/octo-org/actions/runner_groups/2/repositories","runners_url":"https://api.github.com/orgs/octo-org/actions/runner_groups/2/runners","hosted_runners_url":"https://api.github.com/orgs/octo-org/actions/runner_groups/2/hosted-runners","network_configuration_id":"EC486D5D793175D7E3B29C27318D5C1AAE49A7833FC85F2E82C3D2C54AC7D3BA","inherited":false,"allows_public_repositories":true,"restricted_to_workflows":false,"selected_workflows":[]}`)
 	})
 
@@ -239,6 +240,7 @@ func TestActionsService_UpdateOrganizationRunnerGroup(t *testing.T) {
 
 	mux.HandleFunc("/orgs/o/actions/runner-groups/2", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PATCH")
+		testJSONBodyRaw(t, r, `{"name":"octo-runner-group","visibility":"selected","allows_public_repositories":true,"restricted_to_workflows":false,"selected_workflows":[],"network_configuration_id":"EC486D5D793175D7E3B29C27318D5C1AAE49A7833FC85F2E82C3D2C54AC7D3BA"}`)
 		fmt.Fprint(w, `{"id":2,"name":"octo-runner-group","visibility":"selected","default":false,"selected_repositories_url":"https://api.github.com/orgs/octo-org/actions/runner_groups/2/repositories","runners_url":"https://api.github.com/orgs/octo-org/actions/runner_groups/2/runners","hosted_runners_url":"https://api.github.com/orgs/octo-org/actions/runner_groups/2/hosted-runners","network_configuration_id":"EC486D5D793175D7E3B29C27318D5C1AAE49A7833FC85F2E82C3D2C54AC7D3BA","inherited":false,"allows_public_repositories":true,"restricted_to_workflows":false,"selected_workflows":[]}`)
 	})
 
@@ -347,6 +349,16 @@ func TestActionsService_UpdateOrganizationRunnerGroup_NetworkConfiguration(t *te
 				RemoveNetworkConfiguration: true,
 			},
 			want: `{"name":"renamed","visibility":"selected","allows_public_repositories":false,"restricted_to_workflows":true,"selected_workflows":["o/r/.github/workflows/build.yml@refs/heads/main"],"network_configuration_id":null}`,
+		},
+		{
+			name: "remove preserves empty workflows",
+			body: UpdateRunnerGroupRequest{
+				Name:                       "runner-group",
+				RestrictedToWorkflows:      new(true),
+				SelectedWorkflows:          []string{},
+				RemoveNetworkConfiguration: true,
+			},
+			want: `{"name":"runner-group","restricted_to_workflows":true,"selected_workflows":[],"network_configuration_id":null}`,
 		},
 		{
 			name: "rename only",
