@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/url"
 	"strconv"
 )
 
@@ -208,11 +209,13 @@ func (s *OrganizationsService) CreateOrUpdateCustomProperties(ctx context.Contex
 
 // GetCustomProperty gets a custom property that is defined for the specified organization.
 //
+// Note: the custom property name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
 // GitHub API docs: https://docs.github.com/rest/orgs/custom-properties?apiVersion=2022-11-28#get-a-custom-property-for-an-organization
 //
 //meta:operation GET /orgs/{org}/properties/schema/{custom_property_name}
 func (s *OrganizationsService) GetCustomProperty(ctx context.Context, org, name string) (*CustomProperty, *Response, error) {
-	u := fmt.Sprintf("orgs/%v/properties/schema/%v", org, name)
+	u := fmt.Sprintf("orgs/%v/properties/schema/%v", org, url.PathEscape(name))
 
 	req, err := s.client.NewRequest(ctx, "GET", u, nil)
 	if err != nil {
@@ -230,11 +233,13 @@ func (s *OrganizationsService) GetCustomProperty(ctx context.Context, org, name 
 
 // CreateOrUpdateCustomProperty creates a new or updates an existing custom property that is defined for the specified organization.
 //
+// Note: the custom property name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
 // GitHub API docs: https://docs.github.com/rest/orgs/custom-properties?apiVersion=2022-11-28#create-or-update-a-custom-property-for-an-organization
 //
 //meta:operation PUT /orgs/{org}/properties/schema/{custom_property_name}
 func (s *OrganizationsService) CreateOrUpdateCustomProperty(ctx context.Context, org, customPropertyName string, body *CustomProperty) (*CustomProperty, *Response, error) {
-	u := fmt.Sprintf("orgs/%v/properties/schema/%v", org, customPropertyName)
+	u := fmt.Sprintf("orgs/%v/properties/schema/%v", org, url.PathEscape(customPropertyName))
 
 	req, err := s.client.NewRequest(ctx, "PUT", u, body)
 	if err != nil {
@@ -252,11 +257,13 @@ func (s *OrganizationsService) CreateOrUpdateCustomProperty(ctx context.Context,
 
 // RemoveCustomProperty removes a custom property that is defined for the specified organization.
 //
+// Note: the custom property name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
 // GitHub API docs: https://docs.github.com/rest/orgs/custom-properties?apiVersion=2022-11-28#remove-a-custom-property-for-an-organization
 //
 //meta:operation DELETE /orgs/{org}/properties/schema/{custom_property_name}
 func (s *OrganizationsService) RemoveCustomProperty(ctx context.Context, org, customPropertyName string) (*Response, error) {
-	u := fmt.Sprintf("orgs/%v/properties/schema/%v", org, customPropertyName)
+	u := fmt.Sprintf("orgs/%v/properties/schema/%v", org, url.PathEscape(customPropertyName))
 
 	req, err := s.client.NewRequest(ctx, "DELETE", u, nil)
 	if err != nil {

@@ -8,6 +8,7 @@ package github
 import (
 	"context"
 	"fmt"
+	"net/url"
 )
 
 // OIDCSubjectClaimCustomTemplate represents an OIDC subject claim customization template.
@@ -173,21 +174,25 @@ func (s *ActionsService) setOIDCCustomPropertyClaim(ctx context.Context, url str
 
 // DeleteEnterpriseOIDCCustomPropertyClaim deletes a custom property claim in oidc for enterprise actions.
 //
+// Note: the custom property name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
 // GitHub API docs: https://docs.github.com/rest/actions/oidc?apiVersion=2022-11-28#delete-an-oidc-custom-property-inclusion-for-an-enterprise
 //
 //meta:operation DELETE /enterprises/{enterprise}/actions/oidc/customization/properties/repo/{custom_property_name}
 func (s *ActionsService) DeleteEnterpriseOIDCCustomPropertyClaim(ctx context.Context, enterprise, customProperty string) (*Response, error) {
-	u := fmt.Sprintf("enterprises/%v/actions/oidc/customization/properties/repo/%v", enterprise, customProperty)
+	u := fmt.Sprintf("enterprises/%v/actions/oidc/customization/properties/repo/%v", enterprise, url.PathEscape(customProperty))
 	return s.deleteOIDCCustomPropertyClaim(ctx, u)
 }
 
 // DeleteOrgOIDCCustomPropertyClaim deletes a custom property claim in oidc for organization actions.
 //
+// Note: the custom property name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
 // GitHub API docs: https://docs.github.com/rest/actions/oidc?apiVersion=2022-11-28#delete-an-oidc-custom-property-inclusion-for-an-organization
 //
 //meta:operation DELETE /orgs/{org}/actions/oidc/customization/properties/repo/{custom_property_name}
 func (s *ActionsService) DeleteOrgOIDCCustomPropertyClaim(ctx context.Context, enterprise, customProperty string) (*Response, error) {
-	u := fmt.Sprintf("orgs/%v/actions/oidc/customization/properties/repo/%v", enterprise, customProperty)
+	u := fmt.Sprintf("orgs/%v/actions/oidc/customization/properties/repo/%v", enterprise, url.PathEscape(customProperty))
 	return s.deleteOIDCCustomPropertyClaim(ctx, u)
 }
 

@@ -6,6 +6,7 @@
 package github
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"testing"
@@ -280,4 +281,78 @@ func TestEnterpriseService_RemoveCustomProperty(t *testing.T) {
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
 		return client.Enterprise.RemoveCustomProperty(ctx, "e", "name")
 	})
+}
+
+func TestEnterpriseService_customPropertyName_isEscaped(t *testing.T) {
+	t.Parallel()
+	for _, property := range []struct {
+		name        string
+		escapedName string
+	}{
+		{name: "cost_center", escapedName: "cost_center"},
+		{name: "cost#center", escapedName: "cost%23center"},
+		{name: "a$b", escapedName: "a$b"},
+		{name: "cost%23center", escapedName: "cost%2523center"},
+	} {
+		for _, tt := range []struct {
+			method     string
+			wantPath   string
+			wantMethod string
+			body       string
+			call       func(ctx context.Context, client *Client) error
+		}{
+			{
+				method:     "GetCustomProperty",
+				wantPath:   "/enterprises/e/properties/schema/",
+				wantMethod: "GET",
+				body:       `{}`,
+				call: func(ctx context.Context, client *Client) error {
+					_, _, err := client.Enterprise.GetCustomProperty(ctx, "e", property.name)
+					return err
+				},
+			},
+			{
+				method:     "CreateOrUpdateCustomProperty",
+				wantPath:   "/enterprises/e/properties/schema/",
+				wantMethod: "PUT",
+				body:       `{}`,
+				call: func(ctx context.Context, client *Client) error {
+					_, _, err := client.Enterprise.CreateOrUpdateCustomProperty(ctx, "e", property.name, &CustomProperty{})
+					return err
+				},
+			},
+			{
+				method:     "RemoveCustomProperty",
+				wantPath:   "/enterprises/e/properties/schema/",
+				wantMethod: "DELETE",
+				body:       ``,
+				call: func(ctx context.Context, client *Client) error {
+					_, err := client.Enterprise.RemoveCustomProperty(ctx, "e", property.name)
+					return err
+				},
+			},
+		} {
+			t.Run(tt.method+"/"+property.name, func(t *testing.T) {
+				t.Parallel()
+				client, mux, _ := setup(t)
+
+				mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+					testMethod(t, r, tt.wantMethod)
+					if got, want := r.URL.EscapedPath(), tt.wantPath+property.escapedName; got != want {
+						t.Errorf("Request path = %q, want %q", got, want)
+					}
+					if got, want := r.URL.Path, tt.wantPath+property.name; got != want {
+						t.Errorf("Decoded request path = %q, want %q", got, want)
+					}
+					if tt.body != "" {
+						fmt.Fprint(w, tt.body)
+					}
+				})
+
+				if err := tt.call(t.Context(), client); err != nil {
+					t.Fatalf("Enterprise.%v returned error: %v", tt.method, err)
+				}
+			})
+		}
+	}
 }
