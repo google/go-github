@@ -60,6 +60,46 @@ func TestGitService_GetTree(t *testing.T) {
 	})
 }
 
+func TestGitService_GetTree_refIsEscaped(t *testing.T) {
+	t.Parallel()
+	for _, tt := range []struct {
+		ref        string
+		escapedRef string
+		recursive  bool
+	}{
+		{ref: "feature/x", escapedRef: "feature/x", recursive: true},
+		{ref: "fix#12", escapedRef: "fix%2312", recursive: true},
+		{ref: "release/fix#12", escapedRef: "release/fix%2312", recursive: false},
+		{ref: "what?", escapedRef: "what%3F", recursive: true},
+		{ref: "100%", escapedRef: "100%25", recursive: true},
+		{ref: "50%25", escapedRef: "50%2525", recursive: true},
+	} {
+		t.Run(tt.ref, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+
+			mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "GET")
+				if got, want := r.URL.EscapedPath(), "/repos/o/r/git/trees/"+tt.escapedRef; got != want {
+					t.Errorf("Request path = %q, want %q", got, want)
+				}
+				wantQuery := ""
+				if tt.recursive {
+					wantQuery = "recursive=1"
+				}
+				if got := r.URL.RawQuery; got != wantQuery {
+					t.Errorf("Request query = %q, want %q", got, wantQuery)
+				}
+				fmt.Fprint(w, `{}`)
+			})
+
+			if _, _, err := client.Git.GetTree(t.Context(), "o", "r", tt.ref, tt.recursive); err != nil {
+				t.Fatalf("Git.GetTree returned error: %v", err)
+			}
+		})
+	}
+}
+
 func TestGitService_GetTree_invalidOwner(t *testing.T) {
 	t.Parallel()
 	client, _, _ := setup(t)

@@ -101,11 +101,14 @@ func (t TreeEntry) MarshalJSON() ([]byte, error) {
 
 // GetTree fetches the Tree object for a given sha hash from a repository.
 //
+// The sha parameter can be a tree SHA, a branch name, or a tag name.
+// It is URL path escaped for you. Slashes are left as separators.
+//
 // GitHub API docs: https://docs.github.com/rest/git/trees?apiVersion=2022-11-28#get-a-tree
 //
 //meta:operation GET /repos/{owner}/{repo}/git/trees/{tree_sha}
 func (s *GitService) GetTree(ctx context.Context, owner, repo, sha string, recursive bool) (*Tree, *Response, error) {
-	u := fmt.Sprintf("repos/%v/%v/git/trees/%v", owner, repo, sha)
+	u := fmt.Sprintf("repos/%v/%v/git/trees/%v", owner, repo, refURLEscape(sha))
 	if recursive {
 		u += "?recursive=1"
 	}
