@@ -180,6 +180,7 @@ func TestEnterpriseService_CreateEnterpriseRunnerGroup(t *testing.T) {
 
 	mux.HandleFunc("/enterprises/o/actions/runner-groups", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{"name":"octo-runner-group","visibility":"selected","allows_public_repositories":true,"restricted_to_workflows":false,"selected_workflows":[]}`)
 		fmt.Fprint(w, `{"id":2,"name":"octo-runner-group","visibility":"selected","default":false,"selected_organizations_url":"https://api.github.com/enterprises/octo-enterprise/actions/runner_groups/2/organizations","runners_url":"https://api.github.com/enterprises/octo-enterprise/actions/runner_groups/2/runners","inherited":false,"allows_public_repositories":true,"restricted_to_workflows":false,"selected_workflows":[]}`)
 	})
 
@@ -234,6 +235,7 @@ func TestEnterpriseService_UpdateEnterpriseRunnerGroup(t *testing.T) {
 
 	mux.HandleFunc("/enterprises/o/actions/runner-groups/2", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PATCH")
+		testJSONBodyRaw(t, r, `{"name":"octo-runner-group","visibility":"selected","allows_public_repositories":true,"restricted_to_workflows":false,"selected_workflows":[]}`)
 		fmt.Fprint(w, `{"id":2,"name":"octo-runner-group","visibility":"selected","default":false,"selected_organizations_url":"https://api.github.com/enterprises/octo-enterprise/actions/runner_groups/2/organizations","runners_url":"https://api.github.com/enterprises/octo-enterprise/actions/runner_groups/2/runners","inherited":false,"allows_public_repositories":true,"restricted_to_workflows":false,"selected_workflows":[]}`)
 	})
 
@@ -332,6 +334,16 @@ func TestEnterpriseService_UpdateEnterpriseRunnerGroup_NetworkConfiguration(t *t
 				RemoveNetworkConfiguration: true,
 			},
 			want: `{"name":"renamed","visibility":"selected","allows_public_repositories":false,"restricted_to_workflows":true,"selected_workflows":["o/r/.github/workflows/build.yml@refs/heads/main"],"network_configuration_id":null}`,
+		},
+		{
+			name: "remove preserves empty workflows",
+			body: UpdateEnterpriseRunnerGroupRequest{
+				Name:                       new("runner-group"),
+				RestrictedToWorkflows:      new(true),
+				SelectedWorkflows:          []string{},
+				RemoveNetworkConfiguration: true,
+			},
+			want: `{"name":"runner-group","restricted_to_workflows":true,"selected_workflows":[],"network_configuration_id":null}`,
 		},
 		{
 			name: "rename only",
