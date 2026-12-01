@@ -8,6 +8,7 @@ package github
 import (
 	"context"
 	"fmt"
+	"net/url"
 )
 
 // GetAllCustomProperties gets all custom properties that are defined for the specified enterprise.
@@ -62,11 +63,13 @@ func (s *EnterpriseService) CreateOrUpdateCustomProperties(ctx context.Context, 
 
 // GetCustomProperty gets a custom property that is defined for the specified enterprise.
 //
+// Note: the custom property name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
 // GitHub API docs: https://docs.github.com/enterprise-cloud@latest/rest/enterprise-admin/custom-properties?apiVersion=2022-11-28#get-a-custom-property-for-an-enterprise
 //
 //meta:operation GET /enterprises/{enterprise}/properties/schema/{custom_property_name}
 func (s *EnterpriseService) GetCustomProperty(ctx context.Context, enterprise, customPropertyName string) (*CustomProperty, *Response, error) {
-	u := fmt.Sprintf("enterprises/%v/properties/schema/%v", enterprise, customPropertyName)
+	u := fmt.Sprintf("enterprises/%v/properties/schema/%v", enterprise, url.PathEscape(customPropertyName))
 
 	req, err := s.client.NewRequest(ctx, "GET", u, nil)
 	if err != nil {
@@ -84,11 +87,13 @@ func (s *EnterpriseService) GetCustomProperty(ctx context.Context, enterprise, c
 
 // CreateOrUpdateCustomProperty creates a new or updates an existing custom property that is defined for the specified enterprise.
 //
+// Note: the custom property name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
 // GitHub API docs: https://docs.github.com/enterprise-cloud@latest/rest/enterprise-admin/custom-properties?apiVersion=2022-11-28#create-or-update-a-custom-property-for-an-enterprise
 //
 //meta:operation PUT /enterprises/{enterprise}/properties/schema/{custom_property_name}
 func (s *EnterpriseService) CreateOrUpdateCustomProperty(ctx context.Context, enterprise, customPropertyName string, body *CustomProperty) (*CustomProperty, *Response, error) {
-	u := fmt.Sprintf("enterprises/%v/properties/schema/%v", enterprise, customPropertyName)
+	u := fmt.Sprintf("enterprises/%v/properties/schema/%v", enterprise, url.PathEscape(customPropertyName))
 
 	req, err := s.client.NewRequest(ctx, "PUT", u, body)
 	if err != nil {
@@ -106,11 +111,13 @@ func (s *EnterpriseService) CreateOrUpdateCustomProperty(ctx context.Context, en
 
 // RemoveCustomProperty removes a custom property that is defined for the specified enterprise.
 //
+// Note: the custom property name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
 // GitHub API docs: https://docs.github.com/enterprise-cloud@latest/rest/enterprise-admin/custom-properties?apiVersion=2022-11-28#remove-a-custom-property-for-an-enterprise
 //
 //meta:operation DELETE /enterprises/{enterprise}/properties/schema/{custom_property_name}
 func (s *EnterpriseService) RemoveCustomProperty(ctx context.Context, enterprise, customPropertyName string) (*Response, error) {
-	u := fmt.Sprintf("enterprises/%v/properties/schema/%v", enterprise, customPropertyName)
+	u := fmt.Sprintf("enterprises/%v/properties/schema/%v", enterprise, url.PathEscape(customPropertyName))
 
 	req, err := s.client.NewRequest(ctx, "DELETE", u, nil)
 	if err != nil {
