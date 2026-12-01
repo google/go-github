@@ -6,6 +6,7 @@
 package github
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"net/http"
@@ -1106,4 +1107,60 @@ func TestActionsService_GetPendingDeployments(t *testing.T) {
 		}
 		return resp, err
 	})
+}
+
+func TestActionsService_ListWorkflowRunsByFileName_isEscaped(t *testing.T) {
+	t.Parallel()
+	for _, workflow := range []struct {
+		name        string
+		escapedName string
+	}{
+		{name: "main.yml", escapedName: "main.yml"},
+		{name: "ci#1.yml", escapedName: "ci%231.yml"},
+		{name: "build test.yml", escapedName: "build%20test.yml"},
+		{name: "ci%231.yml", escapedName: "ci%25231.yml"},
+	} {
+		for _, tt := range []struct {
+			method     string
+			wantPrefix string
+			wantSuffix string
+			wantMethod string
+			body       string
+			call       func(ctx context.Context, client *Client) error
+		}{
+			{
+				method:     "ListWorkflowRunsByFileName",
+				wantPrefix: "/repos/o/r/actions/workflows/",
+				wantSuffix: "/runs",
+				wantMethod: "GET",
+				body:       `{}`,
+				call: func(ctx context.Context, client *Client) error {
+					_, _, err := client.Actions.ListWorkflowRunsByFileName(ctx, "o", "r", workflow.name, nil)
+					return err
+				},
+			},
+		} {
+			t.Run(tt.method+"/"+workflow.name, func(t *testing.T) {
+				t.Parallel()
+				client, mux, _ := setup(t)
+
+				mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+					testMethod(t, r, tt.wantMethod)
+					if got, want := r.URL.EscapedPath(), tt.wantPrefix+workflow.escapedName+tt.wantSuffix; got != want {
+						t.Errorf("Request path = %q, want %q", got, want)
+					}
+					if got, want := r.URL.Path, tt.wantPrefix+workflow.name+tt.wantSuffix; got != want {
+						t.Errorf("Decoded request path = %q, want %q", got, want)
+					}
+					if tt.body != "" {
+						fmt.Fprint(w, tt.body)
+					}
+				})
+
+				if err := tt.call(t.Context(), client); err != nil {
+					t.Fatalf("Actions.%v returned error: %v", tt.method, err)
+				}
+			})
+		}
+	}
 }

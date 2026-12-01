@@ -8,6 +8,7 @@ package github
 import (
 	"context"
 	"fmt"
+	"net/url"
 )
 
 // Workflow represents a repository action workflow.
@@ -137,11 +138,13 @@ func (s *ActionsService) GetWorkflowByID(ctx context.Context, owner, repo string
 
 // GetWorkflowByFileName gets a specific workflow by file name.
 //
+// Note: the workflow file name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
 // GitHub API docs: https://docs.github.com/rest/actions/workflows?apiVersion=2022-11-28#get-a-workflow
 //
 //meta:operation GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}
 func (s *ActionsService) GetWorkflowByFileName(ctx context.Context, owner, repo, workflowFileName string) (*Workflow, *Response, error) {
-	u := fmt.Sprintf("repos/%v/%v/actions/workflows/%v", owner, repo, workflowFileName)
+	u := fmt.Sprintf("repos/%v/%v/actions/workflows/%v", owner, repo, url.PathEscape(workflowFileName))
 
 	return s.getWorkflow(ctx, u)
 }
@@ -174,11 +177,13 @@ func (s *ActionsService) GetWorkflowUsageByID(ctx context.Context, owner, repo s
 
 // GetWorkflowUsageByFileName gets a specific workflow usage by file name in the unit of billable milliseconds.
 //
+// Note: the workflow file name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
 // GitHub API docs: https://docs.github.com/rest/actions/workflows?apiVersion=2022-11-28#get-workflow-usage
 //
 //meta:operation GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}/timing
 func (s *ActionsService) GetWorkflowUsageByFileName(ctx context.Context, owner, repo, workflowFileName string) (*WorkflowUsage, *Response, error) {
-	u := fmt.Sprintf("repos/%v/%v/actions/workflows/%v/timing", owner, repo, workflowFileName)
+	u := fmt.Sprintf("repos/%v/%v/actions/workflows/%v/timing", owner, repo, url.PathEscape(workflowFileName))
 
 	return s.getWorkflowUsage(ctx, u)
 }
@@ -211,11 +216,13 @@ func (s *ActionsService) CreateWorkflowDispatchEventByID(ctx context.Context, ow
 
 // CreateWorkflowDispatchEventByFileName manually triggers a GitHub Actions workflow run.
 //
+// Note: the workflow file name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
 // GitHub API docs: https://docs.github.com/rest/actions/workflows?apiVersion=2022-11-28#create-a-workflow-dispatch-event
 //
 //meta:operation POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches
 func (s *ActionsService) CreateWorkflowDispatchEventByFileName(ctx context.Context, owner, repo, workflowFileName string, body CreateWorkflowDispatchEventRequest) (*WorkflowDispatchRunDetails, *Response, error) {
-	u := fmt.Sprintf("repos/%v/%v/actions/workflows/%v/dispatches", owner, repo, workflowFileName)
+	u := fmt.Sprintf("repos/%v/%v/actions/workflows/%v/dispatches", owner, repo, url.PathEscape(workflowFileName))
 
 	return s.createWorkflowDispatchEvent(ctx, u, &body)
 }
@@ -247,11 +254,13 @@ func (s *ActionsService) EnableWorkflowByID(ctx context.Context, owner, repo str
 
 // EnableWorkflowByFileName enables a workflow and sets the state of the workflow to "active".
 //
+// Note: the workflow file name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
 // GitHub API docs: https://docs.github.com/rest/actions/workflows?apiVersion=2022-11-28#enable-a-workflow
 //
 //meta:operation PUT /repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable
 func (s *ActionsService) EnableWorkflowByFileName(ctx context.Context, owner, repo, workflowFileName string) (*Response, error) {
-	u := fmt.Sprintf("repos/%v/%v/actions/workflows/%v/enable", owner, repo, workflowFileName)
+	u := fmt.Sprintf("repos/%v/%v/actions/workflows/%v/enable", owner, repo, url.PathEscape(workflowFileName))
 	return s.doNewPutRequest(ctx, u)
 }
 
@@ -267,11 +276,13 @@ func (s *ActionsService) DisableWorkflowByID(ctx context.Context, owner, repo st
 
 // DisableWorkflowByFileName disables a workflow and sets the state of the workflow to "disabled_manually".
 //
+// Note: the workflow file name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
 // GitHub API docs: https://docs.github.com/rest/actions/workflows?apiVersion=2022-11-28#disable-a-workflow
 //
 //meta:operation PUT /repos/{owner}/{repo}/actions/workflows/{workflow_id}/disable
 func (s *ActionsService) DisableWorkflowByFileName(ctx context.Context, owner, repo, workflowFileName string) (*Response, error) {
-	u := fmt.Sprintf("repos/%v/%v/actions/workflows/%v/disable", owner, repo, workflowFileName)
+	u := fmt.Sprintf("repos/%v/%v/actions/workflows/%v/disable", owner, repo, url.PathEscape(workflowFileName))
 	return s.doNewPutRequest(ctx, u)
 }
 
