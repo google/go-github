@@ -2663,6 +2663,29 @@ func TestRepositoriesService_UpdateRequiredStatusChecks_Checks(t *testing.T) {
 	}
 }
 
+func TestRepositoriesService_UpdateRequiredStatusChecks_EmptyChecks(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/branches/b/protection/required_status_checks", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "PATCH")
+		testJSONBodyRaw(t, r, `{"checks":[]}`)
+		fmt.Fprint(w, `{"checks":[]}`)
+	})
+
+	ctx := t.Context()
+	input := &RequiredStatusChecksRequest{Checks: []*RequiredStatusCheck{}}
+	statusChecks, _, err := client.Repositories.UpdateRequiredStatusChecks(ctx, "o", "r", "b", input)
+	if err != nil {
+		t.Errorf("Repositories.UpdateRequiredStatusChecks returned error: %v", err)
+	}
+
+	want := &RequiredStatusChecks{Checks: &[]*RequiredStatusCheck{}}
+	if !cmp.Equal(statusChecks, want) {
+		t.Errorf("Repositories.UpdateRequiredStatusChecks returned %+v, want %+v", statusChecks, want)
+	}
+}
+
 func TestRepositoriesService_RemoveRequiredStatusChecks(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
