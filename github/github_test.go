@@ -49,7 +49,6 @@ type raceSafeTestConn struct {
 	net.Conn
 }
 
-// mustNewClient is a helper function that creates a new Client and fails the test if there is an error.
 // newTestTransport returns a transport with a connection pool of its own.
 // Tests run in parallel, and httptest.Server.Close closes idle connections on
 // the shared http.DefaultTransport, which can race with another test's
@@ -64,6 +63,7 @@ func newTestHTTPClient() *http.Client {
 	return &http.Client{Transport: newTestTransport()}
 }
 
+// mustNewClient is a helper function that creates a new Client and fails the test if there is an error.
 func mustNewClient(t *testing.T, opts ...ClientOptionsFunc) *Client {
 	t.Helper()
 	// Keep the client off the shared http.DefaultTransport unless the caller

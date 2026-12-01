@@ -267,7 +267,7 @@ func TestDependencyGraphService_FetchSBOM_AcceptedError(t *testing.T) {
 		w.WriteHeader(http.StatusAccepted)
 	})
 
-	sbom, redirectURL, resp, err := client.DependencyGraph.FetchSBOM(t.Context(), "owner", "repo", "1234", http.DefaultClient)
+	sbom, redirectURL, resp, err := client.DependencyGraph.FetchSBOM(t.Context(), "owner", "repo", "1234", newTestHTTPClient())
 
 	if _, ok := errors.AsType[*AcceptedError](err); !ok {
 		t.Errorf("DependencyGraph.FetchSBOM error = %v, want *AcceptedError", err)
@@ -290,7 +290,7 @@ func TestDependencyGraphService_FetchSBOM_NoRedirect(t *testing.T) {
 		w.WriteHeader(http.StatusOK)
 	})
 
-	sbom, redirectURL, resp, err := client.DependencyGraph.FetchSBOM(t.Context(), "owner", "repo", "1234", http.DefaultClient)
+	sbom, redirectURL, resp, err := client.DependencyGraph.FetchSBOM(t.Context(), "owner", "repo", "1234", newTestHTTPClient())
 	if err == nil {
 		t.Error("DependencyGraph.FetchSBOM returned no error for a non-redirect response")
 	}
@@ -311,12 +311,12 @@ func TestDependencyGraphService_FetchSBOM_requestErrors(t *testing.T) {
 
 	const methodName = "FetchSBOM"
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, _, err = client.DependencyGraph.FetchSBOM(ctx, "\n", "\n", "\n", http.DefaultClient)
+		_, _, _, err = client.DependencyGraph.FetchSBOM(ctx, "\n", "\n", "\n", newTestHTTPClient())
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		sbom, redirectURL, resp, err := client.DependencyGraph.FetchSBOM(ctx, "owner", "repo", "1234", http.DefaultClient)
+		sbom, redirectURL, resp, err := client.DependencyGraph.FetchSBOM(ctx, "owner", "repo", "1234", newTestHTTPClient())
 		if sbom != nil || redirectURL != "" {
 			t.Errorf("testNewRequestAndDoFailure %v returned (%v, %v), want (nil, empty)", methodName, sbom, redirectURL)
 		}
@@ -328,7 +328,7 @@ func TestDependencyGraphService_fetchSBOMFromURL_unparsableURL(t *testing.T) {
 	t.Parallel()
 	client, _, _ := setup(t)
 
-	sbom, err := client.DependencyGraph.fetchSBOMFromURL(t.Context(), http.DefaultClient, "\n")
+	sbom, err := client.DependencyGraph.fetchSBOMFromURL(t.Context(), newTestHTTPClient(), "\n")
 	if err == nil {
 		t.Error("DependencyGraph.fetchSBOMFromURL returned no error for an unparsable URL")
 	}
