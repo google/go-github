@@ -177,7 +177,7 @@ func TestDependencyGraphService_FetchSBOM_Download(t *testing.T) {
 				http.Redirect(w, r, downloadServer.URL, http.StatusFound)
 			})
 
-			sbom, redirectURL, resp, err := client.DependencyGraph.FetchSBOM(t.Context(), "owner", "repo", "1234", http.DefaultClient)
+			sbom, redirectURL, resp, err := client.DependencyGraph.FetchSBOM(t.Context(), "owner", "repo", "1234", newTestHTTPClient())
 			if !errors.Is(err, tt.wantErr) {
 				t.Errorf("DependencyGraph.FetchSBOM error = %#v, want %#v", err, tt.wantErr)
 			}

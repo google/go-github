@@ -452,7 +452,7 @@ func TestRepositoriesService_DownloadReleaseAsset_FollowRedirect(t *testing.T) {
 	})
 
 	ctx := t.Context()
-	reader, _, err := client.Repositories.DownloadReleaseAsset(ctx, "o", "r", 1, http.DefaultClient)
+	reader, _, err := client.Repositories.DownloadReleaseAsset(ctx, "o", "r", 1, newTestHTTPClient())
 	if err != nil {
 		t.Errorf("Repositories.DownloadReleaseAsset returned error: %v", err)
 	}
@@ -494,7 +494,7 @@ func TestRepositoriesService_DownloadReleaseAsset_FollowMultipleRedirects(t *tes
 	})
 
 	ctx := t.Context()
-	reader, _, err := client.Repositories.DownloadReleaseAsset(ctx, "o", "r", 1, http.DefaultClient)
+	reader, _, err := client.Repositories.DownloadReleaseAsset(ctx, "o", "r", 1, newTestHTTPClient())
 	if err != nil {
 		t.Errorf("Repositories.DownloadReleaseAsset returned error: %v", err)
 	}
@@ -526,7 +526,7 @@ func TestRepositoriesService_DownloadReleaseAsset_FollowRedirectToError(t *testi
 	})
 
 	ctx := t.Context()
-	resp, loc, err := client.Repositories.DownloadReleaseAsset(ctx, "o", "r", 1, http.DefaultClient)
+	resp, loc, err := client.Repositories.DownloadReleaseAsset(ctx, "o", "r", 1, newTestHTTPClient())
 	if err == nil {
 		t.Error("Repositories.DownloadReleaseAsset did not return an error")
 	}
@@ -562,9 +562,10 @@ func TestRepositoriesService_DownloadReleaseAsset_FollowRedirectToErrorClosesOri
 	})
 
 	var closed bool
+	testTransport := newTestTransport()
 	followRedirectsClient := &http.Client{
 		Transport: roundTripperFunc(func(req *http.Request) (*http.Response, error) {
-			resp, err := http.DefaultTransport.RoundTrip(req)
+			resp, err := testTransport.RoundTrip(req)
 			if resp != nil {
 				resp.Body = &closeRecorder{ReadCloser: resp.Body, closed: &closed}
 			}

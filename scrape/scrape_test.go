@@ -23,7 +23,11 @@ func setup(t *testing.T) (client *Client, mux *http.ServeMux) {
 	mux = http.NewServeMux()
 	server := httptest.NewServer(mux)
 
-	client = NewClient(nil)
+	// Use a transport dedicated to this test rather than the shared
+	// http.DefaultTransport. httptest.Server.Close closes idle connections on
+	// http.DefaultTransport, which would otherwise race with the requests of
+	// other tests running in parallel.
+	client = NewClient(http.DefaultTransport.(*http.Transport).Clone())
 	client.baseURL, _ = url.Parse(server.URL + "/")
 
 	t.Cleanup(server.Close)
