@@ -6,6 +6,7 @@
 package github
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"testing"
@@ -530,4 +531,104 @@ func TestActionsService_DisableWorkflowByFileName(t *testing.T) {
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
 		return client.Actions.DisableWorkflowByFileName(ctx, "o", "r", "main.yml")
 	})
+}
+
+func TestActionsService_workflowFileName_isEscaped(t *testing.T) {
+	t.Parallel()
+	for _, workflow := range []struct {
+		name        string
+		escapedName string
+	}{
+		{name: "main.yml", escapedName: "main.yml"},
+		{name: "ci#1.yml", escapedName: "ci%231.yml"},
+		{name: "build test.yml", escapedName: "build%20test.yml"},
+		{name: "ci%231.yml", escapedName: "ci%25231.yml"},
+	} {
+		for _, tt := range []struct {
+			method     string
+			wantPrefix string
+			wantSuffix string
+			wantMethod string
+			body       string
+			call       func(ctx context.Context, client *Client) error
+		}{
+			{
+				method:     "GetWorkflowByFileName",
+				wantPrefix: "/repos/o/r/actions/workflows/",
+				wantSuffix: "",
+				wantMethod: "GET",
+				body:       `{}`,
+				call: func(ctx context.Context, client *Client) error {
+					_, _, err := client.Actions.GetWorkflowByFileName(ctx, "o", "r", workflow.name)
+					return err
+				},
+			},
+			{
+				method:     "GetWorkflowUsageByFileName",
+				wantPrefix: "/repos/o/r/actions/workflows/",
+				wantSuffix: "/timing",
+				wantMethod: "GET",
+				body:       `{}`,
+				call: func(ctx context.Context, client *Client) error {
+					_, _, err := client.Actions.GetWorkflowUsageByFileName(ctx, "o", "r", workflow.name)
+					return err
+				},
+			},
+			{
+				method:     "CreateWorkflowDispatchEventByFileName",
+				wantPrefix: "/repos/o/r/actions/workflows/",
+				wantSuffix: "/dispatches",
+				wantMethod: "POST",
+				body:       `{}`,
+				call: func(ctx context.Context, client *Client) error {
+					_, _, err := client.Actions.CreateWorkflowDispatchEventByFileName(ctx, "o", "r", workflow.name, CreateWorkflowDispatchEventRequest{Ref: "main"})
+					return err
+				},
+			},
+			{
+				method:     "EnableWorkflowByFileName",
+				wantPrefix: "/repos/o/r/actions/workflows/",
+				wantSuffix: "/enable",
+				wantMethod: "PUT",
+				body:       ``,
+				call: func(ctx context.Context, client *Client) error {
+					_, err := client.Actions.EnableWorkflowByFileName(ctx, "o", "r", workflow.name)
+					return err
+				},
+			},
+			{
+				method:     "DisableWorkflowByFileName",
+				wantPrefix: "/repos/o/r/actions/workflows/",
+				wantSuffix: "/disable",
+				wantMethod: "PUT",
+				body:       ``,
+				call: func(ctx context.Context, client *Client) error {
+					_, err := client.Actions.DisableWorkflowByFileName(ctx, "o", "r", workflow.name)
+					return err
+				},
+			},
+		} {
+			t.Run(tt.method+"/"+workflow.name, func(t *testing.T) {
+				t.Parallel()
+				client, mux, _ := setup(t)
+
+				mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+					testMethod(t, r, tt.wantMethod)
+					if got, want := r.URL.EscapedPath(), tt.wantPrefix+workflow.escapedName+tt.wantSuffix; got != want {
+						t.Errorf("Request path = %q, want %q", got, want)
+					}
+					if got, want := r.URL.Path, tt.wantPrefix+workflow.name+tt.wantSuffix; got != want {
+						t.Errorf("Decoded request path = %q, want %q", got, want)
+					}
+					if tt.body != "" {
+						fmt.Fprint(w, tt.body)
+					}
+				})
+
+				if err := tt.call(t.Context(), client); err != nil {
+					t.Fatalf("Actions.%v returned error: %v", tt.method, err)
+				}
+			})
+		}
+	}
 }
