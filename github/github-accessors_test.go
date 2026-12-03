@@ -57872,6 +57872,17 @@ func TestTeamRepository_GetPermissions(tt *testing.T) {
 	t.GetPermissions()
 }
 
+func TestTemplateRepoRequest_GetCustomProperties(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := map[string]any{}
+	t := &TemplateRepoRequest{CustomProperties: zeroValue}
+	t.GetCustomProperties()
+	t = &TemplateRepoRequest{}
+	t.GetCustomProperties()
+	t = nil
+	t.GetCustomProperties()
+}
+
 func TestTemplateRepoRequest_GetDescription(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
