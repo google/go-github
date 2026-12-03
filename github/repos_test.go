@@ -373,12 +373,17 @@ func TestRepositoriesService_CreateFromTemplate(t *testing.T) {
 
 	templateRepoReq := TemplateRepoRequest{
 		Name: "n",
+		CustomProperties: map[string]any{
+			"environment": "production",
+			"team":        "backend",
+			"priority":    1,
+		},
 	}
 
 	mux.HandleFunc("/repos/to/tr/generate", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
 		testHeader(t, r, "Accept", mediaTypeRepositoryTemplatePreview)
-		testJSONBody(t, r, templateRepoReq)
+		testJSONBodyRaw(t, r, `{"name":"n","custom_properties":{"environment":"production","team":"backend","priority":1}}`)
 		fmt.Fprint(w, `{"id":1,"name":"n"}`)
 	})
 

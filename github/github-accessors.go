@@ -46438,6 +46438,14 @@ func (t *TeamRepository) GetPermissions() *TeamPermissions {
 	return t.Permissions
 }
 
+// GetCustomProperties returns the CustomProperties map if it's non-nil, an empty map otherwise.
+func (t *TemplateRepoRequest) GetCustomProperties() map[string]any {
+	if t == nil || t.CustomProperties == nil {
+		return map[string]any{}
+	}
+	return t.CustomProperties
+}
+
 // GetDescription returns the Description field if it's non-nil, zero value otherwise.
 func (t *TemplateRepoRequest) GetDescription() string {
 	if t == nil || t.Description == nil {
