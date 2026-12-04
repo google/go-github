@@ -4947,11 +4947,11 @@ func (s *OrganizationsService) ListAllRepositoryRulesetsIter(ctx context.Context
 }
 
 // ListAttestationsIter returns an iterator that paginates through all results of ListAttestations.
-func (s *OrganizationsService) ListAttestationsIter(ctx context.Context, org string, subjectDigest string, opts *ListOptions) iter.Seq2[*Attestation, error] {
+func (s *OrganizationsService) ListAttestationsIter(ctx context.Context, org string, subjectDigest string, opts *ListCursorOptions) iter.Seq2[*Attestation, error] {
 	return func(yield func(*Attestation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
-			opts = &ListOptions{}
+			opts = &ListCursorOptions{}
 		} else {
 			opts = new(*opts)
 		}
@@ -4973,10 +4973,10 @@ func (s *OrganizationsService) ListAttestationsIter(ctx context.Context, org str
 				}
 			}
 
-			if resp.NextPage == 0 {
+			if resp.After == "" {
 				break
 			}
-			opts.Page = resp.NextPage
+			opts.After = resp.After
 		}
 	}
 }
@@ -6591,11 +6591,11 @@ func (s *RepositoriesService) ListAllTopicsIter(ctx context.Context, owner strin
 }
 
 // ListAttestationsIter returns an iterator that paginates through all results of ListAttestations.
-func (s *RepositoriesService) ListAttestationsIter(ctx context.Context, owner string, repo string, subjectDigest string, opts *ListOptions) iter.Seq2[*Attestation, error] {
+func (s *RepositoriesService) ListAttestationsIter(ctx context.Context, owner string, repo string, subjectDigest string, opts *ListCursorOptions) iter.Seq2[*Attestation, error] {
 	return func(yield func(*Attestation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
-			opts = &ListOptions{}
+			opts = &ListCursorOptions{}
 		} else {
 			opts = new(*opts)
 		}
@@ -6617,10 +6617,10 @@ func (s *RepositoriesService) ListAttestationsIter(ctx context.Context, owner st
 				}
 			}
 
-			if resp.NextPage == 0 {
+			if resp.After == "" {
 				break
 			}
-			opts.Page = resp.NextPage
+			opts.After = resp.After
 		}
 	}
 }
@@ -8323,11 +8323,11 @@ func (s *TeamsService) ListUserTeamsIter(ctx context.Context, opts *ListOptions)
 }
 
 // ListAttestationsIter returns an iterator that paginates through all results of ListAttestations.
-func (s *UsersService) ListAttestationsIter(ctx context.Context, user string, subjectDigest string, opts *ListOptions) iter.Seq2[*Attestation, error] {
+func (s *UsersService) ListAttestationsIter(ctx context.Context, user string, subjectDigest string, opts *ListCursorOptions) iter.Seq2[*Attestation, error] {
 	return func(yield func(*Attestation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
 		if opts == nil {
-			opts = &ListOptions{}
+			opts = &ListCursorOptions{}
 		} else {
 			opts = new(*opts)
 		}
@@ -8349,10 +8349,10 @@ func (s *UsersService) ListAttestationsIter(ctx context.Context, user string, su
 				}
 			}
 
-			if resp.NextPage == 0 {
+			if resp.After == "" {
 				break
 			}
-			opts.Page = resp.NextPage
+			opts.After = resp.After
 		}
 	}
 }
