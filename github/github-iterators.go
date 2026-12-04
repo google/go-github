@@ -8066,10 +8066,10 @@ func (s *TeamsService) ListIDPGroupsInOrganizationIter(ctx context.Context, org 
 				}
 			}
 
-			if resp.After == "" {
+			if resp.NextPageToken == "" {
 				break
 			}
-			opts.ListCursorOptions.After = resp.After
+			opts.Page = resp.NextPageToken
 		}
 	}
 }

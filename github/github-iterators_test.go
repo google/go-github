@@ -17807,7 +17807,7 @@ func TestTeamsService_ListIDPGroupsInOrganizationIter(t *testing.T) {
 		callNum++
 		switch callNum {
 		case 1:
-			w.Header().Set("Link", `<https://api.github.com/?after=yo>; rel="next"`)
+			w.Header().Set("Link", `<https://api.github.com/?page=yo>; rel="next"`)
 			fmt.Fprint(w, `{"groups": [{},{},{}]}`)
 		case 2:
 			fmt.Fprint(w, `{"groups": [{},{},{},{}]}`)
