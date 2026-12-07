@@ -39,7 +39,7 @@ func Stringify(message any) string {
 // stringifyValue was heavily inspired by the goprotobuf library.
 
 func stringifyValue(w *bytes.Buffer, val reflect.Value) {
-	if val.Kind() == reflect.Pointer && val.IsNil() {
+	if !val.IsValid() || (val.Kind() == reflect.Pointer && val.IsNil()) {
 		w.WriteString("<nil>")
 		return
 	}

@@ -44,6 +44,7 @@ func TestStringify(t *testing.T) {
 		},
 
 		// pointers
+		{nil, `<nil>`},
 		{nilPointer, `<nil>`},
 		{new("foo"), `"foo"`},
 		{new(123), `123`},
