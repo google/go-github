@@ -2465,10 +2465,11 @@ func (s *CodeQualityService) ListFindingsIter(ctx context.Context, owner string,
 				}
 			}
 
-			if resp.After == "" {
+			if resp.After == "" && resp.NextPageToken == "" {
 				break
 			}
 			opts.ListCursorOptions.After = resp.After
+			opts.ListCursorOptions.Page = resp.NextPageToken
 		}
 	}
 }
@@ -7717,10 +7718,11 @@ func (s *SecurityAdvisoriesService) ListGlobalSecurityAdvisoriesIter(ctx context
 				}
 			}
 
-			if resp.After == "" {
+			if resp.After == "" && resp.NextPageToken == "" {
 				break
 			}
 			opts.ListCursorOptions.After = resp.After
+			opts.ListCursorOptions.Page = resp.NextPageToken
 		}
 	}
 }
@@ -7748,10 +7750,11 @@ func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoriesIter(ctx con
 				}
 			}
 
-			if resp.After == "" {
+			if resp.After == "" && resp.NextPageToken == "" {
 				break
 			}
 			opts.ListCursorOptions.After = resp.After
+			opts.ListCursorOptions.Page = resp.NextPageToken
 		}
 	}
 }
@@ -7779,10 +7782,11 @@ func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoriesForOrgIter(c
 				}
 			}
 
-			if resp.After == "" {
+			if resp.After == "" && resp.NextPageToken == "" {
 				break
 			}
 			opts.ListCursorOptions.After = resp.After
+			opts.ListCursorOptions.Page = resp.NextPageToken
 		}
 	}
 }
@@ -8066,10 +8070,11 @@ func (s *TeamsService) ListIDPGroupsInOrganizationIter(ctx context.Context, org 
 				}
 			}
 
-			if resp.NextPageToken == "" {
+			if resp.After == "" && resp.NextPageToken == "" {
 				break
 			}
-			opts.Page = resp.NextPageToken
+			opts.ListCursorOptions.After = resp.After
+			opts.ListCursorOptions.Page = resp.NextPageToken
 		}
 	}
 }

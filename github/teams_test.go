@@ -8,6 +8,7 @@ package github
 import (
 	"fmt"
 	"net/http"
+	"net/url"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -1254,6 +1255,40 @@ func TestTeamsService_ListIDPGroupsInOrganization(t *testing.T) {
 		}
 		return resp, err
 	})
+}
+
+func TestTeamsService_ListIDPGroupsInOrganizationIter_pageToken(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	// This endpoint pages with an opaque `page` token, not an `after` cursor.
+	nextToken := map[string]string{"": "Mg==", "Mg==": "NA==", "NA==": ""}
+	mux.HandleFunc("/orgs/o/team-sync/groups", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		page := r.FormValue("page")
+		want := values{"q": "n"}
+		if page != "" {
+			want["page"] = page
+		}
+		testFormValues(t, r, want)
+		if next := nextToken[page]; next != "" {
+			w.Header().Set("Link", fmt.Sprintf(`<https://api.github.com/orgs/o/team-sync/groups?page=%v>; rel="next"`, url.QueryEscape(next)))
+		}
+		fmt.Fprintf(w, `{"groups": [{"group_id": "after %v"}]}`, page)
+	})
+
+	var got []string
+	for group, err := range client.Teams.ListIDPGroupsInOrganizationIter(t.Context(), "o", &ListIDPGroupsOptions{Query: "n"}) {
+		if err != nil {
+			t.Fatalf("Teams.ListIDPGroupsInOrganizationIter returned error: %v", err)
+		}
+		got = append(got, group.GetGroupID())
+	}
+
+	want := []string{"after ", "after Mg==", "after NA=="}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Teams.ListIDPGroupsInOrganizationIter returned %q, want %q", got, want)
+	}
 }
 
 func TestTeamsService_ListIDPGroupsForTeamByID(t *testing.T) {

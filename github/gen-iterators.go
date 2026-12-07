@@ -129,7 +129,6 @@ type method struct {
 	UsePage              bool
 	UseAfter             bool
 	UseCursor            bool
-	UsePageToken         bool
 	WrappedItemsField    string
 	TestJSON1            string
 	TestJSON2            string
@@ -153,7 +152,6 @@ type methodInfo struct {
 	UsePage              bool
 	UseAfter             bool
 	UseCursor            bool
-	UsePageToken         bool
 }
 
 // useCursorPagination identifies method names that require `Cursor` pagination
@@ -162,12 +160,6 @@ var useCursorPagination = map[string]bool{
 	"AppsService.ListHookDeliveries":          true,
 	"OrganizationsService.ListHookDeliveries": true,
 	"RepositoriesService.ListHookDeliveries":  true,
-}
-
-// usePageTokenPagination identifies method names that require string `Page`
-// token pagination (Response.NextPageToken) instead of using `After`.
-var usePageTokenPagination = map[string]bool{
-	"TeamsService.ListIDPGroupsInOrganization": true,
 }
 
 // customNames provides custom names for iterator methods where the default methodName + "Iter" would be confusing.
@@ -439,14 +431,8 @@ func (t *templateData) collectMethodInfo(fd *ast.FuncDecl) (*methodInfo, bool) {
 		useAfter = false
 		useListCursorOptions = false
 	}
-	var usePageToken bool
-	if usePageTokenPagination[recType+"."+fd.Name.Name] {
-		usePageToken = true
-		useAfter = false
-		useListCursorOptions = false
-	}
 
-	if !useListCursorOptions && !useListOptions && !usePage && !useAfter && !useCursor && !usePageToken {
+	if !useListCursorOptions && !useListOptions && !usePage && !useAfter && !useCursor {
 		logf("Skipping %v.%v: opts %v does not have ListCursorOptions, ListOptions, Page int, or After string", recvType, fd.Name.Name, optsType)
 		return nil, false
 	}
@@ -476,7 +462,6 @@ func (t *templateData) collectMethodInfo(fd *ast.FuncDecl) (*methodInfo, bool) {
 		UsePage:              usePage,
 		UseAfter:             useAfter,
 		UseCursor:            useCursor,
-		UsePageToken:         usePageToken,
 	}, true
 }
 
@@ -520,7 +505,6 @@ func (t *templateData) processReturnArrayType(fd *ast.FuncDecl, sliceRet *ast.Ar
 		UsePage:              methodInfo.UsePage,
 		UseAfter:             methodInfo.UseAfter,
 		UseCursor:            methodInfo.UseCursor,
-		UsePageToken:         methodInfo.UsePageToken,
 		TestJSON1:            testJSON1,
 		TestJSON2:            testJSON2,
 		TestJSON3:            testJSON3,
@@ -585,7 +569,6 @@ func (t *templateData) processReturnStarExpr(fd *ast.FuncDecl, starRet *ast.Star
 		UsePage:              methodInfo.UsePage,
 		UseAfter:             methodInfo.UseAfter,
 		UseCursor:            methodInfo.UseCursor,
-		UsePageToken:         methodInfo.UsePageToken,
 		WrappedItemsField:    itemsField,
 		TestJSON1:            testJSON1,
 		TestJSON2:            testJSON2,
@@ -738,10 +721,11 @@ func ({{.RecvVar}} *{{.RecvType}}) {{.IterMethod}}({{.Args}}) iter.Seq2[{{.Retur
 			{{.OptsName}}.ListCursorOptions.After = resp.After
 			{{.OptsName}}.ListOptions.Page = resp.NextPage
 			{{else if .UseListCursorOptions}}
-			if resp.After == "" {
+			if resp.After == "" && resp.NextPageToken == "" {
 				break
 			}
 			{{.OptsName}}.ListCursorOptions.After = resp.After
+			{{.OptsName}}.ListCursorOptions.Page = resp.NextPageToken
 			{{else if .UseListOptions}}
 			if resp.NextPage == 0 {
 				break
@@ -762,11 +746,6 @@ func ({{.RecvVar}} *{{.RecvType}}) {{.IterMethod}}({{.Args}}) iter.Seq2[{{.Retur
 				break
 			}
 			{{.OptsName}}.Cursor = resp.Cursor
-			{{else if .UsePageToken}}
-			if resp.NextPageToken == "" {
-				break
-			}
-			{{.OptsName}}.Page = resp.NextPageToken
 			{{end -}}
 		}
 	}
@@ -794,8 +773,6 @@ func Test{{.RecvType}}_{{.IterMethod}}(t *testing.T) {
 		case 1:
 			{{- if .UseCursor}}
 			w.Header().Set("Link", ` + "`" + `<https://api.github.com/?cursor=yo>; rel="next"` + "`" + `)
-			{{else if .UsePageToken}}
-			w.Header().Set("Link", ` + "`" + `<https://api.github.com/?page=yo>; rel="next"` + "`" + `)
 			{{else if or .UseListCursorOptions .UseAfter}}
 			w.Header().Set("Link", ` + "`" + `<https://api.github.com/?after=yo>; rel="next"` + "`" + `)
 			{{else}}
