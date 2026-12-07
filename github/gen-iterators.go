@@ -721,10 +721,11 @@ func ({{.RecvVar}} *{{.RecvType}}) {{.IterMethod}}({{.Args}}) iter.Seq2[{{.Retur
 			{{.OptsName}}.ListCursorOptions.After = resp.After
 			{{.OptsName}}.ListOptions.Page = resp.NextPage
 			{{else if .UseListCursorOptions}}
-			if resp.After == "" {
+			if resp.After == "" && resp.NextPageToken == "" {
 				break
 			}
 			{{.OptsName}}.ListCursorOptions.After = resp.After
+			{{.OptsName}}.ListCursorOptions.Page = resp.NextPageToken
 			{{else if .UseListOptions}}
 			if resp.NextPage == 0 {
 				break
