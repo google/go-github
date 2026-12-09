@@ -20,6 +20,7 @@ func TestOrganizationsService_ListFineGrainedPersonalAccessTokens(t *testing.T) 
 
 	mux.HandleFunc("/orgs/o/personal-access-tokens", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "GET")
+		testPlainBody(t, r, "")
 		testFormValuesList(t, r, url.Values{
 			"per_page":  {"2"},
 			"page":      {"2"},
@@ -169,6 +170,7 @@ func TestOrganizationsService_ListFineGrainedPersonalAccessTokenRequests(t *test
 
 	mux.HandleFunc("/orgs/o/personal-access-token-requests", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "GET")
+		testPlainBody(t, r, "")
 		testFormValuesList(t, r, url.Values{
 			"per_page":   {"2"},
 			"page":       {"2"},

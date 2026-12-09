@@ -104,7 +104,7 @@ func (s *OrganizationsService) ListFineGrainedPersonalAccessTokens(ctx context.C
 		return nil, nil, err
 	}
 
-	req, err := s.client.NewRequest(ctx, "GET", u, opts)
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -174,7 +174,7 @@ func (s *OrganizationsService) ListFineGrainedPersonalAccessTokenRequests(ctx co
 		return nil, nil, err
 	}
 
-	req, err := s.client.NewRequest(ctx, "GET", u, opts)
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
 	if err != nil {
 		return nil, nil, err
 	}
