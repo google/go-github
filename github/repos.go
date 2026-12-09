@@ -580,11 +580,12 @@ func (s *RepositoriesService) Create(ctx context.Context, org string, body Creat
 
 // TemplateRepoRequest represents a request to create a repository from a template.
 type TemplateRepoRequest struct {
-	Name               string  `json:"name"`
-	Owner              *string `json:"owner,omitempty"`
-	Description        *string `json:"description,omitempty"`
-	IncludeAllBranches *bool   `json:"include_all_branches,omitempty"`
-	Private            *bool   `json:"private,omitempty"`
+	Name               string         `json:"name"`
+	Owner              *string        `json:"owner,omitempty"`
+	Description        *string        `json:"description,omitempty"`
+	IncludeAllBranches *bool          `json:"include_all_branches,omitempty"`
+	Private            *bool          `json:"private,omitempty"`
+	CustomProperties   map[string]any `json:"custom_properties,omitempty"`
 }
 
 // CreateFromTemplate generates a repository from a template.
