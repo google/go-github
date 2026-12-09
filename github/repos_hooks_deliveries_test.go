@@ -267,6 +267,22 @@ func TestHookDelivery_ParsePayload_invalidPayload(t *testing.T) {
 	}
 }
 
+func TestHookDelivery_ParseRequestPayload_nilRequest(t *testing.T) {
+	t.Parallel()
+
+	var nilDelivery *HookDelivery
+	if _, err := nilDelivery.ParseRequestPayload(); err == nil {
+		t.Error("(*HookDelivery)(nil).ParseRequestPayload() returned nil error, want non-nil")
+	}
+
+	d := &HookDelivery{
+		Event: new("push"),
+	}
+	if _, err := d.ParseRequestPayload(); err == nil {
+		t.Error("HookDelivery.ParseRequestPayload() with nil Request returned nil error, want non-nil")
+	}
+}
+
 func TestHookRequest_GetHeader(t *testing.T) {
 	t.Parallel()
 
