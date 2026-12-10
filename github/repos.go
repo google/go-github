@@ -1428,6 +1428,14 @@ func (s *RepositoriesService) ListBranches(ctx context.Context, owner, repo stri
 func (s *RepositoriesService) GetBranch(ctx context.Context, owner, repo, branch string, maxRedirects int) (*Branch, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/branches/%v", owner, repo, url.PathEscape(branch))
 
+	if s.client.rateLimitRedirectionalEndpoints {
+		return s.getBranchWithRateLimit(ctx, u, maxRedirects)
+	}
+
+	return s.getBranchWithoutRateLimit(ctx, u, maxRedirects)
+}
+
+func (s *RepositoriesService) getBranchWithoutRateLimit(ctx context.Context, u string, maxRedirects int) (*Branch, *Response, error) {
 	resp, err := s.client.roundTripWithOptionalFollowRedirect(ctx, u, maxRedirects)
 	if err != nil {
 		return nil, nil, err
@@ -1441,6 +1449,27 @@ func (s *RepositoriesService) GetBranch(ctx context.Context, owner, repo, branch
 	var b *Branch
 	err = json.NewDecoder(resp.Body).Decode(&b)
 	return b, newResponse(resp), err
+}
+
+func (s *RepositoriesService) getBranchWithRateLimit(ctx context.Context, u string, maxRedirects int) (*Branch, *Response, error) {
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	loc, resp, err := s.client.bareDoUntilFound(req, maxRedirects)
+	if err != nil {
+		return nil, resp, err
+	}
+	defer resp.Body.Close()
+
+	if loc != nil {
+		return nil, resp, fmt.Errorf("unexpected status code: %v", resp.Status)
+	}
+
+	var b *Branch
+	err = json.NewDecoder(resp.Body).Decode(&b)
+	return b, resp, err
 }
 
 // renameBranchRequest represents a request to rename a branch.

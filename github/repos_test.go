@@ -13,6 +13,7 @@ import (
 	"net/url"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/google/go-cmp/cmp"
 )
@@ -972,52 +973,72 @@ func TestRepositoriesService_ListBranches(t *testing.T) {
 
 func TestRepositoriesService_GetBranch(t *testing.T) {
 	t.Parallel()
-	client, mux, _ := setup(t)
-
-	tests := []struct {
-		branch  string
-		urlPath string
+	tcs := []struct {
+		name              string
+		respectRateLimits bool
 	}{
-		{branch: "b", urlPath: "/repos/o/r/branches/b"},
-		{branch: "feat/branch-50%", urlPath: "/repos/o/r/branches/feat%2fbranch-50%25"},
+		{
+			name:              "withoutRateLimits",
+			respectRateLimits: false,
+		},
+		{
+			name:              "withRateLimits",
+			respectRateLimits: true,
+		},
 	}
 
-	for _, test := range tests {
-		mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
-			testMethod(t, r, "GET")
-			fmt.Fprint(w, `{"name":"n", "commit":{"sha":"s","commit":{"message":"m"}}, "protected":true, "protection":{"required_status_checks":{"contexts":["c"]}}}`)
-		})
+	for _, tc := range tcs {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+			client.rateLimitRedirectionalEndpoints = tc.respectRateLimits
 
-		ctx := t.Context()
-		branch, _, err := client.Repositories.GetBranch(ctx, "o", "r", test.branch, 0)
-		if err != nil {
-			t.Errorf("Repositories.GetBranch returned error: %v", err)
-		}
+			tests := []struct {
+				branch  string
+				urlPath string
+			}{
+				{branch: "b", urlPath: "/repos/o/r/branches/b"},
+				{branch: "feat/branch-50%", urlPath: "/repos/o/r/branches/feat%2fbranch-50%25"},
+			}
 
-		want := &Branch{
-			Name: new("n"),
-			Commit: &RepositoryCommit{
-				SHA: new("s"),
-				Commit: &Commit{
-					Message: new("m"),
-				},
-			},
-			Protected: new(true),
-			Protection: &Protection{
-				RequiredStatusChecks: &RequiredStatusChecks{
-					Contexts: &[]string{"c"},
-				},
-			},
-		}
+			for _, test := range tests {
+				mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
+					testMethod(t, r, "GET")
+					fmt.Fprint(w, `{"name":"n", "commit":{"sha":"s","commit":{"message":"m"}}, "protected":true, "protection":{"required_status_checks":{"contexts":["c"]}}}`)
+				})
 
-		if !cmp.Equal(branch, want) {
-			t.Errorf("Repositories.GetBranch returned %+v, want %+v", branch, want)
-		}
+				ctx := t.Context()
+				branch, _, err := client.Repositories.GetBranch(ctx, "o", "r", test.branch, 0)
+				if err != nil {
+					t.Errorf("Repositories.GetBranch returned error: %v", err)
+				}
 
-		const methodName = "GetBranch"
-		testBadOptions(t, methodName, func() (err error) {
-			_, _, err = client.Repositories.GetBranch(ctx, "\n", "\n", "\n", 0)
-			return err
+				want := &Branch{
+					Name: new("n"),
+					Commit: &RepositoryCommit{
+						SHA: new("s"),
+						Commit: &Commit{
+							Message: new("m"),
+						},
+					},
+					Protected: new(true),
+					Protection: &Protection{
+						RequiredStatusChecks: &RequiredStatusChecks{
+							Contexts: &[]string{"c"},
+						},
+					},
+				}
+
+				if !cmp.Equal(branch, want) {
+					t.Errorf("Repositories.GetBranch returned %+v, want %+v", branch, want)
+				}
+
+				const methodName = "GetBranch"
+				testBadOptions(t, methodName, func() (err error) {
+					_, _, err = client.Repositories.GetBranch(ctx, "\n", "\n", "\n", 0)
+					return err
+				})
+			}
 		})
 	}
 }
@@ -1025,17 +1046,22 @@ func TestRepositoriesService_GetBranch(t *testing.T) {
 func TestRepositoriesService_GetBranch_BadJSONResponse(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		branch  string
-		urlPath string
+		name              string
+		branch            string
+		urlPath           string
+		respectRateLimits bool
 	}{
-		{branch: "b", urlPath: "/repos/o/r/branches/b"},
-		{branch: "feat/branch-50%", urlPath: "/repos/o/r/branches/feat%2fbranch-50%25"},
+		{name: "withoutRateLimits/b", branch: "b", urlPath: "/repos/o/r/branches/b"},
+		{name: "withoutRateLimits/feat", branch: "feat/branch-50%", urlPath: "/repos/o/r/branches/feat%2fbranch-50%25"},
+		{name: "withRateLimits/b", branch: "b", urlPath: "/repos/o/r/branches/b", respectRateLimits: true},
+		{name: "withRateLimits/feat", branch: "feat/branch-50%", urlPath: "/repos/o/r/branches/feat%2fbranch-50%25", respectRateLimits: true},
 	}
 
 	for _, test := range tests {
-		t.Run(test.branch, func(t *testing.T) {
+		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
 			client, mux, _ := setup(t)
+			client.rateLimitRedirectionalEndpoints = test.respectRateLimits
 
 			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
 				testMethod(t, r, "GET")
@@ -1052,60 +1078,85 @@ func TestRepositoriesService_GetBranch_BadJSONResponse(t *testing.T) {
 
 func TestRepositoriesService_GetBranch_StatusMovedPermanently_followRedirects(t *testing.T) {
 	t.Parallel()
-	client, mux, serverURL := setup(t)
-
-	mux.HandleFunc("/repos/o/r/branches/b", func(w http.ResponseWriter, r *http.Request) {
-		testMethod(t, r, "GET")
-		redirectURL, _ := url.Parse(serverURL + baseURLPath + "/repos/o/r/branches/br")
-		http.Redirect(w, r, redirectURL.String(), http.StatusMovedPermanently)
-	})
-	mux.HandleFunc("/repos/o/r/branches/br", func(w http.ResponseWriter, r *http.Request) {
-		testMethod(t, r, "GET")
-		fmt.Fprint(w, `{"name":"n", "commit":{"sha":"s","commit":{"message":"m"}}, "protected":true, "protection":{"required_status_checks":{"contexts":["c"]}}}`)
-	})
-	ctx := t.Context()
-	branch, resp, err := client.Repositories.GetBranch(ctx, "o", "r", "b", 1)
-	if err != nil {
-		t.Errorf("Repositories.GetBranch returned error: %v", err)
-	}
-	if resp.StatusCode != http.StatusOK {
-		t.Errorf("Repositories.GetBranch returned status: %v, want %v", resp.StatusCode, http.StatusOK)
-	}
-
-	want := &Branch{
-		Name: new("n"),
-		Commit: &RepositoryCommit{
-			SHA: new("s"),
-			Commit: &Commit{
-				Message: new("m"),
-			},
+	tcs := []struct {
+		name              string
+		respectRateLimits bool
+	}{
+		{
+			name:              "withoutRateLimits",
+			respectRateLimits: false,
 		},
-		Protected: new(true),
-		Protection: &Protection{
-			RequiredStatusChecks: &RequiredStatusChecks{
-				Contexts: &[]string{"c"},
-			},
+		{
+			name:              "withRateLimits",
+			respectRateLimits: true,
 		},
 	}
-	if !cmp.Equal(branch, want) {
-		t.Errorf("Repositories.GetBranch returned %+v, want %+v", branch, want)
+
+	for _, tc := range tcs {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			client, mux, serverURL := setup(t)
+			client.rateLimitRedirectionalEndpoints = tc.respectRateLimits
+
+			mux.HandleFunc("/repos/o/r/branches/b", func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "GET")
+				redirectURL, _ := url.Parse(serverURL + baseURLPath + "/repos/o/r/branches/br")
+				http.Redirect(w, r, redirectURL.String(), http.StatusMovedPermanently)
+			})
+			mux.HandleFunc("/repos/o/r/branches/br", func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "GET")
+				fmt.Fprint(w, `{"name":"n", "commit":{"sha":"s","commit":{"message":"m"}}, "protected":true, "protection":{"required_status_checks":{"contexts":["c"]}}}`)
+			})
+			ctx := t.Context()
+			branch, resp, err := client.Repositories.GetBranch(ctx, "o", "r", "b", 1)
+			if err != nil {
+				t.Errorf("Repositories.GetBranch returned error: %v", err)
+			}
+			if resp.StatusCode != http.StatusOK {
+				t.Errorf("Repositories.GetBranch returned status: %v, want %v", resp.StatusCode, http.StatusOK)
+			}
+
+			want := &Branch{
+				Name: new("n"),
+				Commit: &RepositoryCommit{
+					SHA: new("s"),
+					Commit: &Commit{
+						Message: new("m"),
+					},
+				},
+				Protected: new(true),
+				Protection: &Protection{
+					RequiredStatusChecks: &RequiredStatusChecks{
+						Contexts: &[]string{"c"},
+					},
+				},
+			}
+			if !cmp.Equal(branch, want) {
+				t.Errorf("Repositories.GetBranch returned %+v, want %+v", branch, want)
+			}
+		})
 	}
 }
 
 func TestRepositoriesService_GetBranch_notFound(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		branch  string
-		urlPath string
+		name              string
+		branch            string
+		urlPath           string
+		respectRateLimits bool
 	}{
-		{branch: "b", urlPath: "/repos/o/r/branches/b"},
-		{branch: "feat/branch-50%", urlPath: "/repos/o/r/branches/feat-branch-50%"},
+		{name: "withoutRateLimits/b", branch: "b", urlPath: "/repos/o/r/branches/b"},
+		{name: "withoutRateLimits/feat", branch: "feat/branch-50%", urlPath: "/repos/o/r/branches/feat-branch-50%"},
+		{name: "withRateLimits/b", branch: "b", urlPath: "/repos/o/r/branches/b", respectRateLimits: true},
+		{name: "withRateLimits/feat", branch: "feat/branch-50%", urlPath: "/repos/o/r/branches/feat-branch-50%", respectRateLimits: true},
 	}
 
 	for _, test := range tests {
-		t.Run(test.branch, func(t *testing.T) {
+		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
 			client, mux, _ := setup(t)
+			client.rateLimitRedirectionalEndpoints = test.respectRateLimits
 
 			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
 				testMethod(t, r, "GET")
@@ -1119,6 +1170,9 @@ func TestRepositoriesService_GetBranch_notFound(t *testing.T) {
 			if resp.StatusCode != http.StatusNotFound {
 				t.Errorf("Repositories.GetBranch returned status: %v, want %v", resp.StatusCode, http.StatusNotFound)
 			}
+			if _, ok := errors.AsType[*ErrorResponse](err); ok != test.respectRateLimits {
+				t.Errorf("Repositories.GetBranch returned error %T, want *ErrorResponse: %v", err, test.respectRateLimits)
+			}
 
 			// Add custom round tripper
 			client.client.Transport = roundTripperFunc(func(*http.Request) (*http.Response, error) {
@@ -1131,6 +1185,69 @@ func TestRepositoriesService_GetBranch_notFound(t *testing.T) {
 				return err
 			})
 		})
+	}
+}
+
+func TestRepositoriesService_GetBranch_rateLimited(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+	client.rateLimitRedirectionalEndpoints = true
+
+	reset := time.Now().UTC().Add(time.Minute).Round(time.Second)
+	calls := 0
+	mux.HandleFunc("/repos/o/r/branches/b", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		calls++
+		w.Header().Set(HeaderRateLimit, "60")
+		w.Header().Set(HeaderRateRemaining, "0")
+		w.Header().Set(HeaderRateUsed, "60")
+		w.Header().Set(HeaderRateReset, fmt.Sprint(reset.Unix()))
+		w.Header().Set(HeaderRateResource, "core")
+		w.Header().Set("Content-Type", "application/json; charset=utf-8")
+		w.WriteHeader(http.StatusForbidden)
+		fmt.Fprint(w, `{"message":"API rate limit exceeded"}`)
+	})
+
+	ctx := t.Context()
+	_, resp, err := client.Repositories.GetBranch(ctx, "o", "r", "b", 0)
+	if _, ok := errors.AsType[*RateLimitError](err); !ok {
+		t.Fatalf("Repositories.GetBranch returned error %T (%v), want *RateLimitError", err, err)
+	}
+	if resp.StatusCode != http.StatusForbidden {
+		t.Errorf("Repositories.GetBranch returned status: %v, want %v", resp.StatusCode, http.StatusForbidden)
+	}
+
+	_, _, err = client.Repositories.GetBranch(ctx, "o", "r", "b", 0)
+	if _, ok := errors.AsType[*RateLimitError](err); !ok {
+		t.Errorf("Repositories.GetBranch returned error %T (%v), want *RateLimitError", err, err)
+	}
+	if calls != 1 {
+		t.Errorf("server got %v requests, want 1", calls)
+	}
+}
+
+func TestRepositoriesService_GetBranch_StatusFound(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+	client.rateLimitRedirectionalEndpoints = true
+
+	mux.HandleFunc("/repos/o/r/branches/b", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		http.Redirect(w, r, "https://github.com/a", http.StatusFound)
+	})
+	ctx := t.Context()
+	branch, resp, err := client.Repositories.GetBranch(ctx, "o", "r", "b", 1)
+	if err == nil {
+		t.Fatal("Repositories.GetBranch returned error: nil")
+	}
+	if !strings.Contains(err.Error(), "unexpected status code") {
+		t.Errorf("Repositories.GetBranch returned error %q, want unexpected status code", err)
+	}
+	if branch != nil {
+		t.Errorf("Repositories.GetBranch returned %+v, want nil", branch)
+	}
+	if resp.StatusCode != http.StatusFound {
+		t.Errorf("Repositories.GetBranch returned status: %v, want %v", resp.StatusCode, http.StatusFound)
 	}
 }
 
