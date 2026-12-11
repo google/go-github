@@ -2126,6 +2126,30 @@ func (a *AnalysesListOptions) GetSarifID() string {
 	return *a.SarifID
 }
 
+// GetAnnouncement returns the Announcement field if it's non-nil, zero value otherwise.
+func (a *AnnouncementBanner) GetAnnouncement() string {
+	if a == nil || a.Announcement == nil {
+		return ""
+	}
+	return *a.Announcement
+}
+
+// GetExpiresAt returns the ExpiresAt field if it's non-nil, zero value otherwise.
+func (a *AnnouncementBanner) GetExpiresAt() Timestamp {
+	if a == nil || a.ExpiresAt == nil {
+		return Timestamp{}
+	}
+	return *a.ExpiresAt
+}
+
+// GetUserDismissible returns the UserDismissible field if it's non-nil, zero value otherwise.
+func (a *AnnouncementBanner) GetUserDismissible() bool {
+	if a == nil || a.UserDismissible == nil {
+		return false
+	}
+	return *a.UserDismissible
+}
+
 // GetActions returns the Actions slice if it's non-nil, nil otherwise.
 func (a *APIMeta) GetActions() []string {
 	if a == nil || a.Actions == nil {
@@ -47156,6 +47180,30 @@ func (u *UpdateActionsPolicyRequest) GetRules() []*ActionsPolicyRule {
 		return nil
 	}
 	return u.Rules
+}
+
+// GetAnnouncement returns the Announcement field.
+func (u *UpdateAnnouncementBannerRequest) GetAnnouncement() string {
+	if u == nil {
+		return ""
+	}
+	return u.Announcement
+}
+
+// GetExpiresAt returns the ExpiresAt field if it's non-nil, zero value otherwise.
+func (u *UpdateAnnouncementBannerRequest) GetExpiresAt() Timestamp {
+	if u == nil || u.ExpiresAt == nil {
+		return Timestamp{}
+	}
+	return *u.ExpiresAt
+}
+
+// GetUserDismissible returns the UserDismissible field if it's non-nil, zero value otherwise.
+func (u *UpdateAnnouncementBannerRequest) GetUserDismissible() bool {
+	if u == nil || u.UserDismissible == nil {
+		return false
+	}
+	return *u.UserDismissible
 }
 
 // GetRepositories returns the Repositories slice if it's non-nil, nil otherwise.
