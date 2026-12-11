@@ -1116,6 +1116,9 @@ func TestRepositoriesService_GetBranch_notFound(t *testing.T) {
 			if err == nil {
 				t.Error("Repositories.GetBranch returned error: nil")
 			}
+			if _, ok := errors.AsType[*ErrorResponse](err); !ok {
+				t.Errorf("Repositories.GetBranch returned error %T, want *ErrorResponse", err)
+			}
 			if resp.StatusCode != http.StatusNotFound {
 				t.Errorf("Repositories.GetBranch returned status: %v, want %v", resp.StatusCode, http.StatusNotFound)
 			}
