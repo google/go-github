@@ -2571,6 +2571,39 @@ func TestAnalysesListOptions_GetSarifID(tt *testing.T) {
 	a.GetSarifID()
 }
 
+func TestAnnouncementBanner_GetAnnouncement(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	a := &AnnouncementBanner{Announcement: &zeroValue}
+	a.GetAnnouncement()
+	a = &AnnouncementBanner{}
+	a.GetAnnouncement()
+	a = nil
+	a.GetAnnouncement()
+}
+
+func TestAnnouncementBanner_GetExpiresAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	a := &AnnouncementBanner{ExpiresAt: &zeroValue}
+	a.GetExpiresAt()
+	a = &AnnouncementBanner{}
+	a.GetExpiresAt()
+	a = nil
+	a.GetExpiresAt()
+}
+
+func TestAnnouncementBanner_GetUserDismissible(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	a := &AnnouncementBanner{UserDismissible: &zeroValue}
+	a.GetUserDismissible()
+	a = &AnnouncementBanner{}
+	a.GetUserDismissible()
+	a = nil
+	a.GetUserDismissible()
+}
+
 func TestAPIMeta_GetActions(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []string{}
@@ -58797,6 +58830,36 @@ func TestUpdateActionsPolicyRequest_GetRules(tt *testing.T) {
 	u.GetRules()
 	u = nil
 	u.GetRules()
+}
+
+func TestUpdateAnnouncementBannerRequest_GetAnnouncement(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateAnnouncementBannerRequest{}
+	u.GetAnnouncement()
+	u = nil
+	u.GetAnnouncement()
+}
+
+func TestUpdateAnnouncementBannerRequest_GetExpiresAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	u := &UpdateAnnouncementBannerRequest{ExpiresAt: &zeroValue}
+	u.GetExpiresAt()
+	u = &UpdateAnnouncementBannerRequest{}
+	u.GetExpiresAt()
+	u = nil
+	u.GetExpiresAt()
+}
+
+func TestUpdateAnnouncementBannerRequest_GetUserDismissible(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateAnnouncementBannerRequest{UserDismissible: &zeroValue}
+	u.GetUserDismissible()
+	u = &UpdateAnnouncementBannerRequest{}
+	u.GetUserDismissible()
+	u = nil
+	u.GetUserDismissible()
 }
 
 func TestUpdateAppInstallationRepositoriesRequest_GetRepositories(tt *testing.T) {
