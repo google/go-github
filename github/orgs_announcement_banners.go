@@ -21,9 +21,12 @@ type AnnouncementBanner struct {
 type UpdateAnnouncementBannerRequest struct {
 	// Announcement is the text of the banner, in GitHub Flavored Markdown.
 	Announcement string `json:"announcement"`
-	// ExpiresAt is when the banner expires. If it is nil, the banner never expires.
+	// ExpiresAt is when the banner expires. If it is nil, any existing
+	// expiry is cleared, and the API rejects the request unless
+	// UserDismissible is true.
 	ExpiresAt *Timestamp `json:"expires_at,omitempty"`
 	// UserDismissible controls whether users can dismiss the banner.
+	// If it is nil, the existing value is kept.
 	UserDismissible *bool `json:"user_dismissible,omitempty"`
 }
 

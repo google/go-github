@@ -106,22 +106,22 @@ func TestOrganizationsService_UpdateAnnouncementBanner(t *testing.T) {
 		return resp, err
 	})
 
-	t.Run("only announcement is sent when optional fields are unset", func(t *testing.T) {
+	t.Run("expires_at is not sent when unset", func(t *testing.T) {
 		t.Parallel()
 		client, mux, _ := setup(t)
 
 		mux.HandleFunc("/orgs/o/announcement", func(w http.ResponseWriter, r *http.Request) {
 			testMethod(t, r, "PATCH")
-			testJSONBodyRaw(t, r, `{"announcement":"Maintenance tonight"}`)
-			fmt.Fprint(w, `{"announcement":"Maintenance tonight","expires_at":null,"user_dismissible":false}`)
+			testJSONBodyRaw(t, r, `{"announcement":"Maintenance tonight","user_dismissible":true}`)
+			fmt.Fprint(w, `{"announcement":"Maintenance tonight","expires_at":null,"user_dismissible":true}`)
 		})
 
-		got, _, err := client.Organizations.UpdateAnnouncementBanner(t.Context(), "o", UpdateAnnouncementBannerRequest{Announcement: "Maintenance tonight"})
+		got, _, err := client.Organizations.UpdateAnnouncementBanner(t.Context(), "o", UpdateAnnouncementBannerRequest{Announcement: "Maintenance tonight", UserDismissible: new(true)})
 		if err != nil {
 			t.Fatalf("Organizations.UpdateAnnouncementBanner returned error: %v", err)
 		}
 
-		want := &AnnouncementBanner{Announcement: new("Maintenance tonight"), UserDismissible: new(false)}
+		want := &AnnouncementBanner{Announcement: new("Maintenance tonight"), UserDismissible: new(true)}
 		if !cmp.Equal(got, want) {
 			t.Errorf("Organizations.UpdateAnnouncementBanner returned %+v, want %+v", got, want)
 		}
