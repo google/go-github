@@ -17,7 +17,7 @@ import (
 // GitHub API docs: https://docs.github.com/rest/users/attestations?apiVersion=2022-11-28#list-attestations
 //
 //meta:operation GET /users/{username}/attestations/{subject_digest}
-func (s *UsersService) ListAttestations(ctx context.Context, user, subjectDigest string, opts *ListOptions) (*AttestationsResponse, *Response, error) {
+func (s *UsersService) ListAttestations(ctx context.Context, user, subjectDigest string, opts *ListCursorOptions) (*AttestationsResponse, *Response, error) {
 	u := fmt.Sprintf("users/%v/attestations/%v", user, subjectDigest)
 
 	u, err := addOptions(u, opts)
