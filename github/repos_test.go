@@ -1113,9 +1113,6 @@ func TestRepositoriesService_GetBranch_notFound(t *testing.T) {
 			})
 			ctx := t.Context()
 			_, resp, err := client.Repositories.GetBranch(ctx, "o", "r", test.branch, 1)
-			if err == nil {
-				t.Error("Repositories.GetBranch returned error: nil")
-			}
 			if _, ok := errors.AsType[*ErrorResponse](err); !ok {
 				t.Errorf("Repositories.GetBranch returned error %T, want *ErrorResponse", err)
 			}
