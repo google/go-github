@@ -972,8 +972,6 @@ func TestRepositoriesService_ListBranches(t *testing.T) {
 
 func TestRepositoriesService_GetBranch(t *testing.T) {
 	t.Parallel()
-	client, mux, _ := setup(t)
-
 	tests := []struct {
 		branch  string
 		urlPath string
@@ -983,41 +981,45 @@ func TestRepositoriesService_GetBranch(t *testing.T) {
 	}
 
 	for _, test := range tests {
-		mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
-			testMethod(t, r, "GET")
-			fmt.Fprint(w, `{"name":"n", "commit":{"sha":"s","commit":{"message":"m"}}, "protected":true, "protection":{"required_status_checks":{"contexts":["c"]}}}`)
-		})
+		t.Run(test.branch, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "GET")
+				fmt.Fprint(w, `{"name":"n", "commit":{"sha":"s","commit":{"message":"m"}}, "protected":true, "protection":{"required_status_checks":{"contexts":["c"]}}}`)
+			})
 
-		ctx := t.Context()
-		branch, _, err := client.Repositories.GetBranch(ctx, "o", "r", test.branch, 0)
-		if err != nil {
-			t.Errorf("Repositories.GetBranch returned error: %v", err)
-		}
+			ctx := t.Context()
+			branch, _, err := client.Repositories.GetBranch(ctx, "o", "r", test.branch, 0)
+			if err != nil {
+				t.Errorf("Repositories.GetBranch returned error: %v", err)
+			}
 
-		want := &Branch{
-			Name: new("n"),
-			Commit: &RepositoryCommit{
-				SHA: new("s"),
-				Commit: &Commit{
-					Message: new("m"),
+			want := &Branch{
+				Name: new("n"),
+				Commit: &RepositoryCommit{
+					SHA: new("s"),
+					Commit: &Commit{
+						Message: new("m"),
+					},
 				},
-			},
-			Protected: new(true),
-			Protection: &Protection{
-				RequiredStatusChecks: &RequiredStatusChecks{
-					Contexts: &[]string{"c"},
+				Protected: new(true),
+				Protection: &Protection{
+					RequiredStatusChecks: &RequiredStatusChecks{
+						Contexts: &[]string{"c"},
+					},
 				},
-			},
-		}
+			}
 
-		if !cmp.Equal(branch, want) {
-			t.Errorf("Repositories.GetBranch returned %+v, want %+v", branch, want)
-		}
+			if !cmp.Equal(branch, want) {
+				t.Errorf("Repositories.GetBranch returned %+v, want %+v", branch, want)
+			}
 
-		const methodName = "GetBranch"
-		testBadOptions(t, methodName, func() (err error) {
-			_, _, err = client.Repositories.GetBranch(ctx, "\n", "\n", "\n", 0)
-			return err
+			const methodName = "GetBranch"
+			testBadOptions(t, methodName, func() (err error) {
+				_, _, err = client.Repositories.GetBranch(ctx, "\n", "\n", "\n", 0)
+				return err
+			})
 		})
 	}
 }
@@ -1344,8 +1346,6 @@ func TestRepositoriesService_GetBranchProtection(t *testing.T) {
 
 func TestRepositoriesService_GetBranchProtection_noDismissalRestrictions(t *testing.T) {
 	t.Parallel()
-	client, mux, _ := setup(t)
-
 	tests := []struct {
 		branch               string
 		urlPath              string
@@ -1356,10 +1356,13 @@ func TestRepositoriesService_GetBranchProtection_noDismissalRestrictions(t *test
 	}
 
 	for _, test := range tests {
-		mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
-			testMethod(t, r, "GET")
-			testHeader(t, r, "Accept", mediaTypeRequiredApprovingReviewsPreview)
-			fmt.Fprintf(w, `{
+		t.Run(test.branch, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "GET")
+				testHeader(t, r, "Accept", mediaTypeRequiredApprovingReviewsPreview)
+				fmt.Fprintf(w, `{
 					"required_status_checks":{
 						"strict":true,
 						"contexts":["continuous-integration"],
@@ -1384,46 +1387,47 @@ func TestRepositoriesService_GetBranchProtection_noDismissalRestrictions(t *test
 							"teams":[{"id":2,"slug":"t"}]
 						}
 					}`, test.enforceAdminsURLPath)
-		})
+			})
 
-		ctx := t.Context()
-		protection, _, err := client.Repositories.GetBranchProtection(ctx, "o", "r", test.branch)
-		if err != nil {
-			t.Errorf("Repositories.GetBranchProtection returned error: %v", err)
-		}
+			ctx := t.Context()
+			protection, _, err := client.Repositories.GetBranchProtection(ctx, "o", "r", test.branch)
+			if err != nil {
+				t.Errorf("Repositories.GetBranchProtection returned error: %v", err)
+			}
 
-		want := &Protection{
-			RequiredStatusChecks: &RequiredStatusChecks{
-				Strict:   true,
-				Contexts: &[]string{"continuous-integration"},
-				Checks: &[]*RequiredStatusCheck{
-					{
-						Context: "continuous-integration",
+			want := &Protection{
+				RequiredStatusChecks: &RequiredStatusChecks{
+					Strict:   true,
+					Contexts: &[]string{"continuous-integration"},
+					Checks: &[]*RequiredStatusCheck{
+						{
+							Context: "continuous-integration",
+						},
 					},
 				},
-			},
-			RequiredPullRequestReviews: &PullRequestReviewsEnforcement{
-				DismissStaleReviews:          true,
-				DismissalRestrictions:        nil,
-				RequireCodeOwnerReviews:      true,
-				RequiredApprovingReviewCount: 1,
-			},
-			EnforceAdmins: &AdminEnforcement{
-				URL:     &test.enforceAdminsURLPath,
-				Enabled: true,
-			},
-			Restrictions: &BranchRestrictions{
-				Users: []*User{
-					{Login: new("u"), ID: new(int64(1))},
+				RequiredPullRequestReviews: &PullRequestReviewsEnforcement{
+					DismissStaleReviews:          true,
+					DismissalRestrictions:        nil,
+					RequireCodeOwnerReviews:      true,
+					RequiredApprovingReviewCount: 1,
 				},
-				Teams: []*Team{
-					{Slug: new("t"), ID: new(int64(2))},
+				EnforceAdmins: &AdminEnforcement{
+					URL:     &test.enforceAdminsURLPath,
+					Enabled: true,
 				},
-			},
-		}
-		if !cmp.Equal(protection, want) {
-			t.Errorf("Repositories.GetBranchProtection returned %+v, want %+v", protection, want)
-		}
+				Restrictions: &BranchRestrictions{
+					Users: []*User{
+						{Login: new("u"), ID: new(int64(1))},
+					},
+					Teams: []*Team{
+						{Slug: new("t"), ID: new(int64(2))},
+					},
+				},
+			}
+			if !cmp.Equal(protection, want) {
+				t.Errorf("Repositories.GetBranchProtection returned %+v, want %+v", protection, want)
+			}
+		})
 	}
 }
 

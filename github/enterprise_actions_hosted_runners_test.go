@@ -295,10 +295,13 @@ func TestEnterpriseService_CreateHostedRunner(t *testing.T) {
 	}
 
 	for _, tt := range testCases {
-		_, _, err := client.Enterprise.CreateHostedRunner(ctx, "o", tt.request)
-		if err == nil || err.Error() != tt.expectedError {
-			t.Errorf("expected error: %v, got: %v", tt.expectedError, err)
-		}
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			_, _, err := client.Enterprise.CreateHostedRunner(ctx, "o", tt.request)
+			if err == nil || err.Error() != tt.expectedError {
+				t.Errorf("expected error: %v, got: %v", tt.expectedError, err)
+			}
+		})
 	}
 
 	const methodName = "CreateHostedRunner"

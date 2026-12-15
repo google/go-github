@@ -166,10 +166,13 @@ func TestEnterpriseService_CreateEnterpriseNetworkConfiguration(t *testing.T) {
 		},
 	}
 	for _, tc := range validationTest {
-		_, _, err = client.Enterprise.CreateEnterpriseNetworkConfiguration(ctx, "e", tc.request)
-		if err == nil || err.Error() != tc.want {
-			t.Errorf("expected error to be %v, got %v", tc.want, err)
-		}
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			_, _, err := client.Enterprise.CreateEnterpriseNetworkConfiguration(ctx, "e", tc.request)
+			if err == nil || err.Error() != tc.want {
+				t.Errorf("expected error to be %v, got %v", tc.want, err)
+			}
+		})
 	}
 
 	const methodName = "CreateEnterpriseNetworkConfiguration"
@@ -309,10 +312,13 @@ func TestEnterpriseService_UpdateEnterpriseNetworkConfiguration(t *testing.T) {
 		},
 	}
 	for _, tc := range validationTest {
-		_, _, err = client.Enterprise.UpdateEnterpriseNetworkConfiguration(ctx, "e", "123456789ABCDEF", tc.request)
-		if err == nil || err.Error() != tc.want {
-			t.Errorf("expected error to be %v, got %v", tc.want, err)
-		}
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			_, _, err := client.Enterprise.UpdateEnterpriseNetworkConfiguration(ctx, "e", "123456789ABCDEF", tc.request)
+			if err == nil || err.Error() != tc.want {
+				t.Errorf("expected error to be %v, got %v", tc.want, err)
+			}
+		})
 	}
 
 	const methodName = "UpdateEnterpriseNetworkConfiguration"
