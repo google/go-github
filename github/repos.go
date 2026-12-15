@@ -10,7 +10,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"net/http"
 	"net/url"
 	"strings"
 )
@@ -1434,8 +1433,8 @@ func (s *RepositoriesService) GetBranch(ctx context.Context, owner, repo, branch
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode != http.StatusOK {
-		return nil, newResponse(resp), fmt.Errorf("unexpected status code: %v", resp.Status)
+	if err := CheckResponse(resp); err != nil {
+		return nil, newResponse(resp), err
 	}
 
 	var b *Branch
