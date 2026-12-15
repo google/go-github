@@ -74,10 +74,13 @@ func TestStringify(t *testing.T) {
 	}
 
 	for i, tt := range tests {
-		s := Stringify(tt.in)
-		if s != tt.out {
-			t.Errorf("%v. Stringify(%q) => %q, want %q", i, tt.in, s, tt.out)
-		}
+		t.Run(fmt.Sprintf("case_%v", i), func(t *testing.T) {
+			t.Parallel()
+			s := Stringify(tt.in)
+			if s != tt.out {
+				t.Errorf("%v. Stringify(%q) => %q, want %q", i, tt.in, s, tt.out)
+			}
+		})
 	}
 }
 
@@ -123,10 +126,13 @@ func TestStringify_Primitives(t *testing.T) {
 	}
 
 	for i, tt := range tests {
-		s := Stringify(tt.in)
-		if s != tt.out {
-			t.Errorf("%v. Stringify(%T) => %q, want %q", i, tt.in, s, tt.out)
-		}
+		t.Run(fmt.Sprintf("case_%v", i), func(t *testing.T) {
+			t.Parallel()
+			s := Stringify(tt.in)
+			if s != tt.out {
+				t.Errorf("%v. Stringify(%T) => %q, want %q", i, tt.in, s, tt.out)
+			}
+		})
 	}
 }
 
@@ -223,10 +229,13 @@ func TestString(t *testing.T) {
 	}
 
 	for i, tt := range tests {
-		s := tt.in.(fmt.Stringer).String()
-		if s != tt.out {
-			t.Errorf("%v. String() => %q, want %q", i, tt.in, tt.out)
-		}
+		t.Run(fmt.Sprintf("case_%v", i), func(t *testing.T) {
+			t.Parallel()
+			s := tt.in.(fmt.Stringer).String()
+			if s != tt.out {
+				t.Errorf("%v. String() => %q, want %q", i, tt.in, tt.out)
+			}
+		})
 	}
 }
 
@@ -243,9 +252,12 @@ func TestStringify_Floats(t *testing.T) {
 	}
 
 	for i, tt := range tests {
-		s := Stringify(tt.in)
-		if s != tt.out {
-			t.Errorf("%v. Stringify(%v) = %q, want %q", i, tt.in, s, tt.out)
-		}
+		t.Run(fmt.Sprintf("case_%v", i), func(t *testing.T) {
+			t.Parallel()
+			s := Stringify(tt.in)
+			if s != tt.out {
+				t.Errorf("%v. Stringify(%v) = %q, want %q", i, tt.in, s, tt.out)
+			}
+		})
 	}
 }

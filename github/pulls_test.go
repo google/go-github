@@ -450,7 +450,6 @@ func TestPullRequestsService_UpdateBranch(t *testing.T) {
 
 func TestPullRequestsService_Edit(t *testing.T) {
 	t.Parallel()
-	client, mux, _ := setup(t)
 
 	tests := []struct {
 		input        *PullRequest
@@ -481,35 +480,40 @@ func TestPullRequestsService_Edit(t *testing.T) {
 	}
 
 	for i, tt := range tests {
-		madeRequest := false
-		mux.HandleFunc(fmt.Sprintf("/repos/o/r/pulls/%v", i), func(w http.ResponseWriter, r *http.Request) {
-			testMethod(t, r, "PATCH")
-			testJSONBody(t, r, tt.wantUpdate)
-			_, err := io.WriteString(w, tt.sendResponse)
-			assertNilError(t, err)
-			madeRequest = true
-		})
+		t.Run(fmt.Sprintf("case_%v", i), func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+			madeRequest := false
+			mux.HandleFunc(fmt.Sprintf("/repos/o/r/pulls/%v", i), func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "PATCH")
+				testJSONBody(t, r, tt.wantUpdate)
+				_, err := io.WriteString(w, tt.sendResponse)
+				assertNilError(t, err)
+				madeRequest = true
+			})
 
-		ctx := t.Context()
-		pull, _, err := client.PullRequests.Edit(ctx, "o", "r", i, tt.input)
-		if err != nil {
-			t.Errorf("%v: PullRequests.Edit returned error: %v", i, err)
-		}
+			ctx := t.Context()
+			pull, _, err := client.PullRequests.Edit(ctx, "o", "r", i, tt.input)
+			if err != nil {
+				t.Errorf("%v: PullRequests.Edit returned error: %v", i, err)
+			}
 
-		if !cmp.Equal(pull, tt.want) {
-			t.Errorf("%v: PullRequests.Edit returned %+v, want %+v", i, pull, tt.want)
-		}
+			if !cmp.Equal(pull, tt.want) {
+				t.Errorf("%v: PullRequests.Edit returned %+v, want %+v", i, pull, tt.want)
+			}
 
-		if !madeRequest {
-			t.Errorf("%v: PullRequest.Edit did not make the expected request", i)
-		}
+			if !madeRequest {
+				t.Errorf("%v: PullRequest.Edit did not make the expected request", i)
+			}
 
-		const methodName = "Edit"
-		testBadOptions(t, methodName, func() (err error) {
-			_, _, err = client.PullRequests.Edit(ctx, "\n", "\n", -i, tt.input)
-			return err
+			const methodName = "Edit"
+			testBadOptions(t, methodName, func() (err error) {
+				_, _, err = client.PullRequests.Edit(ctx, "\n", "\n", -i, tt.input)
+				return err
+			})
 		})
 	}
+	client, _, _ := setup(t)
 	testNewRequestAndDoFailure(t, "Edit", client, func() (*Response, error) {
 		got, resp, err := client.PullRequests.Edit(t.Context(), "o", "r", 1, &PullRequest{})
 		if got != nil {
@@ -869,8 +873,6 @@ func TestPullRequestsService_GetMergeAsyncResult(t *testing.T) {
 // Test that different merge options produce expected PUT requests. See issue https://github.com/google/go-github/issues/500.
 func TestPullRequestsService_Merge_options(t *testing.T) {
 	t.Parallel()
-	client, mux, _ := setup(t)
-
 	tests := []struct {
 		options *PullRequestOptions
 		want    pullRequestMergeRequest
@@ -925,17 +927,21 @@ func TestPullRequestsService_Merge_options(t *testing.T) {
 	}
 
 	for i, test := range tests {
-		madeRequest := false
-		mux.HandleFunc(fmt.Sprintf("/repos/o/r/pulls/%v/merge", i), func(_ http.ResponseWriter, r *http.Request) {
-			testMethod(t, r, "PUT")
-			testJSONBody(t, r, test.want)
-			madeRequest = true
+		t.Run(fmt.Sprintf("case_%v", i), func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+			madeRequest := false
+			mux.HandleFunc(fmt.Sprintf("/repos/o/r/pulls/%v/merge", i), func(_ http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "PUT")
+				testJSONBody(t, r, test.want)
+				madeRequest = true
+			})
+			ctx := t.Context()
+			_, _, _ = client.PullRequests.Merge(ctx, "o", "r", i, "merging pull request", test.options)
+			if !madeRequest {
+				t.Errorf("%v: PullRequests.Merge(%#v): expected request was not made", i, test.options)
+			}
 		})
-		ctx := t.Context()
-		_, _, _ = client.PullRequests.Merge(ctx, "o", "r", i, "merging pull request", test.options)
-		if !madeRequest {
-			t.Errorf("%v: PullRequests.Merge(%#v): expected request was not made", i, test.options)
-		}
 	}
 }
 

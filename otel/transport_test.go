@@ -109,9 +109,12 @@ func TestRoundTrip_Spans(t *testing.T) {
 	}
 
 	for k, v := range expectedStringAttrs {
-		if got, ok := attrs[k]; !ok || got.AsString() != v {
-			t.Errorf("Expected attr '%v' = '%v', got '%v'", k, v, got)
-		}
+		t.Run(string(k), func(t *testing.T) {
+			t.Parallel()
+			if got, ok := attrs[k]; !ok || got.AsString() != v {
+				t.Errorf("Expected attr '%v' = '%v', got '%v'", k, v, got)
+			}
+		})
 	}
 
 	expectedIntAttrs := map[attribute.Key]int64{
@@ -121,9 +124,12 @@ func TestRoundTrip_Spans(t *testing.T) {
 	}
 
 	for k, v := range expectedIntAttrs {
-		if got, ok := attrs[k]; !ok || got.AsInt64() != v {
-			t.Errorf("Expected attr '%v' = '%v', got '%v'", k, v, got)
-		}
+		t.Run(string(k), func(t *testing.T) {
+			t.Parallel()
+			if got, ok := attrs[k]; !ok || got.AsInt64() != v {
+				t.Errorf("Expected attr '%v' = '%v', got '%v'", k, v, got)
+			}
+		})
 	}
 }
 
@@ -158,9 +164,12 @@ func TestRoundTrip_RedactsSensitiveURL(t *testing.T) {
 	}
 
 	for _, secret := range []string{"alice", "s3cr3t"} {
-		if strings.Contains(gotURL, secret) {
-			t.Errorf("http.url = %q, must not contain %q", gotURL, secret)
-		}
+		t.Run(secret, func(t *testing.T) {
+			t.Parallel()
+			if strings.Contains(gotURL, secret) {
+				t.Errorf("http.url = %q, must not contain %q", gotURL, secret)
+			}
+		})
 	}
 
 	u, err := url.Parse(gotURL)
@@ -180,9 +189,12 @@ func TestRoundTrip_RedactsSensitiveURL(t *testing.T) {
 		t.Errorf("URL userinfo = %v, want nil", u.User)
 	}
 	for _, p := range []string{"access_token", "client_secret", "token"} {
-		if got, want := u.Query().Get(p), "REDACTED"; got != want {
-			t.Errorf("Query parameter %q = %q, want %q", p, got, want)
-		}
+		t.Run(p, func(t *testing.T) {
+			t.Parallel()
+			if got, want := u.Query().Get(p), "REDACTED"; got != want {
+				t.Errorf("Query parameter %q = %q, want %q", p, got, want)
+			}
+		})
 	}
 	if got, want := u.Query().Get("page"), "2"; got != want {
 		t.Errorf("Query parameter %q = %q, want %q", "page", got, want)

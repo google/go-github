@@ -196,9 +196,12 @@ func TestRateLimits(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		if got, want := client.rateLimits[tt.category], *tt.rate; got != want {
-			t.Errorf("client.rateLimits[%v] is %+v, want %+v", tt.category, got, want)
-		}
+		t.Run(fmt.Sprintf("category_%v", tt.category), func(t *testing.T) {
+			t.Parallel()
+			if got, want := client.rateLimits[tt.category], *tt.rate; got != want {
+				t.Errorf("client.rateLimits[%v] is %+v, want %+v", tt.category, got, want)
+			}
+		})
 	}
 }
 
@@ -380,9 +383,12 @@ func TestRateLimits_overQuota(t *testing.T) {
 		},
 	}
 	for _, tt := range tests {
-		if got, want := client.rateLimits[tt.category], *tt.rate; got != want {
-			t.Errorf("client.rateLimits[%v] is %+v, want %+v", tt.category, got, want)
-		}
+		t.Run(fmt.Sprintf("category_%v", tt.category), func(t *testing.T) {
+			t.Parallel()
+			if got, want := client.rateLimits[tt.category], *tt.rate; got != want {
+				t.Errorf("client.rateLimits[%v] is %+v, want %+v", tt.category, got, want)
+			}
+		})
 	}
 }
 

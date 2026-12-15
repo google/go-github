@@ -300,10 +300,13 @@ func TestHookRequest_GetHeader(t *testing.T) {
 	testPrefixes := []string{"key", "Key", "kEy", "KEY"}
 	for hdrKey, hdrValue := range header {
 		for _, prefix := range testPrefixes {
-			key := prefix + hdrKey[3:]
-			if val := r.GetHeader(key); val != hdrValue {
-				t.Errorf("GetHeader(%q) is not working: %q != %q", key, val, hdrValue)
-			}
+			t.Run(hdrKey+"/"+prefix, func(t *testing.T) {
+				t.Parallel()
+				key := prefix + hdrKey[3:]
+				if val := r.GetHeader(key); val != hdrValue {
+					t.Errorf("GetHeader(%q) is not working: %q != %q", key, val, hdrValue)
+				}
+			})
 		}
 	}
 
@@ -335,10 +338,13 @@ func TestHookResponse_GetHeader(t *testing.T) {
 	testPrefixes := []string{"key", "Key", "kEy", "KEY"}
 	for hdrKey, hdrValue := range header {
 		for _, prefix := range testPrefixes {
-			key := prefix + hdrKey[3:]
-			if val := r.GetHeader(key); val != hdrValue {
-				t.Errorf("GetHeader(%q) is not working: %q != %q", key, val, hdrValue)
-			}
+			t.Run(hdrKey+"/"+prefix, func(t *testing.T) {
+				t.Parallel()
+				key := prefix + hdrKey[3:]
+				if val := r.GetHeader(key); val != hdrValue {
+					t.Errorf("GetHeader(%q) is not working: %q != %q", key, val, hdrValue)
+				}
+			})
 		}
 	}
 
