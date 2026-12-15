@@ -527,6 +527,8 @@ type PullRequestMergeAsyncRequest struct {
 	CommitMessage *string `json:"commit_message,omitempty"`
 	// SHA that the pull request head must match to allow the merge.
 	SHA *string `json:"sha,omitempty"`
+	// BypassRules is whether to bypass repository rules that the authenticated actor is permitted to bypass.
+	BypassRules *bool `json:"bypass_rules,omitempty"`
 }
 
 // PullRequestMergeAsyncResult represents the current state of an asynchronous merge request.
@@ -543,6 +545,7 @@ type PullRequestMergeAsyncDetails struct {
 	MergeAction     *string `json:"merge_action,omitempty"`
 	ExpectedHeadSHA *string `json:"expected_head_sha,omitempty"`
 	SHA             *string `json:"sha,omitempty"`
+	BypassRules     *bool   `json:"bypass_rules,omitempty"`
 }
 
 // Merge a pull request.

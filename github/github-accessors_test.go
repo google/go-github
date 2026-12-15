@@ -43323,6 +43323,17 @@ func TestPullRequestListStacksOptions_GetPullRequest(tt *testing.T) {
 	p.GetPullRequest()
 }
 
+func TestPullRequestMergeAsyncDetails_GetBypassRules(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	p := &PullRequestMergeAsyncDetails{BypassRules: &zeroValue}
+	p.GetBypassRules()
+	p = &PullRequestMergeAsyncDetails{}
+	p.GetBypassRules()
+	p = nil
+	p.GetBypassRules()
+}
+
 func TestPullRequestMergeAsyncDetails_GetExpectedHeadSHA(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -43387,6 +43398,17 @@ func TestPullRequestMergeAsyncDetails_GetUUID(tt *testing.T) {
 	p.GetUUID()
 	p = nil
 	p.GetUUID()
+}
+
+func TestPullRequestMergeAsyncRequest_GetBypassRules(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	p := &PullRequestMergeAsyncRequest{BypassRules: &zeroValue}
+	p.GetBypassRules()
+	p = &PullRequestMergeAsyncRequest{}
+	p.GetBypassRules()
+	p = nil
+	p.GetBypassRules()
 }
 
 func TestPullRequestMergeAsyncRequest_GetCommitMessage(tt *testing.T) {
