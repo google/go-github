@@ -4204,27 +4204,24 @@ func TestRepositoriesService_Dispatch(t *testing.T) {
 		},
 	}
 
-	for i, tc := range testCases {
-		t.Run(fmt.Sprintf("case_%v", i), func(t *testing.T) {
-			t.Parallel()
-			if tc == nil {
-				input = DispatchRequestOptions{EventType: "go"}
-			} else {
-				bytes, _ := json.Marshal(tc)
-				payload := json.RawMessage(bytes)
-				input = DispatchRequestOptions{EventType: "go", ClientPayload: &payload}
-			}
+	for _, tc := range testCases {
+		if tc == nil {
+			input = DispatchRequestOptions{EventType: "go"}
+		} else {
+			bytes, _ := json.Marshal(tc)
+			payload := json.RawMessage(bytes)
+			input = DispatchRequestOptions{EventType: "go", ClientPayload: &payload}
+		}
 
-			got, _, err := client.Repositories.Dispatch(ctx, "o", "r", input)
-			if err != nil {
-				t.Errorf("Repositories.Dispatch returned error: %v", err)
-			}
+		got, _, err := client.Repositories.Dispatch(ctx, "o", "r", input)
+		if err != nil {
+			t.Errorf("Repositories.Dispatch returned error: %v", err)
+		}
 
-			want := &Repository{Owner: &User{Login: new("a")}}
-			if !cmp.Equal(got, want) {
-				t.Errorf("Repositories.Dispatch returned %+v, want %+v", got, want)
-			}
-		})
+		want := &Repository{Owner: &User{Login: new("a")}}
+		if !cmp.Equal(got, want) {
+			t.Errorf("Repositories.Dispatch returned %+v, want %+v", got, want)
+		}
 	}
 
 	const methodName = "Dispatch"
