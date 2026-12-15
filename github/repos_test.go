@@ -4169,6 +4169,18 @@ func TestRepositoriesService_Transfer(t *testing.T) {
 
 func TestRepositoriesService_Dispatch(t *testing.T) {
 	t.Parallel()
+	client, mux, _ := setup(t)
+
+	var input DispatchRequestOptions
+
+	mux.HandleFunc("/repos/o/r/dispatches", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBody(t, r, input)
+		fmt.Fprint(w, `{"owner":{"login":"a"}}`)
+	})
+
+	ctx := t.Context()
+
 	testCases := []any{
 		nil,
 		struct {
@@ -4192,11 +4204,9 @@ func TestRepositoriesService_Dispatch(t *testing.T) {
 		},
 	}
 
-	for _, tc := range testCases {
-		t.Run("case", func(t *testing.T) {
+	for i, tc := range testCases {
+		t.Run(fmt.Sprintf("case_%v", i), func(t *testing.T) {
 			t.Parallel()
-			client, mux, _ := setup(t)
-			var input DispatchRequestOptions
 			if tc == nil {
 				input = DispatchRequestOptions{EventType: "go"}
 			} else {
@@ -4205,13 +4215,7 @@ func TestRepositoriesService_Dispatch(t *testing.T) {
 				input = DispatchRequestOptions{EventType: "go", ClientPayload: &payload}
 			}
 
-			mux.HandleFunc("/repos/o/r/dispatches", func(w http.ResponseWriter, r *http.Request) {
-				testMethod(t, r, "POST")
-				testJSONBody(t, r, input)
-				fmt.Fprint(w, `{"owner":{"login":"a"}}`)
-			})
-
-			got, _, err := client.Repositories.Dispatch(t.Context(), "o", "r", input)
+			got, _, err := client.Repositories.Dispatch(ctx, "o", "r", input)
 			if err != nil {
 				t.Errorf("Repositories.Dispatch returned error: %v", err)
 			}
@@ -4224,15 +4228,13 @@ func TestRepositoriesService_Dispatch(t *testing.T) {
 	}
 
 	const methodName = "Dispatch"
-	client, _, _ := setup(t)
-	input := DispatchRequestOptions{EventType: "go"}
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, err = client.Repositories.Dispatch(t.Context(), "\n", "\n", input)
+		_, _, err = client.Repositories.Dispatch(ctx, "\n", "\n", input)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		got, resp, err := client.Repositories.Dispatch(t.Context(), "o", "r", input)
+		got, resp, err := client.Repositories.Dispatch(ctx, "o", "r", input)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}

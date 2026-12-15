@@ -62,8 +62,8 @@ func TestRepositoryContent_GetContent(t *testing.T) {
 		},
 	}
 
-	for _, tt := range tests {
-		t.Run("case", func(t *testing.T) {
+	for i, tt := range tests {
+		t.Run(fmt.Sprintf("case_%v", i), func(t *testing.T) {
 			t.Parallel()
 			r := RepositoryContent{Encoding: tt.encoding, Content: tt.content}
 			got, err := r.GetContent()
