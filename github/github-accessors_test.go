@@ -21082,10 +21082,7 @@ func TestDiscussion_GetAnswerChosenAt(tt *testing.T) {
 
 func TestDiscussion_GetAnswerChosenBy(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue string
-	d := &Discussion{AnswerChosenBy: &zeroValue}
-	d.GetAnswerChosenBy()
-	d = &Discussion{}
+	d := &Discussion{}
 	d.GetAnswerChosenBy()
 	d = nil
 	d.GetAnswerChosenBy()

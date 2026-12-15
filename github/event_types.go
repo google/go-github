@@ -397,7 +397,7 @@ type Discussion struct {
 	DiscussionCategory *DiscussionCategory `json:"category,omitempty"`
 	AnswerHTMLURL      *string             `json:"answer_html_url,omitempty"`
 	AnswerChosenAt     *Timestamp          `json:"answer_chosen_at,omitempty"`
-	AnswerChosenBy     *string             `json:"answer_chosen_by,omitempty"`
+	AnswerChosenBy     *User               `json:"answer_chosen_by,omitempty"`
 	HTMLURL            *string             `json:"html_url,omitempty"`
 	ID                 *int64              `json:"id,omitempty"`
 	NodeID             *string             `json:"node_id,omitempty"`
