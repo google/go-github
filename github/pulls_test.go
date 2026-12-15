@@ -764,6 +764,7 @@ func TestPullRequestsService_MergeAsync(t *testing.T) {
 	request := PullRequestMergeAsyncRequest{
 		MergeMethod: new("squash"),
 		MergeAction: new("default"),
+		BypassRules: new(true),
 	}
 
 	mux.HandleFunc("/repos/o/r/pulls/1/merge-async", func(w http.ResponseWriter, r *http.Request) {
@@ -777,7 +778,8 @@ func TestPullRequestsService_MergeAsync(t *testing.T) {
 			    "uuid": "630b9d5e-3f2a-4f7e-8b0c-2d5f9a8c1e42",
 			    "merge_method": "squash",
 			    "merge_action": "default",
-			    "expected_head_sha": "6dcb09b5b57875f334f61aebed695e2e4193db5e"
+			    "expected_head_sha": "6dcb09b5b57875f334f61aebed695e2e4193db5e",
+			    "bypass_rules": true
 			  }
 			}`)
 	})
@@ -796,6 +798,7 @@ func TestPullRequestsService_MergeAsync(t *testing.T) {
 			MergeMethod:     new("squash"),
 			MergeAction:     new("default"),
 			ExpectedHeadSHA: new("6dcb09b5b57875f334f61aebed695e2e4193db5e"),
+			BypassRules:     new(true),
 		},
 	}
 	if !cmp.Equal(result, want) {
