@@ -45,9 +45,11 @@ var (
 	skipStructMethods = map[string]bool{}
 	// skipStructs lists structs to skip.
 	skipStructs = map[string]bool{
-		// Its nested artifact has required value fields; tested manually.
-		"IssueArtifactWithVersions": true,
-		"RateLimits":                true,
+		// These artifact response types have required nested value fields; tested manually.
+		"IssueArtifactWithVersions":       true,
+		"PullRequestArtifact":             true,
+		"PullRequestArtifactWithVersions": true,
+		"RateLimits":                      true,
 	}
 
 	funcMap = template.FuncMap{

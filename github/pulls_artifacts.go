@@ -18,7 +18,7 @@ type PullRequestArtifact struct {
 	Name           string     `json:"name"`
 	Body           string     `json:"body"`
 	CommitOID      *string    `json:"commit_oid"`
-	Creator        *User      `json:"creator"`
+	Creator        User       `json:"creator"`
 	UpdatedByActor *User      `json:"updated_by_actor"`
 	CreatedAt      *Timestamp `json:"created_at"`
 	UpdatedAt      *Timestamp `json:"updated_at"`
@@ -44,7 +44,7 @@ func (v PullRequestArtifactVersion) String() string {
 
 // PullRequestArtifactWithVersions contains an artifact and a page of its retained versions.
 type PullRequestArtifactWithVersions struct {
-	Artifact    *PullRequestArtifact          `json:"artifact"`
+	Artifact    PullRequestArtifact           `json:"artifact"`
 	Versions    []*PullRequestArtifactVersion `json:"versions"`
 	HasNextPage bool                          `json:"has_next_page"`
 }

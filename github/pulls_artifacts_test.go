@@ -13,6 +13,35 @@ import (
 	"github.com/google/go-cmp/cmp"
 )
 
+func TestPullRequestArtifact_String(t *testing.T) {
+	t.Parallel()
+	v := PullRequestArtifact{
+		ID:             0,
+		Number:         0,
+		Type:           "",
+		Name:           "",
+		Body:           "",
+		CommitOID:      new(""),
+		Creator:        User{},
+		UpdatedByActor: &User{},
+		CreatedAt:      &Timestamp{},
+		UpdatedAt:      &Timestamp{},
+	}
+	want := `github.PullRequestArtifact{ID:0, Number:0, Type:"", Name:"", Body:"", CommitOID:"", Creator:github.User{}, UpdatedByActor:github.User{}, CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, UpdatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}}`
+	if got := v.String(); got != want {
+		t.Errorf("PullRequestArtifact.String = %v, want %v", got, want)
+	}
+}
+
+func TestPullRequestArtifactWithVersions_String(t *testing.T) {
+	t.Parallel()
+	v := PullRequestArtifactWithVersions{Artifact: PullRequestArtifact{}}
+	want := `github.PullRequestArtifactWithVersions{Artifact:github.PullRequestArtifact{ID:0, Number:0, Type:"", Name:"", Body:"", Creator:github.User{}}, HasNextPage:false}`
+	if got := v.String(); got != want {
+		t.Errorf("PullRequestArtifactWithVersions.String = %v, want %v", got, want)
+	}
+}
+
 func TestPullRequestsService_ListArtifacts(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
@@ -60,7 +89,7 @@ func TestPullRequestsService_GetArtifact(t *testing.T) {
 		t.Fatalf("PullRequests.GetArtifact returned error: %v", err)
 	}
 	want := &PullRequestArtifactWithVersions{
-		Artifact:    &PullRequestArtifact{ID: 9001, Number: 3, Type: "embedded_html", Name: "report", Body: "<h1>ok</h1>", CommitOID: new("abc"), Creator: &User{ID: new(int64(12)), Login: new("author")}},
+		Artifact:    PullRequestArtifact{ID: 9001, Number: 3, Type: "embedded_html", Name: "report", Body: "<h1>ok</h1>", CommitOID: new("abc"), Creator: User{ID: new(int64(12)), Login: new("author")}},
 		Versions:    []*PullRequestArtifactVersion{{Version: 2, Name: "report", Body: "<h1>ok</h1>", CommitOID: new("abc"), Actor: &User{ID: new(int64(13)), Login: new("editor")}}},
 		HasNextPage: true,
 	}

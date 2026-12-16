@@ -34055,9 +34055,9 @@ func (p *PullRequestArtifact) GetCreatedAt() Timestamp {
 }
 
 // GetCreator returns the Creator field.
-func (p *PullRequestArtifact) GetCreator() *User {
+func (p *PullRequestArtifact) GetCreator() User {
 	if p == nil {
-		return nil
+		return User{}
 	}
 	return p.Creator
 }
@@ -34167,9 +34167,9 @@ func (p *PullRequestArtifactVersion) GetVersion() int {
 }
 
 // GetArtifact returns the Artifact field.
-func (p *PullRequestArtifactWithVersions) GetArtifact() *PullRequestArtifact {
+func (p *PullRequestArtifactWithVersions) GetArtifact() PullRequestArtifact {
 	if p == nil {
-		return nil
+		return PullRequestArtifact{}
 	}
 	return p.Artifact
 }
