@@ -42,15 +42,18 @@ func TestTimestamp_Marshal(t *testing.T) {
 		{"Mismatch", Timestamp{}, referenceTimeStr, false, false},
 	}
 	for _, tc := range testCases {
-		out, err := json.Marshal(tc.data)
-		if gotErr := err != nil; gotErr != tc.wantErr {
-			t.Errorf("%v: gotErr=%v, wantErr=%v, err=%v", tc.desc, gotErr, tc.wantErr, err)
-		}
-		got := string(out)
-		equal := got == tc.want
-		if (got == tc.want) != tc.equal {
-			t.Errorf("%v: got=%v, want=%v, equal=%v, want=%v", tc.desc, got, tc.want, equal, tc.equal)
-		}
+		t.Run(tc.desc, func(t *testing.T) {
+			t.Parallel()
+			out, err := json.Marshal(tc.data)
+			if gotErr := err != nil; gotErr != tc.wantErr {
+				t.Errorf("%v: gotErr=%v, wantErr=%v, err=%v", tc.desc, gotErr, tc.wantErr, err)
+			}
+			got := string(out)
+			equal := got == tc.want
+			if (got == tc.want) != tc.equal {
+				t.Errorf("%v: got=%v, want=%v, equal=%v, want=%v", tc.desc, got, tc.want, equal, tc.equal)
+			}
+		})
 	}
 }
 
@@ -99,18 +102,21 @@ func TestTimestamp_MarshalReflexivity(t *testing.T) {
 		{"Empty", Timestamp{}},
 	}
 	for _, tc := range testCases {
-		data, err := json.Marshal(tc.data)
-		if err != nil {
-			t.Errorf("%v: Marshal err=%v", tc.desc, err)
-		}
-		var got Timestamp
-		err = json.Unmarshal(data, &got)
-		if err != nil {
-			t.Errorf("%v: Unmarshal err=%v", tc.desc, err)
-		}
-		if !got.Equal(tc.data) {
-			t.Errorf("%v: %+v != %+v", tc.desc, got, data)
-		}
+		t.Run(tc.desc, func(t *testing.T) {
+			t.Parallel()
+			data, err := json.Marshal(tc.data)
+			if err != nil {
+				t.Errorf("%v: Marshal err=%v", tc.desc, err)
+			}
+			var got Timestamp
+			err = json.Unmarshal(data, &got)
+			if err != nil {
+				t.Errorf("%v: Unmarshal err=%v", tc.desc, err)
+			}
+			if !got.Equal(tc.data) {
+				t.Errorf("%v: %+v != %+v", tc.desc, got, data)
+			}
+		})
 	}
 }
 
@@ -139,16 +145,19 @@ func TestWrappedTimestamp_Unmarshal(t *testing.T) {
 		{"OffByMillisecond", `1136214245001`, WrappedTimestamp{0, Timestamp{referenceTime}}, false, false},
 	}
 	for _, tc := range testCases {
-		var got Timestamp
-		err := json.Unmarshal([]byte(tc.data), &got)
-		if gotErr := err != nil; gotErr != tc.wantErr {
-			t.Errorf("%v: gotErr=%v, wantErr=%v, err=%v", tc.desc, gotErr, tc.wantErr, err)
-			continue
-		}
-		equal := got.Time.Equal(tc.want.Time.Time)
-		if equal != tc.equal {
-			t.Errorf("%v: got=%#v, want=%#v, equal=%v, want=%v", tc.desc, got, tc.want, equal, tc.equal)
-		}
+		t.Run(tc.desc, func(t *testing.T) {
+			t.Parallel()
+			var got Timestamp
+			err := json.Unmarshal([]byte(tc.data), &got)
+			if gotErr := err != nil; gotErr != tc.wantErr {
+				t.Errorf("%v: gotErr=%v, wantErr=%v, err=%v", tc.desc, gotErr, tc.wantErr, err)
+				return
+			}
+			equal := got.Time.Equal(tc.want.Time.Time)
+			if equal != tc.equal {
+				t.Errorf("%v: got=%#v, want=%#v, equal=%v, want=%v", tc.desc, got, tc.want, equal, tc.equal)
+			}
+		})
 	}
 }
 
@@ -174,17 +183,20 @@ func TestWrappedTimestamp_MarshalReflexivity(t *testing.T) {
 		{"Empty", WrappedTimestamp{0, Timestamp{}}},
 	}
 	for _, tc := range testCases {
-		bytes, err := json.Marshal(tc.data)
-		if err != nil {
-			t.Errorf("%v: Marshal err=%v", tc.desc, err)
-		}
-		var got WrappedTimestamp
-		err = json.Unmarshal(bytes, &got)
-		if err != nil {
-			t.Errorf("%v: Unmarshal err=%v", tc.desc, err)
-		}
-		if !got.Time.Equal(tc.data.Time) {
-			t.Errorf("%v: %+v != %+v", tc.desc, got, tc.data)
-		}
+		t.Run(tc.desc, func(t *testing.T) {
+			t.Parallel()
+			bytes, err := json.Marshal(tc.data)
+			if err != nil {
+				t.Errorf("%v: Marshal err=%v", tc.desc, err)
+			}
+			var got WrappedTimestamp
+			err = json.Unmarshal(bytes, &got)
+			if err != nil {
+				t.Errorf("%v: Unmarshal err=%v", tc.desc, err)
+			}
+			if !got.Time.Equal(tc.data.Time) {
+				t.Errorf("%v: %+v != %+v", tc.desc, got, tc.data)
+			}
+		})
 	}
 }

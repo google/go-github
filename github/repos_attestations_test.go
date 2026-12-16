@@ -19,6 +19,7 @@ func TestRepositoriesService_ListAttestations(t *testing.T) {
 
 	mux.HandleFunc("/repos/o/r/attestations/digest", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "GET")
+		testFormValues(t, r, values{"after": "a", "per_page": "1"})
 		fmt.Fprint(w, `{
 			"attestations": [
 				{
@@ -34,7 +35,7 @@ func TestRepositoriesService_ListAttestations(t *testing.T) {
 		}`)
 	})
 	ctx := t.Context()
-	attestations, _, err := client.Repositories.ListAttestations(ctx, "o", "r", "digest", &ListOptions{})
+	attestations, _, err := client.Repositories.ListAttestations(ctx, "o", "r", "digest", &ListCursorOptions{After: "a", PerPage: 1})
 	if err != nil {
 		t.Errorf("Repositories.ListAttestations returned error: %v", err)
 	}
@@ -59,7 +60,7 @@ func TestRepositoriesService_ListAttestations(t *testing.T) {
 	const methodName = "ListAttestations"
 
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, err = client.Repositories.ListAttestations(ctx, "\n", "\n", "\n", &ListOptions{})
+		_, _, err = client.Repositories.ListAttestations(ctx, "\n", "\n", "\n", &ListCursorOptions{})
 		return err
 	})
 

@@ -214,10 +214,13 @@ func TestCheckUnknownFlagValue(t *testing.T) {
 		{"-min-severity", "fatal"},
 		{"unexpected"},
 	} {
-		var stdout, stderr bytes.Buffer
-		if err := run(&stdout, &stderr, args); err == nil {
-			t.Errorf("run(%v) accepted an invalid argument", args)
-		}
+		t.Run("case", func(t *testing.T) {
+			t.Parallel()
+			var stdout, stderr bytes.Buffer
+			if err := run(&stdout, &stderr, args); err == nil {
+				t.Errorf("run(%v) accepted an invalid argument", args)
+			}
+		})
 	}
 }
 

@@ -34622,6 +34622,14 @@ func (p *PullRequestListStacksOptions) GetPullRequest() int {
 	return p.PullRequest
 }
 
+// GetBypassRules returns the BypassRules field if it's non-nil, zero value otherwise.
+func (p *PullRequestMergeAsyncDetails) GetBypassRules() bool {
+	if p == nil || p.BypassRules == nil {
+		return false
+	}
+	return *p.BypassRules
+}
+
 // GetExpectedHeadSHA returns the ExpectedHeadSHA field if it's non-nil, zero value otherwise.
 func (p *PullRequestMergeAsyncDetails) GetExpectedHeadSHA() string {
 	if p == nil || p.ExpectedHeadSHA == nil {
@@ -34668,6 +34676,14 @@ func (p *PullRequestMergeAsyncDetails) GetUUID() string {
 		return ""
 	}
 	return *p.UUID
+}
+
+// GetBypassRules returns the BypassRules field if it's non-nil, zero value otherwise.
+func (p *PullRequestMergeAsyncRequest) GetBypassRules() bool {
+	if p == nil || p.BypassRules == nil {
+		return false
+	}
+	return *p.BypassRules
 }
 
 // GetCommitMessage returns the CommitMessage field if it's non-nil, zero value otherwise.

@@ -410,10 +410,13 @@ func TestFetchDescriptionsPrunesTheCache(t *testing.T) {
 		{"notes", true},
 	}
 	for _, tt := range tests {
-		_, err := os.Stat(filepath.Join(cacheDir, tt.name))
-		if got := err == nil; got != tt.want {
-			t.Errorf("%v is in the cache = %v, want %v", tt.name, got, tt.want)
-		}
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			_, err := os.Stat(filepath.Join(cacheDir, tt.name))
+			if got := err == nil; got != tt.want {
+				t.Errorf("%v is in the cache = %v, want %v", tt.name, got, tt.want)
+			}
+		})
 	}
 }
 

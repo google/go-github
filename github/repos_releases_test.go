@@ -736,42 +736,45 @@ func TestRepositoriesService_UploadReleaseAsset(t *testing.T) {
 		},
 	}
 
-	client, mux, _ := setup(t)
-
 	for key, test := range uploadTests {
-		releaseEndpoint := fmt.Sprintf("/repos/o/r/releases/%v/assets", key)
-		mux.HandleFunc(releaseEndpoint, func(w http.ResponseWriter, r *http.Request) {
-			testMethod(t, r, "POST")
-			testHeader(t, r, "Content-Type", test.expectedMediaType)
-			testHeader(t, r, "Content-Length", "12")
-			testFormValues(t, r, test.expectedFormValues)
-			testPlainBody(t, r, "Upload me !\n")
+		t.Run(fmt.Sprintf("case_%v", key), func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+			releaseEndpoint := fmt.Sprintf("/repos/o/r/releases/%v/assets", key)
+			mux.HandleFunc(releaseEndpoint, func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "POST")
+				testHeader(t, r, "Content-Type", test.expectedMediaType)
+				testHeader(t, r, "Content-Length", "12")
+				testFormValues(t, r, test.expectedFormValues)
+				testPlainBody(t, r, "Upload me !\n")
 
-			fmt.Fprint(w, `{"id":1}`)
-		})
+				fmt.Fprint(w, `{"id":1}`)
+			})
 
-		file := openTestFile(t, test.fileName, "Upload me !\n")
+			file := openTestFile(t, test.fileName, "Upload me !\n")
 
-		ctx := t.Context()
-		asset, _, err := client.Repositories.UploadReleaseAsset(ctx, "o", "r", int64(key), test.uploadOpts, file)
-		if err != nil {
-			t.Errorf("Repositories.UploadReleaseAsset returned error: %v", err)
-		}
-		want := &ReleaseAsset{ID: new(int64(1))}
-		if !cmp.Equal(asset, want) {
-			t.Errorf("Repositories.UploadReleaseAsset returned %+v, want %+v", asset, want)
-		}
+			ctx := t.Context()
+			asset, _, err := client.Repositories.UploadReleaseAsset(ctx, "o", "r", int64(key), test.uploadOpts, file)
+			if err != nil {
+				t.Errorf("Repositories.UploadReleaseAsset returned error: %v", err)
+			}
+			want := &ReleaseAsset{ID: new(int64(1))}
+			if !cmp.Equal(asset, want) {
+				t.Errorf("Repositories.UploadReleaseAsset returned %+v, want %+v", asset, want)
+			}
 
-		const methodName = "UploadReleaseAsset"
-		testBadOptions(t, methodName, func() (err error) {
-			_, _, err = client.Repositories.UploadReleaseAsset(ctx, "o", "r", int64(key), test.uploadOpts, nil)
-			return err
-		})
-		testBadOptions(t, methodName, func() (err error) {
-			_, _, err = client.Repositories.UploadReleaseAsset(ctx, "\n", "\n", int64(key), test.uploadOpts, file)
-			return err
+			const methodName = "UploadReleaseAsset"
+			testBadOptions(t, methodName, func() (err error) {
+				_, _, err = client.Repositories.UploadReleaseAsset(ctx, "o", "r", int64(key), test.uploadOpts, nil)
+				return err
+			})
+			testBadOptions(t, methodName, func() (err error) {
+				_, _, err = client.Repositories.UploadReleaseAsset(ctx, "\n", "\n", int64(key), test.uploadOpts, file)
+				return err
+			})
 		})
 	}
+	client, _, _ := setup(t)
 	testNewRequestAndDoFailure(t, "UploadReleaseAsset", client, func() (*Response, error) {
 		got, resp, err := client.Repositories.UploadReleaseAsset(t.Context(), "o", "r", 1, defaultUploadOptions, openTestFile(t, "upload.txt", "Upload me !\n"))
 		if got != nil {

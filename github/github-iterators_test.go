@@ -10751,7 +10751,7 @@ func TestOrganizationsService_ListAttestationsIter(t *testing.T) {
 		callNum++
 		switch callNum {
 		case 1:
-			w.Header().Set("Link", `<https://api.github.com/?page=1>; rel="next"`)
+			w.Header().Set("Link", `<https://api.github.com/?after=yo>; rel="next"`)
 			fmt.Fprint(w, `{"attestations": [{},{},{}]}`)
 		case 2:
 			fmt.Fprint(w, `{"attestations": [{},{},{},{}]}`)
@@ -10776,7 +10776,7 @@ func TestOrganizationsService_ListAttestationsIter(t *testing.T) {
 		t.Errorf("client.Organizations.ListAttestationsIter call 1 got %v items; want %v", gotItems, want)
 	}
 
-	opts := &ListOptions{}
+	opts := &ListCursorOptions{}
 	iter = client.Organizations.ListAttestationsIter(t.Context(), "", "", opts)
 	gotItems = 0
 	for _, err := range iter {
@@ -14495,7 +14495,7 @@ func TestRepositoriesService_ListAttestationsIter(t *testing.T) {
 		callNum++
 		switch callNum {
 		case 1:
-			w.Header().Set("Link", `<https://api.github.com/?page=1>; rel="next"`)
+			w.Header().Set("Link", `<https://api.github.com/?after=yo>; rel="next"`)
 			fmt.Fprint(w, `{"attestations": [{},{},{}]}`)
 		case 2:
 			fmt.Fprint(w, `{"attestations": [{},{},{},{}]}`)
@@ -14520,7 +14520,7 @@ func TestRepositoriesService_ListAttestationsIter(t *testing.T) {
 		t.Errorf("client.Repositories.ListAttestationsIter call 1 got %v items; want %v", gotItems, want)
 	}
 
-	opts := &ListOptions{}
+	opts := &ListCursorOptions{}
 	iter = client.Repositories.ListAttestationsIter(t.Context(), "", "", "", opts)
 	gotItems = 0
 	for _, err := range iter {
@@ -18455,7 +18455,7 @@ func TestUsersService_ListAttestationsIter(t *testing.T) {
 		callNum++
 		switch callNum {
 		case 1:
-			w.Header().Set("Link", `<https://api.github.com/?page=1>; rel="next"`)
+			w.Header().Set("Link", `<https://api.github.com/?after=yo>; rel="next"`)
 			fmt.Fprint(w, `{"attestations": [{},{},{}]}`)
 		case 2:
 			fmt.Fprint(w, `{"attestations": [{},{},{},{}]}`)
@@ -18480,7 +18480,7 @@ func TestUsersService_ListAttestationsIter(t *testing.T) {
 		t.Errorf("client.Users.ListAttestationsIter call 1 got %v items; want %v", gotItems, want)
 	}
 
-	opts := &ListOptions{}
+	opts := &ListCursorOptions{}
 	iter = client.Users.ListAttestationsIter(t.Context(), "", "", opts)
 	gotItems = 0
 	for _, err := range iter {

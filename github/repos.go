@@ -10,7 +10,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"net/http"
 	"net/url"
 	"strings"
 )
@@ -1442,8 +1441,8 @@ func (s *RepositoriesService) getBranchWithoutRateLimit(ctx context.Context, u s
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode != http.StatusOK {
-		return nil, newResponse(resp), fmt.Errorf("unexpected status code: %v", resp.Status)
+	if err := CheckResponse(resp); err != nil {
+		return nil, newResponse(resp), err
 	}
 
 	var b *Branch

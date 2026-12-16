@@ -217,10 +217,13 @@ func TestOrganizationsService_CreateOrgsNetworkConfiguration(t *testing.T) {
 	}
 
 	for _, tc := range validationTests {
-		_, _, err := client.Organizations.CreateNetworkConfiguration(ctx, "o", tc.request)
-		if err == nil || err.Error() != tc.want {
-			t.Errorf("expected error to be %v, got %v", tc.want, err)
-		}
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			_, _, err := client.Organizations.CreateNetworkConfiguration(ctx, "o", tc.request)
+			if err == nil || err.Error() != tc.want {
+				t.Errorf("expected error to be %v, got %v", tc.want, err)
+			}
+		})
 	}
 
 	const methodName = "CreateNetworkConfiguration"
@@ -390,10 +393,13 @@ func TestOrganizationsService_UpdateOrgsNetworkConfiguration(t *testing.T) {
 	}
 
 	for _, tc := range validationTests {
-		_, _, err := client.Organizations.UpdateNetworkConfiguration(ctx, "o", "789ABDCEF123456", tc.request)
-		if err == nil || err.Error() != tc.want {
-			t.Errorf("expected error to be %v, got %v", tc.want, err)
-		}
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			_, _, err := client.Organizations.UpdateNetworkConfiguration(ctx, "o", "789ABDCEF123456", tc.request)
+			if err == nil || err.Error() != tc.want {
+				t.Errorf("expected error to be %v, got %v", tc.want, err)
+			}
+		})
 	}
 
 	const methodName = "UpdateNetworkConfiguration"

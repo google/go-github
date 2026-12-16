@@ -62,20 +62,23 @@ func TestRepositoryContent_GetContent(t *testing.T) {
 		},
 	}
 
-	for _, tt := range tests {
-		r := RepositoryContent{Encoding: tt.encoding, Content: tt.content}
-		got, err := r.GetContent()
-		if err != nil && !tt.wantErr {
-			t.Errorf("RepositoryContent(%v, %v) returned unexpected error: %v",
-				stringOrNil(tt.encoding), stringOrNil(tt.content), err)
-		}
-		if err == nil && tt.wantErr {
-			t.Errorf("RepositoryContent(%v, %v) did not return unexpected error",
-				stringOrNil(tt.encoding), stringOrNil(tt.content))
-		}
-		if want := tt.want; got != want {
-			t.Errorf("RepositoryContent.GetContent returned %+v, want %+v", got, want)
-		}
+	for i, tt := range tests {
+		t.Run(fmt.Sprintf("case_%v", i), func(t *testing.T) {
+			t.Parallel()
+			r := RepositoryContent{Encoding: tt.encoding, Content: tt.content}
+			got, err := r.GetContent()
+			if err != nil && !tt.wantErr {
+				t.Errorf("RepositoryContent(%v, %v) returned unexpected error: %v",
+					stringOrNil(tt.encoding), stringOrNil(tt.content), err)
+			}
+			if err == nil && tt.wantErr {
+				t.Errorf("RepositoryContent(%v, %v) did not return unexpected error",
+					stringOrNil(tt.encoding), stringOrNil(tt.content))
+			}
+			if want := tt.want; got != want {
+				t.Errorf("RepositoryContent.GetContent returned %+v, want %+v", got, want)
+			}
+		})
 	}
 }
 
