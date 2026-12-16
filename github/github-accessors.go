@@ -16798,12 +16798,12 @@ func (d *Discussion) GetAnswerChosenAt() Timestamp {
 	return *d.AnswerChosenAt
 }
 
-// GetAnswerChosenBy returns the AnswerChosenBy field if it's non-nil, zero value otherwise.
-func (d *Discussion) GetAnswerChosenBy() string {
-	if d == nil || d.AnswerChosenBy == nil {
-		return ""
+// GetAnswerChosenBy returns the AnswerChosenBy field.
+func (d *Discussion) GetAnswerChosenBy() *User {
+	if d == nil {
+		return nil
 	}
-	return *d.AnswerChosenBy
+	return d.AnswerChosenBy
 }
 
 // GetAnswerHTMLURL returns the AnswerHTMLURL field if it's non-nil, zero value otherwise.

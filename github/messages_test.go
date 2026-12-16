@@ -735,3 +735,57 @@ func TestParseWebHook_ReleaseEvent_Edited(t *testing.T) {
 		t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(event, want))
 	}
 }
+
+func TestParseWebHook_DiscussionAnswerChosenBy(t *testing.T) {
+	t.Parallel()
+	answered := &Discussion{
+		Number:         new(1),
+		AnswerChosenBy: &User{Login: new("octocat"), ID: new(int64(1))},
+	}
+	unanswered := &Discussion{Number: new(1)}
+
+	tests := []struct {
+		name        string
+		messageType string
+		payload     string
+		want        any
+	}{
+		{
+			name:        "discussion with answer",
+			messageType: "discussion",
+			payload:     `{"action":"answered","discussion":{"number":1,"answer_chosen_by":{"login":"octocat","id":1}}}`,
+			want:        &DiscussionEvent{Action: new("answered"), Discussion: answered},
+		},
+		{
+			name:        "discussion without answer",
+			messageType: "discussion",
+			payload:     `{"action":"edited","discussion":{"number":1,"answer_chosen_by":null}}`,
+			want:        &DiscussionEvent{Action: new("edited"), Discussion: unanswered},
+		},
+		{
+			name:        "discussion comment with answer",
+			messageType: "discussion_comment",
+			payload:     `{"action":"created","discussion":{"number":1,"answer_chosen_by":{"login":"octocat","id":1}}}`,
+			want:        &DiscussionCommentEvent{Action: new("created"), Discussion: answered},
+		},
+		{
+			name:        "discussion comment without answer",
+			messageType: "discussion_comment",
+			payload:     `{"action":"created","discussion":{"number":1,"answer_chosen_by":null}}`,
+			want:        &DiscussionCommentEvent{Action: new("created"), Discussion: unanswered},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, err := ParseWebHook(tt.messageType, []byte(tt.payload))
+			if err != nil {
+				t.Fatalf("ParseWebHook returned error: %v", err)
+			}
+			if !cmp.Equal(got, tt.want) {
+				t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, tt.want))
+			}
+		})
+	}
+}
