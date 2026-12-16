@@ -185,7 +185,7 @@ operation_overrides:
     documentation_url: https://docs.github.com/rest/pages/pages#request-a-github-pages-build
   - name: GET /repos/{owner}/{repo}/pages/builds/{build_id}
     documentation_url: https://docs.github.com/rest/pages/pages#get-github-pages-build
-openapi_commit: b92256ce46b5b43d8b43e016c9a8158167a23b0a
+openapi_commit: fddae8c95c0817701db0f59f0dcfdc90a7a0fab9
 openapi_operations:
   - name: GET /
     documentation_url: https://docs.github.com/rest/meta/meta#github-api-root
@@ -384,6 +384,11 @@ openapi_operations:
       - descriptions/ghec/ghec.json
   - name: GET /agents/repos/{owner}/{repo}/automations/available-triggers
     documentation_url: https://docs.github.com/rest/agent-automations/agent-automations#list-available-automation-triggers-for-a-repository
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
+  - name: GET /agents/repos/{owner}/{repo}/automations/configuration
+    documentation_url: https://docs.github.com/rest/agent-automations/agent-automations#get-repository-automation-configuration
     openapi_files:
       - descriptions/api.github.com/api.github.com.json
       - descriptions/ghec/ghec.json
@@ -1781,6 +1786,18 @@ openapi_operations:
     openapi_files:
       - descriptions/ghec/ghec.json
       - descriptions/ghes-3.23/ghes-3.23.json
+  - name: POST /enterprises/{enterprise}/secret-scanning/custom-patterns/dry-runs
+    documentation_url: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#bulk-dry-run-enterprise-custom-patterns
+    openapi_files:
+      - descriptions/ghec/ghec.json
+  - name: DELETE /enterprises/{enterprise}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+    documentation_url: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#cancel-bulk-dry-run-for-enterprise-custom-patterns
+    openapi_files:
+      - descriptions/ghec/ghec.json
+  - name: GET /enterprises/{enterprise}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+    documentation_url: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#get-bulk-dry-run-status-for-enterprise-custom-patterns
+    openapi_files:
+      - descriptions/ghec/ghec.json
   - name: PATCH /enterprises/{enterprise}/secret-scanning/custom-patterns/{pattern_id}
     documentation_url: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#update-an-enterprise-custom-pattern
     openapi_files:
@@ -1806,6 +1823,10 @@ openapi_operations:
       - descriptions/ghec/ghec.json
   - name: PATCH /enterprises/{enterprise}/secret-scanning/public-monitoring-alerts/{alert_number}
     documentation_url: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/secret-scanning#update-a-public-monitoring-alert-for-an-enterprise
+    openapi_files:
+      - descriptions/ghec/ghec.json
+  - name: GET /enterprises/{enterprise}/server-licenses/download
+    documentation_url: https://docs.github.com/enterprise-cloud@latest/rest/enterprise-admin/licensing#download-an-enterprise-server-license
     openapi_files:
       - descriptions/ghec/ghec.json
   - name: GET /enterprises/{enterprise}/settings/billing/advanced-security
@@ -4641,6 +4662,21 @@ openapi_operations:
       - descriptions/api.github.com/api.github.com.json
       - descriptions/ghec/ghec.json
       - descriptions/ghes-3.23/ghes-3.23.json
+  - name: POST /orgs/{org}/secret-scanning/custom-patterns/dry-runs
+    documentation_url: https://docs.github.com/rest/secret-scanning/custom-patterns#bulk-dry-run-organization-custom-patterns
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
+  - name: DELETE /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+    documentation_url: https://docs.github.com/rest/secret-scanning/custom-patterns#cancel-bulk-dry-run-for-organization-custom-patterns
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
+  - name: GET /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+    documentation_url: https://docs.github.com/rest/secret-scanning/custom-patterns#get-bulk-dry-run-status-for-organization-custom-patterns
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
   - name: PATCH /orgs/{org}/secret-scanning/custom-patterns/{pattern_id}
     documentation_url: https://docs.github.com/rest/secret-scanning/custom-patterns#update-an-organization-custom-pattern
     openapi_files:
@@ -6121,6 +6157,11 @@ openapi_operations:
     openapi_files:
       - descriptions/api.github.com/api.github.com.json
       - descriptions/ghec/ghec.json
+  - name: POST /repos/{owner}/{repo}/code-scanning/agentic-autofixes
+    documentation_url: https://docs.github.com/rest/code-scanning/code-scanning#send-code-scanning-alerts-to-agentic-autofix
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
   - name: GET /repos/{owner}/{repo}/code-scanning/ai-scan
     documentation_url: https://docs.github.com/rest/code-scanning/code-scanning#get-ai-scan-enablement-for-a-repository
     openapi_files:
@@ -6554,6 +6595,21 @@ openapi_operations:
       - descriptions/api.github.com/api.github.com.json
       - descriptions/ghec/ghec.json
       - descriptions/ghes-3.23/ghes-3.23.json
+  - name: POST /repos/{owner}/{repo}/dependabot/updates
+    documentation_url: https://docs.github.com/rest/dependabot/updates#trigger-a-dependabot-version-update
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
+  - name: POST /repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}
+    documentation_url: https://docs.github.com/rest/dependabot/updates#trigger-dependabot-version-updates-for-a-multi-ecosystem-group
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
+  - name: GET /repos/{owner}/{repo}/dependabot/updates/{update_job_id}
+    documentation_url: https://docs.github.com/rest/dependabot/updates#get-a-dependabot-version-update-job
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
   - name: GET /repos/{owner}/{repo}/dependency-graph/compare/{basehead}
     documentation_url: https://docs.github.com/rest/dependency-graph/dependency-review#get-a-diff-of-the-dependencies-between-commits
     openapi_files:
@@ -7795,6 +7851,31 @@ openapi_operations:
       - descriptions/api.github.com/api.github.com.json
       - descriptions/ghec/ghec.json
       - descriptions/ghes-3.23/ghes-3.23.json
+  - name: GET /repos/{owner}/{repo}/pulls/{pull_number}/artifacts
+    documentation_url: https://docs.github.com/rest/pulls/artifacts#list-pull-request-artifacts
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
+  - name: DELETE /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+    documentation_url: https://docs.github.com/rest/pulls/artifacts#delete-a-pull-request-artifact
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
+  - name: GET /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+    documentation_url: https://docs.github.com/rest/pulls/artifacts#get-a-pull-request-artifact
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
+  - name: PATCH /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+    documentation_url: https://docs.github.com/rest/pulls/artifacts#update-a-pull-request-artifact
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
+  - name: PUT /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+    documentation_url: https://docs.github.com/rest/pulls/artifacts#create-or-update-a-pull-request-artifact
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
   - name: POST /repos/{owner}/{repo}/pulls/{pull_number}/codespaces
     documentation_url: https://docs.github.com/rest/codespaces/codespaces#create-a-codespace-from-a-pull-request
     openapi_files:
@@ -8149,6 +8230,21 @@ openapi_operations:
       - descriptions/api.github.com/api.github.com.json
       - descriptions/ghec/ghec.json
       - descriptions/ghes-3.23/ghes-3.23.json
+  - name: POST /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs
+    documentation_url: https://docs.github.com/rest/secret-scanning/custom-patterns#bulk-dry-run-repository-custom-patterns
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
+  - name: DELETE /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+    documentation_url: https://docs.github.com/rest/secret-scanning/custom-patterns#cancel-bulk-dry-run-for-repository-custom-patterns
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
+  - name: GET /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+    documentation_url: https://docs.github.com/rest/secret-scanning/custom-patterns#get-bulk-dry-run-status-for-repository-custom-patterns
+    openapi_files:
+      - descriptions/api.github.com/api.github.com.json
+      - descriptions/ghec/ghec.json
   - name: PATCH /repos/{owner}/{repo}/secret-scanning/custom-patterns/{pattern_id}
     documentation_url: https://docs.github.com/rest/secret-scanning/custom-patterns#update-a-repository-custom-pattern
     openapi_files:
