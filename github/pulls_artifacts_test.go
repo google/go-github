@@ -96,7 +96,13 @@ func TestPullRequestsService_GetArtifact(t *testing.T) {
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("PullRequests.GetArtifact mismatch (-want +got):\n%v", diff)
 	}
-	testNewRequestAndDoFailure(t, "GetArtifact", client, func() (*Response, error) {
+
+	const methodName = "GetArtifact"
+	testBadOptions(t, methodName, func() error {
+		_, _, err := client.PullRequests.GetArtifact(t.Context(), "\n", "\n", 42, 3, nil)
+		return err
+	})
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
 		got, resp, err := client.PullRequests.GetArtifact(t.Context(), "o", "r", 42, 3, nil)
 		if got != nil {
 			t.Errorf("GetArtifact = %#v, want nil", got)
@@ -123,7 +129,13 @@ func TestPullRequestsService_CreateOrUpdateArtifact(t *testing.T) {
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("PullRequests.CreateOrUpdateArtifact mismatch (-want +got):\n%v", diff)
 	}
-	testNewRequestAndDoFailure(t, "CreateOrUpdateArtifact", client, func() (*Response, error) {
+
+	const methodName = "CreateOrUpdateArtifact"
+	testBadOptions(t, methodName, func() error {
+		_, _, err := client.PullRequests.CreateOrUpdateArtifact(t.Context(), "\n", "\n", 42, "report", input)
+		return err
+	})
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
 		got, resp, err := client.PullRequests.CreateOrUpdateArtifact(t.Context(), "o", "r", 42, "report", input)
 		if got != nil {
 			t.Errorf("CreateOrUpdateArtifact = %#v, want nil", got)
@@ -149,7 +161,13 @@ func TestPullRequestsService_UpdateArtifact(t *testing.T) {
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("PullRequests.UpdateArtifact mismatch (-want +got):\n%v", diff)
 	}
-	testNewRequestAndDoFailure(t, "UpdateArtifact", client, func() (*Response, error) {
+
+	const methodName = "UpdateArtifact"
+	testBadOptions(t, methodName, func() error {
+		_, _, err := client.PullRequests.UpdateArtifact(t.Context(), "\n", "\n", 42, "3", input)
+		return err
+	})
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
 		got, resp, err := client.PullRequests.UpdateArtifact(t.Context(), "o", "r", 42, "3", input)
 		if got != nil {
 			t.Errorf("UpdateArtifact = %#v, want nil", got)
@@ -169,7 +187,13 @@ func TestPullRequestsService_DeleteArtifact(t *testing.T) {
 	if err != nil {
 		t.Fatalf("PullRequests.DeleteArtifact returned error: %v", err)
 	}
-	testNewRequestAndDoFailure(t, "DeleteArtifact", client, func() (*Response, error) {
+
+	const methodName = "DeleteArtifact"
+	testBadOptions(t, methodName, func() error {
+		_, err := client.PullRequests.DeleteArtifact(t.Context(), "\n", "\n", 42, "report")
+		return err
+	})
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
 		return client.PullRequests.DeleteArtifact(t.Context(), "o", "r", 42, "report")
 	})
 }
