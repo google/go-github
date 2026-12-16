@@ -99,7 +99,7 @@ func TestPullRequestsService_GetArtifact(t *testing.T) {
 
 	const methodName = "GetArtifact"
 	testBadOptions(t, methodName, func() error {
-		_, _, err := client.PullRequests.GetArtifact(t.Context(), "\n", "\n", 42, 3, nil)
+		_, _, err := client.PullRequests.GetArtifact(t.Context(), "\n", "\n", 42, 3, &ListOptions{Page: 1})
 		return err
 	})
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
