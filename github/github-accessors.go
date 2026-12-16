@@ -13879,6 +13879,30 @@ func (c *CreatePullRequest) GetTitle() string {
 }
 
 // GetBody returns the Body field.
+func (c *CreatePullRequestArtifactRequest) GetBody() string {
+	if c == nil {
+		return ""
+	}
+	return c.Body
+}
+
+// GetCommitOID returns the CommitOID field if it's non-nil, zero value otherwise.
+func (c *CreatePullRequestArtifactRequest) GetCommitOID() string {
+	if c == nil || c.CommitOID == nil {
+		return ""
+	}
+	return *c.CommitOID
+}
+
+// GetType returns the Type field if it's non-nil, zero value otherwise.
+func (c *CreatePullRequestArtifactRequest) GetType() string {
+	if c == nil || c.Type == nil {
+		return ""
+	}
+	return *c.Type
+}
+
+// GetBody returns the Body field.
 func (c *CreatePullRequestCommentRequest) GetBody() string {
 	if c == nil {
 		return ""
@@ -34006,6 +34030,166 @@ func (p *PullRequestAddToStackRequest) GetPullRequests() []int {
 	return p.PullRequests
 }
 
+// GetBody returns the Body field.
+func (p *PullRequestArtifact) GetBody() string {
+	if p == nil {
+		return ""
+	}
+	return p.Body
+}
+
+// GetCommitOID returns the CommitOID field if it's non-nil, zero value otherwise.
+func (p *PullRequestArtifact) GetCommitOID() string {
+	if p == nil || p.CommitOID == nil {
+		return ""
+	}
+	return *p.CommitOID
+}
+
+// GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
+func (p *PullRequestArtifact) GetCreatedAt() Timestamp {
+	if p == nil || p.CreatedAt == nil {
+		return Timestamp{}
+	}
+	return *p.CreatedAt
+}
+
+// GetCreator returns the Creator field.
+func (p *PullRequestArtifact) GetCreator() *User {
+	if p == nil {
+		return nil
+	}
+	return p.Creator
+}
+
+// GetID returns the ID field.
+func (p *PullRequestArtifact) GetID() int64 {
+	if p == nil {
+		return 0
+	}
+	return p.ID
+}
+
+// GetName returns the Name field.
+func (p *PullRequestArtifact) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+// GetNumber returns the Number field.
+func (p *PullRequestArtifact) GetNumber() int {
+	if p == nil {
+		return 0
+	}
+	return p.Number
+}
+
+// GetType returns the Type field.
+func (p *PullRequestArtifact) GetType() string {
+	if p == nil {
+		return ""
+	}
+	return p.Type
+}
+
+// GetUpdatedAt returns the UpdatedAt field if it's non-nil, zero value otherwise.
+func (p *PullRequestArtifact) GetUpdatedAt() Timestamp {
+	if p == nil || p.UpdatedAt == nil {
+		return Timestamp{}
+	}
+	return *p.UpdatedAt
+}
+
+// GetUpdatedByActor returns the UpdatedByActor field.
+func (p *PullRequestArtifact) GetUpdatedByActor() *User {
+	if p == nil {
+		return nil
+	}
+	return p.UpdatedByActor
+}
+
+// GetCommitOID returns the CommitOID field.
+func (p *PullRequestArtifactListOptions) GetCommitOID() string {
+	if p == nil {
+		return ""
+	}
+	return p.CommitOID
+}
+
+// GetActor returns the Actor field.
+func (p *PullRequestArtifactVersion) GetActor() *User {
+	if p == nil {
+		return nil
+	}
+	return p.Actor
+}
+
+// GetBody returns the Body field.
+func (p *PullRequestArtifactVersion) GetBody() string {
+	if p == nil {
+		return ""
+	}
+	return p.Body
+}
+
+// GetCommitOID returns the CommitOID field if it's non-nil, zero value otherwise.
+func (p *PullRequestArtifactVersion) GetCommitOID() string {
+	if p == nil || p.CommitOID == nil {
+		return ""
+	}
+	return *p.CommitOID
+}
+
+// GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
+func (p *PullRequestArtifactVersion) GetCreatedAt() Timestamp {
+	if p == nil || p.CreatedAt == nil {
+		return Timestamp{}
+	}
+	return *p.CreatedAt
+}
+
+// GetName returns the Name field.
+func (p *PullRequestArtifactVersion) GetName() string {
+	if p == nil {
+		return ""
+	}
+	return p.Name
+}
+
+// GetVersion returns the Version field.
+func (p *PullRequestArtifactVersion) GetVersion() int {
+	if p == nil {
+		return 0
+	}
+	return p.Version
+}
+
+// GetArtifact returns the Artifact field.
+func (p *PullRequestArtifactWithVersions) GetArtifact() *PullRequestArtifact {
+	if p == nil {
+		return nil
+	}
+	return p.Artifact
+}
+
+// GetHasNextPage returns the HasNextPage field.
+func (p *PullRequestArtifactWithVersions) GetHasNextPage() bool {
+	if p == nil {
+		return false
+	}
+	return p.HasNextPage
+}
+
+// GetVersions returns the Versions slice if it's non-nil, nil otherwise.
+func (p *PullRequestArtifactWithVersions) GetVersions() []*PullRequestArtifactVersion {
+	if p == nil || p.Versions == nil {
+		return nil
+	}
+	return p.Versions
+}
+
 // GetCommitMessage returns the CommitMessage field if it's non-nil, zero value otherwise.
 func (p *PullRequestAutoMerge) GetCommitMessage() string {
 	if p == nil || p.CommitMessage == nil {
@@ -48236,6 +48420,22 @@ func (u *UpdateProvisionedOrgMembershipRequest) GetUserName() string {
 		return ""
 	}
 	return u.UserName
+}
+
+// GetBody returns the Body field if it's non-nil, zero value otherwise.
+func (u *UpdatePullRequestArtifactRequest) GetBody() string {
+	if u == nil || u.Body == nil {
+		return ""
+	}
+	return *u.Body
+}
+
+// GetCommitOID returns the CommitOID field if it's non-nil, zero value otherwise.
+func (u *UpdatePullRequestArtifactRequest) GetCommitOID() string {
+	if u == nil || u.CommitOID == nil {
+		return ""
+	}
+	return *u.CommitOID
 }
 
 // GetExpectedHeadSHA returns the ExpectedHeadSHA field if it's non-nil, zero value otherwise.
