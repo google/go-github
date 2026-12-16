@@ -14142,6 +14142,14 @@ func (c *CreateRepositoryRequest) GetHasDiscussions() bool {
 	return *c.HasDiscussions
 }
 
+// GetHashAlgorithm returns the HashAlgorithm field if it's non-nil, zero value otherwise.
+func (c *CreateRepositoryRequest) GetHashAlgorithm() string {
+	if c == nil || c.HashAlgorithm == nil {
+		return ""
+	}
+	return *c.HashAlgorithm
+}
+
 // GetHasIssues returns the HasIssues field if it's non-nil, zero value otherwise.
 func (c *CreateRepositoryRequest) GetHasIssues() bool {
 	if c == nil || c.HasIssues == nil {
@@ -39044,6 +39052,14 @@ func (r *RepositoryEvent) GetSender() *User {
 		return nil
 	}
 	return r.Sender
+}
+
+// GetHashAlgorithm returns the HashAlgorithm field if it's non-nil, zero value otherwise.
+func (r *RepositoryHashAlgorithm) GetHashAlgorithm() string {
+	if r == nil || r.HashAlgorithm == nil {
+		return ""
+	}
+	return *r.HashAlgorithm
 }
 
 // GetOrg returns the Org field.

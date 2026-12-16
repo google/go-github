@@ -534,6 +534,10 @@ type CreateRepositoryRequest struct {
 	MergeCommitTitle          *string        `json:"merge_commit_title,omitempty"`
 	MergeCommitMessage        *string        `json:"merge_commit_message,omitempty"`
 	CustomProperties          map[string]any `json:"custom_properties,omitempty"`
+
+	// HashAlgorithm is the hash algorithm used to store the repository's Git objects.
+	// Can be one of: "sha1", "sha256". It cannot be changed after the repository is created.
+	HashAlgorithm *string `json:"hash_algorithm,omitempty"`
 }
 
 func (r CreateRepositoryRequest) String() string { return Stringify(r) }
@@ -684,6 +688,33 @@ func (s *RepositoriesService) GetByID(ctx context.Context, id int64) (*Repositor
 	}
 
 	return repository, resp, nil
+}
+
+// RepositoryHashAlgorithm represents the hash algorithm used to store a repository's Git objects.
+type RepositoryHashAlgorithm struct {
+	// HashAlgorithm is one of: "sha1", "sha256".
+	HashAlgorithm *string `json:"hash_algorithm,omitempty"`
+}
+
+// GetHashAlgorithm gets the hash algorithm used to store a repository's Git objects.
+//
+// GitHub API docs: https://docs.github.com/rest/repos/repos?apiVersion=2022-11-28#get-the-hash-algorithm-for-a-repository
+//
+//meta:operation GET /repos/{owner}/{repo}/hash-algorithm
+func (s *RepositoriesService) GetHashAlgorithm(ctx context.Context, owner, repo string) (*RepositoryHashAlgorithm, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/hash-algorithm", owner, repo)
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var hashAlgorithm *RepositoryHashAlgorithm
+	resp, err := s.client.Do(req, &hashAlgorithm)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return hashAlgorithm, resp, nil
 }
 
 // Edit updates a repository.

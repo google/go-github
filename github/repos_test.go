@@ -529,6 +529,66 @@ func TestRepositoriesService_GetByID(t *testing.T) {
 	})
 }
 
+func TestRepositoriesService_Create_hashAlgorithm(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := CreateRepositoryRequest{Name: "n", HashAlgorithm: new("sha256")}
+
+	mux.HandleFunc("/user/repos", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{"name":"n","hash_algorithm":"sha256"}`)
+
+		fmt.Fprint(w, `{"id":1}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Repositories.Create(ctx, "", input)
+	if err != nil {
+		t.Errorf("Repositories.Create returned error: %v", err)
+	}
+
+	want := &Repository{ID: new(int64(1))}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Repositories.Create returned %+v, want %+v", got, want)
+	}
+}
+
+func TestRepositoriesService_GetHashAlgorithm(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/hash-algorithm", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{"hash_algorithm":"sha256"}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Repositories.GetHashAlgorithm(ctx, "o", "r")
+	if err != nil {
+		t.Errorf("Repositories.GetHashAlgorithm returned error: %v", err)
+	}
+
+	want := &RepositoryHashAlgorithm{HashAlgorithm: new("sha256")}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Repositories.GetHashAlgorithm returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "GetHashAlgorithm"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Repositories.GetHashAlgorithm(ctx, "\n", "\n")
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Repositories.GetHashAlgorithm(ctx, "o", "r")
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
 func TestRepositoriesService_Edit(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
