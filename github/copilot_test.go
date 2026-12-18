@@ -2073,6 +2073,273 @@ func TestCopilotService_DeleteOrganizationCopilotSpace(t *testing.T) {
 	})
 }
 
+func TestCopilotService_ListOrganizationCopilotSpaceResources(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/orgs/o/copilot-spaces/6/resources", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{"resources": [{
+			"id": 101,
+			"resource_type": "free_text",
+			"copilot_chat_attachment_id": null,
+			"metadata": {
+				"name": "Team Guidelines",
+				"text": "Our team follows agile methodology"
+			},
+			"created_at": `+refTimeStr(1136178000)+`,
+			"updated_at": `+refTimeStr(1136178001)+`
+		}]}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Copilot.ListOrganizationCopilotSpaceResources(ctx, "o", 6)
+	if err != nil {
+		t.Errorf("Copilot.ListOrganizationCopilotSpaceResources returned error: %v", err)
+	}
+
+	want := &CopilotSpaceResourcesList{
+		Resources: []*CopilotSpaceResource{{
+			ID:           new(int64(101)),
+			ResourceType: new("free_text"),
+			Metadata: &CopilotSpaceMetadata{
+				Name: new("Team Guidelines"),
+				Text: new("Our team follows agile methodology"),
+			},
+			CreatedAt: refTimestamp(1136178000),
+			UpdatedAt: refTimestamp(1136178001),
+		}},
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Copilot.ListOrganizationCopilotSpaceResources returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "ListOrganizationCopilotSpaceResources"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Copilot.ListOrganizationCopilotSpaceResources(ctx, "\n", 6)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Copilot.ListOrganizationCopilotSpaceResources(ctx, "o", 6)
+		if got != nil {
+			t.Errorf("Copilot.ListOrganizationCopilotSpaceResources returned %+v, want nil", got)
+		}
+		return resp, err
+	})
+}
+
+func TestCopilotService_GetOrganizationCopilotSpaceResource(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/orgs/o/copilot-spaces/6/resources/101", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{
+			"id": 101,
+			"resource_type": "free_text",
+			"copilot_chat_attachment_id": null,
+			"metadata": {
+				"name": "Team Guidelines",
+				"text": "Our team follows agile methodology"
+			},
+			"created_at": `+refTimeStr(1136178000)+`,
+			"updated_at": `+refTimeStr(1136178001)+`
+		}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Copilot.GetOrganizationCopilotSpaceResource(ctx, "o", 6, 101)
+	if err != nil {
+		t.Errorf("Copilot.GetOrganizationCopilotSpaceResource returned error: %v", err)
+	}
+
+	want := &CopilotSpaceResource{
+		ID:           new(int64(101)),
+		ResourceType: new("free_text"),
+		Metadata: &CopilotSpaceMetadata{
+			Name: new("Team Guidelines"),
+			Text: new("Our team follows agile methodology"),
+		},
+		CreatedAt: refTimestamp(1136178000),
+		UpdatedAt: refTimestamp(1136178001),
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Copilot.GetOrganizationCopilotSpaceResource returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "GetOrganizationCopilotSpaceResource"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Copilot.GetOrganizationCopilotSpaceResource(ctx, "\n", 6, 101)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Copilot.GetOrganizationCopilotSpaceResource(ctx, "o", 6, 101)
+		if got != nil {
+			t.Errorf("Copilot.GetOrganizationCopilotSpaceResource returned %+v, want nil", got)
+		}
+		return resp, err
+	})
+}
+
+func TestCopilotService_CreateOrganizationCopilotSpaceResource(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := CreateCopilotSpaceResourceRequest{
+		ResourceType: "free_text",
+		Metadata: CopilotSpaceMetadata{
+			Name: new("Team Guidelines"),
+			Text: new("Our team follows agile methodology"),
+		},
+	}
+
+	mux.HandleFunc("/orgs/o/copilot-spaces/6/resources", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBody(t, r, input)
+		w.WriteHeader(http.StatusCreated)
+		fmt.Fprint(w, `{
+			"id": 101,
+			"resource_type": "free_text",
+			"copilot_chat_attachment_id": null,
+			"metadata": {
+				"name": "Team Guidelines",
+				"text": "Our team follows agile methodology"
+			},
+			"created_at": `+refTimeStr(1136178000)+`,
+			"updated_at": `+refTimeStr(1136178001)+`
+		}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Copilot.CreateOrganizationCopilotSpaceResource(ctx, "o", 6, input)
+	if err != nil {
+		t.Errorf("Copilot.CreateOrganizationCopilotSpaceResource returned error: %v", err)
+	}
+
+	want := &CopilotSpaceResource{
+		ID:           new(int64(101)),
+		ResourceType: new("free_text"),
+		Metadata: &CopilotSpaceMetadata{
+			Name: new("Team Guidelines"),
+			Text: new("Our team follows agile methodology"),
+		},
+		CreatedAt: refTimestamp(1136178000),
+		UpdatedAt: refTimestamp(1136178001),
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Copilot.CreateOrganizationCopilotSpaceResource returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "CreateOrganizationCopilotSpaceResource"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Copilot.CreateOrganizationCopilotSpaceResource(ctx, "\n", 6, input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Copilot.CreateOrganizationCopilotSpaceResource(ctx, "o", 6, input)
+		if got != nil {
+			t.Errorf("Copilot.CreateOrganizationCopilotSpaceResource returned %+v, want nil", got)
+		}
+		return resp, err
+	})
+}
+
+func TestCopilotService_UpdateOrganizationCopilotSpaceResource(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := UpdateCopilotSpaceResourceRequest{
+		Metadata: &CopilotSpaceMetadata{
+			Name: new("Team Guidelines"),
+			Text: new("Our team follows agile methodology"),
+		},
+	}
+
+	mux.HandleFunc("/orgs/o/copilot-spaces/6/resources/101", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "PUT")
+		testJSONBody(t, r, input)
+		fmt.Fprint(w, `{
+			"id": 101,
+			"resource_type": "free_text",
+			"copilot_chat_attachment_id": null,
+			"metadata": {
+				"name": "Team Guidelines",
+				"text": "Our team follows agile methodology"
+			},
+			"created_at": `+refTimeStr(1136178000)+`,
+			"updated_at": `+refTimeStr(1136178001)+`
+		}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Copilot.UpdateOrganizationCopilotSpaceResource(ctx, "o", 6, 101, input)
+	if err != nil {
+		t.Errorf("Copilot.UpdateOrganizationCopilotSpaceResource returned error: %v", err)
+	}
+
+	want := &CopilotSpaceResource{
+		ID:           new(int64(101)),
+		ResourceType: new("free_text"),
+		Metadata: &CopilotSpaceMetadata{
+			Name: new("Team Guidelines"),
+			Text: new("Our team follows agile methodology"),
+		},
+		CreatedAt: refTimestamp(1136178000),
+		UpdatedAt: refTimestamp(1136178001),
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Copilot.UpdateOrganizationCopilotSpaceResource returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "UpdateOrganizationCopilotSpaceResource"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Copilot.UpdateOrganizationCopilotSpaceResource(ctx, "\n", 6, 101, input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Copilot.UpdateOrganizationCopilotSpaceResource(ctx, "o", 6, 101, input)
+		if got != nil {
+			t.Errorf("Copilot.UpdateOrganizationCopilotSpaceResource returned %+v, want nil", got)
+		}
+		return resp, err
+	})
+}
+
+func TestCopilotService_DeleteOrganizationCopilotSpaceResource(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/orgs/o/copilot-spaces/6/resources/101", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "DELETE")
+		w.WriteHeader(http.StatusNoContent)
+	})
+
+	ctx := t.Context()
+	_, err := client.Copilot.DeleteOrganizationCopilotSpaceResource(ctx, "o", 6, 101)
+	if err != nil {
+		t.Errorf("Copilot.DeleteOrganizationCopilotSpaceResource returned error: %v", err)
+	}
+
+	const methodName = "DeleteOrganizationCopilotSpaceResource"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, err = client.Copilot.DeleteOrganizationCopilotSpaceResource(ctx, "\n", 6, 101)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		return client.Copilot.DeleteOrganizationCopilotSpaceResource(ctx, "o", 6, 101)
+	})
+}
+
 func TestCopilotService_GetSeatDetails(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
