@@ -1275,7 +1275,7 @@ type PullRequestReviewsEnforcementUpdate struct {
 	RequireCodeOwnerReviews *bool `json:"require_code_owner_reviews,omitempty"`
 	// RequiredApprovingReviewCount specifies the number of approvals required before the pull request can be merged.
 	// Valid values are 1 - 6 or 0 to not require reviewers.
-	RequiredApprovingReviewCount int `json:"required_approving_review_count"`
+	RequiredApprovingReviewCount *int `json:"required_approving_review_count,omitempty"`
 	// RequireLastPushApproval specifies whether the last pusher to a pull request branch can approve it.
 	RequireLastPushApproval *bool `json:"require_last_push_approval,omitempty"`
 }

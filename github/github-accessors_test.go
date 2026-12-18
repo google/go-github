@@ -44515,7 +44515,10 @@ func TestPullRequestReviewsEnforcementUpdate_GetRequireCodeOwnerReviews(tt *test
 
 func TestPullRequestReviewsEnforcementUpdate_GetRequiredApprovingReviewCount(tt *testing.T) {
 	tt.Parallel()
-	p := &PullRequestReviewsEnforcementUpdate{}
+	var zeroValue int
+	p := &PullRequestReviewsEnforcementUpdate{RequiredApprovingReviewCount: &zeroValue}
+	p.GetRequiredApprovingReviewCount()
+	p = &PullRequestReviewsEnforcementUpdate{}
 	p.GetRequiredApprovingReviewCount()
 	p = nil
 	p.GetRequiredApprovingReviewCount()

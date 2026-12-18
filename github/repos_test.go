@@ -2921,7 +2921,7 @@ func TestRepositoriesService_UpdatePullRequestReviewEnforcement(t *testing.T) {
 
 			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
 				testMethod(t, r, "PATCH")
-				testJSONBody(t, r, input)
+				testJSONBodyRaw(t, r, `{"dismissal_restrictions":{"users":["u"],"teams":["t"],"apps":["a"]}}`)
 				testHeader(t, r, "Accept", mediaTypeRequiredApprovingReviewsPreview)
 				fmt.Fprint(w, `{
 					"dismissal_restrictions":{

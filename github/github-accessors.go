@@ -35638,12 +35638,12 @@ func (p *PullRequestReviewsEnforcementUpdate) GetRequireCodeOwnerReviews() bool 
 	return *p.RequireCodeOwnerReviews
 }
 
-// GetRequiredApprovingReviewCount returns the RequiredApprovingReviewCount field.
+// GetRequiredApprovingReviewCount returns the RequiredApprovingReviewCount field if it's non-nil, zero value otherwise.
 func (p *PullRequestReviewsEnforcementUpdate) GetRequiredApprovingReviewCount() int {
-	if p == nil {
+	if p == nil || p.RequiredApprovingReviewCount == nil {
 		return 0
 	}
-	return p.RequiredApprovingReviewCount
+	return *p.RequiredApprovingReviewCount
 }
 
 // GetRequireLastPushApproval returns the RequireLastPushApproval field if it's non-nil, zero value otherwise.
