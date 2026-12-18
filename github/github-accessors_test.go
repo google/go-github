@@ -49728,6 +49728,46 @@ func TestRepositoryListRulesetsOptions_GetIncludesParents(tt *testing.T) {
 	r.GetIncludesParents()
 }
 
+func TestRepositoryListRuleSuitesOptions_GetActorName(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryListRuleSuitesOptions{}
+	r.GetActorName()
+	r = nil
+	r.GetActorName()
+}
+
+func TestRepositoryListRuleSuitesOptions_GetEvaluateStatus(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryListRuleSuitesOptions{}
+	r.GetEvaluateStatus()
+	r = nil
+	r.GetEvaluateStatus()
+}
+
+func TestRepositoryListRuleSuitesOptions_GetRef(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryListRuleSuitesOptions{}
+	r.GetRef()
+	r = nil
+	r.GetRef()
+}
+
+func TestRepositoryListRuleSuitesOptions_GetRuleSuiteResult(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryListRuleSuitesOptions{}
+	r.GetRuleSuiteResult()
+	r = nil
+	r.GetRuleSuiteResult()
+}
+
+func TestRepositoryListRuleSuitesOptions_GetTimePeriod(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryListRuleSuitesOptions{}
+	r.GetTimePeriod()
+	r = nil
+	r.GetTimePeriod()
+}
+
 func TestRepositoryMergeRequest_GetBase(tt *testing.T) {
 	tt.Parallel()
 	r := &RepositoryMergeRequest{}

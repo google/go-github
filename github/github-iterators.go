@@ -7672,6 +7672,38 @@ func (s *RepositoriesService) ListRepositoryActivitiesIter(ctx context.Context, 
 	}
 }
 
+// ListRuleSuitesIter returns an iterator that paginates through all results of ListRuleSuites.
+func (s *RepositoriesService) ListRuleSuitesIter(ctx context.Context, owner string, repo string, opts *RepositoryListRuleSuitesOptions) iter.Seq2[*RuleSuite, error] {
+	return func(yield func(*RuleSuite, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &RepositoryListRuleSuitesOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListRuleSuites(ctx, owner, repo, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.ListOptions.Page = resp.NextPage
+		}
+	}
+}
+
 // ListStatusesIter returns an iterator that paginates through all results of ListStatuses.
 func (s *RepositoriesService) ListStatusesIter(ctx context.Context, owner string, repo string, ref string, opts *ListOptions) iter.Seq2[*RepoStatus, error] {
 	return func(yield func(*RepoStatus, error) bool) {

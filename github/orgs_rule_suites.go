@@ -135,7 +135,7 @@ func (s *OrganizationsService) ListRuleSuites(ctx context.Context, org string, o
 }
 
 // GetRuleSuiteOptions specifies the optional parameters to the
-// OrganizationsService.GetRuleSuite method.
+// OrganizationsService.GetRuleSuite and RepositoriesService.GetRuleSuite methods.
 type GetRuleSuiteOptions struct {
 	// IncludeMetadata, when true, includes additional metadata for pull request
 	// and required status check rule evaluations. Default: false.
