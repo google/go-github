@@ -693,7 +693,7 @@ func (s *RepositoriesService) GetByID(ctx context.Context, id int64) (*Repositor
 // RepositoryHashAlgorithm represents the hash algorithm used to store a repository's Git objects.
 type RepositoryHashAlgorithm struct {
 	// HashAlgorithm is one of: "sha1", "sha256".
-	HashAlgorithm *string `json:"hash_algorithm,omitempty"`
+	HashAlgorithm string `json:"hash_algorithm"`
 }
 
 // GetHashAlgorithm gets the hash algorithm used to store a repository's Git objects.
