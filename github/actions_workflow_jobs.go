@@ -157,6 +157,21 @@ func (s *ActionsService) GetWorkflowJobLogs(ctx context.Context, owner, repo str
 	return s.getWorkflowJobLogsWithoutRateLimit(ctx, u, maxRedirects)
 }
 
+// GetWorkflowJobStepLogs gets a redirect URL to download a plain text file of logs for a step of a workflow job.
+//
+// GitHub API docs: https://docs.github.com/rest/actions/workflow-jobs?apiVersion=2022-11-28#download-step-logs-for-a-workflow-run-job
+//
+//meta:operation GET /repos/{owner}/{repo}/actions/jobs/{job_id}/steps/{step_number}/logs
+func (s *ActionsService) GetWorkflowJobStepLogs(ctx context.Context, owner, repo string, jobID, stepNumber int64, maxRedirects int) (*url.URL, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/actions/jobs/%v/steps/%v/logs", owner, repo, jobID, stepNumber)
+
+	if s.client.rateLimitRedirectionalEndpoints {
+		return s.getWorkflowJobLogsWithRateLimit(ctx, u, maxRedirects)
+	}
+
+	return s.getWorkflowJobLogsWithoutRateLimit(ctx, u, maxRedirects)
+}
+
 func (s *ActionsService) getWorkflowJobLogsWithoutRateLimit(ctx context.Context, u string, maxRedirects int) (*url.URL, *Response, error) {
 	resp, err := s.client.roundTripWithOptionalFollowRedirect(ctx, u, maxRedirects)
 	if err != nil {
