@@ -978,3 +978,34 @@ func TestPullRequestsService_Merge_Blank_Message(t *testing.T) {
 		t.Error("TestPullRequestsService_Merge_Blank_Message #2 did not make request")
 	}
 }
+
+func TestPullRequestsService_ListIter_Reuse(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+	mux.HandleFunc("/repos/o/r/pulls", func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Query().Get("page") {
+		case "":
+			w.Header().Set("Link", `<https://api.github.com/?page=2>; rel="next"`)
+			fmt.Fprint(w, `[{"number":1}]`)
+		case "2":
+			fmt.Fprint(w, `[{"number":2}]`)
+		default:
+			t.Errorf("unexpected query: %v", r.URL.RawQuery)
+			w.WriteHeader(http.StatusBadRequest)
+		}
+	})
+
+	seq := client.PullRequests.ListIter(t.Context(), "o", "r", nil)
+	for pass := range 2 {
+		var got []int
+		for pr, err := range seq {
+			if err != nil {
+				t.Fatal(err)
+			}
+			got = append(got, pr.GetNumber())
+		}
+		if want := []int{1, 2}; !cmp.Equal(got, want) {
+			t.Errorf("pass %v: got %v, want %v", pass+1, got, want)
+		}
+	}
+}

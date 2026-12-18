@@ -287,3 +287,36 @@ func TestActionsService_ListWorkflowRunConcurrencyGroups(t *testing.T) {
 		return resp, err
 	})
 }
+
+func TestActionsService_ListConcurrencyGroupsIter_Reuse(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+	mux.HandleFunc("/repos/o/r/actions/concurrency_groups", func(w http.ResponseWriter, r *http.Request) {
+		after := r.URL.Query().Get("after")
+		if after == "start" {
+			w.Header().Set("Link", `<https://api.github.com/?after=next>; rel="next"`)
+		}
+		fmt.Fprintf(w, `{"concurrency_groups":[{"group_name":%q}]}`, after)
+	})
+
+	opts := &ListCursorOptions{After: "start"}
+	seq := client.Actions.ListConcurrencyGroupsIter(t.Context(), "o", "r", opts)
+	for pass := range 2 {
+		var got []string
+		for group, err := range seq {
+			if err != nil {
+				t.Fatal(err)
+			}
+			got = append(got, group.GroupName)
+			if pass == 0 && len(got) == 2 {
+				break // Stop on the second page before traversing the sequence again.
+			}
+		}
+		if want := []string{"start", "next"}; !cmp.Equal(got, want) {
+			t.Errorf("pass %v: got %v, want %v", pass+1, got, want)
+		}
+	}
+	if opts.After != "start" {
+		t.Errorf("opts.After = %q, want start", opts.After)
+	}
+}
