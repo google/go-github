@@ -6176,6 +6176,7 @@ func (s *PullRequestsService) ListIter(ctx context.Context, owner string, repo s
 func (s *PullRequestsService) ListArtifactsIter(ctx context.Context, owner string, repo string, pullNumber int, opts *PullRequestArtifactListOptions) iter.Seq2[*PullRequestArtifact, error] {
 	return func(yield func(*PullRequestArtifact, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &PullRequestArtifactListOptions{}
 		} else {
