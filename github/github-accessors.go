@@ -34055,9 +34055,9 @@ func (p *PullRequestArtifact) GetCreatedAt() Timestamp {
 }
 
 // GetCreator returns the Creator field.
-func (p *PullRequestArtifact) GetCreator() User {
+func (p *PullRequestArtifact) GetCreator() PullRequestArtifactActor {
 	if p == nil {
-		return User{}
+		return PullRequestArtifactActor{}
 	}
 	return p.Creator
 }
@@ -34103,11 +34103,27 @@ func (p *PullRequestArtifact) GetUpdatedAt() Timestamp {
 }
 
 // GetUpdatedByActor returns the UpdatedByActor field.
-func (p *PullRequestArtifact) GetUpdatedByActor() *User {
+func (p *PullRequestArtifact) GetUpdatedByActor() *PullRequestArtifactActor {
 	if p == nil {
 		return nil
 	}
 	return p.UpdatedByActor
+}
+
+// GetID returns the ID field.
+func (p *PullRequestArtifactActor) GetID() int64 {
+	if p == nil {
+		return 0
+	}
+	return p.ID
+}
+
+// GetLogin returns the Login field.
+func (p *PullRequestArtifactActor) GetLogin() string {
+	if p == nil {
+		return ""
+	}
+	return p.Login
 }
 
 // GetCommitOID returns the CommitOID field.
@@ -34119,7 +34135,7 @@ func (p *PullRequestArtifactListOptions) GetCommitOID() string {
 }
 
 // GetActor returns the Actor field.
-func (p *PullRequestArtifactVersion) GetActor() *User {
+func (p *PullRequestArtifactVersion) GetActor() *PullRequestArtifactActor {
 	if p == nil {
 		return nil
 	}

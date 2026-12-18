@@ -42688,6 +42688,22 @@ func TestPullRequestArtifact_GetUpdatedByActor(tt *testing.T) {
 	p.GetUpdatedByActor()
 }
 
+func TestPullRequestArtifactActor_GetID(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactActor{}
+	p.GetID()
+	p = nil
+	p.GetID()
+}
+
+func TestPullRequestArtifactActor_GetLogin(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactActor{}
+	p.GetLogin()
+	p = nil
+	p.GetLogin()
+}
+
 func TestPullRequestArtifactListOptions_GetCommitOID(tt *testing.T) {
 	tt.Parallel()
 	p := &PullRequestArtifactListOptions{}

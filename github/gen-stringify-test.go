@@ -48,6 +48,7 @@ var (
 		// These artifact response types have required nested value fields; tested manually.
 		"IssueArtifactWithVersions":       true,
 		"PullRequestArtifact":             true,
+		"PullRequestArtifactVersion":      true,
 		"PullRequestArtifactWithVersions": true,
 		"RateLimits":                      true,
 	}

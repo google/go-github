@@ -10,18 +10,24 @@ import (
 	"fmt"
 )
 
+// PullRequestArtifactActor represents a user or integration associated with a pull request artifact.
+type PullRequestArtifactActor struct {
+	Login string `json:"login"`
+	ID    int64  `json:"id"`
+}
+
 // PullRequestArtifact represents an artifact attached to a pull request.
 type PullRequestArtifact struct {
-	ID             int64      `json:"id"`
-	Number         int        `json:"number"`
-	Type           string     `json:"type"`
-	Name           string     `json:"name"`
-	Body           string     `json:"body"`
-	CommitOID      *string    `json:"commit_oid"`
-	Creator        User       `json:"creator"`
-	UpdatedByActor *User      `json:"updated_by_actor"`
-	CreatedAt      *Timestamp `json:"created_at"`
-	UpdatedAt      *Timestamp `json:"updated_at"`
+	ID             int64                     `json:"id"`
+	Number         int                       `json:"number"`
+	Type           string                    `json:"type"`
+	Name           string                    `json:"name"`
+	Body           string                    `json:"body"`
+	CommitOID      *string                   `json:"commit_oid"`
+	Creator        PullRequestArtifactActor  `json:"creator"`
+	UpdatedByActor *PullRequestArtifactActor `json:"updated_by_actor"`
+	CreatedAt      *Timestamp                `json:"created_at"`
+	UpdatedAt      *Timestamp                `json:"updated_at"`
 }
 
 func (a PullRequestArtifact) String() string {
@@ -30,12 +36,12 @@ func (a PullRequestArtifact) String() string {
 
 // PullRequestArtifactVersion represents a retained version of a pull request artifact.
 type PullRequestArtifactVersion struct {
-	Version   int        `json:"version"`
-	Name      string     `json:"name"`
-	Body      string     `json:"body"`
-	CommitOID *string    `json:"commit_oid"`
-	Actor     *User      `json:"actor"`
-	CreatedAt *Timestamp `json:"created_at"`
+	Version   int                       `json:"version"`
+	Name      string                    `json:"name"`
+	Body      string                    `json:"body"`
+	CommitOID *string                   `json:"commit_oid"`
+	Actor     *PullRequestArtifactActor `json:"actor"`
+	CreatedAt *Timestamp                `json:"created_at"`
 }
 
 func (v PullRequestArtifactVersion) String() string {

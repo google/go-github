@@ -1776,22 +1776,6 @@ func TestPullRequest_String(t *testing.T) {
 	}
 }
 
-func TestPullRequestArtifactVersion_String(t *testing.T) {
-	t.Parallel()
-	v := PullRequestArtifactVersion{
-		Version:   0,
-		Name:      "",
-		Body:      "",
-		CommitOID: new(""),
-		Actor:     &User{},
-		CreatedAt: &Timestamp{},
-	}
-	want := `github.PullRequestArtifactVersion{Version:0, Name:"", Body:"", CommitOID:"", Actor:github.User{}, CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}}`
-	if got := v.String(); got != want {
-		t.Errorf("PullRequestArtifactVersion.String = %v, want %v", got, want)
-	}
-}
-
 func TestPullRequestComment_String(t *testing.T) {
 	t.Parallel()
 	v := PullRequestComment{

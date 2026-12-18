@@ -22,12 +22,12 @@ func TestPullRequestArtifact_String(t *testing.T) {
 		Name:           "",
 		Body:           "",
 		CommitOID:      new(""),
-		Creator:        User{},
-		UpdatedByActor: &User{},
+		Creator:        PullRequestArtifactActor{},
+		UpdatedByActor: &PullRequestArtifactActor{},
 		CreatedAt:      &Timestamp{},
 		UpdatedAt:      &Timestamp{},
 	}
-	want := `github.PullRequestArtifact{ID:0, Number:0, Type:"", Name:"", Body:"", CommitOID:"", Creator:github.User{}, UpdatedByActor:github.User{}, CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, UpdatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}}`
+	want := `github.PullRequestArtifact{ID:0, Number:0, Type:"", Name:"", Body:"", CommitOID:"", Creator:github.PullRequestArtifactActor{Login:"", ID:0}, UpdatedByActor:github.PullRequestArtifactActor{Login:"", ID:0}, CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, UpdatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}}`
 	if got := v.String(); got != want {
 		t.Errorf("PullRequestArtifact.String = %v, want %v", got, want)
 	}
@@ -36,9 +36,18 @@ func TestPullRequestArtifact_String(t *testing.T) {
 func TestPullRequestArtifactWithVersions_String(t *testing.T) {
 	t.Parallel()
 	v := PullRequestArtifactWithVersions{Artifact: PullRequestArtifact{}}
-	want := `github.PullRequestArtifactWithVersions{Artifact:github.PullRequestArtifact{ID:0, Number:0, Type:"", Name:"", Body:"", Creator:github.User{}}, HasNextPage:false}`
+	want := `github.PullRequestArtifactWithVersions{Artifact:github.PullRequestArtifact{ID:0, Number:0, Type:"", Name:"", Body:"", Creator:github.PullRequestArtifactActor{Login:"", ID:0}}, HasNextPage:false}`
 	if got := v.String(); got != want {
 		t.Errorf("PullRequestArtifactWithVersions.String = %v, want %v", got, want)
+	}
+}
+
+func TestPullRequestArtifactVersion_String(t *testing.T) {
+	t.Parallel()
+	v := PullRequestArtifactVersion{CommitOID: new(""), Actor: &PullRequestArtifactActor{Login: "octocat", ID: 1}, CreatedAt: &Timestamp{}}
+	want := `github.PullRequestArtifactVersion{Version:0, Name:"", Body:"", CommitOID:"", Actor:github.PullRequestArtifactActor{Login:"octocat", ID:1}, CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}}`
+	if got := v.String(); got != want {
+		t.Errorf("PullRequestArtifactVersion.String = %v, want %v", got, want)
 	}
 }
 
@@ -89,8 +98,8 @@ func TestPullRequestsService_GetArtifact(t *testing.T) {
 		t.Fatalf("PullRequests.GetArtifact returned error: %v", err)
 	}
 	want := &PullRequestArtifactWithVersions{
-		Artifact:    PullRequestArtifact{ID: 9001, Number: 3, Type: "embedded_html", Name: "report", Body: "<h1>ok</h1>", CommitOID: new("abc"), Creator: User{ID: new(int64(12)), Login: new("author")}},
-		Versions:    []*PullRequestArtifactVersion{{Version: 2, Name: "report", Body: "<h1>ok</h1>", CommitOID: new("abc"), Actor: &User{ID: new(int64(13)), Login: new("editor")}}},
+		Artifact:    PullRequestArtifact{ID: 9001, Number: 3, Type: "embedded_html", Name: "report", Body: "<h1>ok</h1>", CommitOID: new("abc"), Creator: PullRequestArtifactActor{ID: 12, Login: "author"}},
+		Versions:    []*PullRequestArtifactVersion{{Version: 2, Name: "report", Body: "<h1>ok</h1>", CommitOID: new("abc"), Actor: &PullRequestArtifactActor{ID: 13, Login: "editor"}}},
 		HasNextPage: true,
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
