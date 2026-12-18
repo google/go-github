@@ -48813,10 +48813,7 @@ func TestRepositoryEvent_GetSender(tt *testing.T) {
 
 func TestRepositoryHashAlgorithm_GetHashAlgorithm(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue string
-	r := &RepositoryHashAlgorithm{HashAlgorithm: &zeroValue}
-	r.GetHashAlgorithm()
-	r = &RepositoryHashAlgorithm{}
+	r := &RepositoryHashAlgorithm{}
 	r.GetHashAlgorithm()
 	r = nil
 	r.GetHashAlgorithm()

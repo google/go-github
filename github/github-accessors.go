@@ -39054,12 +39054,12 @@ func (r *RepositoryEvent) GetSender() *User {
 	return r.Sender
 }
 
-// GetHashAlgorithm returns the HashAlgorithm field if it's non-nil, zero value otherwise.
+// GetHashAlgorithm returns the HashAlgorithm field.
 func (r *RepositoryHashAlgorithm) GetHashAlgorithm() string {
-	if r == nil || r.HashAlgorithm == nil {
+	if r == nil {
 		return ""
 	}
-	return *r.HashAlgorithm
+	return r.HashAlgorithm
 }
 
 // GetOrg returns the Org field.

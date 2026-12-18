@@ -569,7 +569,7 @@ func TestRepositoriesService_GetHashAlgorithm(t *testing.T) {
 		t.Errorf("Repositories.GetHashAlgorithm returned error: %v", err)
 	}
 
-	want := &RepositoryHashAlgorithm{HashAlgorithm: new("sha256")}
+	want := &RepositoryHashAlgorithm{HashAlgorithm: "sha256"}
 	if !cmp.Equal(got, want) {
 		t.Errorf("Repositories.GetHashAlgorithm returned %+v, want %+v", got, want)
 	}
