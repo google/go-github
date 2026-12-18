@@ -686,6 +686,7 @@ func ({{.RecvVar}} *{{.RecvType}}) {{.IterMethod}}({{.Args}}) iter.Seq2[{{.Retur
 	return func(yield func({{.ReturnType}}, error) bool) {
 		{{if .OptsIsPtr -}}
 		// Create a copy of opts to avoid mutating the caller's struct
+		{{.OptsName}} := {{.OptsName}}
 		if {{.OptsName}} == nil {
 			{{.OptsName}} = &{{.OptsType}}{}
 		} else {

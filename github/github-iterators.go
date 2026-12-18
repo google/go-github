@@ -18,6 +18,7 @@ import (
 func (s *ActionsService) ListArtifactsIter(ctx context.Context, owner string, repo string, opts *ListArtifactsOptions) iter.Seq2[*Artifact, error] {
 	return func(yield func(*Artifact, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListArtifactsOptions{}
 		} else {
@@ -53,6 +54,7 @@ func (s *ActionsService) ListArtifactsIter(ctx context.Context, owner string, re
 func (s *ActionsService) ListCacheUsageByRepoForOrgIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*ActionsCacheUsage, error] {
 	return func(yield func(*ActionsCacheUsage, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -88,6 +90,7 @@ func (s *ActionsService) ListCacheUsageByRepoForOrgIter(ctx context.Context, org
 func (s *ActionsService) ListCachesIter(ctx context.Context, owner string, repo string, opts *ActionsCacheListOptions) iter.Seq2[*ActionsCache, error] {
 	return func(yield func(*ActionsCache, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ActionsCacheListOptions{}
 		} else {
@@ -123,6 +126,7 @@ func (s *ActionsService) ListCachesIter(ctx context.Context, owner string, repo 
 func (s *ActionsService) ListConcurrencyGroupsIter(ctx context.Context, owner string, repo string, opts *ListCursorOptions) iter.Seq2[*ConcurrencyGroup, error] {
 	return func(yield func(*ConcurrencyGroup, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListCursorOptions{}
 		} else {
@@ -158,6 +162,7 @@ func (s *ActionsService) ListConcurrencyGroupsIter(ctx context.Context, owner st
 func (s *ActionsService) ListEnabledOrgsInEnterpriseIter(ctx context.Context, owner string, opts *ListOptions) iter.Seq2[*Organization, error] {
 	return func(yield func(*Organization, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -193,6 +198,7 @@ func (s *ActionsService) ListEnabledOrgsInEnterpriseIter(ctx context.Context, ow
 func (s *ActionsService) ListEnabledReposInOrgIter(ctx context.Context, owner string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -228,6 +234,7 @@ func (s *ActionsService) ListEnabledReposInOrgIter(ctx context.Context, owner st
 func (s *ActionsService) ListEnvSecretsIter(ctx context.Context, owner string, repo string, env string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -263,6 +270,7 @@ func (s *ActionsService) ListEnvSecretsIter(ctx context.Context, owner string, r
 func (s *ActionsService) ListEnvVariablesIter(ctx context.Context, owner string, repo string, env string, opts *ListOptions) iter.Seq2[*ActionsVariable, error] {
 	return func(yield func(*ActionsVariable, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -298,6 +306,7 @@ func (s *ActionsService) ListEnvVariablesIter(ctx context.Context, owner string,
 func (s *ActionsService) ListHostedRunnersIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*HostedRunner, error] {
 	return func(yield func(*HostedRunner, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -333,6 +342,7 @@ func (s *ActionsService) ListHostedRunnersIter(ctx context.Context, org string, 
 func (s *ActionsService) ListOrgSecretsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -368,6 +378,7 @@ func (s *ActionsService) ListOrgSecretsIter(ctx context.Context, org string, opt
 func (s *ActionsService) ListOrgVariablesIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*ActionsVariable, error] {
 	return func(yield func(*ActionsVariable, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -403,6 +414,7 @@ func (s *ActionsService) ListOrgVariablesIter(ctx context.Context, org string, o
 func (s *ActionsService) ListOrganizationPoliciesIter(ctx context.Context, org string, opts *ActionsPolicyListOptions) iter.Seq2[*ActionsPolicy, error] {
 	return func(yield func(*ActionsPolicy, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ActionsPolicyListOptions{}
 		} else {
@@ -438,6 +450,7 @@ func (s *ActionsService) ListOrganizationPoliciesIter(ctx context.Context, org s
 func (s *ActionsService) ListOrganizationRunnerGroupsIter(ctx context.Context, org string, opts *ListOrgRunnerGroupOptions) iter.Seq2[*RunnerGroup, error] {
 	return func(yield func(*RunnerGroup, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOrgRunnerGroupOptions{}
 		} else {
@@ -473,6 +486,7 @@ func (s *ActionsService) ListOrganizationRunnerGroupsIter(ctx context.Context, o
 func (s *ActionsService) ListOrganizationRunnersIter(ctx context.Context, org string, opts *ListRunnersOptions) iter.Seq2[*Runner, error] {
 	return func(yield func(*Runner, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListRunnersOptions{}
 		} else {
@@ -508,6 +522,7 @@ func (s *ActionsService) ListOrganizationRunnersIter(ctx context.Context, org st
 func (s *ActionsService) ListRepoOrgSecretsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -543,6 +558,7 @@ func (s *ActionsService) ListRepoOrgSecretsIter(ctx context.Context, owner strin
 func (s *ActionsService) ListRepoOrgVariablesIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*ActionsVariable, error] {
 	return func(yield func(*ActionsVariable, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -578,6 +594,7 @@ func (s *ActionsService) ListRepoOrgVariablesIter(ctx context.Context, owner str
 func (s *ActionsService) ListRepoSecretsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -613,6 +630,7 @@ func (s *ActionsService) ListRepoSecretsIter(ctx context.Context, owner string, 
 func (s *ActionsService) ListRepoVariablesIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*ActionsVariable, error] {
 	return func(yield func(*ActionsVariable, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -648,6 +666,7 @@ func (s *ActionsService) ListRepoVariablesIter(ctx context.Context, owner string
 func (s *ActionsService) ListRepositoriesSelfHostedRunnersAllowedInOrganizationIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -683,6 +702,7 @@ func (s *ActionsService) ListRepositoriesSelfHostedRunnersAllowedInOrganizationI
 func (s *ActionsService) ListRepositoryAccessRunnerGroupIter(ctx context.Context, org string, groupID int64, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -718,6 +738,7 @@ func (s *ActionsService) ListRepositoryAccessRunnerGroupIter(ctx context.Context
 func (s *ActionsService) ListRepositoryPoliciesIter(ctx context.Context, owner string, repo string, opts *ActionsPolicyListOptions) iter.Seq2[*ActionsPolicy, error] {
 	return func(yield func(*ActionsPolicy, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ActionsPolicyListOptions{}
 		} else {
@@ -753,6 +774,7 @@ func (s *ActionsService) ListRepositoryPoliciesIter(ctx context.Context, owner s
 func (s *ActionsService) ListRepositoryWorkflowRunsIter(ctx context.Context, owner string, repo string, opts *ListWorkflowRunsOptions) iter.Seq2[*WorkflowRun, error] {
 	return func(yield func(*WorkflowRun, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListWorkflowRunsOptions{}
 		} else {
@@ -788,6 +810,7 @@ func (s *ActionsService) ListRepositoryWorkflowRunsIter(ctx context.Context, own
 func (s *ActionsService) ListRunnerGroupHostedRunnersIter(ctx context.Context, org string, groupID int64, opts *ListOptions) iter.Seq2[*HostedRunner, error] {
 	return func(yield func(*HostedRunner, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -823,6 +846,7 @@ func (s *ActionsService) ListRunnerGroupHostedRunnersIter(ctx context.Context, o
 func (s *ActionsService) ListRunnerGroupRunnersIter(ctx context.Context, org string, groupID int64, opts *ListOptions) iter.Seq2[*Runner, error] {
 	return func(yield func(*Runner, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -858,6 +882,7 @@ func (s *ActionsService) ListRunnerGroupRunnersIter(ctx context.Context, org str
 func (s *ActionsService) ListRunnersIter(ctx context.Context, owner string, repo string, opts *ListRunnersOptions) iter.Seq2[*Runner, error] {
 	return func(yield func(*Runner, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListRunnersOptions{}
 		} else {
@@ -893,6 +918,7 @@ func (s *ActionsService) ListRunnersIter(ctx context.Context, owner string, repo
 func (s *ActionsService) ListSelectedReposForOrgSecretIter(ctx context.Context, org string, name string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -928,6 +954,7 @@ func (s *ActionsService) ListSelectedReposForOrgSecretIter(ctx context.Context, 
 func (s *ActionsService) ListSelectedReposForOrgVariableIter(ctx context.Context, org string, name string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -963,6 +990,7 @@ func (s *ActionsService) ListSelectedReposForOrgVariableIter(ctx context.Context
 func (s *ActionsService) ListWorkflowJobsIter(ctx context.Context, owner string, repo string, runID int64, opts *ListWorkflowJobsOptions) iter.Seq2[*WorkflowJob, error] {
 	return func(yield func(*WorkflowJob, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListWorkflowJobsOptions{}
 		} else {
@@ -998,6 +1026,7 @@ func (s *ActionsService) ListWorkflowJobsIter(ctx context.Context, owner string,
 func (s *ActionsService) ListWorkflowJobsAttemptIter(ctx context.Context, owner string, repo string, runID int64, attemptNumber int64, opts *ListOptions) iter.Seq2[*WorkflowJob, error] {
 	return func(yield func(*WorkflowJob, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1033,6 +1062,7 @@ func (s *ActionsService) ListWorkflowJobsAttemptIter(ctx context.Context, owner 
 func (s *ActionsService) ListWorkflowRunArtifactsIter(ctx context.Context, owner string, repo string, runID int64, opts *ListOptions) iter.Seq2[*Artifact, error] {
 	return func(yield func(*Artifact, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1068,6 +1098,7 @@ func (s *ActionsService) ListWorkflowRunArtifactsIter(ctx context.Context, owner
 func (s *ActionsService) ListWorkflowRunConcurrencyGroupsIter(ctx context.Context, owner string, repo string, runID int64, opts *ListCursorOptions) iter.Seq2[*ConcurrencyGroup, error] {
 	return func(yield func(*ConcurrencyGroup, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListCursorOptions{}
 		} else {
@@ -1103,6 +1134,7 @@ func (s *ActionsService) ListWorkflowRunConcurrencyGroupsIter(ctx context.Contex
 func (s *ActionsService) ListWorkflowRunsByFileNameIter(ctx context.Context, owner string, repo string, workflowFileName string, opts *ListWorkflowRunsOptions) iter.Seq2[*WorkflowRun, error] {
 	return func(yield func(*WorkflowRun, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListWorkflowRunsOptions{}
 		} else {
@@ -1138,6 +1170,7 @@ func (s *ActionsService) ListWorkflowRunsByFileNameIter(ctx context.Context, own
 func (s *ActionsService) ListWorkflowRunsByIDIter(ctx context.Context, owner string, repo string, workflowID int64, opts *ListWorkflowRunsOptions) iter.Seq2[*WorkflowRun, error] {
 	return func(yield func(*WorkflowRun, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListWorkflowRunsOptions{}
 		} else {
@@ -1173,6 +1206,7 @@ func (s *ActionsService) ListWorkflowRunsByIDIter(ctx context.Context, owner str
 func (s *ActionsService) ListWorkflowsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Workflow, error] {
 	return func(yield func(*Workflow, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1208,6 +1242,7 @@ func (s *ActionsService) ListWorkflowsIter(ctx context.Context, owner string, re
 func (s *ActivityService) ListEventsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*Event, error] {
 	return func(yield func(*Event, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1239,6 +1274,7 @@ func (s *ActivityService) ListEventsIter(ctx context.Context, opts *ListOptions)
 func (s *ActivityService) ListEventsForOrganizationIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Event, error] {
 	return func(yield func(*Event, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1270,6 +1306,7 @@ func (s *ActivityService) ListEventsForOrganizationIter(ctx context.Context, org
 func (s *ActivityService) ListEventsForRepoNetworkIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Event, error] {
 	return func(yield func(*Event, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1301,6 +1338,7 @@ func (s *ActivityService) ListEventsForRepoNetworkIter(ctx context.Context, owne
 func (s *ActivityService) ListEventsPerformedByUserIter(ctx context.Context, user string, publicOnly bool, opts *ListOptions) iter.Seq2[*Event, error] {
 	return func(yield func(*Event, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1332,6 +1370,7 @@ func (s *ActivityService) ListEventsPerformedByUserIter(ctx context.Context, use
 func (s *ActivityService) ListEventsReceivedByUserIter(ctx context.Context, user string, publicOnly bool, opts *ListOptions) iter.Seq2[*Event, error] {
 	return func(yield func(*Event, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1363,6 +1402,7 @@ func (s *ActivityService) ListEventsReceivedByUserIter(ctx context.Context, user
 func (s *ActivityService) ListIssueEventsForRepositoryIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*IssueEvent, error] {
 	return func(yield func(*IssueEvent, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1394,6 +1434,7 @@ func (s *ActivityService) ListIssueEventsForRepositoryIter(ctx context.Context, 
 func (s *ActivityService) ListNotificationsIter(ctx context.Context, opts *NotificationListOptions) iter.Seq2[*Notification, error] {
 	return func(yield func(*Notification, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &NotificationListOptions{}
 		} else {
@@ -1425,6 +1466,7 @@ func (s *ActivityService) ListNotificationsIter(ctx context.Context, opts *Notif
 func (s *ActivityService) ListRepositoryEventsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Event, error] {
 	return func(yield func(*Event, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1456,6 +1498,7 @@ func (s *ActivityService) ListRepositoryEventsIter(ctx context.Context, owner st
 func (s *ActivityService) ListRepositoryNotificationsIter(ctx context.Context, owner string, repo string, opts *NotificationListOptions) iter.Seq2[*Notification, error] {
 	return func(yield func(*Notification, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &NotificationListOptions{}
 		} else {
@@ -1487,6 +1530,7 @@ func (s *ActivityService) ListRepositoryNotificationsIter(ctx context.Context, o
 func (s *ActivityService) ListStargazerHistoryIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*StargazerHistory, error] {
 	return func(yield func(*StargazerHistory, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1518,6 +1562,7 @@ func (s *ActivityService) ListStargazerHistoryIter(ctx context.Context, owner st
 func (s *ActivityService) ListStargazersIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Stargazer, error] {
 	return func(yield func(*Stargazer, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1549,6 +1594,7 @@ func (s *ActivityService) ListStargazersIter(ctx context.Context, owner string, 
 func (s *ActivityService) ListStarredIter(ctx context.Context, user string, opts *ActivityListStarredOptions) iter.Seq2[*StarredRepository, error] {
 	return func(yield func(*StarredRepository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ActivityListStarredOptions{}
 		} else {
@@ -1580,6 +1626,7 @@ func (s *ActivityService) ListStarredIter(ctx context.Context, user string, opts
 func (s *ActivityService) ListUserEventsForOrganizationIter(ctx context.Context, org string, user string, opts *ListOptions) iter.Seq2[*Event, error] {
 	return func(yield func(*Event, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1611,6 +1658,7 @@ func (s *ActivityService) ListUserEventsForOrganizationIter(ctx context.Context,
 func (s *ActivityService) ListWatchedIter(ctx context.Context, user string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1642,6 +1690,7 @@ func (s *ActivityService) ListWatchedIter(ctx context.Context, user string, opts
 func (s *ActivityService) ListWatchersIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1673,6 +1722,7 @@ func (s *ActivityService) ListWatchersIter(ctx context.Context, owner string, re
 func (s *AgentTasksService) ListIter(ctx context.Context, opts *AgentTaskListOptions) iter.Seq2[*AgentTask, error] {
 	return func(yield func(*AgentTask, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &AgentTaskListOptions{}
 		} else {
@@ -1708,6 +1758,7 @@ func (s *AgentTasksService) ListIter(ctx context.Context, opts *AgentTaskListOpt
 func (s *AgentTasksService) ListByRepoIter(ctx context.Context, owner string, repo string, opts *AgentTaskListByRepoOptions) iter.Seq2[*AgentTask, error] {
 	return func(yield func(*AgentTask, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &AgentTaskListByRepoOptions{}
 		} else {
@@ -1743,6 +1794,7 @@ func (s *AgentTasksService) ListByRepoIter(ctx context.Context, owner string, re
 func (s *AgentsService) ListOrgSecretsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1778,6 +1830,7 @@ func (s *AgentsService) ListOrgSecretsIter(ctx context.Context, org string, opts
 func (s *AgentsService) ListOrgVariablesIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*ActionsVariable, error] {
 	return func(yield func(*ActionsVariable, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1813,6 +1866,7 @@ func (s *AgentsService) ListOrgVariablesIter(ctx context.Context, org string, op
 func (s *AgentsService) ListRepoOrgSecretsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1848,6 +1902,7 @@ func (s *AgentsService) ListRepoOrgSecretsIter(ctx context.Context, owner string
 func (s *AgentsService) ListRepoOrgVariablesIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*ActionsVariable, error] {
 	return func(yield func(*ActionsVariable, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1883,6 +1938,7 @@ func (s *AgentsService) ListRepoOrgVariablesIter(ctx context.Context, owner stri
 func (s *AgentsService) ListRepoSecretsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1918,6 +1974,7 @@ func (s *AgentsService) ListRepoSecretsIter(ctx context.Context, owner string, r
 func (s *AgentsService) ListRepoVariablesIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*ActionsVariable, error] {
 	return func(yield func(*ActionsVariable, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1953,6 +2010,7 @@ func (s *AgentsService) ListRepoVariablesIter(ctx context.Context, owner string,
 func (s *AgentsService) ListSelectedReposForOrgSecretIter(ctx context.Context, org string, name string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -1988,6 +2046,7 @@ func (s *AgentsService) ListSelectedReposForOrgSecretIter(ctx context.Context, o
 func (s *AgentsService) ListSelectedReposForOrgVariableIter(ctx context.Context, org string, name string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2023,6 +2082,7 @@ func (s *AgentsService) ListSelectedReposForOrgVariableIter(ctx context.Context,
 func (s *AppsService) ListHookDeliveriesIter(ctx context.Context, opts *ListHookDeliveriesOptions) iter.Seq2[*HookDelivery, error] {
 	return func(yield func(*HookDelivery, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListHookDeliveriesOptions{}
 		} else {
@@ -2054,6 +2114,7 @@ func (s *AppsService) ListHookDeliveriesIter(ctx context.Context, opts *ListHook
 func (s *AppsService) ListInstallationRequestsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*InstallationRequest, error] {
 	return func(yield func(*InstallationRequest, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2085,6 +2146,7 @@ func (s *AppsService) ListInstallationRequestsIter(ctx context.Context, opts *Li
 func (s *AppsService) ListInstallationsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*Installation, error] {
 	return func(yield func(*Installation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2116,6 +2178,7 @@ func (s *AppsService) ListInstallationsIter(ctx context.Context, opts *ListOptio
 func (s *AppsService) ListReposIter(ctx context.Context, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2151,6 +2214,7 @@ func (s *AppsService) ListReposIter(ctx context.Context, opts *ListOptions) iter
 func (s *AppsService) ListUserInstallationsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*Installation, error] {
 	return func(yield func(*Installation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2182,6 +2246,7 @@ func (s *AppsService) ListUserInstallationsIter(ctx context.Context, opts *ListO
 func (s *AppsService) ListUserReposIter(ctx context.Context, id int64, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2217,6 +2282,7 @@ func (s *AppsService) ListUserReposIter(ctx context.Context, id int64, opts *Lis
 func (s *ChecksService) ListCheckRunAnnotationsIter(ctx context.Context, owner string, repo string, checkRunID int64, opts *ListOptions) iter.Seq2[*CheckRunAnnotation, error] {
 	return func(yield func(*CheckRunAnnotation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2248,6 +2314,7 @@ func (s *ChecksService) ListCheckRunAnnotationsIter(ctx context.Context, owner s
 func (s *ChecksService) ListCheckRunsCheckSuiteIter(ctx context.Context, owner string, repo string, checkSuiteID int64, opts *ListCheckRunsOptions) iter.Seq2[*CheckRun, error] {
 	return func(yield func(*CheckRun, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListCheckRunsOptions{}
 		} else {
@@ -2283,6 +2350,7 @@ func (s *ChecksService) ListCheckRunsCheckSuiteIter(ctx context.Context, owner s
 func (s *ChecksService) ListCheckRunsForRefIter(ctx context.Context, owner string, repo string, ref string, opts *ListCheckRunsOptions) iter.Seq2[*CheckRun, error] {
 	return func(yield func(*CheckRun, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListCheckRunsOptions{}
 		} else {
@@ -2318,6 +2386,7 @@ func (s *ChecksService) ListCheckRunsForRefIter(ctx context.Context, owner strin
 func (s *ChecksService) ListCheckSuitesForRefIter(ctx context.Context, owner string, repo string, ref string, opts *ListCheckSuiteOptions) iter.Seq2[*CheckSuite, error] {
 	return func(yield func(*CheckSuite, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListCheckSuiteOptions{}
 		} else {
@@ -2353,6 +2422,7 @@ func (s *ChecksService) ListCheckSuitesForRefIter(ctx context.Context, owner str
 func (s *ClassroomService) ListAcceptedAssignmentsIter(ctx context.Context, assignmentID int64, opts *ListOptions) iter.Seq2[*AcceptedAssignment, error] {
 	return func(yield func(*AcceptedAssignment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2384,6 +2454,7 @@ func (s *ClassroomService) ListAcceptedAssignmentsIter(ctx context.Context, assi
 func (s *ClassroomService) ListClassroomAssignmentsIter(ctx context.Context, classroomID int64, opts *ListOptions) iter.Seq2[*ClassroomAssignment, error] {
 	return func(yield func(*ClassroomAssignment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2415,6 +2486,7 @@ func (s *ClassroomService) ListClassroomAssignmentsIter(ctx context.Context, cla
 func (s *ClassroomService) ListClassroomsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*Classroom, error] {
 	return func(yield func(*Classroom, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2446,6 +2518,7 @@ func (s *ClassroomService) ListClassroomsIter(ctx context.Context, opts *ListOpt
 func (s *CodeQualityService) ListFindingsIter(ctx context.Context, owner string, repo string, opts *ListCodeQualityFindingsOptions) iter.Seq2[*CodeQualityFinding, error] {
 	return func(yield func(*CodeQualityFinding, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListCodeQualityFindingsOptions{}
 		} else {
@@ -2478,6 +2551,7 @@ func (s *CodeQualityService) ListFindingsIter(ctx context.Context, owner string,
 func (s *CodeScanningService) ListAlertInstancesIter(ctx context.Context, owner string, repo string, id int64, opts *AlertInstancesListOptions) iter.Seq2[*MostRecentInstance, error] {
 	return func(yield func(*MostRecentInstance, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &AlertInstancesListOptions{}
 		} else {
@@ -2509,6 +2583,7 @@ func (s *CodeScanningService) ListAlertInstancesIter(ctx context.Context, owner 
 func (s *CodeScanningService) ListAlertsForOrgIter(ctx context.Context, org string, opts *AlertListOptions) iter.Seq2[*Alert, error] {
 	return func(yield func(*Alert, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &AlertListOptions{}
 		} else {
@@ -2541,6 +2616,7 @@ func (s *CodeScanningService) ListAlertsForOrgIter(ctx context.Context, org stri
 func (s *CodeScanningService) ListAlertsForRepoIter(ctx context.Context, owner string, repo string, opts *AlertListOptions) iter.Seq2[*Alert, error] {
 	return func(yield func(*Alert, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &AlertListOptions{}
 		} else {
@@ -2573,6 +2649,7 @@ func (s *CodeScanningService) ListAlertsForRepoIter(ctx context.Context, owner s
 func (s *CodeScanningService) ListAnalysesForRepoIter(ctx context.Context, owner string, repo string, opts *AnalysesListOptions) iter.Seq2[*ScanningAnalysis, error] {
 	return func(yield func(*ScanningAnalysis, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &AnalysesListOptions{}
 		} else {
@@ -2604,6 +2681,7 @@ func (s *CodeScanningService) ListAnalysesForRepoIter(ctx context.Context, owner
 func (s *CodespacesService) ListIter(ctx context.Context, opts *ListCodespacesOptions) iter.Seq2[*Codespace, error] {
 	return func(yield func(*Codespace, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListCodespacesOptions{}
 		} else {
@@ -2639,6 +2717,7 @@ func (s *CodespacesService) ListIter(ctx context.Context, opts *ListCodespacesOp
 func (s *CodespacesService) ListDevContainerConfigurationsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*DevContainer, error] {
 	return func(yield func(*DevContainer, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2674,6 +2753,7 @@ func (s *CodespacesService) ListDevContainerConfigurationsIter(ctx context.Conte
 func (s *CodespacesService) ListInOrgIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Codespace, error] {
 	return func(yield func(*Codespace, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2709,6 +2789,7 @@ func (s *CodespacesService) ListInOrgIter(ctx context.Context, org string, opts 
 func (s *CodespacesService) ListInRepoIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Codespace, error] {
 	return func(yield func(*Codespace, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2744,6 +2825,7 @@ func (s *CodespacesService) ListInRepoIter(ctx context.Context, owner string, re
 func (s *CodespacesService) ListOrgSecretsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2779,6 +2861,7 @@ func (s *CodespacesService) ListOrgSecretsIter(ctx context.Context, org string, 
 func (s *CodespacesService) ListRepoSecretsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2814,6 +2897,7 @@ func (s *CodespacesService) ListRepoSecretsIter(ctx context.Context, owner strin
 func (s *CodespacesService) ListSelectedReposForOrgSecretIter(ctx context.Context, org string, name string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2849,6 +2933,7 @@ func (s *CodespacesService) ListSelectedReposForOrgSecretIter(ctx context.Contex
 func (s *CodespacesService) ListSelectedReposForUserSecretIter(ctx context.Context, name string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2884,6 +2969,7 @@ func (s *CodespacesService) ListSelectedReposForUserSecretIter(ctx context.Conte
 func (s *CodespacesService) ListUserCodespacesInOrgIter(ctx context.Context, org string, username string, opts *ListOptions) iter.Seq2[*Codespace, error] {
 	return func(yield func(*Codespace, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2919,6 +3005,7 @@ func (s *CodespacesService) ListUserCodespacesInOrgIter(ctx context.Context, org
 func (s *CodespacesService) ListUserSecretsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2954,6 +3041,7 @@ func (s *CodespacesService) ListUserSecretsIter(ctx context.Context, opts *ListO
 func (s *CopilotService) ListCopilotEnterpriseSeatsIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*CopilotSeatDetails, error] {
 	return func(yield func(*CopilotSeatDetails, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -2989,6 +3077,7 @@ func (s *CopilotService) ListCopilotEnterpriseSeatsIter(ctx context.Context, ent
 func (s *CopilotService) ListCopilotSeatsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*CopilotSeatDetails, error] {
 	return func(yield func(*CopilotSeatDetails, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3024,6 +3113,7 @@ func (s *CopilotService) ListCopilotSeatsIter(ctx context.Context, org string, o
 func (s *CopilotService) ListEnterpriseCustomAgentsIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*CopilotCustomAgent, error] {
 	return func(yield func(*CopilotCustomAgent, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3059,6 +3149,7 @@ func (s *CopilotService) ListEnterpriseCustomAgentsIter(ctx context.Context, ent
 func (s *CopilotService) ListOrganizationCodingAgentRepositoriesIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3094,6 +3185,7 @@ func (s *CopilotService) ListOrganizationCodingAgentRepositoriesIter(ctx context
 func (s *CopilotService) ListOrganizationCopilotSpacesIter(ctx context.Context, org string, opts *ListCursorOptions) iter.Seq2[*CopilotSpace, error] {
 	return func(yield func(*CopilotSpace, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListCursorOptions{}
 		} else {
@@ -3129,6 +3221,7 @@ func (s *CopilotService) ListOrganizationCopilotSpacesIter(ctx context.Context, 
 func (s *DependabotService) ListOrgAlertsIter(ctx context.Context, org string, opts *ListAlertsOptions) iter.Seq2[*DependabotAlert, error] {
 	return func(yield func(*DependabotAlert, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListAlertsOptions{}
 		} else {
@@ -3161,6 +3254,7 @@ func (s *DependabotService) ListOrgAlertsIter(ctx context.Context, org string, o
 func (s *DependabotService) ListOrgSecretsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3196,6 +3290,7 @@ func (s *DependabotService) ListOrgSecretsIter(ctx context.Context, org string, 
 func (s *DependabotService) ListRepoAlertsIter(ctx context.Context, owner string, repo string, opts *ListAlertsOptions) iter.Seq2[*DependabotAlert, error] {
 	return func(yield func(*DependabotAlert, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListAlertsOptions{}
 		} else {
@@ -3228,6 +3323,7 @@ func (s *DependabotService) ListRepoAlertsIter(ctx context.Context, owner string
 func (s *DependabotService) ListRepoSecretsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Secret, error] {
 	return func(yield func(*Secret, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3263,6 +3359,7 @@ func (s *DependabotService) ListRepoSecretsIter(ctx context.Context, owner strin
 func (s *DependabotService) ListSelectedReposForOrgSecretIter(ctx context.Context, org string, name string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3298,6 +3395,7 @@ func (s *DependabotService) ListSelectedReposForOrgSecretIter(ctx context.Contex
 func (s *EnterpriseService) ListUserStatesForBudgetIter(ctx context.Context, enterprise string, budgetID string, opts *EnterpriseGetUserStatesOptions) iter.Seq2[*EnterpriseBudgetUserState, error] {
 	return func(yield func(*EnterpriseBudgetUserState, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &EnterpriseGetUserStatesOptions{}
 		} else {
@@ -3333,6 +3431,7 @@ func (s *EnterpriseService) ListUserStatesForBudgetIter(ctx context.Context, ent
 func (s *EnterpriseService) ListAppAccessibleOrganizationRepositoriesIter(ctx context.Context, enterprise string, org string, opts *ListOptions) iter.Seq2[*AccessibleRepository, error] {
 	return func(yield func(*AccessibleRepository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3364,6 +3463,7 @@ func (s *EnterpriseService) ListAppAccessibleOrganizationRepositoriesIter(ctx co
 func (s *EnterpriseService) ListAppInstallableOrganizationsIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*InstallableOrganization, error] {
 	return func(yield func(*InstallableOrganization, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3395,6 +3495,7 @@ func (s *EnterpriseService) ListAppInstallableOrganizationsIter(ctx context.Cont
 func (s *EnterpriseService) ListAppInstallationsIter(ctx context.Context, enterprise string, org string, opts *ListOptions) iter.Seq2[*Installation, error] {
 	return func(yield func(*Installation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3426,6 +3527,7 @@ func (s *EnterpriseService) ListAppInstallationsIter(ctx context.Context, enterp
 func (s *EnterpriseService) ListAssignmentsIter(ctx context.Context, enterprise string, enterpriseTeam string, opts *ListOptions) iter.Seq2[*Organization, error] {
 	return func(yield func(*Organization, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3457,6 +3559,7 @@ func (s *EnterpriseService) ListAssignmentsIter(ctx context.Context, enterprise 
 func (s *EnterpriseService) ListBudgetsIter(ctx context.Context, enterprise string, opts *EnterpriseListBudgetsOptions) iter.Seq2[*EnterpriseBudget, error] {
 	return func(yield func(*EnterpriseBudget, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &EnterpriseListBudgetsOptions{}
 		} else {
@@ -3492,6 +3595,7 @@ func (s *EnterpriseService) ListBudgetsIter(ctx context.Context, enterprise stri
 func (s *EnterpriseService) ListCodeSecurityConfigurationRepositoriesIter(ctx context.Context, enterprise string, configurationID int64, opts *ListCodeSecurityConfigurationRepositoriesOptions) iter.Seq2[*RepositoryAttachment, error] {
 	return func(yield func(*RepositoryAttachment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListCodeSecurityConfigurationRepositoriesOptions{}
 		} else {
@@ -3523,6 +3627,7 @@ func (s *EnterpriseService) ListCodeSecurityConfigurationRepositoriesIter(ctx co
 func (s *EnterpriseService) ListCodeSecurityConfigurationsIter(ctx context.Context, enterprise string, opts *ListEnterpriseCodeSecurityConfigurationOptions) iter.Seq2[*CodeSecurityConfiguration, error] {
 	return func(yield func(*CodeSecurityConfiguration, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListEnterpriseCodeSecurityConfigurationOptions{}
 		} else {
@@ -3554,6 +3659,7 @@ func (s *EnterpriseService) ListCodeSecurityConfigurationsIter(ctx context.Conte
 func (s *EnterpriseService) ListConsumedLicensesIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*EnterpriseLicensedUsers, error] {
 	return func(yield func(*EnterpriseLicensedUsers, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3589,6 +3695,7 @@ func (s *EnterpriseService) ListConsumedLicensesIter(ctx context.Context, enterp
 func (s *EnterpriseService) ListEnterpriseNetworkConfigurationsIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*NetworkConfiguration, error] {
 	return func(yield func(*NetworkConfiguration, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3624,6 +3731,7 @@ func (s *EnterpriseService) ListEnterpriseNetworkConfigurationsIter(ctx context.
 func (s *EnterpriseService) ListHostedRunnersIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*HostedRunner, error] {
 	return func(yield func(*HostedRunner, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3659,6 +3767,7 @@ func (s *EnterpriseService) ListHostedRunnersIter(ctx context.Context, enterpris
 func (s *EnterpriseService) ListOrganizationAccessRunnerGroupIter(ctx context.Context, enterprise string, groupID int64, opts *ListOptions) iter.Seq2[*Organization, error] {
 	return func(yield func(*Organization, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3694,6 +3803,7 @@ func (s *EnterpriseService) ListOrganizationAccessRunnerGroupIter(ctx context.Co
 func (s *EnterpriseService) ListOrganizationCustomPropertyValuesIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*EnterpriseCustomPropertiesValues, error] {
 	return func(yield func(*EnterpriseCustomPropertiesValues, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3725,6 +3835,7 @@ func (s *EnterpriseService) ListOrganizationCustomPropertyValuesIter(ctx context
 func (s *EnterpriseService) ListRepositoriesForOrgAppInstallationIter(ctx context.Context, enterprise string, org string, installationID int64, opts *ListOptions) iter.Seq2[*AccessibleRepository, error] {
 	return func(yield func(*AccessibleRepository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3756,6 +3867,7 @@ func (s *EnterpriseService) ListRepositoriesForOrgAppInstallationIter(ctx contex
 func (s *EnterpriseService) ListRunnerGroupRunnersIter(ctx context.Context, enterprise string, groupID int64, opts *ListOptions) iter.Seq2[*Runner, error] {
 	return func(yield func(*Runner, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3791,6 +3903,7 @@ func (s *EnterpriseService) ListRunnerGroupRunnersIter(ctx context.Context, ente
 func (s *EnterpriseService) ListRunnerGroupsIter(ctx context.Context, enterprise string, opts *ListEnterpriseRunnerGroupOptions) iter.Seq2[*EnterpriseRunnerGroup, error] {
 	return func(yield func(*EnterpriseRunnerGroup, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListEnterpriseRunnerGroupOptions{}
 		} else {
@@ -3826,6 +3939,7 @@ func (s *EnterpriseService) ListRunnerGroupsIter(ctx context.Context, enterprise
 func (s *EnterpriseService) ListRunnersIter(ctx context.Context, enterprise string, opts *ListRunnersOptions) iter.Seq2[*Runner, error] {
 	return func(yield func(*Runner, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListRunnersOptions{}
 		} else {
@@ -3861,6 +3975,7 @@ func (s *EnterpriseService) ListRunnersIter(ctx context.Context, enterprise stri
 func (s *EnterpriseService) ListTeamMembersIter(ctx context.Context, enterprise string, enterpriseTeam string, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3892,6 +4007,7 @@ func (s *EnterpriseService) ListTeamMembersIter(ctx context.Context, enterprise 
 func (s *EnterpriseService) ListTeamsIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*EnterpriseTeam, error] {
 	return func(yield func(*EnterpriseTeam, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -3923,6 +4039,7 @@ func (s *EnterpriseService) ListTeamsIter(ctx context.Context, enterprise string
 func (s *EnterpriseService) ListVisualStudioSubscriptionsIter(ctx context.Context, enterprise string, opts *ListVisualStudioSubscriptionsOptions) iter.Seq2[*VisualStudioSubscriptionAssignment, error] {
 	return func(yield func(*VisualStudioSubscriptionAssignment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListVisualStudioSubscriptionsOptions{}
 		} else {
@@ -3958,6 +4075,7 @@ func (s *EnterpriseService) ListVisualStudioSubscriptionsIter(ctx context.Contex
 func (s *GistsService) ListIter(ctx context.Context, user string, opts *GistListOptions) iter.Seq2[*Gist, error] {
 	return func(yield func(*Gist, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &GistListOptions{}
 		} else {
@@ -3989,6 +4107,7 @@ func (s *GistsService) ListIter(ctx context.Context, user string, opts *GistList
 func (s *GistsService) ListAllIter(ctx context.Context, opts *GistListOptions) iter.Seq2[*Gist, error] {
 	return func(yield func(*Gist, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &GistListOptions{}
 		} else {
@@ -4020,6 +4139,7 @@ func (s *GistsService) ListAllIter(ctx context.Context, opts *GistListOptions) i
 func (s *GistsService) ListCommentsIter(ctx context.Context, gistID string, opts *ListOptions) iter.Seq2[*GistComment, error] {
 	return func(yield func(*GistComment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4051,6 +4171,7 @@ func (s *GistsService) ListCommentsIter(ctx context.Context, gistID string, opts
 func (s *GistsService) ListCommitsIter(ctx context.Context, id string, opts *ListOptions) iter.Seq2[*GistCommit, error] {
 	return func(yield func(*GistCommit, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4082,6 +4203,7 @@ func (s *GistsService) ListCommitsIter(ctx context.Context, id string, opts *Lis
 func (s *GistsService) ListForksIter(ctx context.Context, id string, opts *ListOptions) iter.Seq2[*GistFork, error] {
 	return func(yield func(*GistFork, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4113,6 +4235,7 @@ func (s *GistsService) ListForksIter(ctx context.Context, id string, opts *ListO
 func (s *GistsService) ListStarredIter(ctx context.Context, opts *GistListOptions) iter.Seq2[*Gist, error] {
 	return func(yield func(*Gist, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &GistListOptions{}
 		} else {
@@ -4144,6 +4267,7 @@ func (s *GistsService) ListStarredIter(ctx context.Context, opts *GistListOption
 func (s *IssuesService) ListAllIssuesIter(ctx context.Context, opts *ListAllIssuesOptions) iter.Seq2[*Issue, error] {
 	return func(yield func(*Issue, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListAllIssuesOptions{}
 		} else {
@@ -4175,6 +4299,7 @@ func (s *IssuesService) ListAllIssuesIter(ctx context.Context, opts *ListAllIssu
 func (s *IssuesService) ListArtifactsIter(ctx context.Context, owner string, repo string, issueNumber int, opts *IssueArtifactListOptions) iter.Seq2[*IssueArtifact, error] {
 	return func(yield func(*IssueArtifact, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &IssueArtifactListOptions{}
 		} else {
@@ -4206,6 +4331,7 @@ func (s *IssuesService) ListArtifactsIter(ctx context.Context, owner string, rep
 func (s *IssuesService) ListAssigneesIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4237,6 +4363,7 @@ func (s *IssuesService) ListAssigneesIter(ctx context.Context, owner string, rep
 func (s *IssuesService) ListBlockedByIter(ctx context.Context, owner string, repo string, issueNumber int64, opts *ListOptions) iter.Seq2[*Issue, error] {
 	return func(yield func(*Issue, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4268,6 +4395,7 @@ func (s *IssuesService) ListBlockedByIter(ctx context.Context, owner string, rep
 func (s *IssuesService) ListBlockingIter(ctx context.Context, owner string, repo string, issueNumber int64, opts *ListOptions) iter.Seq2[*Issue, error] {
 	return func(yield func(*Issue, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4299,6 +4427,7 @@ func (s *IssuesService) ListBlockingIter(ctx context.Context, owner string, repo
 func (s *IssuesService) ListByOrgIter(ctx context.Context, org string, opts *IssueListByOrgOptions) iter.Seq2[*Issue, error] {
 	return func(yield func(*Issue, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &IssueListByOrgOptions{}
 		} else {
@@ -4330,6 +4459,7 @@ func (s *IssuesService) ListByOrgIter(ctx context.Context, org string, opts *Iss
 func (s *IssuesService) ListByRepoIter(ctx context.Context, owner string, repo string, opts *IssueListByRepoOptions) iter.Seq2[*Issue, error] {
 	return func(yield func(*Issue, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &IssueListByRepoOptions{}
 		} else {
@@ -4362,6 +4492,7 @@ func (s *IssuesService) ListByRepoIter(ctx context.Context, owner string, repo s
 func (s *IssuesService) ListCommentsIter(ctx context.Context, owner string, repo string, number int, opts *IssueListCommentsOptions) iter.Seq2[*IssueComment, error] {
 	return func(yield func(*IssueComment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &IssueListCommentsOptions{}
 		} else {
@@ -4393,6 +4524,7 @@ func (s *IssuesService) ListCommentsIter(ctx context.Context, owner string, repo
 func (s *IssuesService) ListIssueEventsIter(ctx context.Context, owner string, repo string, number int, opts *ListOptions) iter.Seq2[*IssueEvent, error] {
 	return func(yield func(*IssueEvent, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4424,6 +4556,7 @@ func (s *IssuesService) ListIssueEventsIter(ctx context.Context, owner string, r
 func (s *IssuesService) ListIssueTimelineIter(ctx context.Context, owner string, repo string, number int, opts *ListOptions) iter.Seq2[*Timeline, error] {
 	return func(yield func(*Timeline, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4455,6 +4588,7 @@ func (s *IssuesService) ListIssueTimelineIter(ctx context.Context, owner string,
 func (s *IssuesService) ListLabelsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Label, error] {
 	return func(yield func(*Label, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4486,6 +4620,7 @@ func (s *IssuesService) ListLabelsIter(ctx context.Context, owner string, repo s
 func (s *IssuesService) ListLabelsByIssueIter(ctx context.Context, owner string, repo string, number int, opts *ListOptions) iter.Seq2[*Label, error] {
 	return func(yield func(*Label, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4517,6 +4652,7 @@ func (s *IssuesService) ListLabelsByIssueIter(ctx context.Context, owner string,
 func (s *IssuesService) ListLabelsForMilestoneIter(ctx context.Context, owner string, repo string, number int, opts *ListOptions) iter.Seq2[*Label, error] {
 	return func(yield func(*Label, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4548,6 +4684,7 @@ func (s *IssuesService) ListLabelsForMilestoneIter(ctx context.Context, owner st
 func (s *IssuesService) ListMilestonesIter(ctx context.Context, owner string, repo string, opts *MilestoneListOptions) iter.Seq2[*Milestone, error] {
 	return func(yield func(*Milestone, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &MilestoneListOptions{}
 		} else {
@@ -4579,6 +4716,7 @@ func (s *IssuesService) ListMilestonesIter(ctx context.Context, owner string, re
 func (s *IssuesService) ListRepositoryEventsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*IssueEvent, error] {
 	return func(yield func(*IssueEvent, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4610,6 +4748,7 @@ func (s *IssuesService) ListRepositoryEventsIter(ctx context.Context, owner stri
 func (s *IssuesService) ListUserIssuesIter(ctx context.Context, opts *ListUserIssuesOptions) iter.Seq2[*Issue, error] {
 	return func(yield func(*Issue, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListUserIssuesOptions{}
 		} else {
@@ -4641,6 +4780,7 @@ func (s *IssuesService) ListUserIssuesIter(ctx context.Context, opts *ListUserIs
 func (s *LicensesService) ListIter(ctx context.Context, opts *ListLicensesOptions) iter.Seq2[*License, error] {
 	return func(yield func(*License, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListLicensesOptions{}
 		} else {
@@ -4672,6 +4812,7 @@ func (s *LicensesService) ListIter(ctx context.Context, opts *ListLicensesOption
 func (s *MarketplaceService) ListMarketplacePurchasesForUserIter(ctx context.Context, opts *ListOptions) iter.Seq2[*MarketplacePurchase, error] {
 	return func(yield func(*MarketplacePurchase, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4703,6 +4844,7 @@ func (s *MarketplaceService) ListMarketplacePurchasesForUserIter(ctx context.Con
 func (s *MarketplaceService) ListPlanAccountsForPlanIter(ctx context.Context, planID int64, opts *ListOptions) iter.Seq2[*MarketplacePlanAccount, error] {
 	return func(yield func(*MarketplacePlanAccount, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4734,6 +4876,7 @@ func (s *MarketplaceService) ListPlanAccountsForPlanIter(ctx context.Context, pl
 func (s *MarketplaceService) ListPlansIter(ctx context.Context, opts *ListOptions) iter.Seq2[*MarketplacePlan, error] {
 	return func(yield func(*MarketplacePlan, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4765,6 +4908,7 @@ func (s *MarketplaceService) ListPlansIter(ctx context.Context, opts *ListOption
 func (s *MigrationService) ListMigrationsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Migration, error] {
 	return func(yield func(*Migration, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4796,6 +4940,7 @@ func (s *MigrationService) ListMigrationsIter(ctx context.Context, org string, o
 func (s *MigrationService) ListRepositoriesIter(ctx context.Context, org string, migrationID int64, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4827,6 +4972,7 @@ func (s *MigrationService) ListRepositoriesIter(ctx context.Context, org string,
 func (s *MigrationService) ListUserMigrationsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*UserMigration, error] {
 	return func(yield func(*UserMigration, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4858,6 +5004,7 @@ func (s *MigrationService) ListUserMigrationsIter(ctx context.Context, opts *Lis
 func (s *MigrationService) ListUserRepositoriesIter(ctx context.Context, migrationID int64, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4889,6 +5036,7 @@ func (s *MigrationService) ListUserRepositoriesIter(ctx context.Context, migrati
 func (s *OrganizationsService) ListIter(ctx context.Context, user string, opts *ListOptions) iter.Seq2[*Organization, error] {
 	return func(yield func(*Organization, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4920,6 +5068,7 @@ func (s *OrganizationsService) ListIter(ctx context.Context, user string, opts *
 func (s *OrganizationsService) ListAllRepositoryRulesetsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*RepositoryRuleset, error] {
 	return func(yield func(*RepositoryRuleset, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -4951,6 +5100,7 @@ func (s *OrganizationsService) ListAllRepositoryRulesetsIter(ctx context.Context
 func (s *OrganizationsService) ListAttestationsIter(ctx context.Context, org string, subjectDigest string, opts *ListCursorOptions) iter.Seq2[*Attestation, error] {
 	return func(yield func(*Attestation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListCursorOptions{}
 		} else {
@@ -4986,6 +5136,7 @@ func (s *OrganizationsService) ListAttestationsIter(ctx context.Context, org str
 func (s *OrganizationsService) ListBlockedUsersIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -5017,6 +5168,7 @@ func (s *OrganizationsService) ListBlockedUsersIter(ctx context.Context, org str
 func (s *OrganizationsService) ListCodeSecurityConfigurationRepositoriesIter(ctx context.Context, org string, configurationID int64, opts *ListCodeSecurityConfigurationRepositoriesOptions) iter.Seq2[*RepositoryAttachment, error] {
 	return func(yield func(*RepositoryAttachment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListCodeSecurityConfigurationRepositoriesOptions{}
 		} else {
@@ -5048,6 +5200,7 @@ func (s *OrganizationsService) ListCodeSecurityConfigurationRepositoriesIter(ctx
 func (s *OrganizationsService) ListCodeSecurityConfigurationsIter(ctx context.Context, org string, opts *ListOrgCodeSecurityConfigurationOptions) iter.Seq2[*CodeSecurityConfiguration, error] {
 	return func(yield func(*CodeSecurityConfiguration, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOrgCodeSecurityConfigurationOptions{}
 		} else {
@@ -5079,6 +5232,7 @@ func (s *OrganizationsService) ListCodeSecurityConfigurationsIter(ctx context.Co
 func (s *OrganizationsService) ListCredentialAuthorizationsIter(ctx context.Context, org string, opts *CredentialAuthorizationsListOptions) iter.Seq2[*CredentialAuthorization, error] {
 	return func(yield func(*CredentialAuthorization, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &CredentialAuthorizationsListOptions{}
 		} else {
@@ -5110,6 +5264,7 @@ func (s *OrganizationsService) ListCredentialAuthorizationsIter(ctx context.Cont
 func (s *OrganizationsService) ListCustomPropertyValuesIter(ctx context.Context, org string, opts *ListCustomPropertyValuesOptions) iter.Seq2[*RepoCustomPropertyValue, error] {
 	return func(yield func(*RepoCustomPropertyValue, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListCustomPropertyValuesOptions{}
 		} else {
@@ -5141,6 +5296,7 @@ func (s *OrganizationsService) ListCustomPropertyValuesIter(ctx context.Context,
 func (s *OrganizationsService) ListFailedOrgInvitationsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Invitation, error] {
 	return func(yield func(*Invitation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -5172,6 +5328,7 @@ func (s *OrganizationsService) ListFailedOrgInvitationsIter(ctx context.Context,
 func (s *OrganizationsService) ListFineGrainedPersonalAccessTokenRequestsIter(ctx context.Context, org string, opts *ListFineGrainedPATOptions) iter.Seq2[*FineGrainedPersonalAccessTokenRequest, error] {
 	return func(yield func(*FineGrainedPersonalAccessTokenRequest, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListFineGrainedPATOptions{}
 		} else {
@@ -5203,6 +5360,7 @@ func (s *OrganizationsService) ListFineGrainedPersonalAccessTokenRequestsIter(ct
 func (s *OrganizationsService) ListFineGrainedPersonalAccessTokensIter(ctx context.Context, org string, opts *ListFineGrainedPATOptions) iter.Seq2[*PersonalAccessToken, error] {
 	return func(yield func(*PersonalAccessToken, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListFineGrainedPATOptions{}
 		} else {
@@ -5234,6 +5392,7 @@ func (s *OrganizationsService) ListFineGrainedPersonalAccessTokensIter(ctx conte
 func (s *OrganizationsService) ListHookDeliveriesIter(ctx context.Context, org string, id int64, opts *ListHookDeliveriesOptions) iter.Seq2[*HookDelivery, error] {
 	return func(yield func(*HookDelivery, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListHookDeliveriesOptions{}
 		} else {
@@ -5265,6 +5424,7 @@ func (s *OrganizationsService) ListHookDeliveriesIter(ctx context.Context, org s
 func (s *OrganizationsService) ListHooksIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Hook, error] {
 	return func(yield func(*Hook, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -5296,6 +5456,7 @@ func (s *OrganizationsService) ListHooksIter(ctx context.Context, org string, op
 func (s *OrganizationsService) ListImmutableReleaseRepositoriesIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -5331,6 +5492,7 @@ func (s *OrganizationsService) ListImmutableReleaseRepositoriesIter(ctx context.
 func (s *OrganizationsService) ListInstallationsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Installation, error] {
 	return func(yield func(*Installation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -5366,6 +5528,7 @@ func (s *OrganizationsService) ListInstallationsIter(ctx context.Context, org st
 func (s *OrganizationsService) ListMembersIter(ctx context.Context, org string, opts *ListMembersOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListMembersOptions{}
 		} else {
@@ -5397,6 +5560,7 @@ func (s *OrganizationsService) ListMembersIter(ctx context.Context, org string, 
 func (s *OrganizationsService) ListNetworkConfigurationsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*NetworkConfiguration, error] {
 	return func(yield func(*NetworkConfiguration, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -5432,6 +5596,7 @@ func (s *OrganizationsService) ListNetworkConfigurationsIter(ctx context.Context
 func (s *OrganizationsService) ListOrgInvitationTeamsIter(ctx context.Context, org string, invitationID string, opts *ListOptions) iter.Seq2[*Team, error] {
 	return func(yield func(*Team, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -5463,6 +5628,7 @@ func (s *OrganizationsService) ListOrgInvitationTeamsIter(ctx context.Context, o
 func (s *OrganizationsService) ListOrgMembershipsIter(ctx context.Context, opts *ListOrgMembershipsOptions) iter.Seq2[*Membership, error] {
 	return func(yield func(*Membership, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOrgMembershipsOptions{}
 		} else {
@@ -5494,6 +5660,7 @@ func (s *OrganizationsService) ListOrgMembershipsIter(ctx context.Context, opts 
 func (s *OrganizationsService) ListOutsideCollaboratorsIter(ctx context.Context, org string, opts *ListOutsideCollaboratorsOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOutsideCollaboratorsOptions{}
 		} else {
@@ -5525,6 +5692,7 @@ func (s *OrganizationsService) ListOutsideCollaboratorsIter(ctx context.Context,
 func (s *OrganizationsService) ListPackagesIter(ctx context.Context, org string, opts *PackageListOptions) iter.Seq2[*Package, error] {
 	return func(yield func(*Package, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &PackageListOptions{}
 		} else {
@@ -5556,6 +5724,7 @@ func (s *OrganizationsService) ListPackagesIter(ctx context.Context, org string,
 func (s *OrganizationsService) ListPendingOrgInvitationsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Invitation, error] {
 	return func(yield func(*Invitation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -5587,6 +5756,7 @@ func (s *OrganizationsService) ListPendingOrgInvitationsIter(ctx context.Context
 func (s *OrganizationsService) ListRuleSuitesIter(ctx context.Context, org string, opts *ListRuleSuitesOptions) iter.Seq2[*RuleSuite, error] {
 	return func(yield func(*RuleSuite, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListRuleSuitesOptions{}
 		} else {
@@ -5618,6 +5788,7 @@ func (s *OrganizationsService) ListRuleSuitesIter(ctx context.Context, org strin
 func (s *OrganizationsService) ListTeamsAssignedToOrgRoleIter(ctx context.Context, org string, roleID int64, opts *ListOptions) iter.Seq2[*Team, error] {
 	return func(yield func(*Team, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -5649,6 +5820,7 @@ func (s *OrganizationsService) ListTeamsAssignedToOrgRoleIter(ctx context.Contex
 func (s *OrganizationsService) ListUsersAssignedToOrgRoleIter(ctx context.Context, org string, roleID int64, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -5680,6 +5852,7 @@ func (s *OrganizationsService) ListUsersAssignedToOrgRoleIter(ctx context.Contex
 func (s *PrivateRegistriesService) ListOrganizationPrivateRegistriesIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*PrivateRegistry, error] {
 	return func(yield func(*PrivateRegistry, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -5715,6 +5888,7 @@ func (s *PrivateRegistriesService) ListOrganizationPrivateRegistriesIter(ctx con
 func (s *ProjectsService) ListOrganizationProjectFieldsIter(ctx context.Context, org string, projectNumber int, opts *ListProjectsOptions) iter.Seq2[*ProjectV2Field, error] {
 	return func(yield func(*ProjectV2Field, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListProjectsOptions{}
 		} else {
@@ -5746,6 +5920,7 @@ func (s *ProjectsService) ListOrganizationProjectFieldsIter(ctx context.Context,
 func (s *ProjectsService) ListOrganizationProjectItemsIter(ctx context.Context, org string, projectNumber int, opts *ListProjectItemsOptions) iter.Seq2[*ProjectV2Item, error] {
 	return func(yield func(*ProjectV2Item, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListProjectItemsOptions{}
 		} else {
@@ -5777,6 +5952,7 @@ func (s *ProjectsService) ListOrganizationProjectItemsIter(ctx context.Context, 
 func (s *ProjectsService) ListOrganizationProjectViewItemsIter(ctx context.Context, org string, projectNumber int, viewNumber int, opts *ListProjectItemsOptions) iter.Seq2[*ProjectV2Item, error] {
 	return func(yield func(*ProjectV2Item, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListProjectItemsOptions{}
 		} else {
@@ -5808,6 +5984,7 @@ func (s *ProjectsService) ListOrganizationProjectViewItemsIter(ctx context.Conte
 func (s *ProjectsService) ListOrganizationProjectsIter(ctx context.Context, org string, opts *ListProjectsOptions) iter.Seq2[*ProjectV2, error] {
 	return func(yield func(*ProjectV2, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListProjectsOptions{}
 		} else {
@@ -5839,6 +6016,7 @@ func (s *ProjectsService) ListOrganizationProjectsIter(ctx context.Context, org 
 func (s *ProjectsService) ListUserProjectFieldsIter(ctx context.Context, user string, projectNumber int, opts *ListProjectsOptions) iter.Seq2[*ProjectV2Field, error] {
 	return func(yield func(*ProjectV2Field, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListProjectsOptions{}
 		} else {
@@ -5870,6 +6048,7 @@ func (s *ProjectsService) ListUserProjectFieldsIter(ctx context.Context, user st
 func (s *ProjectsService) ListUserProjectItemsIter(ctx context.Context, username string, projectNumber int, opts *ListProjectItemsOptions) iter.Seq2[*ProjectV2Item, error] {
 	return func(yield func(*ProjectV2Item, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListProjectItemsOptions{}
 		} else {
@@ -5901,6 +6080,7 @@ func (s *ProjectsService) ListUserProjectItemsIter(ctx context.Context, username
 func (s *ProjectsService) ListUserProjectViewItemsIter(ctx context.Context, username string, projectNumber int, viewNumber int, opts *ListProjectItemsOptions) iter.Seq2[*ProjectV2Item, error] {
 	return func(yield func(*ProjectV2Item, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListProjectItemsOptions{}
 		} else {
@@ -5932,6 +6112,7 @@ func (s *ProjectsService) ListUserProjectViewItemsIter(ctx context.Context, user
 func (s *ProjectsService) ListUserProjectsIter(ctx context.Context, username string, opts *ListProjectsOptions) iter.Seq2[*ProjectV2, error] {
 	return func(yield func(*ProjectV2, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListProjectsOptions{}
 		} else {
@@ -5963,6 +6144,7 @@ func (s *ProjectsService) ListUserProjectsIter(ctx context.Context, username str
 func (s *PullRequestsService) ListIter(ctx context.Context, owner string, repo string, opts *PullRequestListOptions) iter.Seq2[*PullRequest, error] {
 	return func(yield func(*PullRequest, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &PullRequestListOptions{}
 		} else {
@@ -6025,6 +6207,7 @@ func (s *PullRequestsService) ListArtifactsIter(ctx context.Context, owner strin
 func (s *PullRequestsService) ListCommentsIter(ctx context.Context, owner string, repo string, number int, opts *PullRequestListCommentsOptions) iter.Seq2[*PullRequestComment, error] {
 	return func(yield func(*PullRequestComment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &PullRequestListCommentsOptions{}
 		} else {
@@ -6056,6 +6239,7 @@ func (s *PullRequestsService) ListCommentsIter(ctx context.Context, owner string
 func (s *PullRequestsService) ListCommitsIter(ctx context.Context, owner string, repo string, number int, opts *ListOptions) iter.Seq2[*RepositoryCommit, error] {
 	return func(yield func(*RepositoryCommit, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -6087,6 +6271,7 @@ func (s *PullRequestsService) ListCommitsIter(ctx context.Context, owner string,
 func (s *PullRequestsService) ListFilesIter(ctx context.Context, owner string, repo string, number int, opts *ListOptions) iter.Seq2[*CommitFile, error] {
 	return func(yield func(*CommitFile, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -6118,6 +6303,7 @@ func (s *PullRequestsService) ListFilesIter(ctx context.Context, owner string, r
 func (s *PullRequestsService) ListPullRequestsWithCommitIter(ctx context.Context, owner string, repo string, sha string, opts *ListOptions) iter.Seq2[*PullRequest, error] {
 	return func(yield func(*PullRequest, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -6149,6 +6335,7 @@ func (s *PullRequestsService) ListPullRequestsWithCommitIter(ctx context.Context
 func (s *PullRequestsService) ListReviewCommentsIter(ctx context.Context, owner string, repo string, number int, reviewID int64, opts *ListOptions) iter.Seq2[*PullRequestComment, error] {
 	return func(yield func(*PullRequestComment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -6180,6 +6367,7 @@ func (s *PullRequestsService) ListReviewCommentsIter(ctx context.Context, owner 
 func (s *PullRequestsService) ListReviewsIter(ctx context.Context, owner string, repo string, number int, opts *ListOptions) iter.Seq2[*PullRequestReview, error] {
 	return func(yield func(*PullRequestReview, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -6211,6 +6399,7 @@ func (s *PullRequestsService) ListReviewsIter(ctx context.Context, owner string,
 func (s *PullRequestsService) ListStacksIter(ctx context.Context, owner string, repo string, opts *PullRequestListStacksOptions) iter.Seq2[*PullRequestStackMinimal, error] {
 	return func(yield func(*PullRequestStackMinimal, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &PullRequestListStacksOptions{}
 		} else {
@@ -6242,6 +6431,7 @@ func (s *PullRequestsService) ListStacksIter(ctx context.Context, owner string, 
 func (s *ReactionsService) ListCommentReactionsIter(ctx context.Context, owner string, repo string, id int64, opts *ListReactionOptions) iter.Seq2[*Reaction, error] {
 	return func(yield func(*Reaction, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListReactionOptions{}
 		} else {
@@ -6273,6 +6463,7 @@ func (s *ReactionsService) ListCommentReactionsIter(ctx context.Context, owner s
 func (s *ReactionsService) ListIssueCommentReactionsIter(ctx context.Context, owner string, repo string, id int64, opts *ListReactionOptions) iter.Seq2[*Reaction, error] {
 	return func(yield func(*Reaction, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListReactionOptions{}
 		} else {
@@ -6304,6 +6495,7 @@ func (s *ReactionsService) ListIssueCommentReactionsIter(ctx context.Context, ow
 func (s *ReactionsService) ListIssueReactionsIter(ctx context.Context, owner string, repo string, number int, opts *ListReactionOptions) iter.Seq2[*Reaction, error] {
 	return func(yield func(*Reaction, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListReactionOptions{}
 		} else {
@@ -6335,6 +6527,7 @@ func (s *ReactionsService) ListIssueReactionsIter(ctx context.Context, owner str
 func (s *ReactionsService) ListPullRequestCommentReactionsIter(ctx context.Context, owner string, repo string, id int64, opts *ListReactionOptions) iter.Seq2[*Reaction, error] {
 	return func(yield func(*Reaction, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListReactionOptions{}
 		} else {
@@ -6366,6 +6559,7 @@ func (s *ReactionsService) ListPullRequestCommentReactionsIter(ctx context.Conte
 func (s *ReactionsService) ListReleaseReactionsIter(ctx context.Context, owner string, repo string, releaseID int64, opts *ListReactionOptions) iter.Seq2[*Reaction, error] {
 	return func(yield func(*Reaction, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListReactionOptions{}
 		} else {
@@ -6397,6 +6591,7 @@ func (s *ReactionsService) ListReleaseReactionsIter(ctx context.Context, owner s
 func (s *ReactionsService) ListTeamDiscussionCommentReactionsIter(ctx context.Context, teamID int64, discussionNumber int, commentNumber int, opts *ListReactionOptions) iter.Seq2[*Reaction, error] {
 	return func(yield func(*Reaction, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListReactionOptions{}
 		} else {
@@ -6428,6 +6623,7 @@ func (s *ReactionsService) ListTeamDiscussionCommentReactionsIter(ctx context.Co
 func (s *ReactionsService) ListTeamDiscussionReactionsIter(ctx context.Context, teamID int64, discussionNumber int, opts *ListReactionOptions) iter.Seq2[*Reaction, error] {
 	return func(yield func(*Reaction, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListReactionOptions{}
 		} else {
@@ -6459,6 +6655,7 @@ func (s *ReactionsService) ListTeamDiscussionReactionsIter(ctx context.Context, 
 func (s *RepositoriesService) ListCommitComparisonFilesIter(ctx context.Context, owner string, repo string, base string, head string, opts *ListOptions) iter.Seq2[*CommitFile, error] {
 	return func(yield func(*CommitFile, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -6494,6 +6691,7 @@ func (s *RepositoriesService) ListCommitComparisonFilesIter(ctx context.Context,
 func (s *RepositoriesService) ListCombinedStatusIter(ctx context.Context, owner string, repo string, ref string, opts *ListOptions) iter.Seq2[*RepoStatus, error] {
 	return func(yield func(*RepoStatus, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -6529,6 +6727,7 @@ func (s *RepositoriesService) ListCombinedStatusIter(ctx context.Context, owner 
 func (s *RepositoriesService) ListCommitFilesIter(ctx context.Context, owner string, repo string, sha string, opts *ListOptions) iter.Seq2[*CommitFile, error] {
 	return func(yield func(*CommitFile, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -6564,6 +6763,7 @@ func (s *RepositoriesService) ListCommitFilesIter(ctx context.Context, owner str
 func (s *RepositoriesService) ListIter(ctx context.Context, user string, opts *RepositoryListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &RepositoryListOptions{}
 		} else {
@@ -6595,6 +6795,7 @@ func (s *RepositoriesService) ListIter(ctx context.Context, user string, opts *R
 func (s *RepositoriesService) ListAllTopicsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[string, error] {
 	return func(yield func(string, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -6626,6 +6827,7 @@ func (s *RepositoriesService) ListAllTopicsIter(ctx context.Context, owner strin
 func (s *RepositoriesService) ListAttestationsIter(ctx context.Context, owner string, repo string, subjectDigest string, opts *ListCursorOptions) iter.Seq2[*Attestation, error] {
 	return func(yield func(*Attestation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListCursorOptions{}
 		} else {
@@ -6661,6 +6863,7 @@ func (s *RepositoriesService) ListAttestationsIter(ctx context.Context, owner st
 func (s *RepositoriesService) ListBranchesIter(ctx context.Context, owner string, repo string, opts *BranchListOptions) iter.Seq2[*Branch, error] {
 	return func(yield func(*Branch, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &BranchListOptions{}
 		} else {
@@ -6692,6 +6895,7 @@ func (s *RepositoriesService) ListBranchesIter(ctx context.Context, owner string
 func (s *RepositoriesService) ListByAuthenticatedUserIter(ctx context.Context, opts *RepositoryListByAuthenticatedUserOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &RepositoryListByAuthenticatedUserOptions{}
 		} else {
@@ -6723,6 +6927,7 @@ func (s *RepositoriesService) ListByAuthenticatedUserIter(ctx context.Context, o
 func (s *RepositoriesService) ListByOrgIter(ctx context.Context, org string, opts *RepositoryListByOrgOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &RepositoryListByOrgOptions{}
 		} else {
@@ -6754,6 +6959,7 @@ func (s *RepositoriesService) ListByOrgIter(ctx context.Context, org string, opt
 func (s *RepositoriesService) ListByUserIter(ctx context.Context, user string, opts *RepositoryListByUserOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &RepositoryListByUserOptions{}
 		} else {
@@ -6785,6 +6991,7 @@ func (s *RepositoriesService) ListByUserIter(ctx context.Context, user string, o
 func (s *RepositoriesService) ListCollaboratorsIter(ctx context.Context, owner string, repo string, opts *ListCollaboratorsOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListCollaboratorsOptions{}
 		} else {
@@ -6816,6 +7023,7 @@ func (s *RepositoriesService) ListCollaboratorsIter(ctx context.Context, owner s
 func (s *RepositoriesService) ListCommentsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*RepositoryComment, error] {
 	return func(yield func(*RepositoryComment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -6847,6 +7055,7 @@ func (s *RepositoriesService) ListCommentsIter(ctx context.Context, owner string
 func (s *RepositoriesService) ListCommitCommentsIter(ctx context.Context, owner string, repo string, sha string, opts *ListOptions) iter.Seq2[*RepositoryComment, error] {
 	return func(yield func(*RepositoryComment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -6878,6 +7087,7 @@ func (s *RepositoriesService) ListCommitCommentsIter(ctx context.Context, owner 
 func (s *RepositoriesService) ListCommitsIter(ctx context.Context, owner string, repo string, opts *CommitsListOptions) iter.Seq2[*RepositoryCommit, error] {
 	return func(yield func(*RepositoryCommit, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &CommitsListOptions{}
 		} else {
@@ -6909,6 +7119,7 @@ func (s *RepositoriesService) ListCommitsIter(ctx context.Context, owner string,
 func (s *RepositoriesService) ListContributorsIter(ctx context.Context, owner string, repository string, opts *ListContributorsOptions) iter.Seq2[*Contributor, error] {
 	return func(yield func(*Contributor, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListContributorsOptions{}
 		} else {
@@ -6940,6 +7151,7 @@ func (s *RepositoriesService) ListContributorsIter(ctx context.Context, owner st
 func (s *RepositoriesService) ListCustomDeploymentRuleIntegrationsIter(ctx context.Context, owner string, repo string, environment string, opts *ListOptions) iter.Seq2[*CustomDeploymentProtectionRuleApp, error] {
 	return func(yield func(*CustomDeploymentProtectionRuleApp, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -6975,6 +7187,7 @@ func (s *RepositoriesService) ListCustomDeploymentRuleIntegrationsIter(ctx conte
 func (s *RepositoriesService) ListDeploymentBranchPoliciesIter(ctx context.Context, owner string, repo string, environment string, opts *ListOptions) iter.Seq2[*DeploymentBranchPolicy, error] {
 	return func(yield func(*DeploymentBranchPolicy, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7010,6 +7223,7 @@ func (s *RepositoriesService) ListDeploymentBranchPoliciesIter(ctx context.Conte
 func (s *RepositoriesService) ListDeploymentStatusesIter(ctx context.Context, owner string, repo string, deployment int64, opts *ListOptions) iter.Seq2[*DeploymentStatus, error] {
 	return func(yield func(*DeploymentStatus, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7041,6 +7255,7 @@ func (s *RepositoriesService) ListDeploymentStatusesIter(ctx context.Context, ow
 func (s *RepositoriesService) ListDeploymentsIter(ctx context.Context, owner string, repo string, opts *DeploymentsListOptions) iter.Seq2[*Deployment, error] {
 	return func(yield func(*Deployment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &DeploymentsListOptions{}
 		} else {
@@ -7072,6 +7287,7 @@ func (s *RepositoriesService) ListDeploymentsIter(ctx context.Context, owner str
 func (s *RepositoriesService) ListEnvironmentsIter(ctx context.Context, owner string, repo string, opts *EnvironmentListOptions) iter.Seq2[*Environment, error] {
 	return func(yield func(*Environment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &EnvironmentListOptions{}
 		} else {
@@ -7107,6 +7323,7 @@ func (s *RepositoriesService) ListEnvironmentsIter(ctx context.Context, owner st
 func (s *RepositoriesService) ListForksIter(ctx context.Context, owner string, repo string, opts *RepositoryListForksOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &RepositoryListForksOptions{}
 		} else {
@@ -7138,6 +7355,7 @@ func (s *RepositoriesService) ListForksIter(ctx context.Context, owner string, r
 func (s *RepositoriesService) ListHookDeliveriesIter(ctx context.Context, owner string, repo string, id int64, opts *ListHookDeliveriesOptions) iter.Seq2[*HookDelivery, error] {
 	return func(yield func(*HookDelivery, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListHookDeliveriesOptions{}
 		} else {
@@ -7169,6 +7387,7 @@ func (s *RepositoriesService) ListHookDeliveriesIter(ctx context.Context, owner 
 func (s *RepositoriesService) ListHooksIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Hook, error] {
 	return func(yield func(*Hook, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7200,6 +7419,7 @@ func (s *RepositoriesService) ListHooksIter(ctx context.Context, owner string, r
 func (s *RepositoriesService) ListInvitationsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*RepositoryInvitation, error] {
 	return func(yield func(*RepositoryInvitation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7231,6 +7451,7 @@ func (s *RepositoriesService) ListInvitationsIter(ctx context.Context, owner str
 func (s *RepositoriesService) ListKeysIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Key, error] {
 	return func(yield func(*Key, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7262,6 +7483,7 @@ func (s *RepositoriesService) ListKeysIter(ctx context.Context, owner string, re
 func (s *RepositoriesService) ListPagesBuildsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*PagesBuild, error] {
 	return func(yield func(*PagesBuild, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7293,6 +7515,7 @@ func (s *RepositoriesService) ListPagesBuildsIter(ctx context.Context, owner str
 func (s *RepositoriesService) ListPreReceiveHooksIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*PreReceiveHook, error] {
 	return func(yield func(*PreReceiveHook, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7324,6 +7547,7 @@ func (s *RepositoriesService) ListPreReceiveHooksIter(ctx context.Context, owner
 func (s *RepositoriesService) ListReleaseAssetsIter(ctx context.Context, owner string, repo string, id int64, opts *ListOptions) iter.Seq2[*ReleaseAsset, error] {
 	return func(yield func(*ReleaseAsset, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7355,6 +7579,7 @@ func (s *RepositoriesService) ListReleaseAssetsIter(ctx context.Context, owner s
 func (s *RepositoriesService) ListReleasesIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*RepositoryRelease, error] {
 	return func(yield func(*RepositoryRelease, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7386,6 +7611,7 @@ func (s *RepositoriesService) ListReleasesIter(ctx context.Context, owner string
 func (s *RepositoriesService) ListRepositoryActivitiesIter(ctx context.Context, owner string, repo string, opts *ListRepositoryActivityOptions) iter.Seq2[*RepositoryActivity, error] {
 	return func(yield func(*RepositoryActivity, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListRepositoryActivityOptions{}
 		} else {
@@ -7417,6 +7643,7 @@ func (s *RepositoriesService) ListRepositoryActivitiesIter(ctx context.Context, 
 func (s *RepositoriesService) ListStatusesIter(ctx context.Context, owner string, repo string, ref string, opts *ListOptions) iter.Seq2[*RepoStatus, error] {
 	return func(yield func(*RepoStatus, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7448,6 +7675,7 @@ func (s *RepositoriesService) ListStatusesIter(ctx context.Context, owner string
 func (s *RepositoriesService) ListTagsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*RepositoryTag, error] {
 	return func(yield func(*RepositoryTag, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7479,6 +7707,7 @@ func (s *RepositoriesService) ListTagsIter(ctx context.Context, owner string, re
 func (s *RepositoriesService) ListTeamsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*Team, error] {
 	return func(yield func(*Team, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7510,6 +7739,7 @@ func (s *RepositoriesService) ListTeamsIter(ctx context.Context, owner string, r
 func (s *SecretScanningService) ListAlertsForEnterpriseIter(ctx context.Context, enterprise string, opts *SecretScanningAlertListOptions) iter.Seq2[*SecretScanningAlert, error] {
 	return func(yield func(*SecretScanningAlert, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &SecretScanningAlertListOptions{}
 		} else {
@@ -7542,6 +7772,7 @@ func (s *SecretScanningService) ListAlertsForEnterpriseIter(ctx context.Context,
 func (s *SecretScanningService) ListAlertsForOrgIter(ctx context.Context, org string, opts *SecretScanningAlertListOptions) iter.Seq2[*SecretScanningAlert, error] {
 	return func(yield func(*SecretScanningAlert, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &SecretScanningAlertListOptions{}
 		} else {
@@ -7574,6 +7805,7 @@ func (s *SecretScanningService) ListAlertsForOrgIter(ctx context.Context, org st
 func (s *SecretScanningService) ListAlertsForRepoIter(ctx context.Context, owner string, repo string, opts *SecretScanningAlertListOptions) iter.Seq2[*SecretScanningAlert, error] {
 	return func(yield func(*SecretScanningAlert, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &SecretScanningAlertListOptions{}
 		} else {
@@ -7606,6 +7838,7 @@ func (s *SecretScanningService) ListAlertsForRepoIter(ctx context.Context, owner
 func (s *SecretScanningService) ListCustomPatternsForEnterpriseIter(ctx context.Context, enterprise string, opts *SecretScanningCustomPatternListOptions) iter.Seq2[*SecretScanningCustomPattern, error] {
 	return func(yield func(*SecretScanningCustomPattern, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &SecretScanningCustomPatternListOptions{}
 		} else {
@@ -7637,6 +7870,7 @@ func (s *SecretScanningService) ListCustomPatternsForEnterpriseIter(ctx context.
 func (s *SecretScanningService) ListCustomPatternsForOrgIter(ctx context.Context, org string, opts *SecretScanningCustomPatternListOptions) iter.Seq2[*SecretScanningCustomPattern, error] {
 	return func(yield func(*SecretScanningCustomPattern, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &SecretScanningCustomPatternListOptions{}
 		} else {
@@ -7668,6 +7902,7 @@ func (s *SecretScanningService) ListCustomPatternsForOrgIter(ctx context.Context
 func (s *SecretScanningService) ListCustomPatternsForRepoIter(ctx context.Context, owner string, repo string, opts *SecretScanningCustomPatternListOptions) iter.Seq2[*SecretScanningCustomPattern, error] {
 	return func(yield func(*SecretScanningCustomPattern, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &SecretScanningCustomPatternListOptions{}
 		} else {
@@ -7699,6 +7934,7 @@ func (s *SecretScanningService) ListCustomPatternsForRepoIter(ctx context.Contex
 func (s *SecretScanningService) ListLocationsForAlertIter(ctx context.Context, owner string, repo string, number int64, opts *ListOptions) iter.Seq2[*SecretScanningAlertLocation, error] {
 	return func(yield func(*SecretScanningAlertLocation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7730,6 +7966,7 @@ func (s *SecretScanningService) ListLocationsForAlertIter(ctx context.Context, o
 func (s *SecurityAdvisoriesService) ListGlobalSecurityAdvisoriesIter(ctx context.Context, opts *ListGlobalSecurityAdvisoriesOptions) iter.Seq2[*GlobalSecurityAdvisory, error] {
 	return func(yield func(*GlobalSecurityAdvisory, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListGlobalSecurityAdvisoriesOptions{}
 		} else {
@@ -7762,6 +7999,7 @@ func (s *SecurityAdvisoriesService) ListGlobalSecurityAdvisoriesIter(ctx context
 func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoriesIter(ctx context.Context, owner string, repo string, opts *ListRepositorySecurityAdvisoriesOptions) iter.Seq2[*SecurityAdvisory, error] {
 	return func(yield func(*SecurityAdvisory, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListRepositorySecurityAdvisoriesOptions{}
 		} else {
@@ -7794,6 +8032,7 @@ func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoriesIter(ctx con
 func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoriesForOrgIter(ctx context.Context, org string, opts *ListRepositorySecurityAdvisoriesOptions) iter.Seq2[*SecurityAdvisory, error] {
 	return func(yield func(*SecurityAdvisory, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListRepositorySecurityAdvisoriesOptions{}
 		} else {
@@ -7826,6 +8065,7 @@ func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoriesForOrgIter(c
 func (s *SubIssueService) ListByIssueIter(ctx context.Context, owner string, repo string, issueNumber int64, opts *ListOptions) iter.Seq2[*SubIssue, error] {
 	return func(yield func(*SubIssue, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7857,6 +8097,7 @@ func (s *SubIssueService) ListByIssueIter(ctx context.Context, owner string, rep
 func (s *TeamsService) ListChildTeamsByParentIDIter(ctx context.Context, orgID int64, teamID int64, opts *ListOptions) iter.Seq2[*Team, error] {
 	return func(yield func(*Team, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7888,6 +8129,7 @@ func (s *TeamsService) ListChildTeamsByParentIDIter(ctx context.Context, orgID i
 func (s *TeamsService) ListChildTeamsByParentSlugIter(ctx context.Context, org string, slug string, opts *ListOptions) iter.Seq2[*Team, error] {
 	return func(yield func(*Team, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -7919,6 +8161,7 @@ func (s *TeamsService) ListChildTeamsByParentSlugIter(ctx context.Context, org s
 func (s *TeamsService) ListCommentsByIDIter(ctx context.Context, orgID int64, teamID int64, discussionNumber int, opts *DiscussionCommentListOptions) iter.Seq2[*DiscussionComment, error] {
 	return func(yield func(*DiscussionComment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &DiscussionCommentListOptions{}
 		} else {
@@ -7950,6 +8193,7 @@ func (s *TeamsService) ListCommentsByIDIter(ctx context.Context, orgID int64, te
 func (s *TeamsService) ListCommentsBySlugIter(ctx context.Context, org string, slug string, discussionNumber int, opts *DiscussionCommentListOptions) iter.Seq2[*DiscussionComment, error] {
 	return func(yield func(*DiscussionComment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &DiscussionCommentListOptions{}
 		} else {
@@ -7981,6 +8225,7 @@ func (s *TeamsService) ListCommentsBySlugIter(ctx context.Context, org string, s
 func (s *TeamsService) ListDiscussionsByIDIter(ctx context.Context, orgID int64, teamID int64, opts *DiscussionListOptions) iter.Seq2[*TeamDiscussion, error] {
 	return func(yield func(*TeamDiscussion, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &DiscussionListOptions{}
 		} else {
@@ -8012,6 +8257,7 @@ func (s *TeamsService) ListDiscussionsByIDIter(ctx context.Context, orgID int64,
 func (s *TeamsService) ListDiscussionsBySlugIter(ctx context.Context, org string, slug string, opts *DiscussionListOptions) iter.Seq2[*TeamDiscussion, error] {
 	return func(yield func(*TeamDiscussion, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &DiscussionListOptions{}
 		} else {
@@ -8043,6 +8289,7 @@ func (s *TeamsService) ListDiscussionsBySlugIter(ctx context.Context, org string
 func (s *TeamsService) ListExternalGroupsIter(ctx context.Context, org string, opts *ListExternalGroupsOptions) iter.Seq2[*ExternalGroup, error] {
 	return func(yield func(*ExternalGroup, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListExternalGroupsOptions{}
 		} else {
@@ -8078,6 +8325,7 @@ func (s *TeamsService) ListExternalGroupsIter(ctx context.Context, org string, o
 func (s *TeamsService) ListIDPGroupsInOrganizationIter(ctx context.Context, org string, opts *ListIDPGroupsOptions) iter.Seq2[*IDPGroup, error] {
 	return func(yield func(*IDPGroup, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListIDPGroupsOptions{}
 		} else {
@@ -8114,6 +8362,7 @@ func (s *TeamsService) ListIDPGroupsInOrganizationIter(ctx context.Context, org 
 func (s *TeamsService) ListPendingTeamInvitationsByIDIter(ctx context.Context, orgID int64, teamID int64, opts *ListOptions) iter.Seq2[*Invitation, error] {
 	return func(yield func(*Invitation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8145,6 +8394,7 @@ func (s *TeamsService) ListPendingTeamInvitationsByIDIter(ctx context.Context, o
 func (s *TeamsService) ListPendingTeamInvitationsBySlugIter(ctx context.Context, org string, slug string, opts *ListOptions) iter.Seq2[*Invitation, error] {
 	return func(yield func(*Invitation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8176,6 +8426,7 @@ func (s *TeamsService) ListPendingTeamInvitationsBySlugIter(ctx context.Context,
 func (s *TeamsService) ListTeamMembersByIDIter(ctx context.Context, orgID int64, teamID int64, opts *TeamListTeamMembersOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &TeamListTeamMembersOptions{}
 		} else {
@@ -8207,6 +8458,7 @@ func (s *TeamsService) ListTeamMembersByIDIter(ctx context.Context, orgID int64,
 func (s *TeamsService) ListTeamMembersBySlugIter(ctx context.Context, org string, slug string, opts *TeamListTeamMembersOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &TeamListTeamMembersOptions{}
 		} else {
@@ -8238,6 +8490,7 @@ func (s *TeamsService) ListTeamMembersBySlugIter(ctx context.Context, org string
 func (s *TeamsService) ListTeamReposByIDIter(ctx context.Context, orgID int64, teamID int64, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8269,6 +8522,7 @@ func (s *TeamsService) ListTeamReposByIDIter(ctx context.Context, orgID int64, t
 func (s *TeamsService) ListTeamReposBySlugIter(ctx context.Context, org string, slug string, opts *ListOptions) iter.Seq2[*Repository, error] {
 	return func(yield func(*Repository, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8300,6 +8554,7 @@ func (s *TeamsService) ListTeamReposBySlugIter(ctx context.Context, org string, 
 func (s *TeamsService) ListTeamsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Team, error] {
 	return func(yield func(*Team, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8331,6 +8586,7 @@ func (s *TeamsService) ListTeamsIter(ctx context.Context, org string, opts *List
 func (s *TeamsService) ListUserTeamsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*Team, error] {
 	return func(yield func(*Team, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8362,6 +8618,7 @@ func (s *TeamsService) ListUserTeamsIter(ctx context.Context, opts *ListOptions)
 func (s *UsersService) ListAttestationsIter(ctx context.Context, user string, subjectDigest string, opts *ListCursorOptions) iter.Seq2[*Attestation, error] {
 	return func(yield func(*Attestation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListCursorOptions{}
 		} else {
@@ -8397,6 +8654,7 @@ func (s *UsersService) ListAttestationsIter(ctx context.Context, user string, su
 func (s *UsersService) ListBlockedUsersIter(ctx context.Context, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8428,6 +8686,7 @@ func (s *UsersService) ListBlockedUsersIter(ctx context.Context, opts *ListOptio
 func (s *UsersService) ListEmailsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*UserEmail, error] {
 	return func(yield func(*UserEmail, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8459,6 +8718,7 @@ func (s *UsersService) ListEmailsIter(ctx context.Context, opts *ListOptions) it
 func (s *UsersService) ListFollowersIter(ctx context.Context, user string, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8490,6 +8750,7 @@ func (s *UsersService) ListFollowersIter(ctx context.Context, user string, opts 
 func (s *UsersService) ListFollowingIter(ctx context.Context, user string, opts *ListOptions) iter.Seq2[*User, error] {
 	return func(yield func(*User, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8521,6 +8782,7 @@ func (s *UsersService) ListFollowingIter(ctx context.Context, user string, opts 
 func (s *UsersService) ListGPGKeysIter(ctx context.Context, user string, opts *ListOptions) iter.Seq2[*GPGKey, error] {
 	return func(yield func(*GPGKey, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8552,6 +8814,7 @@ func (s *UsersService) ListGPGKeysIter(ctx context.Context, user string, opts *L
 func (s *UsersService) ListInvitationsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*RepositoryInvitation, error] {
 	return func(yield func(*RepositoryInvitation, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8583,6 +8846,7 @@ func (s *UsersService) ListInvitationsIter(ctx context.Context, opts *ListOption
 func (s *UsersService) ListKeysIter(ctx context.Context, user string, opts *ListOptions) iter.Seq2[*Key, error] {
 	return func(yield func(*Key, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8614,6 +8878,7 @@ func (s *UsersService) ListKeysIter(ctx context.Context, user string, opts *List
 func (s *UsersService) ListPackageVersionsIter(ctx context.Context, packageType string, packageName string, opts *ListPackageVersionsOptions) iter.Seq2[*PackageVersion, error] {
 	return func(yield func(*PackageVersion, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListPackageVersionsOptions{}
 		} else {
@@ -8645,6 +8910,7 @@ func (s *UsersService) ListPackageVersionsIter(ctx context.Context, packageType 
 func (s *UsersService) ListPackagesIter(ctx context.Context, user string, opts *PackageListOptions) iter.Seq2[*Package, error] {
 	return func(yield func(*Package, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &PackageListOptions{}
 		} else {
@@ -8676,6 +8942,7 @@ func (s *UsersService) ListPackagesIter(ctx context.Context, user string, opts *
 func (s *UsersService) ListPublicEmailsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*UserEmail, error] {
 	return func(yield func(*UserEmail, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8707,6 +8974,7 @@ func (s *UsersService) ListPublicEmailsIter(ctx context.Context, opts *ListOptio
 func (s *UsersService) ListSSHSigningKeysIter(ctx context.Context, user string, opts *ListOptions) iter.Seq2[*SSHSigningKey, error] {
 	return func(yield func(*SSHSigningKey, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8738,6 +9006,7 @@ func (s *UsersService) ListSSHSigningKeysIter(ctx context.Context, user string, 
 func (s *UsersService) ListSocialAccountsIter(ctx context.Context, opts *ListOptions) iter.Seq2[*SocialAccount, error] {
 	return func(yield func(*SocialAccount, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
@@ -8769,6 +9038,7 @@ func (s *UsersService) ListSocialAccountsIter(ctx context.Context, opts *ListOpt
 func (s *UsersService) ListUserSocialAccountsIter(ctx context.Context, username string, opts *ListOptions) iter.Seq2[*SocialAccount, error] {
 	return func(yield func(*SocialAccount, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
 		if opts == nil {
 			opts = &ListOptions{}
 		} else {
