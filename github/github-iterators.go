@@ -6172,6 +6172,38 @@ func (s *PullRequestsService) ListIter(ctx context.Context, owner string, repo s
 	}
 }
 
+// ListArtifactsIter returns an iterator that paginates through all results of ListArtifacts.
+func (s *PullRequestsService) ListArtifactsIter(ctx context.Context, owner string, repo string, pullNumber int, opts *PullRequestArtifactListOptions) iter.Seq2[*PullRequestArtifact, error] {
+	return func(yield func(*PullRequestArtifact, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &PullRequestArtifactListOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListArtifacts(ctx, owner, repo, pullNumber, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.ListOptions.Page = resp.NextPage
+		}
+	}
+}
+
 // ListCommentsIter returns an iterator that paginates through all results of ListComments.
 func (s *PullRequestsService) ListCommentsIter(ctx context.Context, owner string, repo string, number int, opts *PullRequestListCommentsOptions) iter.Seq2[*PullRequestComment, error] {
 	return func(yield func(*PullRequestComment, error) bool) {

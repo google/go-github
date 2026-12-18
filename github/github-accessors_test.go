@@ -17485,6 +17485,36 @@ func TestCreatePullRequest_GetTitle(tt *testing.T) {
 	c.GetTitle()
 }
 
+func TestCreatePullRequestArtifactRequest_GetBody(tt *testing.T) {
+	tt.Parallel()
+	c := &CreatePullRequestArtifactRequest{}
+	c.GetBody()
+	c = nil
+	c.GetBody()
+}
+
+func TestCreatePullRequestArtifactRequest_GetCommitOID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreatePullRequestArtifactRequest{CommitOID: &zeroValue}
+	c.GetCommitOID()
+	c = &CreatePullRequestArtifactRequest{}
+	c.GetCommitOID()
+	c = nil
+	c.GetCommitOID()
+}
+
+func TestCreatePullRequestArtifactRequest_GetType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreatePullRequestArtifactRequest{Type: &zeroValue}
+	c.GetType()
+	c = &CreatePullRequestArtifactRequest{}
+	c.GetType()
+	c = nil
+	c.GetType()
+}
+
 func TestCreatePullRequestCommentRequest_GetBody(tt *testing.T) {
 	tt.Parallel()
 	c := &CreatePullRequestCommentRequest{}
@@ -42599,6 +42629,200 @@ func TestPullRequestAddToStackRequest_GetPullRequests(tt *testing.T) {
 	p.GetPullRequests()
 }
 
+func TestPullRequestArtifact_GetBody(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifact{}
+	p.GetBody()
+	p = nil
+	p.GetBody()
+}
+
+func TestPullRequestArtifact_GetCommitOID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &PullRequestArtifact{CommitOID: &zeroValue}
+	p.GetCommitOID()
+	p = &PullRequestArtifact{}
+	p.GetCommitOID()
+	p = nil
+	p.GetCommitOID()
+}
+
+func TestPullRequestArtifact_GetCreatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	p := &PullRequestArtifact{CreatedAt: &zeroValue}
+	p.GetCreatedAt()
+	p = &PullRequestArtifact{}
+	p.GetCreatedAt()
+	p = nil
+	p.GetCreatedAt()
+}
+
+func TestPullRequestArtifact_GetCreator(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifact{}
+	p.GetCreator()
+	p = nil
+	p.GetCreator()
+}
+
+func TestPullRequestArtifact_GetID(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifact{}
+	p.GetID()
+	p = nil
+	p.GetID()
+}
+
+func TestPullRequestArtifact_GetName(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifact{}
+	p.GetName()
+	p = nil
+	p.GetName()
+}
+
+func TestPullRequestArtifact_GetNumber(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifact{}
+	p.GetNumber()
+	p = nil
+	p.GetNumber()
+}
+
+func TestPullRequestArtifact_GetType(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifact{}
+	p.GetType()
+	p = nil
+	p.GetType()
+}
+
+func TestPullRequestArtifact_GetUpdatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	p := &PullRequestArtifact{UpdatedAt: &zeroValue}
+	p.GetUpdatedAt()
+	p = &PullRequestArtifact{}
+	p.GetUpdatedAt()
+	p = nil
+	p.GetUpdatedAt()
+}
+
+func TestPullRequestArtifact_GetUpdatedByActor(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifact{}
+	p.GetUpdatedByActor()
+	p = nil
+	p.GetUpdatedByActor()
+}
+
+func TestPullRequestArtifactActor_GetID(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactActor{}
+	p.GetID()
+	p = nil
+	p.GetID()
+}
+
+func TestPullRequestArtifactActor_GetLogin(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactActor{}
+	p.GetLogin()
+	p = nil
+	p.GetLogin()
+}
+
+func TestPullRequestArtifactListOptions_GetCommitOID(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactListOptions{}
+	p.GetCommitOID()
+	p = nil
+	p.GetCommitOID()
+}
+
+func TestPullRequestArtifactVersion_GetActor(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactVersion{}
+	p.GetActor()
+	p = nil
+	p.GetActor()
+}
+
+func TestPullRequestArtifactVersion_GetBody(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactVersion{}
+	p.GetBody()
+	p = nil
+	p.GetBody()
+}
+
+func TestPullRequestArtifactVersion_GetCommitOID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &PullRequestArtifactVersion{CommitOID: &zeroValue}
+	p.GetCommitOID()
+	p = &PullRequestArtifactVersion{}
+	p.GetCommitOID()
+	p = nil
+	p.GetCommitOID()
+}
+
+func TestPullRequestArtifactVersion_GetCreatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	p := &PullRequestArtifactVersion{CreatedAt: &zeroValue}
+	p.GetCreatedAt()
+	p = &PullRequestArtifactVersion{}
+	p.GetCreatedAt()
+	p = nil
+	p.GetCreatedAt()
+}
+
+func TestPullRequestArtifactVersion_GetName(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactVersion{}
+	p.GetName()
+	p = nil
+	p.GetName()
+}
+
+func TestPullRequestArtifactVersion_GetVersion(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactVersion{}
+	p.GetVersion()
+	p = nil
+	p.GetVersion()
+}
+
+func TestPullRequestArtifactWithVersions_GetArtifact(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactWithVersions{}
+	p.GetArtifact()
+	p = nil
+	p.GetArtifact()
+}
+
+func TestPullRequestArtifactWithVersions_GetHasNextPage(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestArtifactWithVersions{}
+	p.GetHasNextPage()
+	p = nil
+	p.GetHasNextPage()
+}
+
+func TestPullRequestArtifactWithVersions_GetVersions(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*PullRequestArtifactVersion{}
+	p := &PullRequestArtifactWithVersions{Versions: zeroValue}
+	p.GetVersions()
+	p = &PullRequestArtifactWithVersions{}
+	p.GetVersions()
+	p = nil
+	p.GetVersions()
+}
+
 func TestPullRequestAutoMerge_GetCommitMessage(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -60282,6 +60506,28 @@ func TestUpdateProvisionedOrgMembershipRequest_GetUserName(tt *testing.T) {
 	u.GetUserName()
 	u = nil
 	u.GetUserName()
+}
+
+func TestUpdatePullRequestArtifactRequest_GetBody(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdatePullRequestArtifactRequest{Body: &zeroValue}
+	u.GetBody()
+	u = &UpdatePullRequestArtifactRequest{}
+	u.GetBody()
+	u = nil
+	u.GetBody()
+}
+
+func TestUpdatePullRequestArtifactRequest_GetCommitOID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdatePullRequestArtifactRequest{CommitOID: &zeroValue}
+	u.GetCommitOID()
+	u = &UpdatePullRequestArtifactRequest{}
+	u.GetCommitOID()
+	u = nil
+	u.GetCommitOID()
 }
 
 func TestUpdatePullRequestBranchRequest_GetExpectedHeadSHA(tt *testing.T) {
