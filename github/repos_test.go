@@ -2911,8 +2911,8 @@ func TestRepositoriesService_UpdatePullRequestReviewEnforcement(t *testing.T) {
 			t.Parallel()
 			client, mux, _ := setup(t)
 
-			input := &PullRequestReviewsEnforcementUpdate{
-				DismissalRestrictionsRequest: &DismissalRestrictionsRequest{
+			body := UpdatePullRequestReviewEnforcementRequest{
+				DismissalRestrictions: &DismissalRestrictionsRequest{
 					Users: &[]string{"u"},
 					Teams: &[]string{"t"},
 					Apps:  &[]string{"a"},
@@ -2936,7 +2936,7 @@ func TestRepositoriesService_UpdatePullRequestReviewEnforcement(t *testing.T) {
 			})
 
 			ctx := t.Context()
-			enforcement, _, err := client.Repositories.UpdatePullRequestReviewEnforcement(ctx, "o", "r", test.branch, input)
+			enforcement, _, err := client.Repositories.UpdatePullRequestReviewEnforcement(ctx, "o", "r", test.branch, body)
 			if err != nil {
 				t.Errorf("Repositories.UpdatePullRequestReviewEnforcement returned error: %v", err)
 			}
@@ -2963,12 +2963,12 @@ func TestRepositoriesService_UpdatePullRequestReviewEnforcement(t *testing.T) {
 
 			const methodName = "UpdatePullRequestReviewEnforcement"
 			testBadOptions(t, methodName, func() (err error) {
-				_, _, err = client.Repositories.UpdatePullRequestReviewEnforcement(ctx, "\n", "\n", "\n", input)
+				_, _, err = client.Repositories.UpdatePullRequestReviewEnforcement(ctx, "\n", "\n", "\n", body)
 				return err
 			})
 
 			testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-				got, resp, err := client.Repositories.UpdatePullRequestReviewEnforcement(ctx, "o", "r", test.branch, input)
+				got, resp, err := client.Repositories.UpdatePullRequestReviewEnforcement(ctx, "o", "r", test.branch, body)
 				if got != nil {
 					t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 				}

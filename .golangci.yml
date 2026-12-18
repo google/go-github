@@ -218,7 +218,6 @@ linters:
             - PagesUpdateWithoutCNAME
             - ProtectionRequest
             - PullRequestReviewRequest
-            - PullRequestReviewsEnforcementUpdate
             - Repository
             - RepositoryContentFileOptions
             - RequiredStatusChecksRequest
@@ -275,8 +274,6 @@ linters:
             - PullRequestComment.InReplyTo # TODO: InReplyToID
             - PullRequestReviewsEnforcementRequest.BypassPullRequestAllowancesRequest # TODO: BypassPullRequestAllowances
             - PullRequestReviewsEnforcementRequest.DismissalRestrictionsRequest # TODO: DismissalRestrictions
-            - PullRequestReviewsEnforcementUpdate.BypassPullRequestAllowancesRequest # TODO: BypassPullRequestAllowances
-            - PullRequestReviewsEnforcementUpdate.DismissalRestrictionsRequest # TODO: DismissalRestrictions
             - Reactions.MinusOne
             - Reactions.PlusOne
             - RepositoriesSearchResult.Repositories

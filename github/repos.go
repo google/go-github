@@ -1261,14 +1261,14 @@ type PullRequestReviewsEnforcementRequest struct {
 	RequireLastPushApproval *bool `json:"require_last_push_approval,omitempty"`
 }
 
-// PullRequestReviewsEnforcementUpdate represents request to patch the pull request review
+// UpdatePullRequestReviewEnforcementRequest represents request to patch the pull request review
 // enforcement of a protected branch. It is separate from PullRequestReviewsEnforcementRequest above
 // because the patch request does not require all fields to be initialized.
-type PullRequestReviewsEnforcementUpdate struct {
+type UpdatePullRequestReviewEnforcementRequest struct {
 	// Allow specific users, teams, or apps to bypass pull request requirements.
-	BypassPullRequestAllowancesRequest *BypassPullRequestAllowancesRequest `json:"bypass_pull_request_allowances,omitempty"`
+	BypassPullRequestAllowances *BypassPullRequestAllowancesRequest `json:"bypass_pull_request_allowances,omitempty"`
 	// Specifies which users, teams and apps can dismiss pull request reviews. Can be omitted.
-	DismissalRestrictionsRequest *DismissalRestrictionsRequest `json:"dismissal_restrictions,omitempty"`
+	DismissalRestrictions *DismissalRestrictionsRequest `json:"dismissal_restrictions,omitempty"`
 	// Specifies if approved reviews can be dismissed automatically, when a new commit is pushed. Can be omitted.
 	DismissStaleReviews *bool `json:"dismiss_stale_reviews,omitempty"`
 	// RequireCodeOwnerReviews specifies if merging pull requests is blocked until code owners have reviewed.
@@ -1762,7 +1762,7 @@ func (s *RepositoriesService) GetPullRequestReviewEnforcement(ctx context.Contex
 // GitHub API docs: https://docs.github.com/rest/branches/branch-protection?apiVersion=2022-11-28#update-pull-request-review-protection
 //
 //meta:operation PATCH /repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews
-func (s *RepositoriesService) UpdatePullRequestReviewEnforcement(ctx context.Context, owner, repo, branch string, body *PullRequestReviewsEnforcementUpdate) (*PullRequestReviewsEnforcement, *Response, error) {
+func (s *RepositoriesService) UpdatePullRequestReviewEnforcement(ctx context.Context, owner, repo, branch string, body UpdatePullRequestReviewEnforcementRequest) (*PullRequestReviewsEnforcement, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/branches/%v/protection/required_pull_request_reviews", owner, repo, url.PathEscape(branch))
 	req, err := s.client.NewRequest(ctx, "PATCH", u, body)
 	if err != nil {

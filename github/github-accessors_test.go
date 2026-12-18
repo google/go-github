@@ -44475,66 +44475,6 @@ func TestPullRequestReviewsEnforcementRequest_GetRequireLastPushApproval(tt *tes
 	p.GetRequireLastPushApproval()
 }
 
-func TestPullRequestReviewsEnforcementUpdate_GetBypassPullRequestAllowancesRequest(tt *testing.T) {
-	tt.Parallel()
-	p := &PullRequestReviewsEnforcementUpdate{}
-	p.GetBypassPullRequestAllowancesRequest()
-	p = nil
-	p.GetBypassPullRequestAllowancesRequest()
-}
-
-func TestPullRequestReviewsEnforcementUpdate_GetDismissalRestrictionsRequest(tt *testing.T) {
-	tt.Parallel()
-	p := &PullRequestReviewsEnforcementUpdate{}
-	p.GetDismissalRestrictionsRequest()
-	p = nil
-	p.GetDismissalRestrictionsRequest()
-}
-
-func TestPullRequestReviewsEnforcementUpdate_GetDismissStaleReviews(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &PullRequestReviewsEnforcementUpdate{DismissStaleReviews: &zeroValue}
-	p.GetDismissStaleReviews()
-	p = &PullRequestReviewsEnforcementUpdate{}
-	p.GetDismissStaleReviews()
-	p = nil
-	p.GetDismissStaleReviews()
-}
-
-func TestPullRequestReviewsEnforcementUpdate_GetRequireCodeOwnerReviews(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &PullRequestReviewsEnforcementUpdate{RequireCodeOwnerReviews: &zeroValue}
-	p.GetRequireCodeOwnerReviews()
-	p = &PullRequestReviewsEnforcementUpdate{}
-	p.GetRequireCodeOwnerReviews()
-	p = nil
-	p.GetRequireCodeOwnerReviews()
-}
-
-func TestPullRequestReviewsEnforcementUpdate_GetRequiredApprovingReviewCount(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue int
-	p := &PullRequestReviewsEnforcementUpdate{RequiredApprovingReviewCount: &zeroValue}
-	p.GetRequiredApprovingReviewCount()
-	p = &PullRequestReviewsEnforcementUpdate{}
-	p.GetRequiredApprovingReviewCount()
-	p = nil
-	p.GetRequiredApprovingReviewCount()
-}
-
-func TestPullRequestReviewsEnforcementUpdate_GetRequireLastPushApproval(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &PullRequestReviewsEnforcementUpdate{RequireLastPushApproval: &zeroValue}
-	p.GetRequireLastPushApproval()
-	p = &PullRequestReviewsEnforcementUpdate{}
-	p.GetRequireLastPushApproval()
-	p = nil
-	p.GetRequireLastPushApproval()
-}
-
 func TestPullRequestReviewThreadEvent_GetAction(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -60892,6 +60832,66 @@ func TestUpdatePullRequestCommentRequest_GetBody(tt *testing.T) {
 	u.GetBody()
 	u = nil
 	u.GetBody()
+}
+
+func TestUpdatePullRequestReviewEnforcementRequest_GetBypassPullRequestAllowances(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdatePullRequestReviewEnforcementRequest{}
+	u.GetBypassPullRequestAllowances()
+	u = nil
+	u.GetBypassPullRequestAllowances()
+}
+
+func TestUpdatePullRequestReviewEnforcementRequest_GetDismissalRestrictions(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdatePullRequestReviewEnforcementRequest{}
+	u.GetDismissalRestrictions()
+	u = nil
+	u.GetDismissalRestrictions()
+}
+
+func TestUpdatePullRequestReviewEnforcementRequest_GetDismissStaleReviews(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdatePullRequestReviewEnforcementRequest{DismissStaleReviews: &zeroValue}
+	u.GetDismissStaleReviews()
+	u = &UpdatePullRequestReviewEnforcementRequest{}
+	u.GetDismissStaleReviews()
+	u = nil
+	u.GetDismissStaleReviews()
+}
+
+func TestUpdatePullRequestReviewEnforcementRequest_GetRequireCodeOwnerReviews(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdatePullRequestReviewEnforcementRequest{RequireCodeOwnerReviews: &zeroValue}
+	u.GetRequireCodeOwnerReviews()
+	u = &UpdatePullRequestReviewEnforcementRequest{}
+	u.GetRequireCodeOwnerReviews()
+	u = nil
+	u.GetRequireCodeOwnerReviews()
+}
+
+func TestUpdatePullRequestReviewEnforcementRequest_GetRequiredApprovingReviewCount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int
+	u := &UpdatePullRequestReviewEnforcementRequest{RequiredApprovingReviewCount: &zeroValue}
+	u.GetRequiredApprovingReviewCount()
+	u = &UpdatePullRequestReviewEnforcementRequest{}
+	u.GetRequiredApprovingReviewCount()
+	u = nil
+	u.GetRequiredApprovingReviewCount()
+}
+
+func TestUpdatePullRequestReviewEnforcementRequest_GetRequireLastPushApproval(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdatePullRequestReviewEnforcementRequest{RequireLastPushApproval: &zeroValue}
+	u.GetRequireLastPushApproval()
+	u = &UpdatePullRequestReviewEnforcementRequest{}
+	u.GetRequireLastPushApproval()
+	u = nil
+	u.GetRequireLastPushApproval()
 }
 
 func TestUpdateRef_GetForce(tt *testing.T) {
