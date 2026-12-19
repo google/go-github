@@ -224,6 +224,8 @@ func (s *RepositoriesService) TestHook(ctx context.Context, owner, repo string, 
 
 // Subscribe lets servers register to receive updates when a topic is updated.
 //
+// Deprecated: GitHub REST API version 2026-03-10 removes the /hub endpoint.
+//
 // GitHub API docs: https://docs.github.com/webhooks/about-webhooks-for-repositories#pubsubhubbub
 //
 //meta:operation POST /hub
@@ -237,6 +239,8 @@ func (s *RepositoriesService) Subscribe(ctx context.Context, owner, repo, event,
 }
 
 // Unsubscribe lets servers unregister to no longer receive updates when a topic is updated.
+//
+// Deprecated: GitHub REST API version 2026-03-10 removes the /hub endpoint.
 //
 // GitHub API docs: https://docs.github.com/webhooks/about-webhooks-for-repositories#pubsubhubbub
 //
