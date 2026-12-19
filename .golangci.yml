@@ -286,7 +286,6 @@ linters:
             - TotalCacheUsage.TotalActiveCachesUsageSizeInBytes # TODO: TotalActiveCachesSizeInBytes
             - TransferRequest.TeamID # TODO: TeamIDs
             - Tree.Entries
-            - UpdateBranchProtectionRequest.RequireLinearHistory # TODO: RequiredLinearHistory
             - User.LdapDn # TODO: LDAPDN
             - UsersSearchResult.Total
             - UsersSearchResult.Users

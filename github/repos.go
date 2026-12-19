@@ -1198,7 +1198,7 @@ type UpdateBranchProtectionRequest struct {
 	EnforceAdmins              bool                                   `json:"enforce_admins"`
 	Restrictions               *BranchRestrictionsRequest             `json:"restrictions"`
 	// Enforces a linear commit Git history, which prevents anyone from pushing merge commits to a branch.
-	RequireLinearHistory *bool `json:"required_linear_history,omitempty"`
+	RequiredLinearHistory *bool `json:"required_linear_history,omitempty"`
 	// Permits force pushes to the protected branch by anyone with write access to the repository.
 	AllowForcePushes *bool `json:"allow_force_pushes,omitempty"`
 	// Allows deletion of the protected branch by anyone with write access to the repository.

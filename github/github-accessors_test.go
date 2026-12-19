@@ -59467,6 +59467,17 @@ func TestUpdateBranchProtectionRequest_GetRequiredConversationResolution(tt *tes
 	u.GetRequiredConversationResolution()
 }
 
+func TestUpdateBranchProtectionRequest_GetRequiredLinearHistory(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateBranchProtectionRequest{RequiredLinearHistory: &zeroValue}
+	u.GetRequiredLinearHistory()
+	u = &UpdateBranchProtectionRequest{}
+	u.GetRequiredLinearHistory()
+	u = nil
+	u.GetRequiredLinearHistory()
+}
+
 func TestUpdateBranchProtectionRequest_GetRequiredPullRequestReviews(tt *testing.T) {
 	tt.Parallel()
 	u := &UpdateBranchProtectionRequest{}
@@ -59481,17 +59492,6 @@ func TestUpdateBranchProtectionRequest_GetRequiredStatusChecks(tt *testing.T) {
 	u.GetRequiredStatusChecks()
 	u = nil
 	u.GetRequiredStatusChecks()
-}
-
-func TestUpdateBranchProtectionRequest_GetRequireLinearHistory(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	u := &UpdateBranchProtectionRequest{RequireLinearHistory: &zeroValue}
-	u.GetRequireLinearHistory()
-	u = &UpdateBranchProtectionRequest{}
-	u.GetRequireLinearHistory()
-	u = nil
-	u.GetRequireLinearHistory()
 }
 
 func TestUpdateBranchProtectionRequest_GetRestrictions(tt *testing.T) {

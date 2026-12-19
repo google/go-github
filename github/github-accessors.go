@@ -47742,6 +47742,14 @@ func (u *UpdateBranchProtectionRequest) GetRequiredConversationResolution() bool
 	return *u.RequiredConversationResolution
 }
 
+// GetRequiredLinearHistory returns the RequiredLinearHistory field if it's non-nil, zero value otherwise.
+func (u *UpdateBranchProtectionRequest) GetRequiredLinearHistory() bool {
+	if u == nil || u.RequiredLinearHistory == nil {
+		return false
+	}
+	return *u.RequiredLinearHistory
+}
+
 // GetRequiredPullRequestReviews returns the RequiredPullRequestReviews field.
 func (u *UpdateBranchProtectionRequest) GetRequiredPullRequestReviews() *PullRequestReviewsEnforcementRequest {
 	if u == nil {
@@ -47756,14 +47764,6 @@ func (u *UpdateBranchProtectionRequest) GetRequiredStatusChecks() *ProtectionReq
 		return nil
 	}
 	return u.RequiredStatusChecks
-}
-
-// GetRequireLinearHistory returns the RequireLinearHistory field if it's non-nil, zero value otherwise.
-func (u *UpdateBranchProtectionRequest) GetRequireLinearHistory() bool {
-	if u == nil || u.RequireLinearHistory == nil {
-		return false
-	}
-	return *u.RequireLinearHistory
 }
 
 // GetRestrictions returns the Restrictions field.
