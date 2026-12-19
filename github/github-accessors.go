@@ -33630,94 +33630,6 @@ func (p *ProtectionChanges) GetSignatureRequirementEnforcementLevel() *Signature
 	return p.SignatureRequirementEnforcementLevel
 }
 
-// GetAllowDeletions returns the AllowDeletions field if it's non-nil, zero value otherwise.
-func (p *ProtectionRequest) GetAllowDeletions() bool {
-	if p == nil || p.AllowDeletions == nil {
-		return false
-	}
-	return *p.AllowDeletions
-}
-
-// GetAllowForcePushes returns the AllowForcePushes field if it's non-nil, zero value otherwise.
-func (p *ProtectionRequest) GetAllowForcePushes() bool {
-	if p == nil || p.AllowForcePushes == nil {
-		return false
-	}
-	return *p.AllowForcePushes
-}
-
-// GetAllowForkSyncing returns the AllowForkSyncing field if it's non-nil, zero value otherwise.
-func (p *ProtectionRequest) GetAllowForkSyncing() bool {
-	if p == nil || p.AllowForkSyncing == nil {
-		return false
-	}
-	return *p.AllowForkSyncing
-}
-
-// GetBlockCreations returns the BlockCreations field if it's non-nil, zero value otherwise.
-func (p *ProtectionRequest) GetBlockCreations() bool {
-	if p == nil || p.BlockCreations == nil {
-		return false
-	}
-	return *p.BlockCreations
-}
-
-// GetEnforceAdmins returns the EnforceAdmins field.
-func (p *ProtectionRequest) GetEnforceAdmins() bool {
-	if p == nil {
-		return false
-	}
-	return p.EnforceAdmins
-}
-
-// GetLockBranch returns the LockBranch field if it's non-nil, zero value otherwise.
-func (p *ProtectionRequest) GetLockBranch() bool {
-	if p == nil || p.LockBranch == nil {
-		return false
-	}
-	return *p.LockBranch
-}
-
-// GetRequiredConversationResolution returns the RequiredConversationResolution field if it's non-nil, zero value otherwise.
-func (p *ProtectionRequest) GetRequiredConversationResolution() bool {
-	if p == nil || p.RequiredConversationResolution == nil {
-		return false
-	}
-	return *p.RequiredConversationResolution
-}
-
-// GetRequiredPullRequestReviews returns the RequiredPullRequestReviews field.
-func (p *ProtectionRequest) GetRequiredPullRequestReviews() *PullRequestReviewsEnforcementRequest {
-	if p == nil {
-		return nil
-	}
-	return p.RequiredPullRequestReviews
-}
-
-// GetRequiredStatusChecks returns the RequiredStatusChecks field.
-func (p *ProtectionRequest) GetRequiredStatusChecks() *ProtectionRequiredStatusChecksRequest {
-	if p == nil {
-		return nil
-	}
-	return p.RequiredStatusChecks
-}
-
-// GetRequireLinearHistory returns the RequireLinearHistory field if it's non-nil, zero value otherwise.
-func (p *ProtectionRequest) GetRequireLinearHistory() bool {
-	if p == nil || p.RequireLinearHistory == nil {
-		return false
-	}
-	return *p.RequireLinearHistory
-}
-
-// GetRestrictions returns the Restrictions field.
-func (p *ProtectionRequest) GetRestrictions() *BranchRestrictionsRequest {
-	if p == nil {
-		return nil
-	}
-	return p.Restrictions
-}
-
 // GetChecks returns the Checks slice if it's non-nil, nil otherwise.
 func (p *ProtectionRequiredStatusChecksRequest) GetChecks() []*RequiredStatusCheck {
 	if p == nil || p.Checks == nil {
@@ -47772,6 +47684,94 @@ func (u *UpdateAttributeForSCIMUserRequest) GetSchemas() []string {
 		return nil
 	}
 	return u.Schemas
+}
+
+// GetAllowDeletions returns the AllowDeletions field if it's non-nil, zero value otherwise.
+func (u *UpdateBranchProtectionRequest) GetAllowDeletions() bool {
+	if u == nil || u.AllowDeletions == nil {
+		return false
+	}
+	return *u.AllowDeletions
+}
+
+// GetAllowForcePushes returns the AllowForcePushes field if it's non-nil, zero value otherwise.
+func (u *UpdateBranchProtectionRequest) GetAllowForcePushes() bool {
+	if u == nil || u.AllowForcePushes == nil {
+		return false
+	}
+	return *u.AllowForcePushes
+}
+
+// GetAllowForkSyncing returns the AllowForkSyncing field if it's non-nil, zero value otherwise.
+func (u *UpdateBranchProtectionRequest) GetAllowForkSyncing() bool {
+	if u == nil || u.AllowForkSyncing == nil {
+		return false
+	}
+	return *u.AllowForkSyncing
+}
+
+// GetBlockCreations returns the BlockCreations field if it's non-nil, zero value otherwise.
+func (u *UpdateBranchProtectionRequest) GetBlockCreations() bool {
+	if u == nil || u.BlockCreations == nil {
+		return false
+	}
+	return *u.BlockCreations
+}
+
+// GetEnforceAdmins returns the EnforceAdmins field.
+func (u *UpdateBranchProtectionRequest) GetEnforceAdmins() bool {
+	if u == nil {
+		return false
+	}
+	return u.EnforceAdmins
+}
+
+// GetLockBranch returns the LockBranch field if it's non-nil, zero value otherwise.
+func (u *UpdateBranchProtectionRequest) GetLockBranch() bool {
+	if u == nil || u.LockBranch == nil {
+		return false
+	}
+	return *u.LockBranch
+}
+
+// GetRequiredConversationResolution returns the RequiredConversationResolution field if it's non-nil, zero value otherwise.
+func (u *UpdateBranchProtectionRequest) GetRequiredConversationResolution() bool {
+	if u == nil || u.RequiredConversationResolution == nil {
+		return false
+	}
+	return *u.RequiredConversationResolution
+}
+
+// GetRequiredPullRequestReviews returns the RequiredPullRequestReviews field.
+func (u *UpdateBranchProtectionRequest) GetRequiredPullRequestReviews() *PullRequestReviewsEnforcementRequest {
+	if u == nil {
+		return nil
+	}
+	return u.RequiredPullRequestReviews
+}
+
+// GetRequiredStatusChecks returns the RequiredStatusChecks field.
+func (u *UpdateBranchProtectionRequest) GetRequiredStatusChecks() *ProtectionRequiredStatusChecksRequest {
+	if u == nil {
+		return nil
+	}
+	return u.RequiredStatusChecks
+}
+
+// GetRequireLinearHistory returns the RequireLinearHistory field if it's non-nil, zero value otherwise.
+func (u *UpdateBranchProtectionRequest) GetRequireLinearHistory() bool {
+	if u == nil || u.RequireLinearHistory == nil {
+		return false
+	}
+	return *u.RequireLinearHistory
+}
+
+// GetRestrictions returns the Restrictions field.
+func (u *UpdateBranchProtectionRequest) GetRestrictions() *BranchRestrictionsRequest {
+	if u == nil {
+		return nil
+	}
+	return u.Restrictions
 }
 
 // GetParameters returns the Parameters field.

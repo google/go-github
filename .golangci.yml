@@ -216,7 +216,6 @@ linters:
             - Organization
             - PagesUpdate
             - PagesUpdateWithoutCNAME
-            - ProtectionRequest
             - PullRequestReviewRequest
             - Repository
             - RepositoryContentFileOptions
@@ -269,7 +268,6 @@ linters:
             - PreReceiveHook.ConfigURL
             - ProjectV2ItemEvent.ProjectV2Item # TODO: ProjectsV2Item
             - Protection.RequireLinearHistory # TODO: RequiredLinearHistory
-            - ProtectionRequest.RequireLinearHistory # TODO: RequiredLinearHistory
             - PullRequestComment.InReplyTo # TODO: InReplyToID
             - PullRequestReviewsEnforcementRequest.BypassPullRequestAllowancesRequest # TODO: BypassPullRequestAllowances
             - PullRequestReviewsEnforcementRequest.DismissalRestrictionsRequest # TODO: DismissalRestrictions
@@ -288,6 +286,7 @@ linters:
             - TotalCacheUsage.TotalActiveCachesUsageSizeInBytes # TODO: TotalActiveCachesSizeInBytes
             - TransferRequest.TeamID # TODO: TeamIDs
             - Tree.Entries
+            - UpdateBranchProtectionRequest.RequireLinearHistory # TODO: RequiredLinearHistory
             - User.LdapDn # TODO: LDAPDN
             - UsersSearchResult.Total
             - UsersSearchResult.Users

@@ -42046,115 +42046,6 @@ func TestProtectionChanges_GetSignatureRequirementEnforcementLevel(tt *testing.T
 	p.GetSignatureRequirementEnforcementLevel()
 }
 
-func TestProtectionRequest_GetAllowDeletions(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &ProtectionRequest{AllowDeletions: &zeroValue}
-	p.GetAllowDeletions()
-	p = &ProtectionRequest{}
-	p.GetAllowDeletions()
-	p = nil
-	p.GetAllowDeletions()
-}
-
-func TestProtectionRequest_GetAllowForcePushes(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &ProtectionRequest{AllowForcePushes: &zeroValue}
-	p.GetAllowForcePushes()
-	p = &ProtectionRequest{}
-	p.GetAllowForcePushes()
-	p = nil
-	p.GetAllowForcePushes()
-}
-
-func TestProtectionRequest_GetAllowForkSyncing(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &ProtectionRequest{AllowForkSyncing: &zeroValue}
-	p.GetAllowForkSyncing()
-	p = &ProtectionRequest{}
-	p.GetAllowForkSyncing()
-	p = nil
-	p.GetAllowForkSyncing()
-}
-
-func TestProtectionRequest_GetBlockCreations(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &ProtectionRequest{BlockCreations: &zeroValue}
-	p.GetBlockCreations()
-	p = &ProtectionRequest{}
-	p.GetBlockCreations()
-	p = nil
-	p.GetBlockCreations()
-}
-
-func TestProtectionRequest_GetEnforceAdmins(tt *testing.T) {
-	tt.Parallel()
-	p := &ProtectionRequest{}
-	p.GetEnforceAdmins()
-	p = nil
-	p.GetEnforceAdmins()
-}
-
-func TestProtectionRequest_GetLockBranch(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &ProtectionRequest{LockBranch: &zeroValue}
-	p.GetLockBranch()
-	p = &ProtectionRequest{}
-	p.GetLockBranch()
-	p = nil
-	p.GetLockBranch()
-}
-
-func TestProtectionRequest_GetRequiredConversationResolution(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &ProtectionRequest{RequiredConversationResolution: &zeroValue}
-	p.GetRequiredConversationResolution()
-	p = &ProtectionRequest{}
-	p.GetRequiredConversationResolution()
-	p = nil
-	p.GetRequiredConversationResolution()
-}
-
-func TestProtectionRequest_GetRequiredPullRequestReviews(tt *testing.T) {
-	tt.Parallel()
-	p := &ProtectionRequest{}
-	p.GetRequiredPullRequestReviews()
-	p = nil
-	p.GetRequiredPullRequestReviews()
-}
-
-func TestProtectionRequest_GetRequiredStatusChecks(tt *testing.T) {
-	tt.Parallel()
-	p := &ProtectionRequest{}
-	p.GetRequiredStatusChecks()
-	p = nil
-	p.GetRequiredStatusChecks()
-}
-
-func TestProtectionRequest_GetRequireLinearHistory(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &ProtectionRequest{RequireLinearHistory: &zeroValue}
-	p.GetRequireLinearHistory()
-	p = &ProtectionRequest{}
-	p.GetRequireLinearHistory()
-	p = nil
-	p.GetRequireLinearHistory()
-}
-
-func TestProtectionRequest_GetRestrictions(tt *testing.T) {
-	tt.Parallel()
-	p := &ProtectionRequest{}
-	p.GetRestrictions()
-	p = nil
-	p.GetRestrictions()
-}
-
 func TestProtectionRequiredStatusChecksRequest_GetChecks(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []*RequiredStatusCheck{}
@@ -59500,6 +59391,115 @@ func TestUpdateAttributeForSCIMUserRequest_GetSchemas(tt *testing.T) {
 	u.GetSchemas()
 	u = nil
 	u.GetSchemas()
+}
+
+func TestUpdateBranchProtectionRequest_GetAllowDeletions(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateBranchProtectionRequest{AllowDeletions: &zeroValue}
+	u.GetAllowDeletions()
+	u = &UpdateBranchProtectionRequest{}
+	u.GetAllowDeletions()
+	u = nil
+	u.GetAllowDeletions()
+}
+
+func TestUpdateBranchProtectionRequest_GetAllowForcePushes(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateBranchProtectionRequest{AllowForcePushes: &zeroValue}
+	u.GetAllowForcePushes()
+	u = &UpdateBranchProtectionRequest{}
+	u.GetAllowForcePushes()
+	u = nil
+	u.GetAllowForcePushes()
+}
+
+func TestUpdateBranchProtectionRequest_GetAllowForkSyncing(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateBranchProtectionRequest{AllowForkSyncing: &zeroValue}
+	u.GetAllowForkSyncing()
+	u = &UpdateBranchProtectionRequest{}
+	u.GetAllowForkSyncing()
+	u = nil
+	u.GetAllowForkSyncing()
+}
+
+func TestUpdateBranchProtectionRequest_GetBlockCreations(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateBranchProtectionRequest{BlockCreations: &zeroValue}
+	u.GetBlockCreations()
+	u = &UpdateBranchProtectionRequest{}
+	u.GetBlockCreations()
+	u = nil
+	u.GetBlockCreations()
+}
+
+func TestUpdateBranchProtectionRequest_GetEnforceAdmins(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateBranchProtectionRequest{}
+	u.GetEnforceAdmins()
+	u = nil
+	u.GetEnforceAdmins()
+}
+
+func TestUpdateBranchProtectionRequest_GetLockBranch(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateBranchProtectionRequest{LockBranch: &zeroValue}
+	u.GetLockBranch()
+	u = &UpdateBranchProtectionRequest{}
+	u.GetLockBranch()
+	u = nil
+	u.GetLockBranch()
+}
+
+func TestUpdateBranchProtectionRequest_GetRequiredConversationResolution(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateBranchProtectionRequest{RequiredConversationResolution: &zeroValue}
+	u.GetRequiredConversationResolution()
+	u = &UpdateBranchProtectionRequest{}
+	u.GetRequiredConversationResolution()
+	u = nil
+	u.GetRequiredConversationResolution()
+}
+
+func TestUpdateBranchProtectionRequest_GetRequiredPullRequestReviews(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateBranchProtectionRequest{}
+	u.GetRequiredPullRequestReviews()
+	u = nil
+	u.GetRequiredPullRequestReviews()
+}
+
+func TestUpdateBranchProtectionRequest_GetRequiredStatusChecks(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateBranchProtectionRequest{}
+	u.GetRequiredStatusChecks()
+	u = nil
+	u.GetRequiredStatusChecks()
+}
+
+func TestUpdateBranchProtectionRequest_GetRequireLinearHistory(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateBranchProtectionRequest{RequireLinearHistory: &zeroValue}
+	u.GetRequireLinearHistory()
+	u = &UpdateBranchProtectionRequest{}
+	u.GetRequireLinearHistory()
+	u = nil
+	u.GetRequireLinearHistory()
+}
+
+func TestUpdateBranchProtectionRequest_GetRestrictions(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateBranchProtectionRequest{}
+	u.GetRestrictions()
+	u = nil
+	u.GetRestrictions()
 }
 
 func TestUpdateBranchRule_GetParameters(tt *testing.T) {

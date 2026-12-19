@@ -86,7 +86,7 @@ func TestRepositories_EditBranches(t *testing.T) {
 		t.Fatalf("Branch %v of repo %v is already protected", "master", *repo.Name)
 	}
 
-	protectionRequest := &github.ProtectionRequest{
+	protectionRequest := github.UpdateBranchProtectionRequest{
 		RequiredStatusChecks: &github.ProtectionRequiredStatusChecksRequest{
 			Strict:   true,
 			Contexts: []string{"continuous-integration"},

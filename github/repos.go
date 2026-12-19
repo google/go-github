@@ -1191,8 +1191,8 @@ type RequireLastPushApprovalChanges struct {
 	From *bool `json:"from,omitempty"`
 }
 
-// ProtectionRequest represents a request to create/edit a branch's protection.
-type ProtectionRequest struct {
+// UpdateBranchProtectionRequest represents a request to update a branch's protection.
+type UpdateBranchProtectionRequest struct {
 	RequiredStatusChecks       *ProtectionRequiredStatusChecksRequest `json:"required_status_checks"`
 	RequiredPullRequestReviews *PullRequestReviewsEnforcementRequest  `json:"required_pull_request_reviews"`
 	EnforceAdmins              bool                                   `json:"enforce_admins"`
@@ -1216,7 +1216,7 @@ type ProtectionRequest struct {
 	AllowForkSyncing *bool `json:"allow_fork_syncing,omitempty"`
 }
 
-// ProtectionRequiredStatusChecksRequest represents the required status checks of a [ProtectionRequest].
+// ProtectionRequiredStatusChecksRequest represents the required status checks of an [UpdateBranchProtectionRequest].
 type ProtectionRequiredStatusChecksRequest struct {
 	// Require branches to be up to date before merging.
 	Strict bool `json:"strict"`
@@ -1634,7 +1634,7 @@ func (s *RepositoriesService) ListRequiredStatusChecksContexts(ctx context.Conte
 // GitHub API docs: https://docs.github.com/rest/branches/branch-protection?apiVersion=2022-11-28#update-branch-protection
 //
 //meta:operation PUT /repos/{owner}/{repo}/branches/{branch}/protection
-func (s *RepositoriesService) UpdateBranchProtection(ctx context.Context, owner, repo, branch string, body *ProtectionRequest) (*Protection, *Response, error) {
+func (s *RepositoriesService) UpdateBranchProtection(ctx context.Context, owner, repo, branch string, body UpdateBranchProtectionRequest) (*Protection, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/branches/%v/protection", owner, repo, url.PathEscape(branch))
 	req, err := s.client.NewRequest(ctx, "PUT", u, body)
 	if err != nil {
