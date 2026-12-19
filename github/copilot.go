@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"time"
 )
 
@@ -147,6 +148,81 @@ type CreateCopilotSpaceResourceRequest struct {
 // UpdateCopilotSpaceResourceRequest represents a request to update a resource of a Copilot Space.
 type UpdateCopilotSpaceResourceRequest struct {
 	Metadata *CopilotSpaceMetadata `json:"metadata,omitempty"`
+}
+
+// CopilotSpaceCollaborator represents a user or team collaborator of a Copilot Space.
+// Only one of User and Team is populated after unmarshaling, depending on ActorType.
+type CopilotSpaceCollaborator struct {
+	ActorType string `json:"actor_type"`
+	Role      string `json:"role"`
+	User      *User  `json:"-"`
+	Team      *Team  `json:"-"`
+}
+
+// UnmarshalJSON implements the json.Unmarshaler interface.
+// It uses ActorType to decide whether to unmarshal into User or Team.
+func (c *CopilotSpaceCollaborator) UnmarshalJSON(data []byte) error {
+	var aux struct {
+		ActorType string `json:"actor_type"`
+		Role      string `json:"role"`
+	}
+	if err := json.Unmarshal(data, &aux); err != nil {
+		return err
+	}
+
+	*c = CopilotSpaceCollaborator{ActorType: aux.ActorType, Role: aux.Role}
+	switch aux.ActorType {
+	case "User":
+		c.User = &User{}
+		return json.Unmarshal(data, c.User)
+	case "Team":
+		c.Team = &Team{}
+		return json.Unmarshal(data, c.Team)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaler interface.
+// It writes the fields of User or Team together with ActorType and Role.
+func (c CopilotSpaceCollaborator) MarshalJSON() ([]byte, error) {
+	fields := map[string]any{}
+	var actor any
+	switch {
+	case c.User != nil:
+		actor = c.User
+	case c.Team != nil:
+		actor = c.Team
+	}
+	if actor != nil {
+		data, err := json.Marshal(actor)
+		if err != nil {
+			return nil, err
+		}
+		if err := json.Unmarshal(data, &fields); err != nil {
+			return nil, err
+		}
+	}
+	fields["actor_type"] = c.ActorType
+	fields["role"] = c.Role
+	return json.Marshal(fields)
+}
+
+// CopilotSpaceCollaboratorsList represents a list of collaborators of a Copilot Space.
+type CopilotSpaceCollaboratorsList struct {
+	Collaborators []*CopilotSpaceCollaborator `json:"collaborators"`
+}
+
+// AddCopilotSpaceCollaboratorRequest represents a request to add a collaborator to a Copilot Space.
+type AddCopilotSpaceCollaboratorRequest struct {
+	ActorType       string `json:"actor_type"`
+	ActorIdentifier string `json:"actor_identifier"`
+	Role            string `json:"role"`
+}
+
+// UpdateCopilotSpaceCollaboratorRequest represents a request to update the role of a collaborator of a Copilot Space.
+type UpdateCopilotSpaceCollaboratorRequest struct {
+	Role string `json:"role"`
 }
 
 // ListOrganizationCopilotSpaces lists Copilot Spaces for an organization.
@@ -352,6 +428,93 @@ func (s *CopilotService) UpdateOrganizationCopilotSpaceResource(ctx context.Cont
 //meta:operation DELETE /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}
 func (s *CopilotService) DeleteOrganizationCopilotSpaceResource(ctx context.Context, org string, spaceNumber int, resourceID int64) (*Response, error) {
 	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v/resources/%v", org, spaceNumber, resourceID)
+
+	req, err := s.client.NewRequest(ctx, "DELETE", u, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return s.client.Do(req, nil)
+}
+
+// ListOrganizationCopilotSpaceCollaborators lists the collaborators of a Copilot Space for an organization.
+//
+// GitHub API docs: https://docs.github.com/rest/copilot-spaces/collaborators?apiVersion=2022-11-28#list-collaborators-for-an-organization-copilot-space
+//
+//meta:operation GET /orgs/{org}/copilot-spaces/{space_number}/collaborators
+func (s *CopilotService) ListOrganizationCopilotSpaceCollaborators(ctx context.Context, org string, spaceNumber int) (*CopilotSpaceCollaboratorsList, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v/collaborators", org, spaceNumber)
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var collaborators *CopilotSpaceCollaboratorsList
+	resp, err := s.client.Do(req, &collaborators)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return collaborators, resp, nil
+}
+
+// AddOrganizationCopilotSpaceCollaborator adds a collaborator to a Copilot Space for an organization.
+//
+// GitHub API docs: https://docs.github.com/rest/copilot-spaces/collaborators?apiVersion=2022-11-28#add-a-collaborator-to-an-organization-copilot-space
+//
+//meta:operation POST /orgs/{org}/copilot-spaces/{space_number}/collaborators
+func (s *CopilotService) AddOrganizationCopilotSpaceCollaborator(ctx context.Context, org string, spaceNumber int, body AddCopilotSpaceCollaboratorRequest) (*CopilotSpaceCollaborator, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v/collaborators", org, spaceNumber)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var collaborator *CopilotSpaceCollaborator
+	resp, err := s.client.Do(req, &collaborator)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return collaborator, resp, nil
+}
+
+// UpdateOrganizationCopilotSpaceCollaborator updates the role of a collaborator of a Copilot Space for an organization.
+// Setting the role to "no_access" removes the collaborator, and GitHub then returns no collaborator.
+//
+// Note: actorType and actorIdentifier are URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
+// GitHub API docs: https://docs.github.com/rest/copilot-spaces/collaborators?apiVersion=2022-11-28#set-a-collaborator-role-for-an-organization-copilot-space
+//
+//meta:operation PUT /orgs/{org}/copilot-spaces/{space_number}/collaborators/{actor_type}/{actor_identifier}
+func (s *CopilotService) UpdateOrganizationCopilotSpaceCollaborator(ctx context.Context, org string, spaceNumber int, actorType, actorIdentifier string, body UpdateCopilotSpaceCollaboratorRequest) (*CopilotSpaceCollaborator, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v/collaborators/%v/%v", org, spaceNumber, url.PathEscape(actorType), url.PathEscape(actorIdentifier))
+
+	req, err := s.client.NewRequest(ctx, "PUT", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var collaborator *CopilotSpaceCollaborator
+	resp, err := s.client.Do(req, &collaborator)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return collaborator, resp, nil
+}
+
+// RemoveOrganizationCopilotSpaceCollaborator removes a collaborator from a Copilot Space for an organization.
+//
+// Note: actorType and actorIdentifier are URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
+// GitHub API docs: https://docs.github.com/rest/copilot-spaces/collaborators?apiVersion=2022-11-28#remove-a-collaborator-from-an-organization-copilot-space
+//
+//meta:operation DELETE /orgs/{org}/copilot-spaces/{space_number}/collaborators/{actor_type}/{actor_identifier}
+func (s *CopilotService) RemoveOrganizationCopilotSpaceCollaborator(ctx context.Context, org string, spaceNumber int, actorType, actorIdentifier string) (*Response, error) {
+	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v/collaborators/%v/%v", org, spaceNumber, url.PathEscape(actorType), url.PathEscape(actorIdentifier))
 
 	req, err := s.client.NewRequest(ctx, "DELETE", u, nil)
 	if err != nil {

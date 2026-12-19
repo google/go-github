@@ -1131,6 +1131,30 @@ func TestAddCollaboratorRequest_GetPermission(tt *testing.T) {
 	a.GetPermission()
 }
 
+func TestAddCopilotSpaceCollaboratorRequest_GetActorIdentifier(tt *testing.T) {
+	tt.Parallel()
+	a := &AddCopilotSpaceCollaboratorRequest{}
+	a.GetActorIdentifier()
+	a = nil
+	a.GetActorIdentifier()
+}
+
+func TestAddCopilotSpaceCollaboratorRequest_GetActorType(tt *testing.T) {
+	tt.Parallel()
+	a := &AddCopilotSpaceCollaboratorRequest{}
+	a.GetActorType()
+	a = nil
+	a.GetActorType()
+}
+
+func TestAddCopilotSpaceCollaboratorRequest_GetRole(tt *testing.T) {
+	tt.Parallel()
+	a := &AddCopilotSpaceCollaboratorRequest{}
+	a.GetRole()
+	a = nil
+	a.GetRole()
+}
+
 func TestAddProjectItemRequest_GetID(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue int64
@@ -14602,6 +14626,49 @@ func TestCopilotSpace_GetUpdatedAt(tt *testing.T) {
 	c.GetUpdatedAt()
 	c = nil
 	c.GetUpdatedAt()
+}
+
+func TestCopilotSpaceCollaborator_GetActorType(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotSpaceCollaborator{}
+	c.GetActorType()
+	c = nil
+	c.GetActorType()
+}
+
+func TestCopilotSpaceCollaborator_GetRole(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotSpaceCollaborator{}
+	c.GetRole()
+	c = nil
+	c.GetRole()
+}
+
+func TestCopilotSpaceCollaborator_GetTeam(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotSpaceCollaborator{}
+	c.GetTeam()
+	c = nil
+	c.GetTeam()
+}
+
+func TestCopilotSpaceCollaborator_GetUser(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotSpaceCollaborator{}
+	c.GetUser()
+	c = nil
+	c.GetUser()
+}
+
+func TestCopilotSpaceCollaboratorsList_GetCollaborators(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*CopilotSpaceCollaborator{}
+	c := &CopilotSpaceCollaboratorsList{Collaborators: zeroValue}
+	c.GetCollaborators()
+	c = &CopilotSpaceCollaboratorsList{}
+	c.GetCollaborators()
+	c = nil
+	c.GetCollaborators()
 }
 
 func TestCopilotSpaceMetadata_GetCopilotChatAttachmentID(tt *testing.T) {
@@ -59766,6 +59833,14 @@ func TestUpdateConnectedExternalGroupRequest_GetGroupID(tt *testing.T) {
 	u.GetGroupID()
 	u = nil
 	u.GetGroupID()
+}
+
+func TestUpdateCopilotSpaceCollaboratorRequest_GetRole(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateCopilotSpaceCollaboratorRequest{}
+	u.GetRole()
+	u = nil
+	u.GetRole()
 }
 
 func TestUpdateCopilotSpaceResourceAttributes_GetDestroy(tt *testing.T) {
