@@ -39150,99 +39150,6 @@ func TestPageStats_GetTotalPages(tt *testing.T) {
 	p.GetTotalPages()
 }
 
-func TestPagesUpdate_GetBuildType(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	p := &PagesUpdate{BuildType: &zeroValue}
-	p.GetBuildType()
-	p = &PagesUpdate{}
-	p.GetBuildType()
-	p = nil
-	p.GetBuildType()
-}
-
-func TestPagesUpdate_GetCNAME(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	p := &PagesUpdate{CNAME: &zeroValue}
-	p.GetCNAME()
-	p = &PagesUpdate{}
-	p.GetCNAME()
-	p = nil
-	p.GetCNAME()
-}
-
-func TestPagesUpdate_GetHTTPSEnforced(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &PagesUpdate{HTTPSEnforced: &zeroValue}
-	p.GetHTTPSEnforced()
-	p = &PagesUpdate{}
-	p.GetHTTPSEnforced()
-	p = nil
-	p.GetHTTPSEnforced()
-}
-
-func TestPagesUpdate_GetPublic(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &PagesUpdate{Public: &zeroValue}
-	p.GetPublic()
-	p = &PagesUpdate{}
-	p.GetPublic()
-	p = nil
-	p.GetPublic()
-}
-
-func TestPagesUpdate_GetSource(tt *testing.T) {
-	tt.Parallel()
-	p := &PagesUpdate{}
-	p.GetSource()
-	p = nil
-	p.GetSource()
-}
-
-func TestPagesUpdateWithoutCNAME_GetBuildType(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	p := &PagesUpdateWithoutCNAME{BuildType: &zeroValue}
-	p.GetBuildType()
-	p = &PagesUpdateWithoutCNAME{}
-	p.GetBuildType()
-	p = nil
-	p.GetBuildType()
-}
-
-func TestPagesUpdateWithoutCNAME_GetHTTPSEnforced(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &PagesUpdateWithoutCNAME{HTTPSEnforced: &zeroValue}
-	p.GetHTTPSEnforced()
-	p = &PagesUpdateWithoutCNAME{}
-	p.GetHTTPSEnforced()
-	p = nil
-	p.GetHTTPSEnforced()
-}
-
-func TestPagesUpdateWithoutCNAME_GetPublic(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &PagesUpdateWithoutCNAME{Public: &zeroValue}
-	p.GetPublic()
-	p = &PagesUpdateWithoutCNAME{}
-	p.GetPublic()
-	p = nil
-	p.GetPublic()
-}
-
-func TestPagesUpdateWithoutCNAME_GetSource(tt *testing.T) {
-	tt.Parallel()
-	p := &PagesUpdateWithoutCNAME{}
-	p.GetSource()
-	p = nil
-	p.GetSource()
-}
-
 func TestPatternBranchRule_GetParameters(tt *testing.T) {
 	tt.Parallel()
 	p := &PatternBranchRule{}
@@ -60800,6 +60707,99 @@ func TestUpdateOrganizationPrivateRegistry_GetVisibility(tt *testing.T) {
 	u.GetVisibility()
 	u = nil
 	u.GetVisibility()
+}
+
+func TestUpdatePagesGHESRequest_GetBuildType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdatePagesGHESRequest{BuildType: &zeroValue}
+	u.GetBuildType()
+	u = &UpdatePagesGHESRequest{}
+	u.GetBuildType()
+	u = nil
+	u.GetBuildType()
+}
+
+func TestUpdatePagesGHESRequest_GetHTTPSEnforced(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdatePagesGHESRequest{HTTPSEnforced: &zeroValue}
+	u.GetHTTPSEnforced()
+	u = &UpdatePagesGHESRequest{}
+	u.GetHTTPSEnforced()
+	u = nil
+	u.GetHTTPSEnforced()
+}
+
+func TestUpdatePagesGHESRequest_GetPublic(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdatePagesGHESRequest{Public: &zeroValue}
+	u.GetPublic()
+	u = &UpdatePagesGHESRequest{}
+	u.GetPublic()
+	u = nil
+	u.GetPublic()
+}
+
+func TestUpdatePagesGHESRequest_GetSource(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdatePagesGHESRequest{}
+	u.GetSource()
+	u = nil
+	u.GetSource()
+}
+
+func TestUpdatePagesRequest_GetBuildType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdatePagesRequest{BuildType: &zeroValue}
+	u.GetBuildType()
+	u = &UpdatePagesRequest{}
+	u.GetBuildType()
+	u = nil
+	u.GetBuildType()
+}
+
+func TestUpdatePagesRequest_GetCNAME(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdatePagesRequest{CNAME: &zeroValue}
+	u.GetCNAME()
+	u = &UpdatePagesRequest{}
+	u.GetCNAME()
+	u = nil
+	u.GetCNAME()
+}
+
+func TestUpdatePagesRequest_GetHTTPSEnforced(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdatePagesRequest{HTTPSEnforced: &zeroValue}
+	u.GetHTTPSEnforced()
+	u = &UpdatePagesRequest{}
+	u.GetHTTPSEnforced()
+	u = nil
+	u.GetHTTPSEnforced()
+}
+
+func TestUpdatePagesRequest_GetPublic(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdatePagesRequest{Public: &zeroValue}
+	u.GetPublic()
+	u = &UpdatePagesRequest{}
+	u.GetPublic()
+	u = nil
+	u.GetPublic()
+}
+
+func TestUpdatePagesRequest_GetSource(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdatePagesRequest{}
+	u.GetSource()
+	u = nil
+	u.GetSource()
 }
 
 func TestUpdatePreReceiveHookRequest_GetEnforcement(tt *testing.T) {

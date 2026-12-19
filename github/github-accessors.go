@@ -31262,78 +31262,6 @@ func (p *PageStats) GetTotalPages() int {
 	return *p.TotalPages
 }
 
-// GetBuildType returns the BuildType field if it's non-nil, zero value otherwise.
-func (p *PagesUpdate) GetBuildType() string {
-	if p == nil || p.BuildType == nil {
-		return ""
-	}
-	return *p.BuildType
-}
-
-// GetCNAME returns the CNAME field if it's non-nil, zero value otherwise.
-func (p *PagesUpdate) GetCNAME() string {
-	if p == nil || p.CNAME == nil {
-		return ""
-	}
-	return *p.CNAME
-}
-
-// GetHTTPSEnforced returns the HTTPSEnforced field if it's non-nil, zero value otherwise.
-func (p *PagesUpdate) GetHTTPSEnforced() bool {
-	if p == nil || p.HTTPSEnforced == nil {
-		return false
-	}
-	return *p.HTTPSEnforced
-}
-
-// GetPublic returns the Public field if it's non-nil, zero value otherwise.
-func (p *PagesUpdate) GetPublic() bool {
-	if p == nil || p.Public == nil {
-		return false
-	}
-	return *p.Public
-}
-
-// GetSource returns the Source field.
-func (p *PagesUpdate) GetSource() *PagesSource {
-	if p == nil {
-		return nil
-	}
-	return p.Source
-}
-
-// GetBuildType returns the BuildType field if it's non-nil, zero value otherwise.
-func (p *PagesUpdateWithoutCNAME) GetBuildType() string {
-	if p == nil || p.BuildType == nil {
-		return ""
-	}
-	return *p.BuildType
-}
-
-// GetHTTPSEnforced returns the HTTPSEnforced field if it's non-nil, zero value otherwise.
-func (p *PagesUpdateWithoutCNAME) GetHTTPSEnforced() bool {
-	if p == nil || p.HTTPSEnforced == nil {
-		return false
-	}
-	return *p.HTTPSEnforced
-}
-
-// GetPublic returns the Public field if it's non-nil, zero value otherwise.
-func (p *PagesUpdateWithoutCNAME) GetPublic() bool {
-	if p == nil || p.Public == nil {
-		return false
-	}
-	return *p.Public
-}
-
-// GetSource returns the Source field.
-func (p *PagesUpdateWithoutCNAME) GetSource() *PagesSource {
-	if p == nil {
-		return nil
-	}
-	return p.Source
-}
-
 // GetParameters returns the Parameters field.
 func (p *PatternBranchRule) GetParameters() PatternRuleParameters {
 	if p == nil {
@@ -48748,6 +48676,78 @@ func (u *UpdateOrganizationPrivateRegistry) GetVisibility() *PrivateRegistryVisi
 		return nil
 	}
 	return u.Visibility
+}
+
+// GetBuildType returns the BuildType field if it's non-nil, zero value otherwise.
+func (u *UpdatePagesGHESRequest) GetBuildType() string {
+	if u == nil || u.BuildType == nil {
+		return ""
+	}
+	return *u.BuildType
+}
+
+// GetHTTPSEnforced returns the HTTPSEnforced field if it's non-nil, zero value otherwise.
+func (u *UpdatePagesGHESRequest) GetHTTPSEnforced() bool {
+	if u == nil || u.HTTPSEnforced == nil {
+		return false
+	}
+	return *u.HTTPSEnforced
+}
+
+// GetPublic returns the Public field if it's non-nil, zero value otherwise.
+func (u *UpdatePagesGHESRequest) GetPublic() bool {
+	if u == nil || u.Public == nil {
+		return false
+	}
+	return *u.Public
+}
+
+// GetSource returns the Source field.
+func (u *UpdatePagesGHESRequest) GetSource() *PagesSource {
+	if u == nil {
+		return nil
+	}
+	return u.Source
+}
+
+// GetBuildType returns the BuildType field if it's non-nil, zero value otherwise.
+func (u *UpdatePagesRequest) GetBuildType() string {
+	if u == nil || u.BuildType == nil {
+		return ""
+	}
+	return *u.BuildType
+}
+
+// GetCNAME returns the CNAME field if it's non-nil, zero value otherwise.
+func (u *UpdatePagesRequest) GetCNAME() string {
+	if u == nil || u.CNAME == nil {
+		return ""
+	}
+	return *u.CNAME
+}
+
+// GetHTTPSEnforced returns the HTTPSEnforced field if it's non-nil, zero value otherwise.
+func (u *UpdatePagesRequest) GetHTTPSEnforced() bool {
+	if u == nil || u.HTTPSEnforced == nil {
+		return false
+	}
+	return *u.HTTPSEnforced
+}
+
+// GetPublic returns the Public field if it's non-nil, zero value otherwise.
+func (u *UpdatePagesRequest) GetPublic() bool {
+	if u == nil || u.Public == nil {
+		return false
+	}
+	return *u.Public
+}
+
+// GetSource returns the Source field.
+func (u *UpdatePagesRequest) GetSource() *PagesSource {
+	if u == nil {
+		return nil
+	}
+	return u.Source
 }
 
 // GetEnforcement returns the Enforcement field if it's non-nil, zero value otherwise.

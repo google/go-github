@@ -214,8 +214,6 @@ linters:
             - Import
             - IssueImportRequest
             - Organization
-            - PagesUpdate
-            - PagesUpdateWithoutCNAME
             - PullRequestReviewRequest
             - Repository
             - RepositoryContentFileOptions
