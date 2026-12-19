@@ -66,7 +66,7 @@ func (r PullRequestReviewRequest) String() string {
 	return Stringify(r)
 }
 
-func (r *PullRequestReviewRequest) isComfortFadePreview() (bool, error) {
+func (r PullRequestReviewRequest) isComfortFadePreview() (bool, error) {
 	var isCF *bool
 	for _, comment := range r.Comments {
 		if comment == nil {
@@ -243,7 +243,7 @@ func (s *PullRequestsService) ListReviewComments(ctx context.Context, owner, rep
 // GitHub API docs: https://docs.github.com/rest/pulls/reviews?apiVersion=2022-11-28#create-a-review-for-a-pull-request
 //
 //meta:operation POST /repos/{owner}/{repo}/pulls/{pull_number}/reviews
-func (s *PullRequestsService) CreateReview(ctx context.Context, owner, repo string, number int, body *PullRequestReviewRequest) (*PullRequestReview, *Response, error) {
+func (s *PullRequestsService) CreateReview(ctx context.Context, owner, repo string, number int, body PullRequestReviewRequest) (*PullRequestReview, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/pulls/%v/reviews", owner, repo, number)
 
 	req, err := s.client.NewRequest(ctx, "POST", u, body)
