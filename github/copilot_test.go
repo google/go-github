@@ -2417,7 +2417,7 @@ func TestCopilotSpaceCollaborator_MarshalJSON(t *testing.T) {
 				Role:      "reader",
 				User:      &User{Login: new("u"), ID: new(int64(1))},
 			},
-			want: `{"actor_type":"User","id":1,"login":"u","role":"reader"}`,
+			want: `{"login":"u","id":1,"actor_type":"User","role":"reader"}`,
 		},
 		{
 			name: "team",
@@ -2426,7 +2426,16 @@ func TestCopilotSpaceCollaborator_MarshalJSON(t *testing.T) {
 				Role:      "writer",
 				Team:      &Team{ID: new(int64(2)), Slug: new("developers")},
 			},
-			want: `{"actor_type":"Team","id":2,"role":"writer","slug":"developers"}`,
+			want: `{"id":2,"slug":"developers","actor_type":"Team","role":"writer"}`,
+		},
+		{
+			name: "user with role",
+			c: &CopilotSpaceCollaborator{
+				ActorType: "User",
+				Role:      "reader",
+				User:      &User{Login: new("u"), Role: new("admin")},
+			},
+			want: `{"login":"u","actor_type":"User","role":"reader"}`,
 		},
 		{
 			name: "no actor",

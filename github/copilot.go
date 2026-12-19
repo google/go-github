@@ -186,26 +186,25 @@ func (c *CopilotSpaceCollaborator) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaler interface.
 // It writes the fields of User or Team together with ActorType and Role.
 func (c CopilotSpaceCollaborator) MarshalJSON() ([]byte, error) {
-	fields := map[string]any{}
-	var actor any
 	switch {
 	case c.User != nil:
-		actor = c.User
+		return json.Marshal(struct {
+			*User
+			ActorType string `json:"actor_type"`
+			Role      string `json:"role"`
+		}{c.User, c.ActorType, c.Role})
 	case c.Team != nil:
-		actor = c.Team
+		return json.Marshal(struct {
+			*Team
+			ActorType string `json:"actor_type"`
+			Role      string `json:"role"`
+		}{c.Team, c.ActorType, c.Role})
+	default:
+		return json.Marshal(struct {
+			ActorType string `json:"actor_type"`
+			Role      string `json:"role"`
+		}{c.ActorType, c.Role})
 	}
-	if actor != nil {
-		data, err := json.Marshal(actor)
-		if err != nil {
-			return nil, err
-		}
-		if err := json.Unmarshal(data, &fields); err != nil {
-			return nil, err
-		}
-	}
-	fields["actor_type"] = c.ActorType
-	fields["role"] = c.Role
-	return json.Marshal(fields)
 }
 
 // CopilotSpaceCollaboratorsList represents a list of collaborators of a Copilot Space.
