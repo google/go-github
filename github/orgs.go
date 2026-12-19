@@ -102,6 +102,8 @@ type Organization struct {
 	// SecretScanningValidityChecksEnabled toggles whether secret scanning validity check is enabled.
 	SecretScanningValidityChecksEnabled *bool `json:"secret_scanning_validity_checks_enabled,omitempty"`
 	// SecretScanningPushProtectionCustomLinkEnabled toggles whether a custom link is shown to contributors blocked by secret scanning push protection.
+	//
+	// Deprecated: GitHub REST API version 2026-03-10 removes the SecretScanningPushProtectionCustomLinkEnabled field.
 	SecretScanningPushProtectionCustomLinkEnabled *bool `json:"secret_scanning_push_protection_custom_link_enabled,omitempty"`
 	// SecretScanningPushProtectionCustomLink is the URL displayed to contributors blocked by secret scanning push protection.
 	SecretScanningPushProtectionCustomLink *string `json:"secret_scanning_push_protection_custom_link,omitempty"`
