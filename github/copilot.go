@@ -133,6 +133,22 @@ type CopilotSpacesList struct {
 	Spaces []*CopilotSpace `json:"spaces"`
 }
 
+// CopilotSpaceResourcesList represents a list of resources attached to a Copilot Space.
+type CopilotSpaceResourcesList struct {
+	Resources []*CopilotSpaceResource `json:"resources"`
+}
+
+// CreateCopilotSpaceResourceRequest represents a request to create a resource for a Copilot Space.
+type CreateCopilotSpaceResourceRequest struct {
+	ResourceType string               `json:"resource_type"`
+	Metadata     CopilotSpaceMetadata `json:"metadata"`
+}
+
+// UpdateCopilotSpaceResourceRequest represents a request to update a resource of a Copilot Space.
+type UpdateCopilotSpaceResourceRequest struct {
+	Metadata *CopilotSpaceMetadata `json:"metadata,omitempty"`
+}
+
 // ListOrganizationCopilotSpaces lists Copilot Spaces for an organization.
 //
 // GitHub API docs: https://docs.github.com/rest/copilot-spaces/copilot-spaces?apiVersion=2022-11-28#list-organization-copilot-spaces
@@ -232,6 +248,110 @@ func (s *CopilotService) UpdateOrganizationCopilotSpace(ctx context.Context, org
 //meta:operation DELETE /orgs/{org}/copilot-spaces/{space_number}
 func (s *CopilotService) DeleteOrganizationCopilotSpace(ctx context.Context, org string, spaceNumber int) (*Response, error) {
 	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v", org, spaceNumber)
+
+	req, err := s.client.NewRequest(ctx, "DELETE", u, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return s.client.Do(req, nil)
+}
+
+// ListOrganizationCopilotSpaceResources lists the resources attached to a Copilot Space for an organization.
+//
+// GitHub API docs: https://docs.github.com/rest/copilot-spaces/resources?apiVersion=2022-11-28#list-resources-for-an-organization-copilot-space
+//
+//meta:operation GET /orgs/{org}/copilot-spaces/{space_number}/resources
+func (s *CopilotService) ListOrganizationCopilotSpaceResources(ctx context.Context, org string, spaceNumber int) (*CopilotSpaceResourcesList, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v/resources", org, spaceNumber)
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var resources *CopilotSpaceResourcesList
+	resp, err := s.client.Do(req, &resources)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return resources, resp, nil
+}
+
+// GetOrganizationCopilotSpaceResource gets a resource attached to a Copilot Space for an organization.
+//
+// GitHub API docs: https://docs.github.com/rest/copilot-spaces/resources?apiVersion=2022-11-28#get-a-resource-for-an-organization-copilot-space
+//
+//meta:operation GET /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}
+func (s *CopilotService) GetOrganizationCopilotSpaceResource(ctx context.Context, org string, spaceNumber int, resourceID int64) (*CopilotSpaceResource, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v/resources/%v", org, spaceNumber, resourceID)
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var resource *CopilotSpaceResource
+	resp, err := s.client.Do(req, &resource)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return resource, resp, nil
+}
+
+// CreateOrganizationCopilotSpaceResource creates a resource for a Copilot Space for an organization.
+//
+// GitHub API docs: https://docs.github.com/rest/copilot-spaces/resources?apiVersion=2022-11-28#create-a-resource-for-an-organization-copilot-space
+//
+//meta:operation POST /orgs/{org}/copilot-spaces/{space_number}/resources
+func (s *CopilotService) CreateOrganizationCopilotSpaceResource(ctx context.Context, org string, spaceNumber int, body CreateCopilotSpaceResourceRequest) (*CopilotSpaceResource, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v/resources", org, spaceNumber)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var resource *CopilotSpaceResource
+	resp, err := s.client.Do(req, &resource)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return resource, resp, nil
+}
+
+// UpdateOrganizationCopilotSpaceResource updates a resource of a Copilot Space for an organization.
+//
+// GitHub API docs: https://docs.github.com/rest/copilot-spaces/resources?apiVersion=2022-11-28#set-a-resource-for-an-organization-copilot-space
+//
+//meta:operation PUT /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}
+func (s *CopilotService) UpdateOrganizationCopilotSpaceResource(ctx context.Context, org string, spaceNumber int, resourceID int64, body UpdateCopilotSpaceResourceRequest) (*CopilotSpaceResource, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v/resources/%v", org, spaceNumber, resourceID)
+
+	req, err := s.client.NewRequest(ctx, "PUT", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var resource *CopilotSpaceResource
+	resp, err := s.client.Do(req, &resource)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return resource, resp, nil
+}
+
+// DeleteOrganizationCopilotSpaceResource deletes a resource from a Copilot Space for an organization.
+//
+// GitHub API docs: https://docs.github.com/rest/copilot-spaces/resources?apiVersion=2022-11-28#delete-a-resource-from-an-organization-copilot-space
+//
+//meta:operation DELETE /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}
+func (s *CopilotService) DeleteOrganizationCopilotSpaceResource(ctx context.Context, org string, spaceNumber int, resourceID int64) (*Response, error) {
+	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v/resources/%v", org, spaceNumber, resourceID)
 
 	req, err := s.client.NewRequest(ctx, "DELETE", u, nil)
 	if err != nil {

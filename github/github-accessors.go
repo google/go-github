@@ -11758,6 +11758,14 @@ func (c *CopilotSpaceResource) GetUpdatedAt() Timestamp {
 	return *c.UpdatedAt
 }
 
+// GetResources returns the Resources slice if it's non-nil, nil otherwise.
+func (c *CopilotSpaceResourcesList) GetResources() []*CopilotSpaceResource {
+	if c == nil || c.Resources == nil {
+		return nil
+	}
+	return c.Resources
+}
+
 // GetSpaces returns the Spaces slice if it's non-nil, nil otherwise.
 func (c *CopilotSpacesList) GetSpaces() []*CopilotSpace {
 	if c == nil || c.Spaces == nil {
@@ -13140,6 +13148,22 @@ func (c *CreateCopilotSpaceResourceAttributes) GetResourceType() string {
 		return ""
 	}
 	return *c.ResourceType
+}
+
+// GetMetadata returns the Metadata field.
+func (c *CreateCopilotSpaceResourceRequest) GetMetadata() CopilotSpaceMetadata {
+	if c == nil {
+		return CopilotSpaceMetadata{}
+	}
+	return c.Metadata
+}
+
+// GetResourceType returns the ResourceType field.
+func (c *CreateCopilotSpaceResourceRequest) GetResourceType() string {
+	if c == nil {
+		return ""
+	}
+	return c.ResourceType
 }
 
 // GetIntegrationID returns the IntegrationID field if it's non-nil, zero value otherwise.
@@ -47980,6 +48004,14 @@ func (u *UpdateCopilotSpaceResourceAttributes) GetResourceType() string {
 		return ""
 	}
 	return *u.ResourceType
+}
+
+// GetMetadata returns the Metadata field.
+func (u *UpdateCopilotSpaceResourceRequest) GetMetadata() *CopilotSpaceMetadata {
+	if u == nil {
+		return nil
+	}
+	return u.Metadata
 }
 
 // GetBaseRole returns the BaseRole field if it's non-nil, zero value otherwise.

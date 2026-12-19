@@ -14777,6 +14777,17 @@ func TestCopilotSpaceResource_GetUpdatedAt(tt *testing.T) {
 	c.GetUpdatedAt()
 }
 
+func TestCopilotSpaceResourcesList_GetResources(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*CopilotSpaceResource{}
+	c := &CopilotSpaceResourcesList{Resources: zeroValue}
+	c.GetResources()
+	c = &CopilotSpaceResourcesList{}
+	c.GetResources()
+	c = nil
+	c.GetResources()
+}
+
 func TestCopilotSpacesList_GetSpaces(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []*CopilotSpace{}
@@ -16510,6 +16521,22 @@ func TestCreateCopilotSpaceResourceAttributes_GetResourceType(tt *testing.T) {
 	c := &CreateCopilotSpaceResourceAttributes{ResourceType: &zeroValue}
 	c.GetResourceType()
 	c = &CreateCopilotSpaceResourceAttributes{}
+	c.GetResourceType()
+	c = nil
+	c.GetResourceType()
+}
+
+func TestCreateCopilotSpaceResourceRequest_GetMetadata(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateCopilotSpaceResourceRequest{}
+	c.GetMetadata()
+	c = nil
+	c.GetMetadata()
+}
+
+func TestCreateCopilotSpaceResourceRequest_GetResourceType(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateCopilotSpaceResourceRequest{}
 	c.GetResourceType()
 	c = nil
 	c.GetResourceType()
@@ -59780,6 +59807,14 @@ func TestUpdateCopilotSpaceResourceAttributes_GetResourceType(tt *testing.T) {
 	u.GetResourceType()
 	u = nil
 	u.GetResourceType()
+}
+
+func TestUpdateCopilotSpaceResourceRequest_GetMetadata(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateCopilotSpaceResourceRequest{}
+	u.GetMetadata()
+	u = nil
+	u.GetMetadata()
 }
 
 func TestUpdateCustomOrgRoleRequest_GetBaseRole(tt *testing.T) {
