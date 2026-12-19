@@ -1493,3 +1493,20 @@ func TestBranchRules_CodeCoverage(t *testing.T) {
 		}},
 	}, `[{"type":"code_coverage","ruleset_source_type":"Organization","ruleset_source":"test","ruleset_id":2,"parameters":{"minimum_coverage":80.5}}]`)
 }
+
+func TestBranchRules_CodeCoverageInvalidParameters(t *testing.T) {
+	t.Parallel()
+	for _, params := range []string{
+		`{"max_coverage_drop":"invalid"}`,
+		`{"minimum_coverage":"invalid"}`,
+		`"not_an_object"`,
+	} {
+		t.Run(params, func(t *testing.T) {
+			t.Parallel()
+			data := `{"type":"code_coverage","parameters":` + params + `}`
+			if err := json.Unmarshal([]byte(`[`+data+`]`), &BranchRules{}); err == nil {
+				t.Errorf("Expected error unmarshaling [%v] into BranchRules, got nil", data)
+			}
+		})
+	}
+}
