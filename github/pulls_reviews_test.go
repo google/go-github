@@ -249,16 +249,16 @@ func TestPullRequestReviewRequest_isComfortFadePreview(t *testing.T) {
 		name: "old-style review",
 		review: &PullRequestReviewRequest{
 			Comments: []*DraftReviewComment{{
-				Path:     &path,
-				Body:     &body,
+				Path:     path,
+				Body:     body,
 				Position: &pos1,
 			}, {
-				Path:     &path,
-				Body:     &body,
+				Path:     path,
+				Body:     body,
 				Position: &pos2,
 			}, {
-				Path:     &path,
-				Body:     &body,
+				Path:     path,
+				Body:     body,
 				Position: &pos3,
 			}},
 		},
@@ -267,18 +267,18 @@ func TestPullRequestReviewRequest_isComfortFadePreview(t *testing.T) {
 		name: "new-style review",
 		review: &PullRequestReviewRequest{
 			Comments: []*DraftReviewComment{{
-				Path: &path,
-				Body: &body,
+				Path: path,
+				Body: body,
 				Side: &right,
 				Line: &line1,
 			}, {
-				Path: &path,
-				Body: &body,
+				Path: path,
+				Body: body,
 				Side: &left,
 				Line: &line2,
 			}, {
-				Path: &path,
-				Body: &body,
+				Path: path,
+				Body: body,
 				Side: &right,
 				Line: &line3,
 			}},
@@ -288,8 +288,8 @@ func TestPullRequestReviewRequest_isComfortFadePreview(t *testing.T) {
 		name: "blended comment",
 		review: &PullRequestReviewRequest{
 			Comments: []*DraftReviewComment{{
-				Path:     &path,
-				Body:     &body,
+				Path:     path,
+				Body:     body,
 				Position: &pos1, // can't have both styles.
 				Side:     &right,
 				Line:     &line1,
@@ -300,12 +300,12 @@ func TestPullRequestReviewRequest_isComfortFadePreview(t *testing.T) {
 		name: "position then line",
 		review: &PullRequestReviewRequest{
 			Comments: []*DraftReviewComment{{
-				Path:     &path,
-				Body:     &body,
+				Path:     path,
+				Body:     body,
 				Position: &pos1,
 			}, {
-				Path: &path,
-				Body: &body,
+				Path: path,
+				Body: body,
 				Side: &right,
 				Line: &line1,
 			}},
@@ -315,13 +315,13 @@ func TestPullRequestReviewRequest_isComfortFadePreview(t *testing.T) {
 		name: "line then position",
 		review: &PullRequestReviewRequest{
 			Comments: []*DraftReviewComment{{
-				Path: &path,
-				Body: &body,
+				Path: path,
+				Body: body,
 				Side: &right,
 				Line: &line1,
 			}, {
-				Path:     &path,
-				Body:     &body,
+				Path:     path,
+				Body:     body,
 				Position: &pos1,
 			}},
 		},
@@ -415,13 +415,13 @@ func TestPullRequestsService_CreateReview_badReview(t *testing.T) {
 	body := "this is a comment body"
 	badReview := &PullRequestReviewRequest{
 		Comments: []*DraftReviewComment{{
-			Path: &path,
-			Body: &body,
+			Path: path,
+			Body: body,
 			Side: new("RIGHT"),
 			Line: new(11),
 		}, {
-			Path:     &path,
-			Body:     &body,
+			Path:     path,
+			Body:     body,
 			Position: new(1),
 		}},
 	}
@@ -442,18 +442,18 @@ func TestPullRequestsService_CreateReview_addHeader(t *testing.T) {
 	line1, line2, line3 := 11, 22, 33
 	input := &PullRequestReviewRequest{
 		Comments: []*DraftReviewComment{{
-			Path: &path,
-			Body: &body,
+			Path: path,
+			Body: body,
 			Side: &right,
 			Line: &line1,
 		}, {
-			Path: &path,
-			Body: &body,
+			Path: path,
+			Body: body,
 			Side: &left,
 			Line: &line2,
 		}, {
-			Path: &path,
-			Body: &body,
+			Path: path,
+			Body: body,
 			Side: &right,
 			Line: &line3,
 		}},

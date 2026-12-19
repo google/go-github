@@ -602,9 +602,9 @@ func TestDiscussionComment_String(t *testing.T) {
 func TestDraftReviewComment_String(t *testing.T) {
 	t.Parallel()
 	v := DraftReviewComment{
-		Path:      new(""),
+		Path:      "",
 		Position:  new(0),
-		Body:      new(""),
+		Body:      "",
 		StartSide: new(""),
 		Side:      new(""),
 		StartLine: new(0),
@@ -1851,12 +1851,11 @@ func TestPullRequestReview_String(t *testing.T) {
 func TestPullRequestReviewRequest_String(t *testing.T) {
 	t.Parallel()
 	v := PullRequestReviewRequest{
-		NodeID:   new(""),
 		CommitID: new(""),
 		Body:     new(""),
 		Event:    new(""),
 	}
-	want := `github.PullRequestReviewRequest{NodeID:"", CommitID:"", Body:"", Event:""}`
+	want := `github.PullRequestReviewRequest{CommitID:"", Body:"", Event:""}`
 	if got := v.String(); got != want {
 		t.Errorf("PullRequestReviewRequest.String = %v, want %v", got, want)
 	}

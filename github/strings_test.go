@@ -206,7 +206,7 @@ func TestString(t *testing.T) {
 		{PullRequestComment{ID: new(int64(1))}, `github.PullRequestComment{ID:1}`},
 		{PullRequest{Number: new(1)}, `github.PullRequest{Number:1}`},
 		{PullRequestReview{ID: new(int64(1))}, `github.PullRequestReview{ID:1}`},
-		{DraftReviewComment{Position: new(1)}, `github.DraftReviewComment{Position:1}`},
+		{DraftReviewComment{Position: new(1)}, `github.DraftReviewComment{Path:"", Position:1, Body:""}`},
 		{PullRequestReviewRequest{Body: new("r")}, `github.PullRequestReviewRequest{Body:"r"}`},
 		{PullRequestDismissReviewRequest{Message: "r"}, `github.PullRequestDismissReviewRequest{Message:"r"}`},
 		{HeadCommit{SHA: new("s")}, `github.HeadCommit{SHA:"s"}`},
