@@ -242,6 +242,67 @@ func TestActionsService_GetWorkflowJobLogs(t *testing.T) {
 	}
 }
 
+func TestActionsService_GetWorkflowJobStepLogs(t *testing.T) {
+	t.Parallel()
+	tcs := []struct {
+		name              string
+		respectRateLimits bool
+	}{
+		{
+			name:              "withoutRateLimits",
+			respectRateLimits: false,
+		},
+		{
+			name:              "withRateLimits",
+			respectRateLimits: true,
+		},
+	}
+
+	for _, tc := range tcs {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+			client.rateLimitRedirectionalEndpoints = tc.respectRateLimits
+
+			mux.HandleFunc("/repos/o/r/actions/jobs/399444496/steps/2/logs", func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "GET")
+				http.Redirect(w, r, "https://github.com/a", http.StatusFound)
+			})
+
+			ctx := t.Context()
+			url, resp, err := client.Actions.GetWorkflowJobStepLogs(ctx, "o", "r", 399444496, 2, 1)
+			if err != nil {
+				t.Errorf("Actions.GetWorkflowJobStepLogs returned error: %v", err)
+			}
+			if resp.StatusCode != http.StatusFound {
+				t.Errorf("Actions.GetWorkflowJobStepLogs returned status: %v, want %v", resp.StatusCode, http.StatusFound)
+			}
+			want := "https://github.com/a"
+			if url.String() != want {
+				t.Errorf("Actions.GetWorkflowJobStepLogs returned %+v, want %+v", url, want)
+			}
+
+			const methodName = "GetWorkflowJobStepLogs"
+			testBadOptions(t, methodName, func() (err error) {
+				_, _, err = client.Actions.GetWorkflowJobStepLogs(ctx, "\n", "\n", 399444496, 2, 1)
+				return err
+			})
+
+			// Create "bad" client with custom round tripper
+			badClient, err := client.Clone(WithTransport(roundTripperFunc(func(*http.Request) (*http.Response, error) {
+				return nil, errors.New("failed to get workflow step logs")
+			})))
+			if err != nil {
+				t.Fatalf("failed to clone client: %v", err)
+			}
+			testBadOptions(t, methodName, func() (err error) {
+				_, _, err = badClient.Actions.GetWorkflowJobStepLogs(ctx, "o", "r", 399444496, 2, 1)
+				return err
+			})
+		})
+	}
+}
+
 func TestActionsService_GetWorkflowJobLogs_StatusMovedPermanently_dontFollowRedirects(t *testing.T) {
 	t.Parallel()
 	tcs := []struct {
