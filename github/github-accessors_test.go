@@ -42155,6 +42155,36 @@ func TestProtectionRequest_GetRestrictions(tt *testing.T) {
 	p.GetRestrictions()
 }
 
+func TestProtectionRequiredStatusChecksRequest_GetChecks(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*RequiredStatusCheck{}
+	p := &ProtectionRequiredStatusChecksRequest{Checks: zeroValue}
+	p.GetChecks()
+	p = &ProtectionRequiredStatusChecksRequest{}
+	p.GetChecks()
+	p = nil
+	p.GetChecks()
+}
+
+func TestProtectionRequiredStatusChecksRequest_GetContexts(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	p := &ProtectionRequiredStatusChecksRequest{Contexts: zeroValue}
+	p.GetContexts()
+	p = &ProtectionRequiredStatusChecksRequest{}
+	p.GetContexts()
+	p = nil
+	p.GetContexts()
+}
+
+func TestProtectionRequiredStatusChecksRequest_GetStrict(tt *testing.T) {
+	tt.Parallel()
+	p := &ProtectionRequiredStatusChecksRequest{}
+	p.GetStrict()
+	p = nil
+	p.GetStrict()
+}
+
 func TestProtectionRule_GetID(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue int64
@@ -51635,8 +51665,8 @@ func TestRequiredStatusCheck_GetContext(tt *testing.T) {
 
 func TestRequiredStatusChecks_GetChecks(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue []*RequiredStatusCheck
-	r := &RequiredStatusChecks{Checks: &zeroValue}
+	zeroValue := []*RequiredStatusCheck{}
+	r := &RequiredStatusChecks{Checks: zeroValue}
 	r.GetChecks()
 	r = &RequiredStatusChecks{}
 	r.GetChecks()
@@ -51646,8 +51676,8 @@ func TestRequiredStatusChecks_GetChecks(tt *testing.T) {
 
 func TestRequiredStatusChecks_GetContexts(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue []string
-	r := &RequiredStatusChecks{Contexts: &zeroValue}
+	zeroValue := []string{}
+	r := &RequiredStatusChecks{Contexts: zeroValue}
 	r.GetContexts()
 	r = &RequiredStatusChecks{}
 	r.GetContexts()

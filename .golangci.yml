@@ -391,8 +391,6 @@ linters:
             - PullRequestListCommentsOptions.Since # TODO: PullRequests
             - Rate.Resource # TODO: Common
             - RepositoryListRulesetsOptions.IncludesParents
-            - RequiredStatusChecks.Checks # TODO: Repositories
-            - RequiredStatusChecks.Contexts # TODO: Repositories
             - SearchOptions.AdvancedSearch
             - Secret.SelectedRepositoriesURL # TODO: Actions
             - Secret.Visibility # TODO: Actions

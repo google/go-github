@@ -33695,7 +33695,7 @@ func (p *ProtectionRequest) GetRequiredPullRequestReviews() *PullRequestReviewsE
 }
 
 // GetRequiredStatusChecks returns the RequiredStatusChecks field.
-func (p *ProtectionRequest) GetRequiredStatusChecks() *RequiredStatusChecks {
+func (p *ProtectionRequest) GetRequiredStatusChecks() *ProtectionRequiredStatusChecksRequest {
 	if p == nil {
 		return nil
 	}
@@ -33716,6 +33716,30 @@ func (p *ProtectionRequest) GetRestrictions() *BranchRestrictionsRequest {
 		return nil
 	}
 	return p.Restrictions
+}
+
+// GetChecks returns the Checks slice if it's non-nil, nil otherwise.
+func (p *ProtectionRequiredStatusChecksRequest) GetChecks() []*RequiredStatusCheck {
+	if p == nil || p.Checks == nil {
+		return nil
+	}
+	return p.Checks
+}
+
+// GetContexts returns the Contexts slice if it's non-nil, nil otherwise.
+func (p *ProtectionRequiredStatusChecksRequest) GetContexts() []string {
+	if p == nil || p.Contexts == nil {
+		return nil
+	}
+	return p.Contexts
+}
+
+// GetStrict returns the Strict field.
+func (p *ProtectionRequiredStatusChecksRequest) GetStrict() bool {
+	if p == nil {
+		return false
+	}
+	return p.Strict
 }
 
 // GetID returns the ID field if it's non-nil, zero value otherwise.
@@ -41486,20 +41510,20 @@ func (r *RequiredStatusCheck) GetContext() string {
 	return r.Context
 }
 
-// GetChecks returns the Checks field if it's non-nil, zero value otherwise.
+// GetChecks returns the Checks slice if it's non-nil, nil otherwise.
 func (r *RequiredStatusChecks) GetChecks() []*RequiredStatusCheck {
 	if r == nil || r.Checks == nil {
 		return nil
 	}
-	return *r.Checks
+	return r.Checks
 }
 
-// GetContexts returns the Contexts field if it's non-nil, zero value otherwise.
+// GetContexts returns the Contexts slice if it's non-nil, nil otherwise.
 func (r *RequiredStatusChecks) GetContexts() []string {
 	if r == nil || r.Contexts == nil {
 		return nil
 	}
-	return *r.Contexts
+	return r.Contexts
 }
 
 // GetContextsURL returns the ContextsURL field if it's non-nil, zero value otherwise.

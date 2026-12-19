@@ -87,9 +87,9 @@ func TestRepositories_EditBranches(t *testing.T) {
 	}
 
 	protectionRequest := &github.ProtectionRequest{
-		RequiredStatusChecks: &github.RequiredStatusChecks{
+		RequiredStatusChecks: &github.ProtectionRequiredStatusChecksRequest{
 			Strict:   true,
-			Contexts: &[]string{"continuous-integration"},
+			Contexts: []string{"continuous-integration"},
 		},
 		RequiredPullRequestReviews: &github.PullRequestReviewsEnforcementRequest{
 			DismissStaleReviews: true,
@@ -112,7 +112,7 @@ func TestRepositories_EditBranches(t *testing.T) {
 	want := &github.Protection{
 		RequiredStatusChecks: &github.RequiredStatusChecks{
 			Strict:   true,
-			Contexts: &[]string{"continuous-integration"},
+			Contexts: []string{"continuous-integration"},
 		},
 		RequiredPullRequestReviews: &github.PullRequestReviewsEnforcement{
 			DismissStaleReviews:          true,

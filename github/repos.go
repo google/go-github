@@ -1193,10 +1193,10 @@ type RequireLastPushApprovalChanges struct {
 
 // ProtectionRequest represents a request to create/edit a branch's protection.
 type ProtectionRequest struct {
-	RequiredStatusChecks       *RequiredStatusChecks                 `json:"required_status_checks"`
-	RequiredPullRequestReviews *PullRequestReviewsEnforcementRequest `json:"required_pull_request_reviews"`
-	EnforceAdmins              bool                                  `json:"enforce_admins"`
-	Restrictions               *BranchRestrictionsRequest            `json:"restrictions"`
+	RequiredStatusChecks       *ProtectionRequiredStatusChecksRequest `json:"required_status_checks"`
+	RequiredPullRequestReviews *PullRequestReviewsEnforcementRequest  `json:"required_pull_request_reviews"`
+	EnforceAdmins              bool                                   `json:"enforce_admins"`
+	Restrictions               *BranchRestrictionsRequest             `json:"restrictions"`
 	// Enforces a linear commit Git history, which prevents anyone from pushing merge commits to a branch.
 	RequireLinearHistory *bool `json:"required_linear_history,omitempty"`
 	// Permits force pushes to the protected branch by anyone with write access to the repository.
@@ -1216,6 +1216,20 @@ type ProtectionRequest struct {
 	AllowForkSyncing *bool `json:"allow_fork_syncing,omitempty"`
 }
 
+// ProtectionRequiredStatusChecksRequest represents the required status checks of a [ProtectionRequest].
+type ProtectionRequiredStatusChecksRequest struct {
+	// Require branches to be up to date before merging.
+	Strict bool `json:"strict"`
+	// The list of status checks to require in order to merge into this
+	// branch. A non-nil empty slice is sent as an empty list.
+	// (Deprecated. Note: if both Contexts and Checks are populated,
+	// the GitHub API will only use Checks.)
+	Contexts []string `json:"contexts,omitzero"`
+	// The list of status checks to require in order to merge into this
+	// branch. A non-nil empty slice is sent as an empty list.
+	Checks []*RequiredStatusCheck `json:"checks,omitzero"`
+}
+
 // RequiredStatusChecks represents the protection status of an individual branch.
 type RequiredStatusChecks struct {
 	// Require branches to be up to date before merging. (Required.)
@@ -1223,12 +1237,12 @@ type RequiredStatusChecks struct {
 	// The list of status checks to require in order to merge into this
 	// branch. An empty slice is valid. (Deprecated. Note: only one of
 	// Contexts/Checks can be populated, but at least one must be populated).
-	Contexts *[]string `json:"contexts,omitempty"`
+	Contexts []string `json:"contexts,omitempty"`
 	// The list of status checks to require in order to merge into this
 	// branch. An empty slice is valid.
-	Checks      *[]*RequiredStatusCheck `json:"checks,omitempty"`
-	ContextsURL *string                 `json:"contexts_url,omitempty"`
-	URL         *string                 `json:"url,omitempty"`
+	Checks      []*RequiredStatusCheck `json:"checks,omitempty"`
+	ContextsURL *string                `json:"contexts_url,omitempty"`
+	URL         *string                `json:"url,omitempty"`
 }
 
 // UpdateRequiredStatusChecksRequest represents a request to update a protected branch's status checks.
