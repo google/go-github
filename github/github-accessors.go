@@ -39870,6 +39870,46 @@ func (r *RepositoryListRulesetsOptions) GetIncludesParents() bool {
 	return *r.IncludesParents
 }
 
+// GetActorName returns the ActorName field.
+func (r *RepositoryListRuleSuitesOptions) GetActorName() string {
+	if r == nil {
+		return ""
+	}
+	return r.ActorName
+}
+
+// GetEvaluateStatus returns the EvaluateStatus field.
+func (r *RepositoryListRuleSuitesOptions) GetEvaluateStatus() string {
+	if r == nil {
+		return ""
+	}
+	return r.EvaluateStatus
+}
+
+// GetRef returns the Ref field.
+func (r *RepositoryListRuleSuitesOptions) GetRef() string {
+	if r == nil {
+		return ""
+	}
+	return r.Ref
+}
+
+// GetRuleSuiteResult returns the RuleSuiteResult field.
+func (r *RepositoryListRuleSuitesOptions) GetRuleSuiteResult() string {
+	if r == nil {
+		return ""
+	}
+	return r.RuleSuiteResult
+}
+
+// GetTimePeriod returns the TimePeriod field.
+func (r *RepositoryListRuleSuitesOptions) GetTimePeriod() string {
+	if r == nil {
+		return ""
+	}
+	return r.TimePeriod
+}
+
 // GetBase returns the Base field.
 func (r *RepositoryMergeRequest) GetBase() string {
 	if r == nil {
