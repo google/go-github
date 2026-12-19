@@ -35614,54 +35614,6 @@ func (p *PullRequestReviewsEnforcementRequest) GetRequireLastPushApproval() bool
 	return *p.RequireLastPushApproval
 }
 
-// GetBypassPullRequestAllowancesRequest returns the BypassPullRequestAllowancesRequest field.
-func (p *PullRequestReviewsEnforcementUpdate) GetBypassPullRequestAllowancesRequest() *BypassPullRequestAllowancesRequest {
-	if p == nil {
-		return nil
-	}
-	return p.BypassPullRequestAllowancesRequest
-}
-
-// GetDismissalRestrictionsRequest returns the DismissalRestrictionsRequest field.
-func (p *PullRequestReviewsEnforcementUpdate) GetDismissalRestrictionsRequest() *DismissalRestrictionsRequest {
-	if p == nil {
-		return nil
-	}
-	return p.DismissalRestrictionsRequest
-}
-
-// GetDismissStaleReviews returns the DismissStaleReviews field if it's non-nil, zero value otherwise.
-func (p *PullRequestReviewsEnforcementUpdate) GetDismissStaleReviews() bool {
-	if p == nil || p.DismissStaleReviews == nil {
-		return false
-	}
-	return *p.DismissStaleReviews
-}
-
-// GetRequireCodeOwnerReviews returns the RequireCodeOwnerReviews field if it's non-nil, zero value otherwise.
-func (p *PullRequestReviewsEnforcementUpdate) GetRequireCodeOwnerReviews() bool {
-	if p == nil || p.RequireCodeOwnerReviews == nil {
-		return false
-	}
-	return *p.RequireCodeOwnerReviews
-}
-
-// GetRequiredApprovingReviewCount returns the RequiredApprovingReviewCount field.
-func (p *PullRequestReviewsEnforcementUpdate) GetRequiredApprovingReviewCount() int {
-	if p == nil {
-		return 0
-	}
-	return p.RequiredApprovingReviewCount
-}
-
-// GetRequireLastPushApproval returns the RequireLastPushApproval field if it's non-nil, zero value otherwise.
-func (p *PullRequestReviewsEnforcementUpdate) GetRequireLastPushApproval() bool {
-	if p == nil || p.RequireLastPushApproval == nil {
-		return false
-	}
-	return *p.RequireLastPushApproval
-}
-
 // GetAction returns the Action field if it's non-nil, zero value otherwise.
 func (p *PullRequestReviewThreadEvent) GetAction() string {
 	if p == nil || p.Action == nil {
@@ -48860,6 +48812,54 @@ func (u *UpdatePullRequestCommentRequest) GetBody() string {
 		return ""
 	}
 	return u.Body
+}
+
+// GetBypassPullRequestAllowances returns the BypassPullRequestAllowances field.
+func (u *UpdatePullRequestReviewEnforcementRequest) GetBypassPullRequestAllowances() *BypassPullRequestAllowancesRequest {
+	if u == nil {
+		return nil
+	}
+	return u.BypassPullRequestAllowances
+}
+
+// GetDismissalRestrictions returns the DismissalRestrictions field.
+func (u *UpdatePullRequestReviewEnforcementRequest) GetDismissalRestrictions() *DismissalRestrictionsRequest {
+	if u == nil {
+		return nil
+	}
+	return u.DismissalRestrictions
+}
+
+// GetDismissStaleReviews returns the DismissStaleReviews field if it's non-nil, zero value otherwise.
+func (u *UpdatePullRequestReviewEnforcementRequest) GetDismissStaleReviews() bool {
+	if u == nil || u.DismissStaleReviews == nil {
+		return false
+	}
+	return *u.DismissStaleReviews
+}
+
+// GetRequireCodeOwnerReviews returns the RequireCodeOwnerReviews field if it's non-nil, zero value otherwise.
+func (u *UpdatePullRequestReviewEnforcementRequest) GetRequireCodeOwnerReviews() bool {
+	if u == nil || u.RequireCodeOwnerReviews == nil {
+		return false
+	}
+	return *u.RequireCodeOwnerReviews
+}
+
+// GetRequiredApprovingReviewCount returns the RequiredApprovingReviewCount field if it's non-nil, zero value otherwise.
+func (u *UpdatePullRequestReviewEnforcementRequest) GetRequiredApprovingReviewCount() int {
+	if u == nil || u.RequiredApprovingReviewCount == nil {
+		return 0
+	}
+	return *u.RequiredApprovingReviewCount
+}
+
+// GetRequireLastPushApproval returns the RequireLastPushApproval field if it's non-nil, zero value otherwise.
+func (u *UpdatePullRequestReviewEnforcementRequest) GetRequireLastPushApproval() bool {
+	if u == nil || u.RequireLastPushApproval == nil {
+		return false
+	}
+	return *u.RequireLastPushApproval
 }
 
 // GetForce returns the Force field if it's non-nil, zero value otherwise.
