@@ -1087,7 +1087,7 @@ func TestRepositoriesService_GetBranch(t *testing.T) {
 						Protected: new(true),
 						Protection: &Protection{
 							RequiredStatusChecks: &RequiredStatusChecks{
-								Contexts: &[]string{"c"},
+								Contexts: []string{"c"},
 							},
 						},
 					}
@@ -1191,7 +1191,7 @@ func TestRepositoriesService_GetBranch_StatusMovedPermanently_followRedirects(t 
 				Protected: new(true),
 				Protection: &Protection{
 					RequiredStatusChecks: &RequiredStatusChecks{
-						Contexts: &[]string{"c"},
+						Contexts: []string{"c"},
 					},
 				},
 			}
@@ -1447,8 +1447,8 @@ func TestRepositoriesService_GetBranchProtection(t *testing.T) {
 			want := &Protection{
 				RequiredStatusChecks: &RequiredStatusChecks{
 					Strict:   true,
-					Contexts: &[]string{"continuous-integration"},
-					Checks: &[]*RequiredStatusCheck{
+					Contexts: []string{"continuous-integration"},
+					Checks: []*RequiredStatusCheck{
 						{
 							Context: "continuous-integration",
 						},
@@ -1574,8 +1574,8 @@ func TestRepositoriesService_GetBranchProtection_noDismissalRestrictions(t *test
 			want := &Protection{
 				RequiredStatusChecks: &RequiredStatusChecks{
 					Strict:   true,
-					Contexts: &[]string{"continuous-integration"},
-					Checks: &[]*RequiredStatusCheck{
+					Contexts: []string{"continuous-integration"},
+					Checks: []*RequiredStatusCheck{
 						{
 							Context: "continuous-integration",
 						},
@@ -1661,10 +1661,10 @@ func TestRepositoriesService_UpdateBranchProtection_Contexts(t *testing.T) {
 			t.Parallel()
 			client, mux, _ := setup(t)
 
-			input := &ProtectionRequest{
-				RequiredStatusChecks: &RequiredStatusChecks{
+			body := UpdateBranchProtectionRequest{
+				RequiredStatusChecks: &ProtectionRequiredStatusChecksRequest{
 					Strict:   true,
-					Contexts: &[]string{"continuous-integration"},
+					Contexts: []string{"continuous-integration"},
 				},
 				RequiredPullRequestReviews: &PullRequestReviewsEnforcementRequest{
 					DismissStaleReviews: true,
@@ -1691,7 +1691,7 @@ func TestRepositoriesService_UpdateBranchProtection_Contexts(t *testing.T) {
 
 			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
 				testMethod(t, r, "PUT")
-				testJSONBody(t, r, input)
+				testJSONBody(t, r, body)
 
 				testHeader(t, r, "Accept", mediaTypeRequiredApprovingReviewsPreview)
 				fmt.Fprint(w, `{
@@ -1746,7 +1746,7 @@ func TestRepositoriesService_UpdateBranchProtection_Contexts(t *testing.T) {
 			})
 
 			ctx := t.Context()
-			protection, _, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, input)
+			protection, _, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, body)
 			if err != nil {
 				t.Errorf("Repositories.UpdateBranchProtection returned error: %v", err)
 			}
@@ -1754,8 +1754,8 @@ func TestRepositoriesService_UpdateBranchProtection_Contexts(t *testing.T) {
 			want := &Protection{
 				RequiredStatusChecks: &RequiredStatusChecks{
 					Strict:   true,
-					Contexts: &[]string{"continuous-integration"},
-					Checks: &[]*RequiredStatusCheck{
+					Contexts: []string{"continuous-integration"},
+					Checks: []*RequiredStatusCheck{
 						{
 							Context: "continuous-integration",
 						},
@@ -1814,12 +1814,12 @@ func TestRepositoriesService_UpdateBranchProtection_Contexts(t *testing.T) {
 
 			const methodName = "UpdateBranchProtection"
 			testBadOptions(t, methodName, func() (err error) {
-				_, _, err = client.Repositories.UpdateBranchProtection(ctx, "\n", "\n", "\n", input)
+				_, _, err = client.Repositories.UpdateBranchProtection(ctx, "\n", "\n", "\n", body)
 				return err
 			})
 
 			testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-				got, resp, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, input)
+				got, resp, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, body)
 				if got != nil {
 					t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 				}
@@ -1844,10 +1844,10 @@ func TestRepositoriesService_UpdateBranchProtection_EmptyContexts(t *testing.T) 
 			t.Parallel()
 			client, mux, _ := setup(t)
 
-			input := &ProtectionRequest{
-				RequiredStatusChecks: &RequiredStatusChecks{
+			body := UpdateBranchProtectionRequest{
+				RequiredStatusChecks: &ProtectionRequiredStatusChecksRequest{
 					Strict:   true,
-					Contexts: &[]string{},
+					Contexts: []string{},
 				},
 				RequiredPullRequestReviews: &PullRequestReviewsEnforcementRequest{
 					DismissStaleReviews: true,
@@ -1874,7 +1874,7 @@ func TestRepositoriesService_UpdateBranchProtection_EmptyContexts(t *testing.T) 
 
 			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
 				testMethod(t, r, "PUT")
-				testJSONBody(t, r, input)
+				testJSONBodyRaw(t, r, `{"required_status_checks":{"strict":true,"contexts":[]},"required_pull_request_reviews":{"bypass_pull_request_allowances":{"users":["uuu"],"teams":["ttt"],"apps":["aaa"]},"dismissal_restrictions":{"users":["uu"],"teams":["tt"],"apps":["aa"]},"dismiss_stale_reviews":true,"require_code_owner_reviews":false,"required_approving_review_count":0},"enforce_admins":false,"restrictions":{"users":["u"],"teams":["t"],"apps":["a"]},"block_creations":true,"lock_branch":true,"allow_fork_syncing":true}`)
 
 				testHeader(t, r, "Accept", mediaTypeRequiredApprovingReviewsPreview)
 				fmt.Fprint(w, `{
@@ -1924,7 +1924,7 @@ func TestRepositoriesService_UpdateBranchProtection_EmptyContexts(t *testing.T) 
 			})
 
 			ctx := t.Context()
-			protection, _, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, input)
+			protection, _, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, body)
 			if err != nil {
 				t.Errorf("Repositories.UpdateBranchProtection returned error: %v", err)
 			}
@@ -1932,7 +1932,7 @@ func TestRepositoriesService_UpdateBranchProtection_EmptyContexts(t *testing.T) 
 			want := &Protection{
 				RequiredStatusChecks: &RequiredStatusChecks{
 					Strict:   true,
-					Contexts: &[]string{},
+					Contexts: []string{},
 				},
 				RequiredPullRequestReviews: &PullRequestReviewsEnforcement{
 					DismissStaleReviews: true,
@@ -1987,12 +1987,12 @@ func TestRepositoriesService_UpdateBranchProtection_EmptyContexts(t *testing.T) 
 
 			const methodName = "UpdateBranchProtection"
 			testBadOptions(t, methodName, func() (err error) {
-				_, _, err = client.Repositories.UpdateBranchProtection(ctx, "\n", "\n", "\n", input)
+				_, _, err = client.Repositories.UpdateBranchProtection(ctx, "\n", "\n", "\n", body)
 				return err
 			})
 
 			testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-				got, resp, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, input)
+				got, resp, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, body)
 				if got != nil {
 					t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 				}
@@ -2017,10 +2017,10 @@ func TestRepositoriesService_UpdateBranchProtection_Checks(t *testing.T) {
 			t.Parallel()
 			client, mux, _ := setup(t)
 
-			input := &ProtectionRequest{
-				RequiredStatusChecks: &RequiredStatusChecks{
+			body := UpdateBranchProtectionRequest{
+				RequiredStatusChecks: &ProtectionRequiredStatusChecksRequest{
 					Strict: true,
-					Checks: &[]*RequiredStatusCheck{
+					Checks: []*RequiredStatusCheck{
 						{
 							Context: "continuous-integration",
 						},
@@ -2048,7 +2048,7 @@ func TestRepositoriesService_UpdateBranchProtection_Checks(t *testing.T) {
 
 			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
 				testMethod(t, r, "PUT")
-				testJSONBody(t, r, input)
+				testJSONBody(t, r, body)
 
 				testHeader(t, r, "Accept", mediaTypeRequiredApprovingReviewsPreview)
 				fmt.Fprint(w, `{
@@ -2094,7 +2094,7 @@ func TestRepositoriesService_UpdateBranchProtection_Checks(t *testing.T) {
 			})
 
 			ctx := t.Context()
-			protection, _, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, input)
+			protection, _, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, body)
 			if err != nil {
 				t.Errorf("Repositories.UpdateBranchProtection returned error: %v", err)
 			}
@@ -2102,8 +2102,8 @@ func TestRepositoriesService_UpdateBranchProtection_Checks(t *testing.T) {
 			want := &Protection{
 				RequiredStatusChecks: &RequiredStatusChecks{
 					Strict:   true,
-					Contexts: &[]string{"continuous-integration"},
-					Checks: &[]*RequiredStatusCheck{
+					Contexts: []string{"continuous-integration"},
+					Checks: []*RequiredStatusCheck{
 						{
 							Context: "continuous-integration",
 						},
@@ -2169,10 +2169,10 @@ func TestRepositoriesService_UpdateBranchProtection_EmptyChecks(t *testing.T) {
 			t.Parallel()
 			client, mux, _ := setup(t)
 
-			input := &ProtectionRequest{
-				RequiredStatusChecks: &RequiredStatusChecks{
+			body := UpdateBranchProtectionRequest{
+				RequiredStatusChecks: &ProtectionRequiredStatusChecksRequest{
 					Strict: true,
-					Checks: &[]*RequiredStatusCheck{},
+					Checks: []*RequiredStatusCheck{},
 				},
 				RequiredPullRequestReviews: &PullRequestReviewsEnforcementRequest{
 					DismissStaleReviews: true,
@@ -2196,7 +2196,7 @@ func TestRepositoriesService_UpdateBranchProtection_EmptyChecks(t *testing.T) {
 
 			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
 				testMethod(t, r, "PUT")
-				testJSONBody(t, r, input)
+				testJSONBodyRaw(t, r, `{"required_status_checks":{"strict":true,"checks":[]},"required_pull_request_reviews":{"bypass_pull_request_allowances":{"users":["uuu"],"teams":["ttt"],"apps":["aaa"]},"dismissal_restrictions":{"users":["uu"],"teams":["tt"],"apps":["aa"]},"dismiss_stale_reviews":true,"require_code_owner_reviews":false,"required_approving_review_count":0},"enforce_admins":false,"restrictions":{"users":["u"],"teams":["t"],"apps":["a"]}}`)
 
 				testHeader(t, r, "Accept", mediaTypeRequiredApprovingReviewsPreview)
 				fmt.Fprint(w, `{
@@ -2237,7 +2237,7 @@ func TestRepositoriesService_UpdateBranchProtection_EmptyChecks(t *testing.T) {
 			})
 
 			ctx := t.Context()
-			protection, _, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, input)
+			protection, _, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, body)
 			if err != nil {
 				t.Errorf("Repositories.UpdateBranchProtection returned error: %v", err)
 			}
@@ -2245,7 +2245,7 @@ func TestRepositoriesService_UpdateBranchProtection_EmptyChecks(t *testing.T) {
 			want := &Protection{
 				RequiredStatusChecks: &RequiredStatusChecks{
 					Strict: true,
-					Checks: &[]*RequiredStatusCheck{},
+					Checks: []*RequiredStatusCheck{},
 				},
 				RequiredPullRequestReviews: &PullRequestReviewsEnforcement{
 					DismissStaleReviews: true,
@@ -2307,8 +2307,8 @@ func TestRepositoriesService_UpdateBranchProtection_StrictNoChecks(t *testing.T)
 			t.Parallel()
 			client, mux, _ := setup(t)
 
-			input := &ProtectionRequest{
-				RequiredStatusChecks: &RequiredStatusChecks{
+			body := UpdateBranchProtectionRequest{
+				RequiredStatusChecks: &ProtectionRequiredStatusChecksRequest{
 					Strict: true,
 				},
 				RequiredPullRequestReviews: &PullRequestReviewsEnforcementRequest{
@@ -2333,7 +2333,7 @@ func TestRepositoriesService_UpdateBranchProtection_StrictNoChecks(t *testing.T)
 
 			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
 				testMethod(t, r, "PUT")
-				testJSONBody(t, r, input)
+				testJSONBody(t, r, body)
 				testHeader(t, r, "Accept", mediaTypeRequiredApprovingReviewsPreview)
 				fmt.Fprint(w, `{
 					"required_status_checks":{
@@ -2373,7 +2373,7 @@ func TestRepositoriesService_UpdateBranchProtection_StrictNoChecks(t *testing.T)
 			})
 
 			ctx := t.Context()
-			protection, _, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, input)
+			protection, _, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, body)
 			if err != nil {
 				t.Errorf("Repositories.UpdateBranchProtection returned error: %v", err)
 			}
@@ -2381,7 +2381,7 @@ func TestRepositoriesService_UpdateBranchProtection_StrictNoChecks(t *testing.T)
 			want := &Protection{
 				RequiredStatusChecks: &RequiredStatusChecks{
 					Strict:   true,
-					Contexts: &[]string{},
+					Contexts: []string{},
 				},
 				RequiredPullRequestReviews: &PullRequestReviewsEnforcement{
 					DismissStaleReviews: true,
@@ -2443,7 +2443,7 @@ func TestRepositoriesService_UpdateBranchProtection_RequireLastPushApproval(t *t
 			t.Parallel()
 			client, mux, _ := setup(t)
 
-			input := &ProtectionRequest{
+			body := UpdateBranchProtectionRequest{
 				RequiredPullRequestReviews: &PullRequestReviewsEnforcementRequest{
 					RequireLastPushApproval: new(true),
 				},
@@ -2451,7 +2451,7 @@ func TestRepositoriesService_UpdateBranchProtection_RequireLastPushApproval(t *t
 
 			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
 				testMethod(t, r, "PUT")
-				testJSONBody(t, r, input)
+				testJSONBody(t, r, body)
 				fmt.Fprint(w, `{
 					"required_pull_request_reviews":{
 						"require_last_push_approval":true
@@ -2460,7 +2460,7 @@ func TestRepositoriesService_UpdateBranchProtection_RequireLastPushApproval(t *t
 			})
 
 			ctx := t.Context()
-			protection, _, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, input)
+			protection, _, err := client.Repositories.UpdateBranchProtection(ctx, "o", "r", test.branch, body)
 			if err != nil {
 				t.Errorf("Repositories.UpdateBranchProtection returned error: %v", err)
 			}
@@ -2616,8 +2616,8 @@ func TestRepositoriesService_GetRequiredStatusChecks(t *testing.T) {
 
 			want := &RequiredStatusChecks{
 				Strict:   true,
-				Contexts: &[]string{"x", "y", "z"},
-				Checks: &[]*RequiredStatusCheck{
+				Contexts: []string{"x", "y", "z"},
+				Checks: []*RequiredStatusCheck{
 					{
 						Context: "x",
 					},
@@ -2733,8 +2733,8 @@ func TestRepositoriesService_UpdateRequiredStatusChecks_Contexts(t *testing.T) {
 
 			want := &RequiredStatusChecks{
 				Strict:   true,
-				Contexts: &[]string{"continuous-integration"},
-				Checks: &[]*RequiredStatusCheck{
+				Contexts: []string{"continuous-integration"},
+				Checks: []*RequiredStatusCheck{
 					{
 						Context: "continuous-integration",
 					},
@@ -2827,8 +2827,8 @@ func TestRepositoriesService_UpdateRequiredStatusChecks_Checks(t *testing.T) {
 
 			want := &RequiredStatusChecks{
 				Strict:   true,
-				Contexts: &[]string{"continuous-integration"},
-				Checks: &[]*RequiredStatusCheck{
+				Contexts: []string{"continuous-integration"},
+				Checks: []*RequiredStatusCheck{
 					{
 						Context: "continuous-integration",
 					},
@@ -2865,7 +2865,7 @@ func TestRepositoriesService_UpdateRequiredStatusChecks_EmptyChecks(t *testing.T
 		t.Errorf("Repositories.UpdateRequiredStatusChecks returned error: %v", err)
 	}
 
-	want := &RequiredStatusChecks{Checks: &[]*RequiredStatusCheck{}}
+	want := &RequiredStatusChecks{Checks: []*RequiredStatusCheck{}}
 	if !cmp.Equal(statusChecks, want) {
 		t.Errorf("Repositories.UpdateRequiredStatusChecks returned %+v, want %+v", statusChecks, want)
 	}
