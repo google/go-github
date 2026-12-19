@@ -2704,14 +2704,14 @@ func TestRepositoriesService_UpdateRequiredStatusChecks_Contexts(t *testing.T) {
 			t.Parallel()
 			client, mux, _ := setup(t)
 
-			input := &RequiredStatusChecksRequest{
+			body := UpdateRequiredStatusChecksRequest{
 				Strict:   new(true),
 				Contexts: []string{"continuous-integration"},
 			}
 
 			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
 				testMethod(t, r, "PATCH")
-				testJSONBody(t, r, input)
+				testJSONBody(t, r, body)
 				testHeader(t, r, "Accept", mediaTypeV3)
 				fmt.Fprint(w, `{
 					"strict":true,
@@ -2726,7 +2726,7 @@ func TestRepositoriesService_UpdateRequiredStatusChecks_Contexts(t *testing.T) {
 			})
 
 			ctx := t.Context()
-			statusChecks, _, err := client.Repositories.UpdateRequiredStatusChecks(ctx, "o", "r", test.branch, input)
+			statusChecks, _, err := client.Repositories.UpdateRequiredStatusChecks(ctx, "o", "r", test.branch, body)
 			if err != nil {
 				t.Errorf("Repositories.UpdateRequiredStatusChecks returned error: %v", err)
 			}
@@ -2746,12 +2746,12 @@ func TestRepositoriesService_UpdateRequiredStatusChecks_Contexts(t *testing.T) {
 
 			const methodName = "UpdateRequiredStatusChecks"
 			testBadOptions(t, methodName, func() (err error) {
-				_, _, err = client.Repositories.UpdateRequiredStatusChecks(ctx, "\n", "\n", "\n", input)
+				_, _, err = client.Repositories.UpdateRequiredStatusChecks(ctx, "\n", "\n", "\n", body)
 				return err
 			})
 
 			testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-				got, resp, err := client.Repositories.UpdateRequiredStatusChecks(ctx, "o", "r", test.branch, input)
+				got, resp, err := client.Repositories.UpdateRequiredStatusChecks(ctx, "o", "r", test.branch, body)
 				if got != nil {
 					t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 				}
@@ -2778,7 +2778,7 @@ func TestRepositoriesService_UpdateRequiredStatusChecks_Checks(t *testing.T) {
 
 			appID := int64(123)
 			noAppID := int64(-1)
-			input := &RequiredStatusChecksRequest{
+			body := UpdateRequiredStatusChecksRequest{
 				Strict: new(true),
 				Checks: []*RequiredStatusCheck{
 					{
@@ -2797,7 +2797,7 @@ func TestRepositoriesService_UpdateRequiredStatusChecks_Checks(t *testing.T) {
 
 			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
 				testMethod(t, r, "PATCH")
-				testJSONBody(t, r, input)
+				testJSONBody(t, r, body)
 				testHeader(t, r, "Accept", mediaTypeV3)
 				fmt.Fprint(w, `{
 					"strict":true,
@@ -2820,7 +2820,7 @@ func TestRepositoriesService_UpdateRequiredStatusChecks_Checks(t *testing.T) {
 			})
 
 			ctx := t.Context()
-			statusChecks, _, err := client.Repositories.UpdateRequiredStatusChecks(ctx, "o", "r", test.branch, input)
+			statusChecks, _, err := client.Repositories.UpdateRequiredStatusChecks(ctx, "o", "r", test.branch, body)
 			if err != nil {
 				t.Errorf("Repositories.UpdateRequiredStatusChecks returned error: %v", err)
 			}
@@ -2859,8 +2859,8 @@ func TestRepositoriesService_UpdateRequiredStatusChecks_EmptyChecks(t *testing.T
 	})
 
 	ctx := t.Context()
-	input := &RequiredStatusChecksRequest{Checks: []*RequiredStatusCheck{}}
-	statusChecks, _, err := client.Repositories.UpdateRequiredStatusChecks(ctx, "o", "r", "b", input)
+	body := UpdateRequiredStatusChecksRequest{Checks: []*RequiredStatusCheck{}}
+	statusChecks, _, err := client.Repositories.UpdateRequiredStatusChecks(ctx, "o", "r", "b", body)
 	if err != nil {
 		t.Errorf("Repositories.UpdateRequiredStatusChecks returned error: %v", err)
 	}

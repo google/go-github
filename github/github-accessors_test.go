@@ -51688,39 +51688,6 @@ func TestRequiredStatusChecksEnforcementLevelChanges_GetFrom(tt *testing.T) {
 	r.GetFrom()
 }
 
-func TestRequiredStatusChecksRequest_GetChecks(tt *testing.T) {
-	tt.Parallel()
-	zeroValue := []*RequiredStatusCheck{}
-	r := &RequiredStatusChecksRequest{Checks: zeroValue}
-	r.GetChecks()
-	r = &RequiredStatusChecksRequest{}
-	r.GetChecks()
-	r = nil
-	r.GetChecks()
-}
-
-func TestRequiredStatusChecksRequest_GetContexts(tt *testing.T) {
-	tt.Parallel()
-	zeroValue := []string{}
-	r := &RequiredStatusChecksRequest{Contexts: zeroValue}
-	r.GetContexts()
-	r = &RequiredStatusChecksRequest{}
-	r.GetContexts()
-	r = nil
-	r.GetContexts()
-}
-
-func TestRequiredStatusChecksRequest_GetStrict(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	r := &RequiredStatusChecksRequest{Strict: &zeroValue}
-	r.GetStrict()
-	r = &RequiredStatusChecksRequest{}
-	r.GetStrict()
-	r = nil
-	r.GetStrict()
-}
-
 func TestRequiredStatusChecksRuleParameters_GetDoNotEnforceOnCreate(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue bool
@@ -61129,6 +61096,39 @@ func TestUpdateReleaseRequest_GetTargetCommitish(tt *testing.T) {
 	u.GetTargetCommitish()
 	u = nil
 	u.GetTargetCommitish()
+}
+
+func TestUpdateRequiredStatusChecksRequest_GetChecks(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*RequiredStatusCheck{}
+	u := &UpdateRequiredStatusChecksRequest{Checks: zeroValue}
+	u.GetChecks()
+	u = &UpdateRequiredStatusChecksRequest{}
+	u.GetChecks()
+	u = nil
+	u.GetChecks()
+}
+
+func TestUpdateRequiredStatusChecksRequest_GetContexts(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	u := &UpdateRequiredStatusChecksRequest{Contexts: zeroValue}
+	u.GetContexts()
+	u = &UpdateRequiredStatusChecksRequest{}
+	u.GetContexts()
+	u = nil
+	u.GetContexts()
+}
+
+func TestUpdateRequiredStatusChecksRequest_GetStrict(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRequiredStatusChecksRequest{Strict: &zeroValue}
+	u.GetStrict()
+	u = &UpdateRequiredStatusChecksRequest{}
+	u.GetStrict()
+	u = nil
+	u.GetStrict()
 }
 
 func TestUpdateRuleParameters_GetUpdateAllowsFetchAndMerge(tt *testing.T) {

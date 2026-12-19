@@ -41526,30 +41526,6 @@ func (r *RequiredStatusChecksEnforcementLevelChanges) GetFrom() string {
 	return *r.From
 }
 
-// GetChecks returns the Checks slice if it's non-nil, nil otherwise.
-func (r *RequiredStatusChecksRequest) GetChecks() []*RequiredStatusCheck {
-	if r == nil || r.Checks == nil {
-		return nil
-	}
-	return r.Checks
-}
-
-// GetContexts returns the Contexts slice if it's non-nil, nil otherwise.
-func (r *RequiredStatusChecksRequest) GetContexts() []string {
-	if r == nil || r.Contexts == nil {
-		return nil
-	}
-	return r.Contexts
-}
-
-// GetStrict returns the Strict field if it's non-nil, zero value otherwise.
-func (r *RequiredStatusChecksRequest) GetStrict() bool {
-	if r == nil || r.Strict == nil {
-		return false
-	}
-	return *r.Strict
-}
-
 // GetDoNotEnforceOnCreate returns the DoNotEnforceOnCreate field if it's non-nil, zero value otherwise.
 func (r *RequiredStatusChecksRuleParameters) GetDoNotEnforceOnCreate() bool {
 	if r == nil || r.DoNotEnforceOnCreate == nil {
@@ -48996,6 +48972,30 @@ func (u *UpdateReleaseRequest) GetTargetCommitish() string {
 		return ""
 	}
 	return *u.TargetCommitish
+}
+
+// GetChecks returns the Checks slice if it's non-nil, nil otherwise.
+func (u *UpdateRequiredStatusChecksRequest) GetChecks() []*RequiredStatusCheck {
+	if u == nil || u.Checks == nil {
+		return nil
+	}
+	return u.Checks
+}
+
+// GetContexts returns the Contexts slice if it's non-nil, nil otherwise.
+func (u *UpdateRequiredStatusChecksRequest) GetContexts() []string {
+	if u == nil || u.Contexts == nil {
+		return nil
+	}
+	return u.Contexts
+}
+
+// GetStrict returns the Strict field if it's non-nil, zero value otherwise.
+func (u *UpdateRequiredStatusChecksRequest) GetStrict() bool {
+	if u == nil || u.Strict == nil {
+		return false
+	}
+	return *u.Strict
 }
 
 // GetUpdateAllowsFetchAndMerge returns the UpdateAllowsFetchAndMerge field.
