@@ -1231,8 +1231,8 @@ type RequiredStatusChecks struct {
 	URL         *string                 `json:"url,omitempty"`
 }
 
-// RequiredStatusChecksRequest represents a request to edit a protected branch's status checks.
-type RequiredStatusChecksRequest struct {
+// UpdateRequiredStatusChecksRequest represents a request to update a protected branch's status checks.
+type UpdateRequiredStatusChecksRequest struct {
 	Strict *bool `json:"strict,omitempty"`
 	// Deprecated. Note: if both Contexts and Checks are populated,
 	// the GitHub API will only use Checks.
@@ -1706,7 +1706,7 @@ func (s *RepositoriesService) OptionalSignaturesOnProtectedBranch(ctx context.Co
 // GitHub API docs: https://docs.github.com/rest/branches/branch-protection?apiVersion=2022-11-28#update-status-check-protection
 //
 //meta:operation PATCH /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks
-func (s *RepositoriesService) UpdateRequiredStatusChecks(ctx context.Context, owner, repo, branch string, body *RequiredStatusChecksRequest) (*RequiredStatusChecks, *Response, error) {
+func (s *RepositoriesService) UpdateRequiredStatusChecks(ctx context.Context, owner, repo, branch string, body UpdateRequiredStatusChecksRequest) (*RequiredStatusChecks, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/branches/%v/protection/required_status_checks", owner, repo, url.PathEscape(branch))
 	req, err := s.client.NewRequest(ctx, "PATCH", u, body)
 	if err != nil {
