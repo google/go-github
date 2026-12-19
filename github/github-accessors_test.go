@@ -5382,6 +5382,17 @@ func TestBranchRules_GetBranchNamePattern(tt *testing.T) {
 	b.GetBranchNamePattern()
 }
 
+func TestBranchRules_GetCodeCoverage(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*CodeCoverageBranchRule{}
+	b := &BranchRules{CodeCoverage: zeroValue}
+	b.GetCodeCoverage()
+	b = &BranchRules{}
+	b.GetCodeCoverage()
+	b = nil
+	b.GetCodeCoverage()
+}
+
 func TestBranchRules_GetCodeQuality(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []*CodeQualityBranchRule{}
@@ -5490,6 +5501,17 @@ func TestBranchRules_GetFilePathRestriction(tt *testing.T) {
 	b.GetFilePathRestriction()
 	b = nil
 	b.GetFilePathRestriction()
+}
+
+func TestBranchRules_GetLicenseComplianceScanning(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*BranchRuleMetadata{}
+	b := &BranchRules{LicenseComplianceScanning: zeroValue}
+	b.GetLicenseComplianceScanning()
+	b = &BranchRules{}
+	b.GetLicenseComplianceScanning()
+	b = nil
+	b.GetLicenseComplianceScanning()
 }
 
 func TestBranchRules_GetMaxFilePathLength(tt *testing.T) {
@@ -7134,6 +7156,14 @@ func TestClusterStatusNodeServiceItem_GetStatus(tt *testing.T) {
 	c.GetStatus()
 	c = nil
 	c.GetStatus()
+}
+
+func TestCodeCoverageBranchRule_GetParameters(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeCoverageBranchRule{}
+	c.GetParameters()
+	c = nil
+	c.GetParameters()
 }
 
 func TestCodeCoverageRuleParameters_GetMaxCoverageDrop(tt *testing.T) {
@@ -50820,6 +50850,14 @@ func TestRepositoryRulesetRules_GetFilePathRestriction(tt *testing.T) {
 	r.GetFilePathRestriction()
 	r = nil
 	r.GetFilePathRestriction()
+}
+
+func TestRepositoryRulesetRules_GetLicenseComplianceScanning(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryRulesetRules{}
+	r.GetLicenseComplianceScanning()
+	r = nil
+	r.GetLicenseComplianceScanning()
 }
 
 func TestRepositoryRulesetRules_GetMaxFilePathLength(tt *testing.T) {

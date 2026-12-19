@@ -4286,6 +4286,14 @@ func (b *BranchRules) GetBranchNamePattern() []*PatternBranchRule {
 	return b.BranchNamePattern
 }
 
+// GetCodeCoverage returns the CodeCoverage slice if it's non-nil, nil otherwise.
+func (b *BranchRules) GetCodeCoverage() []*CodeCoverageBranchRule {
+	if b == nil || b.CodeCoverage == nil {
+		return nil
+	}
+	return b.CodeCoverage
+}
+
 // GetCodeQuality returns the CodeQuality slice if it's non-nil, nil otherwise.
 func (b *BranchRules) GetCodeQuality() []*CodeQualityBranchRule {
 	if b == nil || b.CodeQuality == nil {
@@ -4364,6 +4372,14 @@ func (b *BranchRules) GetFilePathRestriction() []*FilePathRestrictionBranchRule 
 		return nil
 	}
 	return b.FilePathRestriction
+}
+
+// GetLicenseComplianceScanning returns the LicenseComplianceScanning slice if it's non-nil, nil otherwise.
+func (b *BranchRules) GetLicenseComplianceScanning() []*BranchRuleMetadata {
+	if b == nil || b.LicenseComplianceScanning == nil {
+		return nil
+	}
+	return b.LicenseComplianceScanning
 }
 
 // GetMaxFilePathLength returns the MaxFilePathLength slice if it's non-nil, nil otherwise.
@@ -5660,6 +5676,14 @@ func (c *ClusterStatusNodeServiceItem) GetStatus() string {
 		return ""
 	}
 	return *c.Status
+}
+
+// GetParameters returns the Parameters field.
+func (c *CodeCoverageBranchRule) GetParameters() CodeCoverageRuleParameters {
+	if c == nil {
+		return CodeCoverageRuleParameters{}
+	}
+	return c.Parameters
 }
 
 // GetMaxCoverageDrop returns the MaxCoverageDrop field if it's non-nil, zero value otherwise.
@@ -40796,6 +40820,14 @@ func (r *RepositoryRulesetRules) GetFilePathRestriction() *FilePathRestrictionRu
 		return nil
 	}
 	return r.FilePathRestriction
+}
+
+// GetLicenseComplianceScanning returns the LicenseComplianceScanning field.
+func (r *RepositoryRulesetRules) GetLicenseComplianceScanning() *EmptyRuleParameters {
+	if r == nil {
+		return nil
+	}
+	return r.LicenseComplianceScanning
 }
 
 // GetMaxFilePathLength returns the MaxFilePathLength field.
