@@ -2340,6 +2340,735 @@ func TestCopilotService_DeleteOrganizationCopilotSpaceResource(t *testing.T) {
 	})
 }
 
+func TestCopilotService_ListUserCopilotSpaces(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/users/u/copilot-spaces", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		testFormValues(t, r, values{
+			"per_page": "100",
+			"after":    "cursor",
+		})
+		fmt.Fprint(w, `{
+			"spaces": [
+			{
+				"id": 12,
+				"number": 6,
+				"name": "Test Planning Space",
+				"description": "A space for planning",
+				"general_instructions": "use this space for team planning",
+				"owner": {
+					"login": "monalisa",
+					"id": 1,
+					"type": "User"
+				},
+				"creator": {
+					"login": "octocat",
+					"id": 2,
+					"type": "User"
+				},
+				"created_at": `+refTimeStr(1136178000)+`,
+				"updated_at": `+refTimeStr(1136178001)+`,
+				"html_url": "https://github.com/copilot/spaces/monalisa/3",
+				"api_url": "https://api.github.com/users/monalisa/copilot-spaces/3",
+				"base_role": "read"
+			}
+			]
+		}`)
+	})
+
+	ctx := t.Context()
+	opts := &ListCursorOptions{PerPage: 100, After: "cursor"}
+	got, _, err := client.Copilot.ListUserCopilotSpaces(ctx, "u", opts)
+	if err != nil {
+		t.Errorf("Copilot.ListUserCopilotSpaces returned error: %v", err)
+	}
+	want := &CopilotSpacesList{
+		Spaces: []*CopilotSpace{
+			{
+				ID:                  int64(12),
+				Number:              6,
+				Name:                "Test Planning Space",
+				Description:         new("A space for planning"),
+				GeneralInstructions: new("use this space for team planning"),
+				Owner: &User{
+					Login: new("monalisa"),
+					ID:    new(int64(1)),
+					Type:  new("User"),
+				},
+				Creator: User{
+					Login: new("octocat"),
+					ID:    new(int64(2)),
+					Type:  new("User"),
+				},
+				CreatedAt: *refTimestamp(1136178000),
+				UpdatedAt: *refTimestamp(1136178001),
+				HTMLURL:   "https://github.com/copilot/spaces/monalisa/3",
+				APIURL:    "https://api.github.com/users/monalisa/copilot-spaces/3",
+				BaseRole:  "read",
+			},
+		},
+	}
+
+	if !cmp.Equal(got, want) {
+		t.Errorf("Copilot.ListUserCopilotSpaces returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "ListUserCopilotSpaces"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Copilot.ListUserCopilotSpaces(ctx, "\n", opts)
+		return err
+	})
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Copilot.ListUserCopilotSpaces(ctx, "u", opts)
+		if got != nil {
+			t.Errorf("Copilot.ListUserCopilotSpaces returned %+v, want nil", got)
+		}
+		return resp, err
+	})
+}
+
+func TestCopilotService_GetUserCopilotSpace(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/users/u/copilot-spaces/6", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{
+			"id": 12,
+			"number": 6,
+			"name": "Test Planning Space",
+			"description": "A space for planning",
+			"general_instructions": "use this space for team planning",
+			"owner": {
+				"login": "monalisa",
+				"id": 1,
+				"type": "User"
+			},
+			"creator": {
+				"login": "octocat",
+				"id": 2,
+				"type": "User"
+			},
+			"created_at": `+refTimeStr(1136178000)+`,
+			"updated_at": `+refTimeStr(1136178001)+`,
+			"html_url": "https://github.com/copilot/spaces/monalisa/6",
+			"api_url": "https://api.github.com/users/monalisa/copilot-spaces/6",
+			"base_role": "read"
+		}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Copilot.GetUserCopilotSpace(ctx, "u", 6)
+	if err != nil {
+		t.Errorf("Copilot.GetUserCopilotSpace returned error: %v", err)
+	}
+
+	want := &CopilotSpace{
+		ID:                  int64(12),
+		Number:              6,
+		Name:                "Test Planning Space",
+		Description:         new("A space for planning"),
+		GeneralInstructions: new("use this space for team planning"),
+		Owner: &User{
+			Login: new("monalisa"),
+			ID:    new(int64(1)),
+			Type:  new("User"),
+		},
+		Creator: User{
+			Login: new("octocat"),
+			ID:    new(int64(2)),
+			Type:  new("User"),
+		},
+		CreatedAt: *refTimestamp(1136178000),
+		UpdatedAt: *refTimestamp(1136178001),
+		HTMLURL:   "https://github.com/copilot/spaces/monalisa/6",
+		APIURL:    "https://api.github.com/users/monalisa/copilot-spaces/6",
+		BaseRole:  "read",
+	}
+
+	if !cmp.Equal(want, got) {
+		t.Errorf("CopilotService returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "GetUserCopilotSpace"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Copilot.GetUserCopilotSpace(ctx, "\n", 6)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Copilot.GetUserCopilotSpace(ctx, "u", 6)
+		if got != nil {
+			t.Errorf("Copilot.GetUserCopilotSpace returned %+v, want nil", got)
+		}
+		return resp, err
+	})
+}
+
+func TestCopilotService_CreateUserCopilotSpace(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := CreateOrganizationCopilotSpaceRequest{
+		Name:                "Team Planning Space",
+		Description:         new("Personal space for team planning"),
+		GeneralInstructions: new("Help the team with planning tasks"),
+		BaseRole:            new("no_access"),
+		ResourcesAttributes: []*CreateCopilotSpaceResourceAttributes{
+			{
+				ResourceType: new("free_text"),
+				Metadata: &CopilotSpaceMetadata{
+					Name: new("Team Guidelines"),
+					Text: new("Our team follows agile methodology"),
+				},
+			},
+		},
+	}
+
+	want := &CopilotSpace{
+		ID:                  int64(12),
+		Number:              6,
+		Name:                "Team Planning Space",
+		Description:         new("Personal space for team planning"),
+		GeneralInstructions: new("Help the team with planning tasks"),
+		Owner: &User{
+			Login: new("monalisa"),
+			ID:    new(int64(1)),
+			Type:  new("User"),
+		},
+		Creator: User{
+			Login: new("octocat"),
+			ID:    new(int64(2)),
+			Type:  new("User"),
+		},
+		CreatedAt: *refTimestamp(1136178000),
+		UpdatedAt: *refTimestamp(1136178001),
+		HTMLURL:   "https://github.com/copilot/spaces/monalisa/6",
+		APIURL:    "https://api.github.com/users/monalisa/copilot-spaces/6",
+		BaseRole:  "no_access",
+		ResourcesAttributes: []*CopilotSpaceResource{
+			{
+				ID:           new(int64(101)),
+				ResourceType: new("free_text"),
+				Metadata: &CopilotSpaceMetadata{
+					Name: new("Team Guidelines"),
+					Text: new("Our team follows agile methodology"),
+				},
+			},
+			{
+				ID:                      new(int64(125)),
+				ResourceType:            new("media_content"),
+				CopilotChatAttachmentID: new(int64(123)),
+				Metadata: &CopilotSpaceMetadata{
+					CopilotChatAttachmentID: new(int64(123)),
+					MediaType:               new("image/png"),
+					URL:                     new("https://example.com/image.png"),
+					Height:                  new(640),
+					Width:                   new(480),
+				},
+				CreatedAt: &Timestamp{referenceTime},
+				UpdatedAt: &Timestamp{referenceTime},
+			},
+		},
+	}
+
+	mux.HandleFunc("/users/u/copilot-spaces", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBody(t, r, input)
+
+		fmt.Fprint(w, `{
+		"id": 12,
+		"number": 6,
+		"name": "Team Planning Space",
+		"description": "Personal space for team planning",
+		"general_instructions": "Help the team with planning tasks",
+		"owner": {
+			"login": "monalisa",
+			"id": 1,
+			"type": "User"
+		},
+		"creator": {
+			"login": "octocat",
+			"id": 2,
+			"type": "User"
+		},
+		"created_at": `+refTimeStr(1136178000)+`,
+		"updated_at": `+refTimeStr(1136178001)+`,
+		"html_url": "https://github.com/copilot/spaces/monalisa/6",
+		"api_url": "https://api.github.com/users/monalisa/copilot-spaces/6",
+		"base_role": "no_access",
+		"resources_attributes": [
+		{
+			"id": 101,
+			"resource_type": "free_text",
+			"metadata": {
+				"name": "Team Guidelines",
+				"text": "Our team follows agile methodology"
+			}
+		},
+		{
+			"id": 125,
+			"resource_type": "media_content",
+			"copilot_chat_attachment_id": 123,
+			"metadata": {
+				"copilot_chat_attachment_id": 123,
+				"media_type": "image/png",
+				"url": "https://example.com/image.png",
+				"height": 640,
+				"width": 480
+			},
+			"created_at": `+referenceTimeStr+`,
+			"updated_at": `+referenceTimeStr+`
+		}
+	]
+		}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Copilot.CreateUserCopilotSpace(ctx, "u", input)
+	if err != nil {
+		t.Errorf("Copilot.CreateUserCopilotSpace returned error: %v", err)
+	}
+
+	if !cmp.Equal(want, got) {
+		t.Errorf("CopilotService returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "CreateUserCopilotSpace"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Copilot.CreateUserCopilotSpace(ctx, "\n", input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Copilot.CreateUserCopilotSpace(ctx, "u", input)
+		if got != nil {
+			t.Errorf("Copilot.CreateUserCopilotSpace returned %+v, want nil", got)
+		}
+		return resp, err
+	})
+}
+
+func TestCopilotService_UpdateUserCopilotSpace(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := UpdateOrganizationCopilotSpaceRequest{
+		Name:                new("Team Planning Space"),
+		Description:         new("Updated personal space for team planning"),
+		GeneralInstructions: new("Help the team with updated planning tasks"),
+		BaseRole:            new("read"),
+		ResourcesAttributes: []*UpdateCopilotSpaceResourceAttributes{
+			{
+				ID:           new(int64(101)),
+				ResourceType: new("free_text"),
+				Metadata: &CopilotSpaceMetadata{
+					Name: new("Team Guidelines"),
+					Text: new("Our team follows agile methodology"),
+				},
+			},
+			{
+				ID:      new(int64(102)),
+				Destroy: new(true),
+			},
+		},
+	}
+
+	want := &CopilotSpace{
+		ID:                  int64(12),
+		Number:              6,
+		Name:                "Team Planning Space",
+		Description:         new("Updated personal space for team planning"),
+		GeneralInstructions: new("Help the team with updated planning tasks"),
+		Owner: &User{
+			Login: new("monalisa"),
+			ID:    new(int64(1)),
+			Type:  new("User"),
+		},
+		Creator: User{
+			Login: new("octocat"),
+			ID:    new(int64(2)),
+			Type:  new("User"),
+		},
+		CreatedAt: *refTimestamp(1136178000),
+		UpdatedAt: *refTimestamp(1136178001),
+		HTMLURL:   "https://github.com/copilot/spaces/monalisa/6",
+		APIURL:    "https://api.github.com/users/monalisa/copilot-spaces/6",
+		BaseRole:  "read",
+		ResourcesAttributes: []*CopilotSpaceResource{
+			{
+				ID:           new(int64(101)),
+				ResourceType: new("free_text"),
+				Metadata: &CopilotSpaceMetadata{
+					Name: new("Updated Team Guidelines"),
+					Text: new("Our team now follows updated agile methodology"),
+				},
+			},
+		},
+	}
+
+	mux.HandleFunc("/users/u/copilot-spaces/6", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "PUT")
+		testJSONBody(t, r, input)
+
+		fmt.Fprint(w, `{
+		"id": 12,
+		"number": 6,
+		"name": "Team Planning Space",
+		"description": "Updated personal space for team planning",
+		"general_instructions": "Help the team with updated planning tasks",
+		"owner": {
+			"login": "monalisa",
+			"id": 1,
+			"type": "User"
+		},
+		"creator": {
+			"login": "octocat",
+			"id": 2,
+			"type": "User"
+		},
+		"created_at": `+refTimeStr(1136178000)+`,
+		"updated_at": `+refTimeStr(1136178001)+`,
+		"html_url": "https://github.com/copilot/spaces/monalisa/6",
+		"api_url": "https://api.github.com/users/monalisa/copilot-spaces/6",
+		"base_role": "read",
+		"resources_attributes": [
+		{
+			"id": 101,
+			"resource_type": "free_text",
+			"metadata": {
+				"name": "Updated Team Guidelines",
+				"text": "Our team now follows updated agile methodology"
+			}
+		}
+	]
+		}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Copilot.UpdateUserCopilotSpace(ctx, "u", 6, input)
+	if err != nil {
+		t.Errorf("Copilot.UpdateUserCopilotSpace returned error: %v", err)
+	}
+
+	if !cmp.Equal(want, got) {
+		t.Errorf("CopilotService returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "UpdateUserCopilotSpace"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Copilot.UpdateUserCopilotSpace(ctx, "\n", 6, input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Copilot.UpdateUserCopilotSpace(ctx, "u", 6, input)
+		if got != nil {
+			t.Errorf("Copilot.UpdateUserCopilotSpace returned %+v, want nil", got)
+		}
+		return resp, err
+	})
+}
+
+func TestCopilotService_DeleteUserCopilotSpace(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/users/u/copilot-spaces/6", func(_ http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "DELETE")
+	})
+
+	ctx := t.Context()
+	_, err := client.Copilot.DeleteUserCopilotSpace(ctx, "u", 6)
+	if err != nil {
+		t.Errorf("Copilot.DeleteUserCopilotSpace returned error: %v", err)
+	}
+
+	const methodName = "DeleteUserCopilotSpace"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, err = client.Copilot.DeleteUserCopilotSpace(ctx, "\n", 6)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		return client.Copilot.DeleteUserCopilotSpace(ctx, "u", 6)
+	})
+}
+
+func TestCopilotService_ListUserCopilotSpaceResources(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/users/u/copilot-spaces/6/resources", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{"resources": [{
+			"id": 101,
+			"resource_type": "free_text",
+			"copilot_chat_attachment_id": null,
+			"metadata": {
+				"name": "Team Guidelines",
+				"text": "Our team follows agile methodology"
+			},
+			"created_at": `+refTimeStr(1136178000)+`,
+			"updated_at": `+refTimeStr(1136178001)+`
+		}]}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Copilot.ListUserCopilotSpaceResources(ctx, "u", 6)
+	if err != nil {
+		t.Errorf("Copilot.ListUserCopilotSpaceResources returned error: %v", err)
+	}
+
+	want := &CopilotSpaceResourcesList{
+		Resources: []*CopilotSpaceResource{{
+			ID:           new(int64(101)),
+			ResourceType: new("free_text"),
+			Metadata: &CopilotSpaceMetadata{
+				Name: new("Team Guidelines"),
+				Text: new("Our team follows agile methodology"),
+			},
+			CreatedAt: refTimestamp(1136178000),
+			UpdatedAt: refTimestamp(1136178001),
+		}},
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Copilot.ListUserCopilotSpaceResources returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "ListUserCopilotSpaceResources"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Copilot.ListUserCopilotSpaceResources(ctx, "\n", 6)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Copilot.ListUserCopilotSpaceResources(ctx, "u", 6)
+		if got != nil {
+			t.Errorf("Copilot.ListUserCopilotSpaceResources returned %+v, want nil", got)
+		}
+		return resp, err
+	})
+}
+
+func TestCopilotService_GetUserCopilotSpaceResource(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/users/u/copilot-spaces/6/resources/101", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{
+			"id": 101,
+			"resource_type": "free_text",
+			"copilot_chat_attachment_id": null,
+			"metadata": {
+				"name": "Team Guidelines",
+				"text": "Our team follows agile methodology"
+			},
+			"created_at": `+refTimeStr(1136178000)+`,
+			"updated_at": `+refTimeStr(1136178001)+`
+		}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Copilot.GetUserCopilotSpaceResource(ctx, "u", 6, 101)
+	if err != nil {
+		t.Errorf("Copilot.GetUserCopilotSpaceResource returned error: %v", err)
+	}
+
+	want := &CopilotSpaceResource{
+		ID:           new(int64(101)),
+		ResourceType: new("free_text"),
+		Metadata: &CopilotSpaceMetadata{
+			Name: new("Team Guidelines"),
+			Text: new("Our team follows agile methodology"),
+		},
+		CreatedAt: refTimestamp(1136178000),
+		UpdatedAt: refTimestamp(1136178001),
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Copilot.GetUserCopilotSpaceResource returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "GetUserCopilotSpaceResource"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Copilot.GetUserCopilotSpaceResource(ctx, "\n", 6, 101)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Copilot.GetUserCopilotSpaceResource(ctx, "u", 6, 101)
+		if got != nil {
+			t.Errorf("Copilot.GetUserCopilotSpaceResource returned %+v, want nil", got)
+		}
+		return resp, err
+	})
+}
+
+func TestCopilotService_CreateUserCopilotSpaceResource(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := CreateCopilotSpaceResourceRequest{
+		ResourceType: "free_text",
+		Metadata: CopilotSpaceMetadata{
+			Name: new("Team Guidelines"),
+			Text: new("Our team follows agile methodology"),
+		},
+	}
+
+	mux.HandleFunc("/users/u/copilot-spaces/6/resources", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBody(t, r, input)
+		w.WriteHeader(http.StatusCreated)
+		fmt.Fprint(w, `{
+			"id": 101,
+			"resource_type": "free_text",
+			"copilot_chat_attachment_id": null,
+			"metadata": {
+				"name": "Team Guidelines",
+				"text": "Our team follows agile methodology"
+			},
+			"created_at": `+refTimeStr(1136178000)+`,
+			"updated_at": `+refTimeStr(1136178001)+`
+		}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Copilot.CreateUserCopilotSpaceResource(ctx, "u", 6, input)
+	if err != nil {
+		t.Errorf("Copilot.CreateUserCopilotSpaceResource returned error: %v", err)
+	}
+
+	want := &CopilotSpaceResource{
+		ID:           new(int64(101)),
+		ResourceType: new("free_text"),
+		Metadata: &CopilotSpaceMetadata{
+			Name: new("Team Guidelines"),
+			Text: new("Our team follows agile methodology"),
+		},
+		CreatedAt: refTimestamp(1136178000),
+		UpdatedAt: refTimestamp(1136178001),
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Copilot.CreateUserCopilotSpaceResource returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "CreateUserCopilotSpaceResource"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Copilot.CreateUserCopilotSpaceResource(ctx, "\n", 6, input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Copilot.CreateUserCopilotSpaceResource(ctx, "u", 6, input)
+		if got != nil {
+			t.Errorf("Copilot.CreateUserCopilotSpaceResource returned %+v, want nil", got)
+		}
+		return resp, err
+	})
+}
+
+func TestCopilotService_UpdateUserCopilotSpaceResource(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := UpdateCopilotSpaceResourceRequest{
+		Metadata: &CopilotSpaceMetadata{
+			Name: new("Team Guidelines"),
+			Text: new("Our team follows agile methodology"),
+		},
+	}
+
+	mux.HandleFunc("/users/u/copilot-spaces/6/resources/101", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "PUT")
+		testJSONBody(t, r, input)
+		fmt.Fprint(w, `{
+			"id": 101,
+			"resource_type": "free_text",
+			"copilot_chat_attachment_id": null,
+			"metadata": {
+				"name": "Team Guidelines",
+				"text": "Our team follows agile methodology"
+			},
+			"created_at": `+refTimeStr(1136178000)+`,
+			"updated_at": `+refTimeStr(1136178001)+`
+		}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Copilot.UpdateUserCopilotSpaceResource(ctx, "u", 6, 101, input)
+	if err != nil {
+		t.Errorf("Copilot.UpdateUserCopilotSpaceResource returned error: %v", err)
+	}
+
+	want := &CopilotSpaceResource{
+		ID:           new(int64(101)),
+		ResourceType: new("free_text"),
+		Metadata: &CopilotSpaceMetadata{
+			Name: new("Team Guidelines"),
+			Text: new("Our team follows agile methodology"),
+		},
+		CreatedAt: refTimestamp(1136178000),
+		UpdatedAt: refTimestamp(1136178001),
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Copilot.UpdateUserCopilotSpaceResource returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "UpdateUserCopilotSpaceResource"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Copilot.UpdateUserCopilotSpaceResource(ctx, "\n", 6, 101, input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Copilot.UpdateUserCopilotSpaceResource(ctx, "u", 6, 101, input)
+		if got != nil {
+			t.Errorf("Copilot.UpdateUserCopilotSpaceResource returned %+v, want nil", got)
+		}
+		return resp, err
+	})
+}
+
+func TestCopilotService_DeleteUserCopilotSpaceResource(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/users/u/copilot-spaces/6/resources/101", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "DELETE")
+		w.WriteHeader(http.StatusNoContent)
+	})
+
+	ctx := t.Context()
+	_, err := client.Copilot.DeleteUserCopilotSpaceResource(ctx, "u", 6, 101)
+	if err != nil {
+		t.Errorf("Copilot.DeleteUserCopilotSpaceResource returned error: %v", err)
+	}
+
+	const methodName = "DeleteUserCopilotSpaceResource"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, err = client.Copilot.DeleteUserCopilotSpaceResource(ctx, "\n", 6, 101)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		return client.Copilot.DeleteUserCopilotSpaceResource(ctx, "u", 6, 101)
+	})
+}
+
 func TestCopilotService_GetSeatDetails(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
