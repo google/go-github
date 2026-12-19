@@ -736,7 +736,7 @@ func TestRepositoriesService_ListRulesForBranchIter_NewRuleTypesEarlyStop(t *tes
 			}
 		}
 		if got != stopAt {
-			t.Errorf("stopAt %d: got %d rules, want %d", stopAt, got, stopAt)
+			t.Errorf("stopAt %v: got %v rules, want %v", stopAt, got, stopAt)
 		}
 	}
 }
