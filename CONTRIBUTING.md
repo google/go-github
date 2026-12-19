@@ -163,6 +163,12 @@ the PR description. Review the rendered diff and description yourself before
 requesting review, remove irrelevant generated changes, and keep review
 comments specific and actionable.
 
+Do not add AI agents or other bots as commit co-authors (for example, with a
+`Co-authored-by:` trailer). Every commit author and co-author must have signed
+Google's [CLA][], which a bot cannot do, so the CLA check will fail.
+
+[CLA]: https://cla.developers.google.com/
+
 ## Code Guidelines
 
 This section documents common code patterns and conventions used throughout

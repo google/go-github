@@ -18101,6 +18101,17 @@ func TestCreateRepositoryRequest_GetHasDiscussions(tt *testing.T) {
 	c.GetHasDiscussions()
 }
 
+func TestCreateRepositoryRequest_GetHashAlgorithm(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateRepositoryRequest{HashAlgorithm: &zeroValue}
+	c.GetHashAlgorithm()
+	c = &CreateRepositoryRequest{}
+	c.GetHashAlgorithm()
+	c = nil
+	c.GetHashAlgorithm()
+}
+
 func TestCreateRepositoryRequest_GetHasIssues(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue bool
@@ -49317,6 +49328,14 @@ func TestRepositoryEvent_GetSender(tt *testing.T) {
 	r.GetSender()
 	r = nil
 	r.GetSender()
+}
+
+func TestRepositoryHashAlgorithm_GetHashAlgorithm(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryHashAlgorithm{}
+	r.GetHashAlgorithm()
+	r = nil
+	r.GetHashAlgorithm()
 }
 
 func TestRepositoryImportEvent_GetOrg(tt *testing.T) {
