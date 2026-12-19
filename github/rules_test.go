@@ -183,6 +183,11 @@ func TestRepositoryRulesetRules(t *testing.T) {
 			`[{"type":"creation"}]`,
 		},
 		{
+			"single_rule_license_compliance_scanning",
+			&RepositoryRulesetRules{LicenseComplianceScanning: &EmptyRuleParameters{}},
+			`[{"type":"license_compliance_scanning"}]`,
+		},
+		{
 			"single_rule_with_required_params",
 			&RepositoryRulesetRules{
 				RequiredDeployments: &RequiredDeploymentsRuleParameters{
@@ -1462,4 +1467,29 @@ func TestRulesetReviewer_UnmarshalJSON(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestBranchRules_LicenseComplianceScanning(t *testing.T) {
+	t.Parallel()
+	testJSONUnmarshalOnly(t, &BranchRules{
+		LicenseComplianceScanning: []*BranchRuleMetadata{{
+			RulesetSourceType: RulesetSourceTypeRepository,
+			RulesetSource:     "test/test",
+			RulesetID:         1,
+		}},
+	}, `[{"type":"license_compliance_scanning","ruleset_source_type":"Repository","ruleset_source":"test/test","ruleset_id":1}]`)
+}
+
+func TestBranchRules_CodeCoverage(t *testing.T) {
+	t.Parallel()
+	testJSONUnmarshalOnly(t, &BranchRules{
+		CodeCoverage: []*CodeCoverageBranchRule{{
+			BranchRuleMetadata: BranchRuleMetadata{
+				RulesetSourceType: RulesetSourceTypeOrganization,
+				RulesetSource:     "test",
+				RulesetID:         2,
+			},
+			Parameters: CodeCoverageRuleParameters{MinimumCoverage: new(80.5)},
+		}},
+	}, `[{"type":"code_coverage","ruleset_source_type":"Organization","ruleset_source":"test","ruleset_id":2,"parameters":{"minimum_coverage":80.5}}]`)
 }
