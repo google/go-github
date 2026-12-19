@@ -71,26 +71,27 @@ type RepositoryRuleType string
 // This is the set of GitHub ruleset rule types.
 const (
 	// Branch or tag target rules.
-	RulesetRuleTypeBranchNamePattern        RepositoryRuleType = "branch_name_pattern"
-	RulesetRuleTypeCodeCoverage             RepositoryRuleType = "code_coverage"
-	RulesetRuleTypeCodeQuality              RepositoryRuleType = "code_quality"
-	RulesetRuleTypeCodeScanning             RepositoryRuleType = "code_scanning"
-	RulesetRuleTypeCommitAuthorEmailPattern RepositoryRuleType = "commit_author_email_pattern"
-	RulesetRuleTypeCommitMessagePattern     RepositoryRuleType = "commit_message_pattern"
-	RulesetRuleTypeCommitterEmailPattern    RepositoryRuleType = "committer_email_pattern"
-	RulesetRuleTypeCopilotCodeReview        RepositoryRuleType = "copilot_code_review"
-	RulesetRuleTypeCreation                 RepositoryRuleType = "creation"
-	RulesetRuleTypeDeletion                 RepositoryRuleType = "deletion"
-	RulesetRuleTypeMergeQueue               RepositoryRuleType = "merge_queue"
-	RulesetRuleTypeNonFastForward           RepositoryRuleType = "non_fast_forward"
-	RulesetRuleTypePullRequest              RepositoryRuleType = "pull_request"
-	RulesetRuleTypeRequiredDeployments      RepositoryRuleType = "required_deployments"
-	RulesetRuleTypeRequiredLinearHistory    RepositoryRuleType = "required_linear_history"
-	RulesetRuleTypeRequiredSignatures       RepositoryRuleType = "required_signatures"
-	RulesetRuleTypeRequiredStatusChecks     RepositoryRuleType = "required_status_checks"
-	RulesetRuleTypeTagNamePattern           RepositoryRuleType = "tag_name_pattern"
-	RulesetRuleTypeUpdate                   RepositoryRuleType = "update"
-	RulesetRuleTypeWorkflows                RepositoryRuleType = "workflows"
+	RulesetRuleTypeBranchNamePattern         RepositoryRuleType = "branch_name_pattern"
+	RulesetRuleTypeCodeCoverage              RepositoryRuleType = "code_coverage"
+	RulesetRuleTypeCodeQuality               RepositoryRuleType = "code_quality"
+	RulesetRuleTypeCodeScanning              RepositoryRuleType = "code_scanning"
+	RulesetRuleTypeCommitAuthorEmailPattern  RepositoryRuleType = "commit_author_email_pattern"
+	RulesetRuleTypeCommitMessagePattern      RepositoryRuleType = "commit_message_pattern"
+	RulesetRuleTypeCommitterEmailPattern     RepositoryRuleType = "committer_email_pattern"
+	RulesetRuleTypeCopilotCodeReview         RepositoryRuleType = "copilot_code_review"
+	RulesetRuleTypeCreation                  RepositoryRuleType = "creation"
+	RulesetRuleTypeDeletion                  RepositoryRuleType = "deletion"
+	RulesetRuleTypeLicenseComplianceScanning RepositoryRuleType = "license_compliance_scanning"
+	RulesetRuleTypeMergeQueue                RepositoryRuleType = "merge_queue"
+	RulesetRuleTypeNonFastForward            RepositoryRuleType = "non_fast_forward"
+	RulesetRuleTypePullRequest               RepositoryRuleType = "pull_request"
+	RulesetRuleTypeRequiredDeployments       RepositoryRuleType = "required_deployments"
+	RulesetRuleTypeRequiredLinearHistory     RepositoryRuleType = "required_linear_history"
+	RulesetRuleTypeRequiredSignatures        RepositoryRuleType = "required_signatures"
+	RulesetRuleTypeRequiredStatusChecks      RepositoryRuleType = "required_status_checks"
+	RulesetRuleTypeTagNamePattern            RepositoryRuleType = "tag_name_pattern"
+	RulesetRuleTypeUpdate                    RepositoryRuleType = "update"
+	RulesetRuleTypeWorkflows                 RepositoryRuleType = "workflows"
 
 	// Push target rules.
 	RulesetRuleTypeFileExtensionRestriction RepositoryRuleType = "file_extension_restriction"
@@ -315,26 +316,27 @@ type RepositoryRule struct {
 // This type doesn't have JSON annotations as it uses custom marshaling.
 type RepositoryRulesetRules struct {
 	// Branch or tag target rules.
-	Creation                 *EmptyRuleParameters
-	Update                   *UpdateRuleParameters
-	Deletion                 *EmptyRuleParameters
-	RequiredLinearHistory    *EmptyRuleParameters
-	MergeQueue               *MergeQueueRuleParameters
-	RequiredDeployments      *RequiredDeploymentsRuleParameters
-	RequiredSignatures       *EmptyRuleParameters
-	PullRequest              *PullRequestRuleParameters
-	RequiredStatusChecks     *RequiredStatusChecksRuleParameters
-	NonFastForward           *EmptyRuleParameters
-	CommitMessagePattern     *PatternRuleParameters
-	CommitAuthorEmailPattern *PatternRuleParameters
-	CommitterEmailPattern    *PatternRuleParameters
-	BranchNamePattern        *PatternRuleParameters
-	TagNamePattern           *PatternRuleParameters
-	Workflows                *WorkflowsRuleParameters
-	CodeScanning             *CodeScanningRuleParameters
-	CodeCoverage             *CodeCoverageRuleParameters
-	CodeQuality              *CodeQualityRuleParameters
-	CopilotCodeReview        *CopilotCodeReviewRuleParameters
+	Creation                  *EmptyRuleParameters
+	Update                    *UpdateRuleParameters
+	Deletion                  *EmptyRuleParameters
+	RequiredLinearHistory     *EmptyRuleParameters
+	MergeQueue                *MergeQueueRuleParameters
+	RequiredDeployments       *RequiredDeploymentsRuleParameters
+	RequiredSignatures        *EmptyRuleParameters
+	PullRequest               *PullRequestRuleParameters
+	RequiredStatusChecks      *RequiredStatusChecksRuleParameters
+	NonFastForward            *EmptyRuleParameters
+	CommitMessagePattern      *PatternRuleParameters
+	CommitAuthorEmailPattern  *PatternRuleParameters
+	CommitterEmailPattern     *PatternRuleParameters
+	BranchNamePattern         *PatternRuleParameters
+	TagNamePattern            *PatternRuleParameters
+	Workflows                 *WorkflowsRuleParameters
+	CodeScanning              *CodeScanningRuleParameters
+	CodeCoverage              *CodeCoverageRuleParameters
+	CodeQuality               *CodeQualityRuleParameters
+	CopilotCodeReview         *CopilotCodeReviewRuleParameters
+	LicenseComplianceScanning *EmptyRuleParameters
 
 	// Push target rules.
 	FileExtensionRestriction *FileExtensionRestrictionRuleParameters
@@ -354,25 +356,27 @@ type RepositoryRulesetRules struct {
 // This type doesn't have JSON annotations as it uses custom marshaling.
 type BranchRules struct {
 	// Branch or tag target rules.
-	Creation                 []*BranchRuleMetadata
-	Update                   []*UpdateBranchRule
-	Deletion                 []*BranchRuleMetadata
-	RequiredLinearHistory    []*BranchRuleMetadata
-	MergeQueue               []*MergeQueueBranchRule
-	RequiredDeployments      []*RequiredDeploymentsBranchRule
-	RequiredSignatures       []*BranchRuleMetadata
-	PullRequest              []*PullRequestBranchRule
-	RequiredStatusChecks     []*RequiredStatusChecksBranchRule
-	NonFastForward           []*BranchRuleMetadata
-	CommitMessagePattern     []*PatternBranchRule
-	CommitAuthorEmailPattern []*PatternBranchRule
-	CommitterEmailPattern    []*PatternBranchRule
-	BranchNamePattern        []*PatternBranchRule
-	TagNamePattern           []*PatternBranchRule
-	Workflows                []*WorkflowsBranchRule
-	CodeScanning             []*CodeScanningBranchRule
-	CodeQuality              []*CodeQualityBranchRule
-	CopilotCodeReview        []*CopilotCodeReviewBranchRule
+	Creation                  []*BranchRuleMetadata
+	Update                    []*UpdateBranchRule
+	Deletion                  []*BranchRuleMetadata
+	RequiredLinearHistory     []*BranchRuleMetadata
+	MergeQueue                []*MergeQueueBranchRule
+	RequiredDeployments       []*RequiredDeploymentsBranchRule
+	RequiredSignatures        []*BranchRuleMetadata
+	PullRequest               []*PullRequestBranchRule
+	RequiredStatusChecks      []*RequiredStatusChecksBranchRule
+	NonFastForward            []*BranchRuleMetadata
+	CommitMessagePattern      []*PatternBranchRule
+	CommitAuthorEmailPattern  []*PatternBranchRule
+	CommitterEmailPattern     []*PatternBranchRule
+	BranchNamePattern         []*PatternBranchRule
+	TagNamePattern            []*PatternBranchRule
+	Workflows                 []*WorkflowsBranchRule
+	CodeScanning              []*CodeScanningBranchRule
+	CodeQuality               []*CodeQualityBranchRule
+	CodeCoverage              []*CodeCoverageBranchRule
+	CopilotCodeReview         []*CopilotCodeReviewBranchRule
+	LicenseComplianceScanning []*BranchRuleMetadata
 
 	// Push target rules.
 	FileExtensionRestriction []*FileExtensionRestrictionBranchRule
@@ -464,6 +468,12 @@ type CodeScanningBranchRule struct {
 type CodeQualityBranchRule struct {
 	BranchRuleMetadata
 	Parameters CodeQualityRuleParameters `json:"parameters"`
+}
+
+// CodeCoverageBranchRule represents a code coverage branch rule.
+type CodeCoverageBranchRule struct {
+	BranchRuleMetadata
+	Parameters CodeCoverageRuleParameters `json:"parameters"`
 }
 
 // CopilotCodeReviewBranchRule represents a copilot code review branch rule.
@@ -865,6 +875,14 @@ func (r RepositoryRulesetRules) MarshalJSON() ([]byte, error) {
 		rawRules = append(rawRules, json.RawMessage(bytes))
 	}
 
+	if r.LicenseComplianceScanning != nil {
+		bytes, err := marshalRepositoryRulesetRule(RulesetRuleTypeLicenseComplianceScanning, r.LicenseComplianceScanning)
+		if err != nil {
+			return nil, err
+		}
+		rawRules = append(rawRules, json.RawMessage(bytes))
+	}
+
 	if r.RepositoryCreate != nil {
 		bytes, err := marshalRepositoryRulesetRule(RulesetRuleTypeRepositoryCreate, r.RepositoryCreate)
 		if err != nil {
@@ -919,6 +937,7 @@ func marshalRepositoryRulesetRule[T any](t RepositoryRuleType, params T) ([]byte
 	switch t {
 	case RulesetRuleTypeCreation,
 		RulesetRuleTypeDeletion,
+		RulesetRuleTypeLicenseComplianceScanning,
 		RulesetRuleTypeRequiredLinearHistory,
 		RulesetRuleTypeRequiredSignatures,
 		RulesetRuleTypeNonFastForward,
@@ -1120,6 +1139,8 @@ func (r *RepositoryRulesetRules) UnmarshalJSON(data []byte) error {
 					return err
 				}
 			}
+		case RulesetRuleTypeLicenseComplianceScanning:
+			r.LicenseComplianceScanning = &EmptyRuleParameters{}
 		case RulesetRuleTypeRepositoryCreate:
 			r.RepositoryCreate = &EmptyRuleParameters{}
 		case RulesetRuleTypeRepositoryDelete:
@@ -1345,6 +1366,18 @@ func (r *BranchRules) UnmarshalJSON(data []byte) error {
 			}
 
 			r.CodeQuality = append(r.CodeQuality, &CodeQualityBranchRule{BranchRuleMetadata: w.BranchRuleMetadata, Parameters: *params})
+		case RulesetRuleTypeCodeCoverage:
+			params := &CodeCoverageRuleParameters{}
+
+			if w.Parameters != nil {
+				if err := json.Unmarshal(w.Parameters, params); err != nil {
+					return err
+				}
+			}
+
+			r.CodeCoverage = append(r.CodeCoverage, &CodeCoverageBranchRule{BranchRuleMetadata: w.BranchRuleMetadata, Parameters: *params})
+		case RulesetRuleTypeLicenseComplianceScanning:
+			r.LicenseComplianceScanning = append(r.LicenseComplianceScanning, &BranchRuleMetadata{RulesetSourceType: w.RulesetSourceType, RulesetSource: w.RulesetSource, RulesetID: w.RulesetID})
 		case RulesetRuleTypeCopilotCodeReview:
 			params := &CopilotCodeReviewRuleParameters{}
 
@@ -1374,6 +1407,7 @@ func (r *RepositoryRule) UnmarshalJSON(data []byte) error {
 	switch r.Type {
 	case RulesetRuleTypeCreation,
 		RulesetRuleTypeDeletion,
+		RulesetRuleTypeLicenseComplianceScanning,
 		RulesetRuleTypeRequiredLinearHistory,
 		RulesetRuleTypeRequiredSignatures,
 		RulesetRuleTypeNonFastForward,

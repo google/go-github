@@ -149,6 +149,21 @@ func (s *RepositoriesService) ListRulesForBranchIter(ctx context.Context, owner,
 					return
 				}
 			}
+			for _, item := range results.CodeQuality {
+				if !yield(item, nil) {
+					return
+				}
+			}
+			for _, item := range results.CodeCoverage {
+				if !yield(item, nil) {
+					return
+				}
+			}
+			for _, item := range results.LicenseComplianceScanning {
+				if !yield(item, nil) {
+					return
+				}
+			}
 			for _, item := range results.CopilotCodeReview {
 				if !yield(item, nil) {
 					return
