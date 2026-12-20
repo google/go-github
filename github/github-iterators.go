@@ -7923,10 +7923,10 @@ func (s *SecretScanningService) ListCustomPatternsForEnterpriseIter(ctx context.
 				}
 			}
 
-			if resp.NextPage == 0 {
+			if resp.After == "" {
 				break
 			}
-			opts.ListOptions.Page = resp.NextPage
+			opts.After = resp.After
 		}
 	}
 }
@@ -7955,10 +7955,10 @@ func (s *SecretScanningService) ListCustomPatternsForOrgIter(ctx context.Context
 				}
 			}
 
-			if resp.NextPage == 0 {
+			if resp.After == "" {
 				break
 			}
-			opts.ListOptions.Page = resp.NextPage
+			opts.After = resp.After
 		}
 	}
 }
@@ -7987,10 +7987,10 @@ func (s *SecretScanningService) ListCustomPatternsForRepoIter(ctx context.Contex
 				}
 			}
 
-			if resp.NextPage == 0 {
+			if resp.After == "" {
 				break
 			}
-			opts.ListOptions.Page = resp.NextPage
+			opts.After = resp.After
 		}
 	}
 }

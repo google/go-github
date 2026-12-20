@@ -44302,6 +44302,22 @@ func (s *SecretScanningCustomPattern) GetUpdatedAt() Timestamp {
 	return *s.UpdatedAt
 }
 
+// GetAfter returns the After field.
+func (s *SecretScanningCustomPatternListOptions) GetAfter() string {
+	if s == nil {
+		return ""
+	}
+	return s.After
+}
+
+// GetBefore returns the Before field.
+func (s *SecretScanningCustomPatternListOptions) GetBefore() string {
+	if s == nil {
+		return ""
+	}
+	return s.Before
+}
+
 // GetDirection returns the Direction field.
 func (s *SecretScanningCustomPatternListOptions) GetDirection() string {
 	if s == nil {
