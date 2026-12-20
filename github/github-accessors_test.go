@@ -23757,12 +23757,12 @@ func TestEnterpriseTeam_GetID(tt *testing.T) {
 	e.GetID()
 }
 
-func TestEnterpriseTeam_GetMemberURL(tt *testing.T) {
+func TestEnterpriseTeam_GetMembersURL(tt *testing.T) {
 	tt.Parallel()
 	e := &EnterpriseTeam{}
-	e.GetMemberURL()
+	e.GetMembersURL()
 	e = nil
-	e.GetMemberURL()
+	e.GetMembersURL()
 }
 
 func TestEnterpriseTeam_GetName(tt *testing.T) {

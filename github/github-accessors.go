@@ -18974,12 +18974,12 @@ func (e *EnterpriseTeam) GetID() int64 {
 	return e.ID
 }
 
-// GetMemberURL returns the MemberURL field.
-func (e *EnterpriseTeam) GetMemberURL() string {
+// GetMembersURL returns the MembersURL field.
+func (e *EnterpriseTeam) GetMembersURL() string {
 	if e == nil {
 		return ""
 	}
-	return e.MemberURL
+	return e.MembersURL
 }
 
 // GetName returns the Name field.
