@@ -22,11 +22,12 @@ func TestRepositories_CRUD(t *testing.T) {
 	repo := createRandomTestRepository(t, "", true)
 
 	// update the repository description
-	repo.Description = new("description")
-	repo.DefaultBranch = nil // FIXME: this shouldn't be necessary
-	_, _, err := client.Repositories.Edit(t.Context(), *repo.Owner.Login, *repo.Name, repo)
+	edited, _, err := client.Repositories.Edit(t.Context(), *repo.Owner.Login, *repo.Name, &github.Repository{Description: new("description")})
 	if err != nil {
 		t.Fatalf("Repositories.Edit() returned error: %v", err)
+	}
+	if got := edited.GetDescription(); got != "description" {
+		t.Errorf("Repositories.Edit() returned description %q, want %q", got, "description")
 	}
 
 	// delete the repository
