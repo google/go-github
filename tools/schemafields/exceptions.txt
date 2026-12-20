@@ -15,6 +15,10 @@
 # CreateRepositoryRequest.AllowForking and CreateRepositoryRequest.AllowUpdateBranch
 # preserve fields previously available through the Repository request body,
 # although they are absent from the pinned repository creation request schemas.
+#
+# UpdatePagesRequest.CNAME is sent as null when nil, because null removes the custom domain.
+# UpdatePagesRequest.Public and UpdatePagesGHESRequest.Public are documented only in the
+# GHEC description, not in the api.github.com description that the check resolves first.
 CodeSecurityConfiguration.Description
 CreateRepositoryRequest.AllowForking
 CreateRepositoryRequest.AllowUpdateBranch
@@ -23,4 +27,7 @@ IDPGroupList.Groups
 OIDCSubjectClaimCustomTemplate.UseDefault
 ReviewCustomDeploymentProtectionRuleRequest.Comment
 ReviewCustomDeploymentProtectionRuleRequest.State
+UpdatePagesGHESRequest.Public
+UpdatePagesRequest.CNAME
+UpdatePagesRequest.Public
 UpdateTeamRequest.Name

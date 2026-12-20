@@ -114,7 +114,7 @@ func TestRepositoriesService_UpdatePagesLegacy(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &PagesUpdate{
+	body := UpdatePagesRequest{
 		CNAME:     new("www.example.com"),
 		BuildType: new("legacy"),
 		Source:    &PagesSource{Branch: new("gh-pages")},
@@ -122,24 +122,24 @@ func TestRepositoriesService_UpdatePagesLegacy(t *testing.T) {
 
 	mux.HandleFunc("/repos/o/r/pages", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
-		testJSONBody(t, r, input)
+		testJSONBody(t, r, body)
 		fmt.Fprint(w, `{"cname":"www.example.com","build_type":"legacy","source":{"branch":"gh-pages"}}`)
 	})
 
 	ctx := t.Context()
-	_, err := client.Repositories.UpdatePages(ctx, "o", "r", input)
+	_, err := client.Repositories.UpdatePages(ctx, "o", "r", body)
 	if err != nil {
 		t.Errorf("Repositories.UpdatePages returned error: %v", err)
 	}
 
 	const methodName = "UpdatePages"
 	testBadOptions(t, methodName, func() (err error) {
-		_, err = client.Repositories.UpdatePages(ctx, "\n", "\n", input)
+		_, err = client.Repositories.UpdatePages(ctx, "\n", "\n", body)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		return client.Repositories.UpdatePages(ctx, "o", "r", input)
+		return client.Repositories.UpdatePages(ctx, "o", "r", body)
 	})
 }
 
@@ -147,31 +147,31 @@ func TestRepositoriesService_UpdatePagesWorkflow(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &PagesUpdate{
+	body := UpdatePagesRequest{
 		CNAME:     new("www.example.com"),
 		BuildType: new("workflow"),
 	}
 
 	mux.HandleFunc("/repos/o/r/pages", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
-		testJSONBody(t, r, input)
+		testJSONBody(t, r, body)
 		fmt.Fprint(w, `{"cname":"www.example.com","build_type":"workflow"}`)
 	})
 
 	ctx := t.Context()
-	_, err := client.Repositories.UpdatePages(ctx, "o", "r", input)
+	_, err := client.Repositories.UpdatePages(ctx, "o", "r", body)
 	if err != nil {
 		t.Errorf("Repositories.UpdatePages returned error: %v", err)
 	}
 
 	const methodName = "UpdatePages"
 	testBadOptions(t, methodName, func() (err error) {
-		_, err = client.Repositories.UpdatePages(ctx, "\n", "\n", input)
+		_, err = client.Repositories.UpdatePages(ctx, "\n", "\n", body)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		return client.Repositories.UpdatePages(ctx, "o", "r", input)
+		return client.Repositories.UpdatePages(ctx, "o", "r", body)
 	})
 }
 
@@ -179,30 +179,30 @@ func TestRepositoriesService_UpdatePagesGHES(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &PagesUpdateWithoutCNAME{
+	body := UpdatePagesGHESRequest{
 		BuildType: new("workflow"),
 	}
 
 	mux.HandleFunc("/repos/o/r/pages", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
-		testJSONBody(t, r, input)
+		testJSONBody(t, r, body)
 		fmt.Fprint(w, `{"build_type":"workflow"}`)
 	})
 
 	ctx := t.Context()
-	_, err := client.Repositories.UpdatePagesGHES(ctx, "o", "r", input)
+	_, err := client.Repositories.UpdatePagesGHES(ctx, "o", "r", body)
 	if err != nil {
 		t.Errorf("Repositories.UpdatePagesGHES returned error: %v", err)
 	}
 
 	const methodName = "UpdatePagesGHES"
 	testBadOptions(t, methodName, func() (err error) {
-		_, err = client.Repositories.UpdatePagesGHES(ctx, "\n", "\n", input)
+		_, err = client.Repositories.UpdatePagesGHES(ctx, "\n", "\n", body)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		return client.Repositories.UpdatePagesGHES(ctx, "o", "r", input)
+		return client.Repositories.UpdatePagesGHES(ctx, "o", "r", body)
 	})
 }
 
@@ -210,18 +210,18 @@ func TestRepositoriesService_UpdatePages_NullCNAME(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &PagesUpdate{
+	body := UpdatePagesRequest{
 		Source: &PagesSource{Branch: new("gh-pages")},
 	}
 
 	mux.HandleFunc("/repos/o/r/pages", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
-		testJSONBody(t, r, input)
+		testJSONBodyRaw(t, r, `{"cname":null,"source":{"branch":"gh-pages"}}`)
 		fmt.Fprint(w, `{"cname":null,"source":{"branch":"gh-pages"}}`)
 	})
 
 	ctx := t.Context()
-	_, err := client.Repositories.UpdatePages(ctx, "o", "r", input)
+	_, err := client.Repositories.UpdatePages(ctx, "o", "r", body)
 	if err != nil {
 		t.Errorf("Repositories.UpdatePages returned error: %v", err)
 	}

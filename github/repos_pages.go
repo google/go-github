@@ -135,8 +135,8 @@ func (s *RepositoriesService) EnablePages(ctx context.Context, owner, repo strin
 	return enable, resp, nil
 }
 
-// PagesUpdate sets up parameters needed to update a GitHub Pages site.
-type PagesUpdate struct {
+// UpdatePagesRequest represents a request to update a GitHub Pages site.
+type UpdatePagesRequest struct {
 	// CNAME represents a custom domain for the repository.
 	// Leaving CNAME empty will remove the custom domain.
 	CNAME *string `json:"cname"`
@@ -163,7 +163,7 @@ type PagesUpdate struct {
 // GitHub API docs: https://docs.github.com/rest/pages/pages?apiVersion=2022-11-28#update-information-about-a-github-pages-site
 //
 //meta:operation PUT /repos/{owner}/{repo}/pages
-func (s *RepositoriesService) UpdatePages(ctx context.Context, owner, repo string, body *PagesUpdate) (*Response, error) {
+func (s *RepositoriesService) UpdatePages(ctx context.Context, owner, repo string, body UpdatePagesRequest) (*Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/pages", owner, repo)
 
 	req, err := s.client.NewRequest(ctx, "PUT", u, body)
@@ -178,9 +178,9 @@ func (s *RepositoriesService) UpdatePages(ctx context.Context, owner, repo strin
 	return resp, nil
 }
 
-// PagesUpdateWithoutCNAME defines parameters for updating a GitHub Pages site on GitHub Enterprise Servers.
+// UpdatePagesGHESRequest represents a request to update a GitHub Pages site on GitHub Enterprise Server.
 // Sending a request with a CNAME (any value, empty string, or null) results in a 400 error: "Custom domains are not available for GitHub Pages".
-type PagesUpdateWithoutCNAME struct {
+type UpdatePagesGHESRequest struct {
 	BuildType     *string      `json:"build_type,omitempty"`
 	Source        *PagesSource `json:"source,omitempty"`
 	Public        *bool        `json:"public,omitempty"`
@@ -192,7 +192,7 @@ type PagesUpdateWithoutCNAME struct {
 // GitHub API docs: https://docs.github.com/rest/pages/pages?apiVersion=2022-11-28#update-information-about-a-github-pages-site
 //
 //meta:operation PUT /repos/{owner}/{repo}/pages
-func (s *RepositoriesService) UpdatePagesGHES(ctx context.Context, owner, repo string, body *PagesUpdateWithoutCNAME) (*Response, error) {
+func (s *RepositoriesService) UpdatePagesGHES(ctx context.Context, owner, repo string, body UpdatePagesGHESRequest) (*Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/pages", owner, repo)
 
 	req, err := s.client.NewRequest(ctx, "PUT", u, body)
