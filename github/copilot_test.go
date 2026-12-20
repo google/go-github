@@ -1784,7 +1784,7 @@ func TestCopilotService_CreateOrganizationCopilotSpace(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := CreateOrganizationCopilotSpaceRequest{
+	input := CreateCopilotSpaceRequest{
 		Name:                "Team Planning Space",
 		Description:         new("Organization space for team planning"),
 		GeneralInstructions: new("Help the team with planning tasks"),
@@ -1929,7 +1929,7 @@ func TestCopilotService_UpdateOrganizationCopilotSpace(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := UpdateOrganizationCopilotSpaceRequest{
+	input := UpdateCopilotSpaceRequest{
 		Name:                new("Team Planning Space"),
 		Description:         new("Updated organization space for team planning"),
 		GeneralInstructions: new("Help the team with updated planning tasks"),
@@ -2820,7 +2820,7 @@ func TestCopilotService_CreateUserCopilotSpace(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := CreateOrganizationCopilotSpaceRequest{
+	input := CreateCopilotSpaceRequest{
 		Name:                "Team Planning Space",
 		Description:         new("Personal space for team planning"),
 		GeneralInstructions: new("Help the team with planning tasks"),
@@ -2965,7 +2965,7 @@ func TestCopilotService_UpdateUserCopilotSpace(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := UpdateOrganizationCopilotSpaceRequest{
+	input := UpdateCopilotSpaceRequest{
 		Name:                new("Team Planning Space"),
 		Description:         new("Updated personal space for team planning"),
 		GeneralInstructions: new("Help the team with updated planning tasks"),

@@ -111,20 +111,26 @@ type CopilotSpaceMetadata struct {
 	Width                   *int    `json:"width,omitempty"`
 }
 
-// CreateOrganizationCopilotSpaceRequest represents a request to create a Copilot Space.
-type CreateOrganizationCopilotSpaceRequest struct {
-	Name                string                                  `json:"name"`
-	Description         *string                                 `json:"description,omitempty"`
-	GeneralInstructions *string                                 `json:"general_instructions,omitempty"`
+// CreateCopilotSpaceRequest represents a request to create a Copilot Space.
+type CreateCopilotSpaceRequest struct {
+	Name                string  `json:"name"`
+	Description         *string `json:"description,omitempty"`
+	GeneralInstructions *string `json:"general_instructions,omitempty"`
+	// BaseRole is the default role of the space.
+	// Possible values are: "no_access", "reader", "writer", "admin".
+	// A space owned by a user only supports "no_access" and "reader".
 	BaseRole            *string                                 `json:"base_role,omitempty"`
 	ResourcesAttributes []*CreateCopilotSpaceResourceAttributes `json:"resources_attributes,omitempty"`
 }
 
-// UpdateOrganizationCopilotSpaceRequest represents a request to update a Copilot Space.
-type UpdateOrganizationCopilotSpaceRequest struct {
-	Name                *string                                 `json:"name,omitempty"`
-	Description         *string                                 `json:"description,omitempty"`
-	GeneralInstructions *string                                 `json:"general_instructions,omitempty"`
+// UpdateCopilotSpaceRequest represents a request to update a Copilot Space.
+type UpdateCopilotSpaceRequest struct {
+	Name                *string `json:"name,omitempty"`
+	Description         *string `json:"description,omitempty"`
+	GeneralInstructions *string `json:"general_instructions,omitempty"`
+	// BaseRole is the default role of the space.
+	// Possible values are: "no_access", "reader", "writer", "admin".
+	// A space owned by a user only supports "no_access" and "reader".
 	BaseRole            *string                                 `json:"base_role,omitempty"`
 	ResourcesAttributes []*UpdateCopilotSpaceResourceAttributes `json:"resources_attributes,omitempty"`
 }
@@ -285,7 +291,7 @@ func (s *CopilotService) GetOrganizationCopilotSpace(ctx context.Context, org st
 // GitHub API docs: https://docs.github.com/rest/copilot-spaces/copilot-spaces?apiVersion=2022-11-28#create-an-organization-copilot-space
 //
 //meta:operation POST /orgs/{org}/copilot-spaces
-func (s *CopilotService) CreateOrganizationCopilotSpace(ctx context.Context, org string, body CreateOrganizationCopilotSpaceRequest) (*CopilotSpace, *Response, error) {
+func (s *CopilotService) CreateOrganizationCopilotSpace(ctx context.Context, org string, body CreateCopilotSpaceRequest) (*CopilotSpace, *Response, error) {
 	u := fmt.Sprintf("orgs/%v/copilot-spaces", org)
 
 	req, err := s.client.NewRequest(ctx, "POST", u, body)
@@ -307,7 +313,7 @@ func (s *CopilotService) CreateOrganizationCopilotSpace(ctx context.Context, org
 // GitHub API docs: https://docs.github.com/rest/copilot-spaces/copilot-spaces?apiVersion=2022-11-28#set-an-organization-copilot-space
 //
 //meta:operation PUT /orgs/{org}/copilot-spaces/{space_number}
-func (s *CopilotService) UpdateOrganizationCopilotSpace(ctx context.Context, org string, spaceNumber int, body UpdateOrganizationCopilotSpaceRequest) (*CopilotSpace, *Response, error) {
+func (s *CopilotService) UpdateOrganizationCopilotSpace(ctx context.Context, org string, spaceNumber int, body UpdateCopilotSpaceRequest) (*CopilotSpace, *Response, error) {
 	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v", org, spaceNumber)
 
 	req, err := s.client.NewRequest(ctx, "PUT", u, body)
@@ -584,7 +590,7 @@ func (s *CopilotService) GetUserCopilotSpace(ctx context.Context, user string, s
 // GitHub API docs: https://docs.github.com/rest/copilot-spaces/copilot-spaces?apiVersion=2022-11-28#create-a-copilot-space-for-a-user
 //
 //meta:operation POST /users/{username}/copilot-spaces
-func (s *CopilotService) CreateUserCopilotSpace(ctx context.Context, user string, body CreateOrganizationCopilotSpaceRequest) (*CopilotSpace, *Response, error) {
+func (s *CopilotService) CreateUserCopilotSpace(ctx context.Context, user string, body CreateCopilotSpaceRequest) (*CopilotSpace, *Response, error) {
 	u := fmt.Sprintf("users/%v/copilot-spaces", user)
 
 	req, err := s.client.NewRequest(ctx, "POST", u, body)
@@ -606,7 +612,7 @@ func (s *CopilotService) CreateUserCopilotSpace(ctx context.Context, user string
 // GitHub API docs: https://docs.github.com/rest/copilot-spaces/copilot-spaces?apiVersion=2022-11-28#set-a-copilot-space-for-a-user
 //
 //meta:operation PUT /users/{username}/copilot-spaces/{space_number}
-func (s *CopilotService) UpdateUserCopilotSpace(ctx context.Context, user string, spaceNumber int, body UpdateOrganizationCopilotSpaceRequest) (*CopilotSpace, *Response, error) {
+func (s *CopilotService) UpdateUserCopilotSpace(ctx context.Context, user string, spaceNumber int, body UpdateCopilotSpaceRequest) (*CopilotSpace, *Response, error) {
 	u := fmt.Sprintf("users/%v/copilot-spaces/%v", user, spaceNumber)
 
 	req, err := s.client.NewRequest(ctx, "PUT", u, body)
