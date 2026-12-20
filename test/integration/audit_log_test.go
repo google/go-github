@@ -8,16 +8,21 @@
 package integration
 
 import (
+	"os"
 	"testing"
 )
 
 // TestOrganizationAuditLog test that the client can read an org's audit log.
 // Note: Org must be part of an enterprise.
 // Test requires auth - set env var GITHUB_AUTH_TOKEN.
+// Test requires an org - set env var GITHUB_TEST_ORG.
 func TestOrganizationAuditLog(t *testing.T) {
 	skipIfMissingAuth(t)
 
-	org := "example_org"
+	org := os.Getenv("GITHUB_TEST_ORG")
+	if org == "" {
+		t.Skip("GITHUB_TEST_ORG not set")
+	}
 	entries, _, err := client.Organizations.GetAuditLog(t.Context(), org, nil)
 	if err != nil {
 		t.Fatalf("Organizations.GetAuditLog returned error: %v", err)
