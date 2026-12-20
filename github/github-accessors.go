@@ -926,6 +926,30 @@ func (a *AddCollaboratorRequest) GetPermission() string {
 	return *a.Permission
 }
 
+// GetActorIdentifier returns the ActorIdentifier field.
+func (a *AddCopilotSpaceCollaboratorRequest) GetActorIdentifier() string {
+	if a == nil {
+		return ""
+	}
+	return a.ActorIdentifier
+}
+
+// GetActorType returns the ActorType field.
+func (a *AddCopilotSpaceCollaboratorRequest) GetActorType() string {
+	if a == nil {
+		return ""
+	}
+	return a.ActorType
+}
+
+// GetRole returns the Role field.
+func (a *AddCopilotSpaceCollaboratorRequest) GetRole() string {
+	if a == nil {
+		return ""
+	}
+	return a.Role
+}
+
 // GetID returns the ID field if it's non-nil, zero value otherwise.
 func (a *AddProjectItemRequest) GetID() int64 {
 	if a == nil || a.ID == nil {
@@ -11628,6 +11652,46 @@ func (c *CopilotSpace) GetUpdatedAt() Timestamp {
 		return Timestamp{}
 	}
 	return c.UpdatedAt
+}
+
+// GetActorType returns the ActorType field.
+func (c *CopilotSpaceCollaborator) GetActorType() string {
+	if c == nil {
+		return ""
+	}
+	return c.ActorType
+}
+
+// GetRole returns the Role field.
+func (c *CopilotSpaceCollaborator) GetRole() string {
+	if c == nil {
+		return ""
+	}
+	return c.Role
+}
+
+// GetTeam returns the Team field.
+func (c *CopilotSpaceCollaborator) GetTeam() *Team {
+	if c == nil {
+		return nil
+	}
+	return c.Team
+}
+
+// GetUser returns the User field.
+func (c *CopilotSpaceCollaborator) GetUser() *User {
+	if c == nil {
+		return nil
+	}
+	return c.User
+}
+
+// GetCollaborators returns the Collaborators slice if it's non-nil, nil otherwise.
+func (c *CopilotSpaceCollaboratorsList) GetCollaborators() []*CopilotSpaceCollaborator {
+	if c == nil || c.Collaborators == nil {
+		return nil
+	}
+	return c.Collaborators
 }
 
 // GetCopilotChatAttachmentID returns the CopilotChatAttachmentID field if it's non-nil, zero value otherwise.
@@ -47996,6 +48060,14 @@ func (u *UpdateConnectedExternalGroupRequest) GetGroupID() int64 {
 		return 0
 	}
 	return u.GroupID
+}
+
+// GetRole returns the Role field.
+func (u *UpdateCopilotSpaceCollaboratorRequest) GetRole() string {
+	if u == nil {
+		return ""
+	}
+	return u.Role
 }
 
 // GetDestroy returns the Destroy field if it's non-nil, zero value otherwise.
