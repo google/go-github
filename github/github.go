@@ -1328,12 +1328,20 @@ func parseRate(r *http.Response) Rate {
 // parseSecondaryRate parses the secondary rate related headers,
 // and returns the time to retry after.
 func parseSecondaryRate(r *http.Response) *time.Duration {
-	// According to GitHub support, the "Retry-After" header value will be
-	// an integer which represents the number of seconds that one should
-	// wait before resuming making requests.
+	// The "Retry-After" header value is normally an integer which represents the
+	// number of seconds that one should wait before resuming making requests.
+	// RFC 9110 also allows an HTTP-date, which some proxies in front of an
+	// enterprise instance send; parse it rather than reporting no wait at all.
 	if v := r.Header.Get(headerRetryAfter); v != "" {
-		retryAfterSeconds, _ := strconv.ParseInt(v, 10, 64) // Error handling is noop.
-		retryAfter := time.Duration(retryAfterSeconds) * time.Second
+		if retryAfterSeconds, err := strconv.ParseInt(v, 10, 64); err == nil {
+			retryAfter := time.Duration(retryAfterSeconds) * time.Second
+			return &retryAfter
+		}
+		if t, err := http.ParseTime(v); err == nil {
+			retryAfter := max(time.Until(t), 0)
+			return &retryAfter
+		}
+		retryAfter := time.Duration(0)
 		return &retryAfter
 	}
 
