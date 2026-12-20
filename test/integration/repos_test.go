@@ -77,14 +77,15 @@ func TestRepositories_EditBranches(t *testing.T) {
 	skipIfMissingAuth(t)
 
 	repo := createRandomTestRepository(t, "", true)
+	defaultBranch := repo.GetDefaultBranch()
 
-	branch, _, err := client.Repositories.GetBranch(t.Context(), *repo.Owner.Login, *repo.Name, "master", 0)
+	branch, _, err := client.Repositories.GetBranch(t.Context(), *repo.Owner.Login, *repo.Name, defaultBranch, 0)
 	if err != nil {
 		t.Fatalf("Repositories.GetBranch() returned error: %v", err)
 	}
 
 	if *branch.Protected {
-		t.Fatalf("Branch %v of repo %v is already protected", "master", *repo.Name)
+		t.Fatalf("Branch %v of repo %v is already protected", defaultBranch, *repo.Name)
 	}
 
 	protectionRequest := github.UpdateBranchProtectionRequest{
@@ -105,11 +106,28 @@ func TestRepositories_EditBranches(t *testing.T) {
 		AllowForkSyncing: new(false),
 	}
 
-	protection, _, err := client.Repositories.UpdateBranchProtection(t.Context(), *repo.Owner.Login, *repo.Name, "master", protectionRequest)
+	protection, _, err := client.Repositories.UpdateBranchProtection(t.Context(), *repo.Owner.Login, *repo.Name, defaultBranch, protectionRequest)
 	if err != nil {
 		t.Fatalf("Repositories.UpdateBranchProtection() returned error: %v", err)
 	}
 
+	if protection.RequiredStatusChecks == nil {
+		t.Fatal("Repositories.UpdateBranchProtection() returned no required status checks")
+	}
+	// compare only the settings in the request: the response also has URLs
+	// and the defaults of settings that the request leaves out
+	got := &github.Protection{
+		RequiredStatusChecks: &github.RequiredStatusChecks{
+			Strict:   protection.RequiredStatusChecks.Strict,
+			Contexts: protection.RequiredStatusChecks.Contexts,
+		},
+		RequiredPullRequestReviews: protection.RequiredPullRequestReviews,
+		EnforceAdmins:              protection.EnforceAdmins,
+		Restrictions:               protection.Restrictions,
+		BlockCreations:             protection.BlockCreations,
+		LockBranch:                 protection.LockBranch,
+		AllowForkSyncing:           protection.AllowForkSyncing,
+	}
 	want := &github.Protection{
 		RequiredStatusChecks: &github.RequiredStatusChecks{
 			Strict:   true,
@@ -120,7 +138,7 @@ func TestRepositories_EditBranches(t *testing.T) {
 			RequiredApprovingReviewCount: 0,
 		},
 		EnforceAdmins: &github.AdminEnforcement{
-			URL:     new("https://api.github.com/repos/" + *repo.Owner.Login + "/" + *repo.Name + "/branches/master/protection/enforce_admins"),
+			URL:     new("https://api.github.com/repos/" + *repo.Owner.Login + "/" + *repo.Name + "/branches/" + defaultBranch + "/protection/enforce_admins"),
 			Enabled: true,
 		},
 		Restrictions: nil,
@@ -134,8 +152,8 @@ func TestRepositories_EditBranches(t *testing.T) {
 			Enabled: new(false),
 		},
 	}
-	if !cmp.Equal(protection, want) {
-		t.Errorf("Repositories.UpdateBranchProtection() returned %+v, want %+v", protection, want)
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("Repositories.UpdateBranchProtection() mismatch (-want +got):\n%v", diff)
 	}
 }
 
