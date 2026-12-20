@@ -214,13 +214,21 @@ type CopilotSpaceCollaboratorsList struct {
 
 // AddCopilotSpaceCollaboratorRequest represents a request to add a collaborator to a Copilot Space.
 type AddCopilotSpaceCollaboratorRequest struct {
-	ActorType       string `json:"actor_type"`
+	// ActorType is the type of the collaborator.
+	// Possible values are: "User", "Team".
+	ActorType string `json:"actor_type"`
+	// ActorIdentifier is the username of a user or the slug of a team.
+	// The numeric ID of a user or team is also accepted.
 	ActorIdentifier string `json:"actor_identifier"`
-	Role            string `json:"role"`
+	// Role is the role to grant to the collaborator.
+	// Possible values are: "reader", "writer", "admin".
+	Role string `json:"role"`
 }
 
 // UpdateCopilotSpaceCollaboratorRequest represents a request to update the role of a collaborator of a Copilot Space.
 type UpdateCopilotSpaceCollaboratorRequest struct {
+	// Role is the new role of the collaborator. Use "no_access" to remove the collaborator.
+	// Possible values are: "reader", "writer", "admin", "no_access".
 	Role string `json:"role"`
 }
 
