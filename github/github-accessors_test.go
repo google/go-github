@@ -16574,6 +16574,58 @@ func TestCreateCommitOptions_GetSigner(tt *testing.T) {
 	c.GetSigner()
 }
 
+func TestCreateCopilotSpaceRequest_GetBaseRole(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateCopilotSpaceRequest{BaseRole: &zeroValue}
+	c.GetBaseRole()
+	c = &CreateCopilotSpaceRequest{}
+	c.GetBaseRole()
+	c = nil
+	c.GetBaseRole()
+}
+
+func TestCreateCopilotSpaceRequest_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateCopilotSpaceRequest{Description: &zeroValue}
+	c.GetDescription()
+	c = &CreateCopilotSpaceRequest{}
+	c.GetDescription()
+	c = nil
+	c.GetDescription()
+}
+
+func TestCreateCopilotSpaceRequest_GetGeneralInstructions(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateCopilotSpaceRequest{GeneralInstructions: &zeroValue}
+	c.GetGeneralInstructions()
+	c = &CreateCopilotSpaceRequest{}
+	c.GetGeneralInstructions()
+	c = nil
+	c.GetGeneralInstructions()
+}
+
+func TestCreateCopilotSpaceRequest_GetName(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateCopilotSpaceRequest{}
+	c.GetName()
+	c = nil
+	c.GetName()
+}
+
+func TestCreateCopilotSpaceRequest_GetResourcesAttributes(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*CreateCopilotSpaceResourceAttributes{}
+	c := &CreateCopilotSpaceRequest{ResourcesAttributes: zeroValue}
+	c.GetResourcesAttributes()
+	c = &CreateCopilotSpaceRequest{}
+	c.GetResourcesAttributes()
+	c = nil
+	c.GetResourcesAttributes()
+}
+
 func TestCreateCopilotSpaceResourceAttributes_GetMetadata(tt *testing.T) {
 	tt.Parallel()
 	c := &CreateCopilotSpaceResourceAttributes{}
@@ -17402,58 +17454,6 @@ func TestCreateMilestoneRequest_GetTitle(tt *testing.T) {
 	c.GetTitle()
 	c = nil
 	c.GetTitle()
-}
-
-func TestCreateOrganizationCopilotSpaceRequest_GetBaseRole(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	c := &CreateOrganizationCopilotSpaceRequest{BaseRole: &zeroValue}
-	c.GetBaseRole()
-	c = &CreateOrganizationCopilotSpaceRequest{}
-	c.GetBaseRole()
-	c = nil
-	c.GetBaseRole()
-}
-
-func TestCreateOrganizationCopilotSpaceRequest_GetDescription(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	c := &CreateOrganizationCopilotSpaceRequest{Description: &zeroValue}
-	c.GetDescription()
-	c = &CreateOrganizationCopilotSpaceRequest{}
-	c.GetDescription()
-	c = nil
-	c.GetDescription()
-}
-
-func TestCreateOrganizationCopilotSpaceRequest_GetGeneralInstructions(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	c := &CreateOrganizationCopilotSpaceRequest{GeneralInstructions: &zeroValue}
-	c.GetGeneralInstructions()
-	c = &CreateOrganizationCopilotSpaceRequest{}
-	c.GetGeneralInstructions()
-	c = nil
-	c.GetGeneralInstructions()
-}
-
-func TestCreateOrganizationCopilotSpaceRequest_GetName(tt *testing.T) {
-	tt.Parallel()
-	c := &CreateOrganizationCopilotSpaceRequest{}
-	c.GetName()
-	c = nil
-	c.GetName()
-}
-
-func TestCreateOrganizationCopilotSpaceRequest_GetResourcesAttributes(tt *testing.T) {
-	tt.Parallel()
-	zeroValue := []*CreateCopilotSpaceResourceAttributes{}
-	c := &CreateOrganizationCopilotSpaceRequest{ResourcesAttributes: zeroValue}
-	c.GetResourcesAttributes()
-	c = &CreateOrganizationCopilotSpaceRequest{}
-	c.GetResourcesAttributes()
-	c = nil
-	c.GetResourcesAttributes()
 }
 
 func TestCreateOrganizationPrivateRegistry_GetAccountID(tt *testing.T) {
@@ -59780,6 +59780,61 @@ func TestUpdateCopilotSpaceCollaboratorRequest_GetRole(tt *testing.T) {
 	u.GetRole()
 }
 
+func TestUpdateCopilotSpaceRequest_GetBaseRole(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateCopilotSpaceRequest{BaseRole: &zeroValue}
+	u.GetBaseRole()
+	u = &UpdateCopilotSpaceRequest{}
+	u.GetBaseRole()
+	u = nil
+	u.GetBaseRole()
+}
+
+func TestUpdateCopilotSpaceRequest_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateCopilotSpaceRequest{Description: &zeroValue}
+	u.GetDescription()
+	u = &UpdateCopilotSpaceRequest{}
+	u.GetDescription()
+	u = nil
+	u.GetDescription()
+}
+
+func TestUpdateCopilotSpaceRequest_GetGeneralInstructions(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateCopilotSpaceRequest{GeneralInstructions: &zeroValue}
+	u.GetGeneralInstructions()
+	u = &UpdateCopilotSpaceRequest{}
+	u.GetGeneralInstructions()
+	u = nil
+	u.GetGeneralInstructions()
+}
+
+func TestUpdateCopilotSpaceRequest_GetName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateCopilotSpaceRequest{Name: &zeroValue}
+	u.GetName()
+	u = &UpdateCopilotSpaceRequest{}
+	u.GetName()
+	u = nil
+	u.GetName()
+}
+
+func TestUpdateCopilotSpaceRequest_GetResourcesAttributes(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*UpdateCopilotSpaceResourceAttributes{}
+	u := &UpdateCopilotSpaceRequest{ResourcesAttributes: zeroValue}
+	u.GetResourcesAttributes()
+	u = &UpdateCopilotSpaceRequest{}
+	u.GetResourcesAttributes()
+	u = nil
+	u.GetResourcesAttributes()
+}
+
 func TestUpdateCopilotSpaceResourceAttributes_GetDestroy(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue bool
@@ -60524,61 +60579,6 @@ func TestUpdateMilestoneRequest_GetTitle(tt *testing.T) {
 	u.GetTitle()
 	u = nil
 	u.GetTitle()
-}
-
-func TestUpdateOrganizationCopilotSpaceRequest_GetBaseRole(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	u := &UpdateOrganizationCopilotSpaceRequest{BaseRole: &zeroValue}
-	u.GetBaseRole()
-	u = &UpdateOrganizationCopilotSpaceRequest{}
-	u.GetBaseRole()
-	u = nil
-	u.GetBaseRole()
-}
-
-func TestUpdateOrganizationCopilotSpaceRequest_GetDescription(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	u := &UpdateOrganizationCopilotSpaceRequest{Description: &zeroValue}
-	u.GetDescription()
-	u = &UpdateOrganizationCopilotSpaceRequest{}
-	u.GetDescription()
-	u = nil
-	u.GetDescription()
-}
-
-func TestUpdateOrganizationCopilotSpaceRequest_GetGeneralInstructions(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	u := &UpdateOrganizationCopilotSpaceRequest{GeneralInstructions: &zeroValue}
-	u.GetGeneralInstructions()
-	u = &UpdateOrganizationCopilotSpaceRequest{}
-	u.GetGeneralInstructions()
-	u = nil
-	u.GetGeneralInstructions()
-}
-
-func TestUpdateOrganizationCopilotSpaceRequest_GetName(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	u := &UpdateOrganizationCopilotSpaceRequest{Name: &zeroValue}
-	u.GetName()
-	u = &UpdateOrganizationCopilotSpaceRequest{}
-	u.GetName()
-	u = nil
-	u.GetName()
-}
-
-func TestUpdateOrganizationCopilotSpaceRequest_GetResourcesAttributes(tt *testing.T) {
-	tt.Parallel()
-	zeroValue := []*UpdateCopilotSpaceResourceAttributes{}
-	u := &UpdateOrganizationCopilotSpaceRequest{ResourcesAttributes: zeroValue}
-	u.GetResourcesAttributes()
-	u = &UpdateOrganizationCopilotSpaceRequest{}
-	u.GetResourcesAttributes()
-	u = nil
-	u.GetResourcesAttributes()
 }
 
 func TestUpdateOrganizationPrivateRegistry_GetAccountID(tt *testing.T) {

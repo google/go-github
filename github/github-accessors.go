@@ -13198,6 +13198,46 @@ func (c *CreateCommitOptions) GetSigner() MessageSigner {
 	return c.Signer
 }
 
+// GetBaseRole returns the BaseRole field if it's non-nil, zero value otherwise.
+func (c *CreateCopilotSpaceRequest) GetBaseRole() string {
+	if c == nil || c.BaseRole == nil {
+		return ""
+	}
+	return *c.BaseRole
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (c *CreateCopilotSpaceRequest) GetDescription() string {
+	if c == nil || c.Description == nil {
+		return ""
+	}
+	return *c.Description
+}
+
+// GetGeneralInstructions returns the GeneralInstructions field if it's non-nil, zero value otherwise.
+func (c *CreateCopilotSpaceRequest) GetGeneralInstructions() string {
+	if c == nil || c.GeneralInstructions == nil {
+		return ""
+	}
+	return *c.GeneralInstructions
+}
+
+// GetName returns the Name field.
+func (c *CreateCopilotSpaceRequest) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+// GetResourcesAttributes returns the ResourcesAttributes slice if it's non-nil, nil otherwise.
+func (c *CreateCopilotSpaceRequest) GetResourcesAttributes() []*CreateCopilotSpaceResourceAttributes {
+	if c == nil || c.ResourcesAttributes == nil {
+		return nil
+	}
+	return c.ResourcesAttributes
+}
+
 // GetMetadata returns the Metadata field.
 func (c *CreateCopilotSpaceResourceAttributes) GetMetadata() *CopilotSpaceMetadata {
 	if c == nil {
@@ -13876,46 +13916,6 @@ func (c *CreateMilestoneRequest) GetTitle() string {
 		return ""
 	}
 	return c.Title
-}
-
-// GetBaseRole returns the BaseRole field if it's non-nil, zero value otherwise.
-func (c *CreateOrganizationCopilotSpaceRequest) GetBaseRole() string {
-	if c == nil || c.BaseRole == nil {
-		return ""
-	}
-	return *c.BaseRole
-}
-
-// GetDescription returns the Description field if it's non-nil, zero value otherwise.
-func (c *CreateOrganizationCopilotSpaceRequest) GetDescription() string {
-	if c == nil || c.Description == nil {
-		return ""
-	}
-	return *c.Description
-}
-
-// GetGeneralInstructions returns the GeneralInstructions field if it's non-nil, zero value otherwise.
-func (c *CreateOrganizationCopilotSpaceRequest) GetGeneralInstructions() string {
-	if c == nil || c.GeneralInstructions == nil {
-		return ""
-	}
-	return *c.GeneralInstructions
-}
-
-// GetName returns the Name field.
-func (c *CreateOrganizationCopilotSpaceRequest) GetName() string {
-	if c == nil {
-		return ""
-	}
-	return c.Name
-}
-
-// GetResourcesAttributes returns the ResourcesAttributes slice if it's non-nil, nil otherwise.
-func (c *CreateOrganizationCopilotSpaceRequest) GetResourcesAttributes() []*CreateCopilotSpaceResourceAttributes {
-	if c == nil || c.ResourcesAttributes == nil {
-		return nil
-	}
-	return c.ResourcesAttributes
 }
 
 // GetAccountID returns the AccountID field if it's non-nil, zero value otherwise.
@@ -47998,6 +47998,46 @@ func (u *UpdateCopilotSpaceCollaboratorRequest) GetRole() string {
 	return u.Role
 }
 
+// GetBaseRole returns the BaseRole field if it's non-nil, zero value otherwise.
+func (u *UpdateCopilotSpaceRequest) GetBaseRole() string {
+	if u == nil || u.BaseRole == nil {
+		return ""
+	}
+	return *u.BaseRole
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (u *UpdateCopilotSpaceRequest) GetDescription() string {
+	if u == nil || u.Description == nil {
+		return ""
+	}
+	return *u.Description
+}
+
+// GetGeneralInstructions returns the GeneralInstructions field if it's non-nil, zero value otherwise.
+func (u *UpdateCopilotSpaceRequest) GetGeneralInstructions() string {
+	if u == nil || u.GeneralInstructions == nil {
+		return ""
+	}
+	return *u.GeneralInstructions
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (u *UpdateCopilotSpaceRequest) GetName() string {
+	if u == nil || u.Name == nil {
+		return ""
+	}
+	return *u.Name
+}
+
+// GetResourcesAttributes returns the ResourcesAttributes slice if it's non-nil, nil otherwise.
+func (u *UpdateCopilotSpaceRequest) GetResourcesAttributes() []*UpdateCopilotSpaceResourceAttributes {
+	if u == nil || u.ResourcesAttributes == nil {
+		return nil
+	}
+	return u.ResourcesAttributes
+}
+
 // GetDestroy returns the Destroy field if it's non-nil, zero value otherwise.
 func (u *UpdateCopilotSpaceResourceAttributes) GetDestroy() bool {
 	if u == nil || u.Destroy == nil {
@@ -48556,46 +48596,6 @@ func (u *UpdateMilestoneRequest) GetTitle() string {
 		return ""
 	}
 	return *u.Title
-}
-
-// GetBaseRole returns the BaseRole field if it's non-nil, zero value otherwise.
-func (u *UpdateOrganizationCopilotSpaceRequest) GetBaseRole() string {
-	if u == nil || u.BaseRole == nil {
-		return ""
-	}
-	return *u.BaseRole
-}
-
-// GetDescription returns the Description field if it's non-nil, zero value otherwise.
-func (u *UpdateOrganizationCopilotSpaceRequest) GetDescription() string {
-	if u == nil || u.Description == nil {
-		return ""
-	}
-	return *u.Description
-}
-
-// GetGeneralInstructions returns the GeneralInstructions field if it's non-nil, zero value otherwise.
-func (u *UpdateOrganizationCopilotSpaceRequest) GetGeneralInstructions() string {
-	if u == nil || u.GeneralInstructions == nil {
-		return ""
-	}
-	return *u.GeneralInstructions
-}
-
-// GetName returns the Name field if it's non-nil, zero value otherwise.
-func (u *UpdateOrganizationCopilotSpaceRequest) GetName() string {
-	if u == nil || u.Name == nil {
-		return ""
-	}
-	return *u.Name
-}
-
-// GetResourcesAttributes returns the ResourcesAttributes slice if it's non-nil, nil otherwise.
-func (u *UpdateOrganizationCopilotSpaceRequest) GetResourcesAttributes() []*UpdateCopilotSpaceResourceAttributes {
-	if u == nil || u.ResourcesAttributes == nil {
-		return nil
-	}
-	return u.ResourcesAttributes
 }
 
 // GetAccountID returns the AccountID field if it's non-nil, zero value otherwise.
