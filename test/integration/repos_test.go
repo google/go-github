@@ -136,11 +136,6 @@ func TestRepositories_EditBranches(t *testing.T) {
 	if !cmp.Equal(protection, want) {
 		t.Errorf("Repositories.UpdateBranchProtection() returned %+v, want %+v", protection, want)
 	}
-
-	_, err = client.Repositories.Delete(t.Context(), *repo.Owner.Login, *repo.Name)
-	if err != nil {
-		t.Fatalf("Repositories.Delete() returned error: %v", err)
-	}
 }
 
 func TestRepositories_ListByAuthenticatedUser(t *testing.T) {
@@ -204,10 +199,5 @@ func TestRepositories_Autolinks(t *testing.T) {
 		!cmp.Equal(actionlink.GetURLTemplate(), body.URLTemplate) ||
 		!cmp.Equal(actionlink.IsAlphanumeric, body.IsAlphanumeric) {
 		t.Errorf("Repositories.CreateAutolink() returned %+v, want %+v", actionlink, body)
-	}
-
-	_, err = client.Repositories.Delete(t.Context(), *repo.Owner.Login, *repo.Name)
-	if err != nil {
-		t.Fatalf("Repositories.Delete() returned error: %v", err)
 	}
 }
