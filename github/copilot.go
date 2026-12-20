@@ -491,13 +491,13 @@ func (s *CopilotService) AddOrganizationCopilotSpaceCollaborator(ctx context.Con
 // UpdateOrganizationCopilotSpaceCollaborator updates the role of a collaborator of a Copilot Space for an organization.
 // Setting the role to "no_access" removes the collaborator, and GitHub then returns no collaborator.
 //
-// Note: actorType and actorIdentifier are URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+// Note: actorIdentifier is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
 //
 // GitHub API docs: https://docs.github.com/rest/copilot-spaces/collaborators?apiVersion=2022-11-28#set-a-collaborator-role-for-an-organization-copilot-space
 //
 //meta:operation PUT /orgs/{org}/copilot-spaces/{space_number}/collaborators/{actor_type}/{actor_identifier}
 func (s *CopilotService) UpdateOrganizationCopilotSpaceCollaborator(ctx context.Context, org string, spaceNumber int, actorType, actorIdentifier string, body UpdateCopilotSpaceCollaboratorRequest) (*CopilotSpaceCollaborator, *Response, error) {
-	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v/collaborators/%v/%v", org, spaceNumber, url.PathEscape(actorType), url.PathEscape(actorIdentifier))
+	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v/collaborators/%v/%v", org, spaceNumber, actorType, url.PathEscape(actorIdentifier))
 
 	req, err := s.client.NewRequest(ctx, "PUT", u, body)
 	if err != nil {
@@ -515,13 +515,13 @@ func (s *CopilotService) UpdateOrganizationCopilotSpaceCollaborator(ctx context.
 
 // RemoveOrganizationCopilotSpaceCollaborator removes a collaborator from a Copilot Space for an organization.
 //
-// Note: actorType and actorIdentifier are URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+// Note: actorIdentifier is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
 //
 // GitHub API docs: https://docs.github.com/rest/copilot-spaces/collaborators?apiVersion=2022-11-28#remove-a-collaborator-from-an-organization-copilot-space
 //
 //meta:operation DELETE /orgs/{org}/copilot-spaces/{space_number}/collaborators/{actor_type}/{actor_identifier}
 func (s *CopilotService) RemoveOrganizationCopilotSpaceCollaborator(ctx context.Context, org string, spaceNumber int, actorType, actorIdentifier string) (*Response, error) {
-	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v/collaborators/%v/%v", org, spaceNumber, url.PathEscape(actorType), url.PathEscape(actorIdentifier))
+	u := fmt.Sprintf("orgs/%v/copilot-spaces/%v/collaborators/%v/%v", org, spaceNumber, actorType, url.PathEscape(actorIdentifier))
 
 	req, err := s.client.NewRequest(ctx, "DELETE", u, nil)
 	if err != nil {
