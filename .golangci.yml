@@ -214,9 +214,6 @@ linters:
             - Import
             - IssueImportRequest
             - Organization
-            - PagesUpdate
-            - PagesUpdateWithoutCNAME
-            - ProtectionRequest
             - PullRequestReviewRequest
             - Repository
             - RepositoryContentFileOptions
@@ -269,7 +266,6 @@ linters:
             - PreReceiveHook.ConfigURL
             - ProjectV2ItemEvent.ProjectV2Item # TODO: ProjectsV2Item
             - Protection.RequireLinearHistory # TODO: RequiredLinearHistory
-            - ProtectionRequest.RequireLinearHistory # TODO: RequiredLinearHistory
             - PullRequestComment.InReplyTo # TODO: InReplyToID
             - PullRequestReviewsEnforcementRequest.BypassPullRequestAllowancesRequest # TODO: BypassPullRequestAllowances
             - PullRequestReviewsEnforcementRequest.DismissalRestrictionsRequest # TODO: DismissalRestrictions
@@ -391,8 +387,6 @@ linters:
             - PullRequestListCommentsOptions.Since # TODO: PullRequests
             - Rate.Resource # TODO: Common
             - RepositoryListRulesetsOptions.IncludesParents
-            - RequiredStatusChecks.Checks # TODO: Repositories
-            - RequiredStatusChecks.Contexts # TODO: Repositories
             - SearchOptions.AdvancedSearch
             - Secret.SelectedRepositoriesURL # TODO: Actions
             - Secret.Visibility # TODO: Actions

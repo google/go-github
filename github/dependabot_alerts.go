@@ -54,7 +54,7 @@ type DependabotSecurityAdvisory struct {
 	Vulnerabilities []*AdvisoryVulnerability `json:"vulnerabilities,omitempty"`
 	Severity        *string                  `json:"severity,omitempty"`
 	Classification  *string                  `json:"classification,omitempty"`
-	CVSS            *AdvisoryCVSS            `json:"cvss,omitempty"`
+	CVSS            *AdvisoryCVSS            `json:"cvss,omitempty"` // Deprecated: GitHub REST API version 2026-03-10 removes the CVSS field. Use CVSSSeverities instead.
 	CVSSSeverities  *AdvisoryCVSSSeverities  `json:"cvss_severities,omitempty"`
 	CWEs            []*AdvisoryCWEs          `json:"cwes,omitempty"`
 	EPSS            *AdvisoryEPSS            `json:"epss,omitempty"`

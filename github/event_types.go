@@ -1913,7 +1913,7 @@ type WorkflowRunEvent struct {
 //
 // GitHub API docs: https://docs.github.com/developers/webhooks-and-events/webhooks/webhook-events-and-payloads#security_advisory
 type SecurityAdvisory struct {
-	CVSS               *AdvisoryCVSS                 `json:"cvss,omitempty"`
+	CVSS               *AdvisoryCVSS                 `json:"cvss,omitempty"` // Deprecated: GitHub REST API version 2026-03-10 removes the CVSS field from the advisory APIs; webhook payloads still include it. Use CVSSSeverities instead.
 	CVSSSeverities     *AdvisoryCVSSSeverities       `json:"cvss_severities,omitempty"`
 	CWEs               []*AdvisoryCWEs               `json:"cwes,omitempty"`
 	GHSAID             *string                       `json:"ghsa_id,omitempty"`

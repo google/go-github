@@ -370,7 +370,7 @@ if err != nil {
 var allRepos []*github.Repository
 
 // create an iterator and start looping through all the results
-iter := client.Repositories.ListIter(ctx, "github", nil)
+iter := client.Repositories.ListByOrgIter(ctx, "github", nil)
 for repo, err := range iter {
 	if err != nil {
 		log.Fatal(err)
@@ -378,25 +378,6 @@ for repo, err := range iter {
 	allRepos = append(allRepos, repo)
 }
 ```
-
-Alternatively, if you wish to use an external package, there is `enrichman/gh-iter`.
-Its iterator will handle pagination for you, looping through all the available results.
-
-```go
-client, err := github.NewClient()
-if err != nil {
-	// Handle error.
-}
-var allRepos []*github.Repository
-
-// create an iterator and start looping through all the results
-repos := ghiter.NewFromFn1(client.Repositories.ListByOrg, "github")
-for repo := range repos.All() {
-	allRepos = append(allRepos, repo)
-}
-```
-
-For complete usage of `enrichman/gh-iter`, see the full [package docs](https://github.com/enrichman/gh-iter).
 
 #### Middleware ####
 

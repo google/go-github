@@ -113,7 +113,7 @@ type CreateIssueRequest struct {
 	Title            string                    `json:"title"`
 	Body             *string                   `json:"body,omitempty"`
 	Labels           []string                  `json:"labels,omitempty"`
-	Assignee         *string                   `json:"assignee,omitempty"`
+	Assignee         *string                   `json:"assignee,omitempty"` // Deprecated: GitHub REST API version 2026-03-10 removed the singular assignee field. Use Assignees instead.
 	Milestone        *int                      `json:"milestone,omitempty"`
 	Assignees        []string                  `json:"assignees,omitempty"`
 	Type             *string                   `json:"type,omitempty"`
@@ -129,7 +129,7 @@ type UpdateIssueRequest struct {
 	// Labels: nil leaves existing labels unchanged; a non-nil slice replaces
 	// them, so []string{} clears all labels.
 	Labels   []string `json:"labels,omitzero"`
-	Assignee *string  `json:"assignee,omitempty"`
+	Assignee *string  `json:"assignee,omitempty"` // Deprecated: GitHub REST API version 2026-03-10 removed the singular assignee field. Use Assignees instead.
 	State    *string  `json:"state,omitempty"`
 	// StateReason can be `completed`, `not_planned`, `duplicate` or `reopened`.
 	StateReason *string `json:"state_reason,omitempty"`

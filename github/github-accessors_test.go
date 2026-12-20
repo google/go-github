@@ -1131,6 +1131,30 @@ func TestAddCollaboratorRequest_GetPermission(tt *testing.T) {
 	a.GetPermission()
 }
 
+func TestAddCopilotSpaceCollaboratorRequest_GetActorIdentifier(tt *testing.T) {
+	tt.Parallel()
+	a := &AddCopilotSpaceCollaboratorRequest{}
+	a.GetActorIdentifier()
+	a = nil
+	a.GetActorIdentifier()
+}
+
+func TestAddCopilotSpaceCollaboratorRequest_GetActorType(tt *testing.T) {
+	tt.Parallel()
+	a := &AddCopilotSpaceCollaboratorRequest{}
+	a.GetActorType()
+	a = nil
+	a.GetActorType()
+}
+
+func TestAddCopilotSpaceCollaboratorRequest_GetRole(tt *testing.T) {
+	tt.Parallel()
+	a := &AddCopilotSpaceCollaboratorRequest{}
+	a.GetRole()
+	a = nil
+	a.GetRole()
+}
+
 func TestAddProjectItemRequest_GetID(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue int64
@@ -14602,6 +14626,49 @@ func TestCopilotSpace_GetUpdatedAt(tt *testing.T) {
 	c.GetUpdatedAt()
 	c = nil
 	c.GetUpdatedAt()
+}
+
+func TestCopilotSpaceCollaborator_GetActorType(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotSpaceCollaborator{}
+	c.GetActorType()
+	c = nil
+	c.GetActorType()
+}
+
+func TestCopilotSpaceCollaborator_GetRole(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotSpaceCollaborator{}
+	c.GetRole()
+	c = nil
+	c.GetRole()
+}
+
+func TestCopilotSpaceCollaborator_GetTeam(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotSpaceCollaborator{}
+	c.GetTeam()
+	c = nil
+	c.GetTeam()
+}
+
+func TestCopilotSpaceCollaborator_GetUser(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotSpaceCollaborator{}
+	c.GetUser()
+	c = nil
+	c.GetUser()
+}
+
+func TestCopilotSpaceCollaboratorsList_GetCollaborators(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*CopilotSpaceCollaborator{}
+	c := &CopilotSpaceCollaboratorsList{Collaborators: zeroValue}
+	c.GetCollaborators()
+	c = &CopilotSpaceCollaboratorsList{}
+	c.GetCollaborators()
+	c = nil
+	c.GetCollaborators()
 }
 
 func TestCopilotSpaceMetadata_GetCopilotChatAttachmentID(tt *testing.T) {
@@ -39150,99 +39217,6 @@ func TestPageStats_GetTotalPages(tt *testing.T) {
 	p.GetTotalPages()
 }
 
-func TestPagesUpdate_GetBuildType(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	p := &PagesUpdate{BuildType: &zeroValue}
-	p.GetBuildType()
-	p = &PagesUpdate{}
-	p.GetBuildType()
-	p = nil
-	p.GetBuildType()
-}
-
-func TestPagesUpdate_GetCNAME(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	p := &PagesUpdate{CNAME: &zeroValue}
-	p.GetCNAME()
-	p = &PagesUpdate{}
-	p.GetCNAME()
-	p = nil
-	p.GetCNAME()
-}
-
-func TestPagesUpdate_GetHTTPSEnforced(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &PagesUpdate{HTTPSEnforced: &zeroValue}
-	p.GetHTTPSEnforced()
-	p = &PagesUpdate{}
-	p.GetHTTPSEnforced()
-	p = nil
-	p.GetHTTPSEnforced()
-}
-
-func TestPagesUpdate_GetPublic(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &PagesUpdate{Public: &zeroValue}
-	p.GetPublic()
-	p = &PagesUpdate{}
-	p.GetPublic()
-	p = nil
-	p.GetPublic()
-}
-
-func TestPagesUpdate_GetSource(tt *testing.T) {
-	tt.Parallel()
-	p := &PagesUpdate{}
-	p.GetSource()
-	p = nil
-	p.GetSource()
-}
-
-func TestPagesUpdateWithoutCNAME_GetBuildType(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	p := &PagesUpdateWithoutCNAME{BuildType: &zeroValue}
-	p.GetBuildType()
-	p = &PagesUpdateWithoutCNAME{}
-	p.GetBuildType()
-	p = nil
-	p.GetBuildType()
-}
-
-func TestPagesUpdateWithoutCNAME_GetHTTPSEnforced(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &PagesUpdateWithoutCNAME{HTTPSEnforced: &zeroValue}
-	p.GetHTTPSEnforced()
-	p = &PagesUpdateWithoutCNAME{}
-	p.GetHTTPSEnforced()
-	p = nil
-	p.GetHTTPSEnforced()
-}
-
-func TestPagesUpdateWithoutCNAME_GetPublic(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &PagesUpdateWithoutCNAME{Public: &zeroValue}
-	p.GetPublic()
-	p = &PagesUpdateWithoutCNAME{}
-	p.GetPublic()
-	p = nil
-	p.GetPublic()
-}
-
-func TestPagesUpdateWithoutCNAME_GetSource(tt *testing.T) {
-	tt.Parallel()
-	p := &PagesUpdateWithoutCNAME{}
-	p.GetSource()
-	p = nil
-	p.GetSource()
-}
-
 func TestPatternBranchRule_GetParameters(tt *testing.T) {
 	tt.Parallel()
 	p := &PatternBranchRule{}
@@ -42046,113 +42020,34 @@ func TestProtectionChanges_GetSignatureRequirementEnforcementLevel(tt *testing.T
 	p.GetSignatureRequirementEnforcementLevel()
 }
 
-func TestProtectionRequest_GetAllowDeletions(tt *testing.T) {
+func TestProtectionRequiredStatusChecksRequest_GetChecks(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue bool
-	p := &ProtectionRequest{AllowDeletions: &zeroValue}
-	p.GetAllowDeletions()
-	p = &ProtectionRequest{}
-	p.GetAllowDeletions()
+	zeroValue := []*RequiredStatusCheck{}
+	p := &ProtectionRequiredStatusChecksRequest{Checks: zeroValue}
+	p.GetChecks()
+	p = &ProtectionRequiredStatusChecksRequest{}
+	p.GetChecks()
 	p = nil
-	p.GetAllowDeletions()
+	p.GetChecks()
 }
 
-func TestProtectionRequest_GetAllowForcePushes(tt *testing.T) {
+func TestProtectionRequiredStatusChecksRequest_GetContexts(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue bool
-	p := &ProtectionRequest{AllowForcePushes: &zeroValue}
-	p.GetAllowForcePushes()
-	p = &ProtectionRequest{}
-	p.GetAllowForcePushes()
+	zeroValue := []string{}
+	p := &ProtectionRequiredStatusChecksRequest{Contexts: zeroValue}
+	p.GetContexts()
+	p = &ProtectionRequiredStatusChecksRequest{}
+	p.GetContexts()
 	p = nil
-	p.GetAllowForcePushes()
+	p.GetContexts()
 }
 
-func TestProtectionRequest_GetAllowForkSyncing(tt *testing.T) {
+func TestProtectionRequiredStatusChecksRequest_GetStrict(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue bool
-	p := &ProtectionRequest{AllowForkSyncing: &zeroValue}
-	p.GetAllowForkSyncing()
-	p = &ProtectionRequest{}
-	p.GetAllowForkSyncing()
+	p := &ProtectionRequiredStatusChecksRequest{}
+	p.GetStrict()
 	p = nil
-	p.GetAllowForkSyncing()
-}
-
-func TestProtectionRequest_GetBlockCreations(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &ProtectionRequest{BlockCreations: &zeroValue}
-	p.GetBlockCreations()
-	p = &ProtectionRequest{}
-	p.GetBlockCreations()
-	p = nil
-	p.GetBlockCreations()
-}
-
-func TestProtectionRequest_GetEnforceAdmins(tt *testing.T) {
-	tt.Parallel()
-	p := &ProtectionRequest{}
-	p.GetEnforceAdmins()
-	p = nil
-	p.GetEnforceAdmins()
-}
-
-func TestProtectionRequest_GetLockBranch(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &ProtectionRequest{LockBranch: &zeroValue}
-	p.GetLockBranch()
-	p = &ProtectionRequest{}
-	p.GetLockBranch()
-	p = nil
-	p.GetLockBranch()
-}
-
-func TestProtectionRequest_GetRequiredConversationResolution(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &ProtectionRequest{RequiredConversationResolution: &zeroValue}
-	p.GetRequiredConversationResolution()
-	p = &ProtectionRequest{}
-	p.GetRequiredConversationResolution()
-	p = nil
-	p.GetRequiredConversationResolution()
-}
-
-func TestProtectionRequest_GetRequiredPullRequestReviews(tt *testing.T) {
-	tt.Parallel()
-	p := &ProtectionRequest{}
-	p.GetRequiredPullRequestReviews()
-	p = nil
-	p.GetRequiredPullRequestReviews()
-}
-
-func TestProtectionRequest_GetRequiredStatusChecks(tt *testing.T) {
-	tt.Parallel()
-	p := &ProtectionRequest{}
-	p.GetRequiredStatusChecks()
-	p = nil
-	p.GetRequiredStatusChecks()
-}
-
-func TestProtectionRequest_GetRequireLinearHistory(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue bool
-	p := &ProtectionRequest{RequireLinearHistory: &zeroValue}
-	p.GetRequireLinearHistory()
-	p = &ProtectionRequest{}
-	p.GetRequireLinearHistory()
-	p = nil
-	p.GetRequireLinearHistory()
-}
-
-func TestProtectionRequest_GetRestrictions(tt *testing.T) {
-	tt.Parallel()
-	p := &ProtectionRequest{}
-	p.GetRestrictions()
-	p = nil
-	p.GetRestrictions()
+	p.GetStrict()
 }
 
 func TestProtectionRule_GetID(tt *testing.T) {
@@ -51635,8 +51530,8 @@ func TestRequiredStatusCheck_GetContext(tt *testing.T) {
 
 func TestRequiredStatusChecks_GetChecks(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue []*RequiredStatusCheck
-	r := &RequiredStatusChecks{Checks: &zeroValue}
+	zeroValue := []*RequiredStatusCheck{}
+	r := &RequiredStatusChecks{Checks: zeroValue}
 	r.GetChecks()
 	r = &RequiredStatusChecks{}
 	r.GetChecks()
@@ -51646,8 +51541,8 @@ func TestRequiredStatusChecks_GetChecks(tt *testing.T) {
 
 func TestRequiredStatusChecks_GetContexts(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue []string
-	r := &RequiredStatusChecks{Contexts: &zeroValue}
+	zeroValue := []string{}
+	r := &RequiredStatusChecks{Contexts: zeroValue}
 	r.GetContexts()
 	r = &RequiredStatusChecks{}
 	r.GetContexts()
@@ -59472,6 +59367,115 @@ func TestUpdateAttributeForSCIMUserRequest_GetSchemas(tt *testing.T) {
 	u.GetSchemas()
 }
 
+func TestUpdateBranchProtectionRequest_GetAllowDeletions(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateBranchProtectionRequest{AllowDeletions: &zeroValue}
+	u.GetAllowDeletions()
+	u = &UpdateBranchProtectionRequest{}
+	u.GetAllowDeletions()
+	u = nil
+	u.GetAllowDeletions()
+}
+
+func TestUpdateBranchProtectionRequest_GetAllowForcePushes(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateBranchProtectionRequest{AllowForcePushes: &zeroValue}
+	u.GetAllowForcePushes()
+	u = &UpdateBranchProtectionRequest{}
+	u.GetAllowForcePushes()
+	u = nil
+	u.GetAllowForcePushes()
+}
+
+func TestUpdateBranchProtectionRequest_GetAllowForkSyncing(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateBranchProtectionRequest{AllowForkSyncing: &zeroValue}
+	u.GetAllowForkSyncing()
+	u = &UpdateBranchProtectionRequest{}
+	u.GetAllowForkSyncing()
+	u = nil
+	u.GetAllowForkSyncing()
+}
+
+func TestUpdateBranchProtectionRequest_GetBlockCreations(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateBranchProtectionRequest{BlockCreations: &zeroValue}
+	u.GetBlockCreations()
+	u = &UpdateBranchProtectionRequest{}
+	u.GetBlockCreations()
+	u = nil
+	u.GetBlockCreations()
+}
+
+func TestUpdateBranchProtectionRequest_GetEnforceAdmins(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateBranchProtectionRequest{}
+	u.GetEnforceAdmins()
+	u = nil
+	u.GetEnforceAdmins()
+}
+
+func TestUpdateBranchProtectionRequest_GetLockBranch(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateBranchProtectionRequest{LockBranch: &zeroValue}
+	u.GetLockBranch()
+	u = &UpdateBranchProtectionRequest{}
+	u.GetLockBranch()
+	u = nil
+	u.GetLockBranch()
+}
+
+func TestUpdateBranchProtectionRequest_GetRequiredConversationResolution(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateBranchProtectionRequest{RequiredConversationResolution: &zeroValue}
+	u.GetRequiredConversationResolution()
+	u = &UpdateBranchProtectionRequest{}
+	u.GetRequiredConversationResolution()
+	u = nil
+	u.GetRequiredConversationResolution()
+}
+
+func TestUpdateBranchProtectionRequest_GetRequiredLinearHistory(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateBranchProtectionRequest{RequiredLinearHistory: &zeroValue}
+	u.GetRequiredLinearHistory()
+	u = &UpdateBranchProtectionRequest{}
+	u.GetRequiredLinearHistory()
+	u = nil
+	u.GetRequiredLinearHistory()
+}
+
+func TestUpdateBranchProtectionRequest_GetRequiredPullRequestReviews(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateBranchProtectionRequest{}
+	u.GetRequiredPullRequestReviews()
+	u = nil
+	u.GetRequiredPullRequestReviews()
+}
+
+func TestUpdateBranchProtectionRequest_GetRequiredStatusChecks(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateBranchProtectionRequest{}
+	u.GetRequiredStatusChecks()
+	u = nil
+	u.GetRequiredStatusChecks()
+}
+
+func TestUpdateBranchProtectionRequest_GetRestrictions(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateBranchProtectionRequest{}
+	u.GetRestrictions()
+	u = nil
+	u.GetRestrictions()
+}
+
 func TestUpdateBranchRule_GetParameters(tt *testing.T) {
 	tt.Parallel()
 	u := &UpdateBranchRule{}
@@ -59766,6 +59770,14 @@ func TestUpdateConnectedExternalGroupRequest_GetGroupID(tt *testing.T) {
 	u.GetGroupID()
 	u = nil
 	u.GetGroupID()
+}
+
+func TestUpdateCopilotSpaceCollaboratorRequest_GetRole(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateCopilotSpaceCollaboratorRequest{}
+	u.GetRole()
+	u = nil
+	u.GetRole()
 }
 
 func TestUpdateCopilotSpaceResourceAttributes_GetDestroy(tt *testing.T) {
@@ -60770,6 +60782,99 @@ func TestUpdateOrganizationPrivateRegistry_GetVisibility(tt *testing.T) {
 	u.GetVisibility()
 	u = nil
 	u.GetVisibility()
+}
+
+func TestUpdatePagesGHESRequest_GetBuildType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdatePagesGHESRequest{BuildType: &zeroValue}
+	u.GetBuildType()
+	u = &UpdatePagesGHESRequest{}
+	u.GetBuildType()
+	u = nil
+	u.GetBuildType()
+}
+
+func TestUpdatePagesGHESRequest_GetHTTPSEnforced(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdatePagesGHESRequest{HTTPSEnforced: &zeroValue}
+	u.GetHTTPSEnforced()
+	u = &UpdatePagesGHESRequest{}
+	u.GetHTTPSEnforced()
+	u = nil
+	u.GetHTTPSEnforced()
+}
+
+func TestUpdatePagesGHESRequest_GetPublic(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdatePagesGHESRequest{Public: &zeroValue}
+	u.GetPublic()
+	u = &UpdatePagesGHESRequest{}
+	u.GetPublic()
+	u = nil
+	u.GetPublic()
+}
+
+func TestUpdatePagesGHESRequest_GetSource(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdatePagesGHESRequest{}
+	u.GetSource()
+	u = nil
+	u.GetSource()
+}
+
+func TestUpdatePagesRequest_GetBuildType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdatePagesRequest{BuildType: &zeroValue}
+	u.GetBuildType()
+	u = &UpdatePagesRequest{}
+	u.GetBuildType()
+	u = nil
+	u.GetBuildType()
+}
+
+func TestUpdatePagesRequest_GetCNAME(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdatePagesRequest{CNAME: &zeroValue}
+	u.GetCNAME()
+	u = &UpdatePagesRequest{}
+	u.GetCNAME()
+	u = nil
+	u.GetCNAME()
+}
+
+func TestUpdatePagesRequest_GetHTTPSEnforced(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdatePagesRequest{HTTPSEnforced: &zeroValue}
+	u.GetHTTPSEnforced()
+	u = &UpdatePagesRequest{}
+	u.GetHTTPSEnforced()
+	u = nil
+	u.GetHTTPSEnforced()
+}
+
+func TestUpdatePagesRequest_GetPublic(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdatePagesRequest{Public: &zeroValue}
+	u.GetPublic()
+	u = &UpdatePagesRequest{}
+	u.GetPublic()
+	u = nil
+	u.GetPublic()
+}
+
+func TestUpdatePagesRequest_GetSource(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdatePagesRequest{}
+	u.GetSource()
+	u = nil
+	u.GetSource()
 }
 
 func TestUpdatePreReceiveHookRequest_GetEnforcement(tt *testing.T) {

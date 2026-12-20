@@ -926,6 +926,30 @@ func (a *AddCollaboratorRequest) GetPermission() string {
 	return *a.Permission
 }
 
+// GetActorIdentifier returns the ActorIdentifier field.
+func (a *AddCopilotSpaceCollaboratorRequest) GetActorIdentifier() string {
+	if a == nil {
+		return ""
+	}
+	return a.ActorIdentifier
+}
+
+// GetActorType returns the ActorType field.
+func (a *AddCopilotSpaceCollaboratorRequest) GetActorType() string {
+	if a == nil {
+		return ""
+	}
+	return a.ActorType
+}
+
+// GetRole returns the Role field.
+func (a *AddCopilotSpaceCollaboratorRequest) GetRole() string {
+	if a == nil {
+		return ""
+	}
+	return a.Role
+}
+
 // GetID returns the ID field if it's non-nil, zero value otherwise.
 func (a *AddProjectItemRequest) GetID() int64 {
 	if a == nil || a.ID == nil {
@@ -11628,6 +11652,46 @@ func (c *CopilotSpace) GetUpdatedAt() Timestamp {
 		return Timestamp{}
 	}
 	return c.UpdatedAt
+}
+
+// GetActorType returns the ActorType field.
+func (c *CopilotSpaceCollaborator) GetActorType() string {
+	if c == nil {
+		return ""
+	}
+	return c.ActorType
+}
+
+// GetRole returns the Role field.
+func (c *CopilotSpaceCollaborator) GetRole() string {
+	if c == nil {
+		return ""
+	}
+	return c.Role
+}
+
+// GetTeam returns the Team field.
+func (c *CopilotSpaceCollaborator) GetTeam() *Team {
+	if c == nil {
+		return nil
+	}
+	return c.Team
+}
+
+// GetUser returns the User field.
+func (c *CopilotSpaceCollaborator) GetUser() *User {
+	if c == nil {
+		return nil
+	}
+	return c.User
+}
+
+// GetCollaborators returns the Collaborators slice if it's non-nil, nil otherwise.
+func (c *CopilotSpaceCollaboratorsList) GetCollaborators() []*CopilotSpaceCollaborator {
+	if c == nil || c.Collaborators == nil {
+		return nil
+	}
+	return c.Collaborators
 }
 
 // GetCopilotChatAttachmentID returns the CopilotChatAttachmentID field if it's non-nil, zero value otherwise.
@@ -31262,78 +31326,6 @@ func (p *PageStats) GetTotalPages() int {
 	return *p.TotalPages
 }
 
-// GetBuildType returns the BuildType field if it's non-nil, zero value otherwise.
-func (p *PagesUpdate) GetBuildType() string {
-	if p == nil || p.BuildType == nil {
-		return ""
-	}
-	return *p.BuildType
-}
-
-// GetCNAME returns the CNAME field if it's non-nil, zero value otherwise.
-func (p *PagesUpdate) GetCNAME() string {
-	if p == nil || p.CNAME == nil {
-		return ""
-	}
-	return *p.CNAME
-}
-
-// GetHTTPSEnforced returns the HTTPSEnforced field if it's non-nil, zero value otherwise.
-func (p *PagesUpdate) GetHTTPSEnforced() bool {
-	if p == nil || p.HTTPSEnforced == nil {
-		return false
-	}
-	return *p.HTTPSEnforced
-}
-
-// GetPublic returns the Public field if it's non-nil, zero value otherwise.
-func (p *PagesUpdate) GetPublic() bool {
-	if p == nil || p.Public == nil {
-		return false
-	}
-	return *p.Public
-}
-
-// GetSource returns the Source field.
-func (p *PagesUpdate) GetSource() *PagesSource {
-	if p == nil {
-		return nil
-	}
-	return p.Source
-}
-
-// GetBuildType returns the BuildType field if it's non-nil, zero value otherwise.
-func (p *PagesUpdateWithoutCNAME) GetBuildType() string {
-	if p == nil || p.BuildType == nil {
-		return ""
-	}
-	return *p.BuildType
-}
-
-// GetHTTPSEnforced returns the HTTPSEnforced field if it's non-nil, zero value otherwise.
-func (p *PagesUpdateWithoutCNAME) GetHTTPSEnforced() bool {
-	if p == nil || p.HTTPSEnforced == nil {
-		return false
-	}
-	return *p.HTTPSEnforced
-}
-
-// GetPublic returns the Public field if it's non-nil, zero value otherwise.
-func (p *PagesUpdateWithoutCNAME) GetPublic() bool {
-	if p == nil || p.Public == nil {
-		return false
-	}
-	return *p.Public
-}
-
-// GetSource returns the Source field.
-func (p *PagesUpdateWithoutCNAME) GetSource() *PagesSource {
-	if p == nil {
-		return nil
-	}
-	return p.Source
-}
-
 // GetParameters returns the Parameters field.
 func (p *PatternBranchRule) GetParameters() PatternRuleParameters {
 	if p == nil {
@@ -33630,92 +33622,28 @@ func (p *ProtectionChanges) GetSignatureRequirementEnforcementLevel() *Signature
 	return p.SignatureRequirementEnforcementLevel
 }
 
-// GetAllowDeletions returns the AllowDeletions field if it's non-nil, zero value otherwise.
-func (p *ProtectionRequest) GetAllowDeletions() bool {
-	if p == nil || p.AllowDeletions == nil {
-		return false
-	}
-	return *p.AllowDeletions
-}
-
-// GetAllowForcePushes returns the AllowForcePushes field if it's non-nil, zero value otherwise.
-func (p *ProtectionRequest) GetAllowForcePushes() bool {
-	if p == nil || p.AllowForcePushes == nil {
-		return false
-	}
-	return *p.AllowForcePushes
-}
-
-// GetAllowForkSyncing returns the AllowForkSyncing field if it's non-nil, zero value otherwise.
-func (p *ProtectionRequest) GetAllowForkSyncing() bool {
-	if p == nil || p.AllowForkSyncing == nil {
-		return false
-	}
-	return *p.AllowForkSyncing
-}
-
-// GetBlockCreations returns the BlockCreations field if it's non-nil, zero value otherwise.
-func (p *ProtectionRequest) GetBlockCreations() bool {
-	if p == nil || p.BlockCreations == nil {
-		return false
-	}
-	return *p.BlockCreations
-}
-
-// GetEnforceAdmins returns the EnforceAdmins field.
-func (p *ProtectionRequest) GetEnforceAdmins() bool {
-	if p == nil {
-		return false
-	}
-	return p.EnforceAdmins
-}
-
-// GetLockBranch returns the LockBranch field if it's non-nil, zero value otherwise.
-func (p *ProtectionRequest) GetLockBranch() bool {
-	if p == nil || p.LockBranch == nil {
-		return false
-	}
-	return *p.LockBranch
-}
-
-// GetRequiredConversationResolution returns the RequiredConversationResolution field if it's non-nil, zero value otherwise.
-func (p *ProtectionRequest) GetRequiredConversationResolution() bool {
-	if p == nil || p.RequiredConversationResolution == nil {
-		return false
-	}
-	return *p.RequiredConversationResolution
-}
-
-// GetRequiredPullRequestReviews returns the RequiredPullRequestReviews field.
-func (p *ProtectionRequest) GetRequiredPullRequestReviews() *PullRequestReviewsEnforcementRequest {
-	if p == nil {
+// GetChecks returns the Checks slice if it's non-nil, nil otherwise.
+func (p *ProtectionRequiredStatusChecksRequest) GetChecks() []*RequiredStatusCheck {
+	if p == nil || p.Checks == nil {
 		return nil
 	}
-	return p.RequiredPullRequestReviews
+	return p.Checks
 }
 
-// GetRequiredStatusChecks returns the RequiredStatusChecks field.
-func (p *ProtectionRequest) GetRequiredStatusChecks() *RequiredStatusChecks {
-	if p == nil {
+// GetContexts returns the Contexts slice if it's non-nil, nil otherwise.
+func (p *ProtectionRequiredStatusChecksRequest) GetContexts() []string {
+	if p == nil || p.Contexts == nil {
 		return nil
 	}
-	return p.RequiredStatusChecks
+	return p.Contexts
 }
 
-// GetRequireLinearHistory returns the RequireLinearHistory field if it's non-nil, zero value otherwise.
-func (p *ProtectionRequest) GetRequireLinearHistory() bool {
-	if p == nil || p.RequireLinearHistory == nil {
+// GetStrict returns the Strict field.
+func (p *ProtectionRequiredStatusChecksRequest) GetStrict() bool {
+	if p == nil {
 		return false
 	}
-	return *p.RequireLinearHistory
-}
-
-// GetRestrictions returns the Restrictions field.
-func (p *ProtectionRequest) GetRestrictions() *BranchRestrictionsRequest {
-	if p == nil {
-		return nil
-	}
-	return p.Restrictions
+	return p.Strict
 }
 
 // GetID returns the ID field if it's non-nil, zero value otherwise.
@@ -41486,20 +41414,20 @@ func (r *RequiredStatusCheck) GetContext() string {
 	return r.Context
 }
 
-// GetChecks returns the Checks field if it's non-nil, zero value otherwise.
+// GetChecks returns the Checks slice if it's non-nil, nil otherwise.
 func (r *RequiredStatusChecks) GetChecks() []*RequiredStatusCheck {
 	if r == nil || r.Checks == nil {
 		return nil
 	}
-	return *r.Checks
+	return r.Checks
 }
 
-// GetContexts returns the Contexts field if it's non-nil, zero value otherwise.
+// GetContexts returns the Contexts slice if it's non-nil, nil otherwise.
 func (r *RequiredStatusChecks) GetContexts() []string {
 	if r == nil || r.Contexts == nil {
 		return nil
 	}
-	return *r.Contexts
+	return r.Contexts
 }
 
 // GetContextsURL returns the ContextsURL field if it's non-nil, zero value otherwise.
@@ -47750,6 +47678,94 @@ func (u *UpdateAttributeForSCIMUserRequest) GetSchemas() []string {
 	return u.Schemas
 }
 
+// GetAllowDeletions returns the AllowDeletions field if it's non-nil, zero value otherwise.
+func (u *UpdateBranchProtectionRequest) GetAllowDeletions() bool {
+	if u == nil || u.AllowDeletions == nil {
+		return false
+	}
+	return *u.AllowDeletions
+}
+
+// GetAllowForcePushes returns the AllowForcePushes field if it's non-nil, zero value otherwise.
+func (u *UpdateBranchProtectionRequest) GetAllowForcePushes() bool {
+	if u == nil || u.AllowForcePushes == nil {
+		return false
+	}
+	return *u.AllowForcePushes
+}
+
+// GetAllowForkSyncing returns the AllowForkSyncing field if it's non-nil, zero value otherwise.
+func (u *UpdateBranchProtectionRequest) GetAllowForkSyncing() bool {
+	if u == nil || u.AllowForkSyncing == nil {
+		return false
+	}
+	return *u.AllowForkSyncing
+}
+
+// GetBlockCreations returns the BlockCreations field if it's non-nil, zero value otherwise.
+func (u *UpdateBranchProtectionRequest) GetBlockCreations() bool {
+	if u == nil || u.BlockCreations == nil {
+		return false
+	}
+	return *u.BlockCreations
+}
+
+// GetEnforceAdmins returns the EnforceAdmins field.
+func (u *UpdateBranchProtectionRequest) GetEnforceAdmins() bool {
+	if u == nil {
+		return false
+	}
+	return u.EnforceAdmins
+}
+
+// GetLockBranch returns the LockBranch field if it's non-nil, zero value otherwise.
+func (u *UpdateBranchProtectionRequest) GetLockBranch() bool {
+	if u == nil || u.LockBranch == nil {
+		return false
+	}
+	return *u.LockBranch
+}
+
+// GetRequiredConversationResolution returns the RequiredConversationResolution field if it's non-nil, zero value otherwise.
+func (u *UpdateBranchProtectionRequest) GetRequiredConversationResolution() bool {
+	if u == nil || u.RequiredConversationResolution == nil {
+		return false
+	}
+	return *u.RequiredConversationResolution
+}
+
+// GetRequiredLinearHistory returns the RequiredLinearHistory field if it's non-nil, zero value otherwise.
+func (u *UpdateBranchProtectionRequest) GetRequiredLinearHistory() bool {
+	if u == nil || u.RequiredLinearHistory == nil {
+		return false
+	}
+	return *u.RequiredLinearHistory
+}
+
+// GetRequiredPullRequestReviews returns the RequiredPullRequestReviews field.
+func (u *UpdateBranchProtectionRequest) GetRequiredPullRequestReviews() *PullRequestReviewsEnforcementRequest {
+	if u == nil {
+		return nil
+	}
+	return u.RequiredPullRequestReviews
+}
+
+// GetRequiredStatusChecks returns the RequiredStatusChecks field.
+func (u *UpdateBranchProtectionRequest) GetRequiredStatusChecks() *ProtectionRequiredStatusChecksRequest {
+	if u == nil {
+		return nil
+	}
+	return u.RequiredStatusChecks
+}
+
+// GetRestrictions returns the Restrictions field.
+func (u *UpdateBranchProtectionRequest) GetRestrictions() *BranchRestrictionsRequest {
+	if u == nil {
+		return nil
+	}
+	return u.Restrictions
+}
+
 // GetParameters returns the Parameters field.
 func (u *UpdateBranchRule) GetParameters() UpdateRuleParameters {
 	if u == nil {
@@ -47972,6 +47988,14 @@ func (u *UpdateConnectedExternalGroupRequest) GetGroupID() int64 {
 		return 0
 	}
 	return u.GroupID
+}
+
+// GetRole returns the Role field.
+func (u *UpdateCopilotSpaceCollaboratorRequest) GetRole() string {
+	if u == nil {
+		return ""
+	}
+	return u.Role
 }
 
 // GetDestroy returns the Destroy field if it's non-nil, zero value otherwise.
@@ -48724,6 +48748,78 @@ func (u *UpdateOrganizationPrivateRegistry) GetVisibility() *PrivateRegistryVisi
 		return nil
 	}
 	return u.Visibility
+}
+
+// GetBuildType returns the BuildType field if it's non-nil, zero value otherwise.
+func (u *UpdatePagesGHESRequest) GetBuildType() string {
+	if u == nil || u.BuildType == nil {
+		return ""
+	}
+	return *u.BuildType
+}
+
+// GetHTTPSEnforced returns the HTTPSEnforced field if it's non-nil, zero value otherwise.
+func (u *UpdatePagesGHESRequest) GetHTTPSEnforced() bool {
+	if u == nil || u.HTTPSEnforced == nil {
+		return false
+	}
+	return *u.HTTPSEnforced
+}
+
+// GetPublic returns the Public field if it's non-nil, zero value otherwise.
+func (u *UpdatePagesGHESRequest) GetPublic() bool {
+	if u == nil || u.Public == nil {
+		return false
+	}
+	return *u.Public
+}
+
+// GetSource returns the Source field.
+func (u *UpdatePagesGHESRequest) GetSource() *PagesSource {
+	if u == nil {
+		return nil
+	}
+	return u.Source
+}
+
+// GetBuildType returns the BuildType field if it's non-nil, zero value otherwise.
+func (u *UpdatePagesRequest) GetBuildType() string {
+	if u == nil || u.BuildType == nil {
+		return ""
+	}
+	return *u.BuildType
+}
+
+// GetCNAME returns the CNAME field if it's non-nil, zero value otherwise.
+func (u *UpdatePagesRequest) GetCNAME() string {
+	if u == nil || u.CNAME == nil {
+		return ""
+	}
+	return *u.CNAME
+}
+
+// GetHTTPSEnforced returns the HTTPSEnforced field if it's non-nil, zero value otherwise.
+func (u *UpdatePagesRequest) GetHTTPSEnforced() bool {
+	if u == nil || u.HTTPSEnforced == nil {
+		return false
+	}
+	return *u.HTTPSEnforced
+}
+
+// GetPublic returns the Public field if it's non-nil, zero value otherwise.
+func (u *UpdatePagesRequest) GetPublic() bool {
+	if u == nil || u.Public == nil {
+		return false
+	}
+	return *u.Public
+}
+
+// GetSource returns the Source field.
+func (u *UpdatePagesRequest) GetSource() *PagesSource {
+	if u == nil {
+		return nil
+	}
+	return u.Source
 }
 
 // GetEnforcement returns the Enforcement field if it's non-nil, zero value otherwise.
