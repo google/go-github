@@ -1338,10 +1338,7 @@ func parseSecondaryRate(r *http.Response) *time.Duration {
 			return &retryAfter
 		}
 		if t, err := http.ParseTime(v); err == nil {
-			retryAfter := time.Until(t)
-			if retryAfter < 0 {
-				retryAfter = 0
-			}
+			retryAfter := max(time.Until(t), 0)
 			return &retryAfter
 		}
 		retryAfter := time.Duration(0)

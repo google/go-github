@@ -3515,6 +3515,33 @@ func TestDo_rateLimit_abuseRateLimitError_retryAfterHTTPDate(t *testing.T) {
 	})
 }
 
+func TestParseSecondaryRate_retryAfter(t *testing.T) {
+	t.Parallel()
+	synctest.Test(t, func(t *testing.T) {
+		tests := []struct {
+			name  string
+			value string
+			want  time.Duration
+		}{
+			{"delta-seconds", "123", 123 * time.Second},
+			{"future HTTP-date", time.Now().UTC().Add(123 * time.Second).Format(http.TimeFormat), 123 * time.Second},
+			{"past HTTP-date", time.Now().UTC().Add(-123 * time.Second).Format(http.TimeFormat), 0},
+			{"invalid", "soon", 0},
+		}
+		for _, tt := range tests {
+			r := &http.Response{Header: http.Header{}}
+			r.Header.Set(headerRetryAfter, tt.value)
+			got := parseSecondaryRate(r)
+			if got == nil {
+				t.Fatalf("%v: parseSecondaryRate returned nil", tt.name)
+			}
+			if *got != tt.want {
+				t.Errorf("%v: parseSecondaryRate = %v, want %v", tt.name, *got, tt.want)
+			}
+		}
+	})
+}
+
 // Ensure *AbuseRateLimitError.RetryAfter is parsed correctly for the x-ratelimit-reset header.
 func TestDo_rateLimit_abuseRateLimitError_xRateLimitReset(t *testing.T) {
 	t.Parallel()
