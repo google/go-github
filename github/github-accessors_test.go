@@ -61288,6 +61288,300 @@ func TestUpdateReleaseRequest_GetTargetCommitish(tt *testing.T) {
 	u.GetTargetCommitish()
 }
 
+func TestUpdateRepositoryRequest_GetAllowAutoMerge(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{AllowAutoMerge: &zeroValue}
+	u.GetAllowAutoMerge()
+	u = &UpdateRepositoryRequest{}
+	u.GetAllowAutoMerge()
+	u = nil
+	u.GetAllowAutoMerge()
+}
+
+func TestUpdateRepositoryRequest_GetAllowForking(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{AllowForking: &zeroValue}
+	u.GetAllowForking()
+	u = &UpdateRepositoryRequest{}
+	u.GetAllowForking()
+	u = nil
+	u.GetAllowForking()
+}
+
+func TestUpdateRepositoryRequest_GetAllowMergeCommit(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{AllowMergeCommit: &zeroValue}
+	u.GetAllowMergeCommit()
+	u = &UpdateRepositoryRequest{}
+	u.GetAllowMergeCommit()
+	u = nil
+	u.GetAllowMergeCommit()
+}
+
+func TestUpdateRepositoryRequest_GetAllowRebaseMerge(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{AllowRebaseMerge: &zeroValue}
+	u.GetAllowRebaseMerge()
+	u = &UpdateRepositoryRequest{}
+	u.GetAllowRebaseMerge()
+	u = nil
+	u.GetAllowRebaseMerge()
+}
+
+func TestUpdateRepositoryRequest_GetAllowSquashMerge(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{AllowSquashMerge: &zeroValue}
+	u.GetAllowSquashMerge()
+	u = &UpdateRepositoryRequest{}
+	u.GetAllowSquashMerge()
+	u = nil
+	u.GetAllowSquashMerge()
+}
+
+func TestUpdateRepositoryRequest_GetAllowUpdateBranch(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{AllowUpdateBranch: &zeroValue}
+	u.GetAllowUpdateBranch()
+	u = &UpdateRepositoryRequest{}
+	u.GetAllowUpdateBranch()
+	u = nil
+	u.GetAllowUpdateBranch()
+}
+
+func TestUpdateRepositoryRequest_GetArchived(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{Archived: &zeroValue}
+	u.GetArchived()
+	u = &UpdateRepositoryRequest{}
+	u.GetArchived()
+	u = nil
+	u.GetArchived()
+}
+
+func TestUpdateRepositoryRequest_GetDefaultBranch(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositoryRequest{DefaultBranch: &zeroValue}
+	u.GetDefaultBranch()
+	u = &UpdateRepositoryRequest{}
+	u.GetDefaultBranch()
+	u = nil
+	u.GetDefaultBranch()
+}
+
+func TestUpdateRepositoryRequest_GetDeleteBranchOnMerge(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{DeleteBranchOnMerge: &zeroValue}
+	u.GetDeleteBranchOnMerge()
+	u = &UpdateRepositoryRequest{}
+	u.GetDeleteBranchOnMerge()
+	u = nil
+	u.GetDeleteBranchOnMerge()
+}
+
+func TestUpdateRepositoryRequest_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositoryRequest{Description: &zeroValue}
+	u.GetDescription()
+	u = &UpdateRepositoryRequest{}
+	u.GetDescription()
+	u = nil
+	u.GetDescription()
+}
+
+func TestUpdateRepositoryRequest_GetHasIssues(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{HasIssues: &zeroValue}
+	u.GetHasIssues()
+	u = &UpdateRepositoryRequest{}
+	u.GetHasIssues()
+	u = nil
+	u.GetHasIssues()
+}
+
+func TestUpdateRepositoryRequest_GetHasProjects(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{HasProjects: &zeroValue}
+	u.GetHasProjects()
+	u = &UpdateRepositoryRequest{}
+	u.GetHasProjects()
+	u = nil
+	u.GetHasProjects()
+}
+
+func TestUpdateRepositoryRequest_GetHasPullRequests(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{HasPullRequests: &zeroValue}
+	u.GetHasPullRequests()
+	u = &UpdateRepositoryRequest{}
+	u.GetHasPullRequests()
+	u = nil
+	u.GetHasPullRequests()
+}
+
+func TestUpdateRepositoryRequest_GetHasWiki(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{HasWiki: &zeroValue}
+	u.GetHasWiki()
+	u = &UpdateRepositoryRequest{}
+	u.GetHasWiki()
+	u = nil
+	u.GetHasWiki()
+}
+
+func TestUpdateRepositoryRequest_GetHomepage(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositoryRequest{Homepage: &zeroValue}
+	u.GetHomepage()
+	u = &UpdateRepositoryRequest{}
+	u.GetHomepage()
+	u = nil
+	u.GetHomepage()
+}
+
+func TestUpdateRepositoryRequest_GetIsTemplate(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{IsTemplate: &zeroValue}
+	u.GetIsTemplate()
+	u = &UpdateRepositoryRequest{}
+	u.GetIsTemplate()
+	u = nil
+	u.GetIsTemplate()
+}
+
+func TestUpdateRepositoryRequest_GetMergeCommitMessage(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositoryRequest{MergeCommitMessage: &zeroValue}
+	u.GetMergeCommitMessage()
+	u = &UpdateRepositoryRequest{}
+	u.GetMergeCommitMessage()
+	u = nil
+	u.GetMergeCommitMessage()
+}
+
+func TestUpdateRepositoryRequest_GetMergeCommitTitle(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositoryRequest{MergeCommitTitle: &zeroValue}
+	u.GetMergeCommitTitle()
+	u = &UpdateRepositoryRequest{}
+	u.GetMergeCommitTitle()
+	u = nil
+	u.GetMergeCommitTitle()
+}
+
+func TestUpdateRepositoryRequest_GetName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositoryRequest{Name: &zeroValue}
+	u.GetName()
+	u = &UpdateRepositoryRequest{}
+	u.GetName()
+	u = nil
+	u.GetName()
+}
+
+func TestUpdateRepositoryRequest_GetPrivate(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{Private: &zeroValue}
+	u.GetPrivate()
+	u = &UpdateRepositoryRequest{}
+	u.GetPrivate()
+	u = nil
+	u.GetPrivate()
+}
+
+func TestUpdateRepositoryRequest_GetPullRequestCreationPolicy(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositoryRequest{PullRequestCreationPolicy: &zeroValue}
+	u.GetPullRequestCreationPolicy()
+	u = &UpdateRepositoryRequest{}
+	u.GetPullRequestCreationPolicy()
+	u = nil
+	u.GetPullRequestCreationPolicy()
+}
+
+func TestUpdateRepositoryRequest_GetSecurityAndAnalysis(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateRepositoryRequest{}
+	u.GetSecurityAndAnalysis()
+	u = nil
+	u.GetSecurityAndAnalysis()
+}
+
+func TestUpdateRepositoryRequest_GetSquashMergeCommitMessage(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositoryRequest{SquashMergeCommitMessage: &zeroValue}
+	u.GetSquashMergeCommitMessage()
+	u = &UpdateRepositoryRequest{}
+	u.GetSquashMergeCommitMessage()
+	u = nil
+	u.GetSquashMergeCommitMessage()
+}
+
+func TestUpdateRepositoryRequest_GetSquashMergeCommitTitle(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositoryRequest{SquashMergeCommitTitle: &zeroValue}
+	u.GetSquashMergeCommitTitle()
+	u = &UpdateRepositoryRequest{}
+	u.GetSquashMergeCommitTitle()
+	u = nil
+	u.GetSquashMergeCommitTitle()
+}
+
+func TestUpdateRepositoryRequest_GetUseSquashPRTitleAsDefault(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{UseSquashPRTitleAsDefault: &zeroValue}
+	u.GetUseSquashPRTitleAsDefault()
+	u = &UpdateRepositoryRequest{}
+	u.GetUseSquashPRTitleAsDefault()
+	u = nil
+	u.GetUseSquashPRTitleAsDefault()
+}
+
+func TestUpdateRepositoryRequest_GetVisibility(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositoryRequest{Visibility: &zeroValue}
+	u.GetVisibility()
+	u = &UpdateRepositoryRequest{}
+	u.GetVisibility()
+	u = nil
+	u.GetVisibility()
+}
+
+func TestUpdateRepositoryRequest_GetWebCommitSignoffRequired(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateRepositoryRequest{WebCommitSignoffRequired: &zeroValue}
+	u.GetWebCommitSignoffRequired()
+	u = &UpdateRepositoryRequest{}
+	u.GetWebCommitSignoffRequired()
+	u = nil
+	u.GetWebCommitSignoffRequired()
+}
+
 func TestUpdateRequiredStatusChecksRequest_GetChecks(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []*RequiredStatusCheck{}
