@@ -211,7 +211,7 @@ func (s *ActionsService) getWorkflowUsage(ctx context.Context, url string) (*Wor
 func (s *ActionsService) CreateWorkflowDispatchEventByID(ctx context.Context, owner, repo string, workflowID int64, body CreateWorkflowDispatchEventRequest) (*WorkflowDispatchRunDetails, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/actions/workflows/%v/dispatches", owner, repo, workflowID)
 
-	return s.createWorkflowDispatchEvent(ctx, u, &body)
+	return s.createWorkflowDispatchEvent(ctx, u, body)
 }
 
 // CreateWorkflowDispatchEventByFileName manually triggers a GitHub Actions workflow run.
@@ -224,10 +224,10 @@ func (s *ActionsService) CreateWorkflowDispatchEventByID(ctx context.Context, ow
 func (s *ActionsService) CreateWorkflowDispatchEventByFileName(ctx context.Context, owner, repo, workflowFileName string, body CreateWorkflowDispatchEventRequest) (*WorkflowDispatchRunDetails, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/actions/workflows/%v/dispatches", owner, repo, url.PathEscape(workflowFileName))
 
-	return s.createWorkflowDispatchEvent(ctx, u, &body)
+	return s.createWorkflowDispatchEvent(ctx, u, body)
 }
 
-func (s *ActionsService) createWorkflowDispatchEvent(ctx context.Context, url string, body *CreateWorkflowDispatchEventRequest) (*WorkflowDispatchRunDetails, *Response, error) {
+func (s *ActionsService) createWorkflowDispatchEvent(ctx context.Context, url string, body CreateWorkflowDispatchEventRequest) (*WorkflowDispatchRunDetails, *Response, error) {
 	req, err := s.client.NewRequest(ctx, "POST", url, body)
 	if err != nil {
 		return nil, nil, err
