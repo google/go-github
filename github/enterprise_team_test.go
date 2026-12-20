@@ -22,7 +22,7 @@ func TestEnterpriseService_ListTeams(t *testing.T) {
 		fmt.Fprint(w, `[{
 			"id": 1,
 			"url": "https://example.com/team1",
-			"member_url": "https://example.com/members",
+			"members_url": "https://example.com/members",
 			"name": "Team One",
 			"html_url": "https://example.com/html",
 			"slug": "team-one",
@@ -41,15 +41,15 @@ func TestEnterpriseService_ListTeams(t *testing.T) {
 
 	want := []*EnterpriseTeam{
 		{
-			ID:        1,
-			URL:       "https://example.com/team1",
-			MemberURL: "https://example.com/members",
-			Name:      "Team One",
-			HTMLURL:   "https://example.com/html",
-			Slug:      "team-one",
-			GroupID:   "99",
-			CreatedAt: *refTimestamp(1136178000),
-			UpdatedAt: *refTimestamp(1136178001),
+			ID:         1,
+			URL:        "https://example.com/team1",
+			MembersURL: "https://example.com/members",
+			Name:       "Team One",
+			HTMLURL:    "https://example.com/html",
+			Slug:       "team-one",
+			GroupID:    "99",
+			CreatedAt:  *refTimestamp(1136178000),
+			UpdatedAt:  *refTimestamp(1136178001),
 		},
 	}
 

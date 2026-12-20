@@ -14,7 +14,7 @@ import (
 type EnterpriseTeam struct {
 	ID                        int64     `json:"id"`
 	URL                       string    `json:"url"`
-	MemberURL                 string    `json:"member_url"`
+	MembersURL                string    `json:"members_url"`
 	Name                      string    `json:"name"`
 	Description               *string   `json:"description,omitempty"`
 	HTMLURL                   string    `json:"html_url"`
