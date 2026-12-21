@@ -566,7 +566,7 @@ func TestSecretScanningService_GetScanHistory(t *testing.T) {
 					"status": "in_progress",
 					"completed_at": null,
 					"started_at": `+refTimeStr(1136178002)+`,
-					"pattern_slug": "my-custom-pattern",
+					"pattern_name": "My custom pattern",
 					"pattern_scope": "organization"
 				}
 			]
@@ -589,7 +589,7 @@ func TestSecretScanningService_GetScanHistory(t *testing.T) {
 		CustomPatternBackfillScans: []*CustomPatternBackfillScan{
 			{
 				SecretsScan:  SecretsScan{Type: "custom_backfill", Status: "in_progress", CompletedAt: nil, StartedAt: refTimestamp(1136178002)},
-				PatternSlug:  new("my-custom-pattern"),
+				PatternName:  new("My custom pattern"),
 				PatternScope: new("organization"),
 			},
 		},

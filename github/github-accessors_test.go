@@ -19153,6 +19153,17 @@ func TestCustomOrgRole_GetUpdatedAt(tt *testing.T) {
 	c.GetUpdatedAt()
 }
 
+func TestCustomPatternBackfillScan_GetPatternName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CustomPatternBackfillScan{PatternName: &zeroValue}
+	c.GetPatternName()
+	c = &CustomPatternBackfillScan{}
+	c.GetPatternName()
+	c = nil
+	c.GetPatternName()
+}
+
 func TestCustomPatternBackfillScan_GetPatternScope(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -19162,17 +19173,6 @@ func TestCustomPatternBackfillScan_GetPatternScope(tt *testing.T) {
 	c.GetPatternScope()
 	c = nil
 	c.GetPatternScope()
-}
-
-func TestCustomPatternBackfillScan_GetPatternSlug(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	c := &CustomPatternBackfillScan{PatternSlug: &zeroValue}
-	c.GetPatternSlug()
-	c = &CustomPatternBackfillScan{}
-	c.GetPatternSlug()
-	c = nil
-	c.GetPatternSlug()
 }
 
 func TestCustomProperty_GetAllowedValues(tt *testing.T) {

@@ -169,7 +169,7 @@ type SecretsScan struct {
 // CustomPatternBackfillScan represents a scan with an associated custom pattern.
 type CustomPatternBackfillScan struct {
 	SecretsScan
-	PatternSlug  *string `json:"pattern_slug,omitempty"`
+	PatternName  *string `json:"pattern_name,omitempty"`
 	PatternScope *string `json:"pattern_scope,omitempty"`
 }
 
