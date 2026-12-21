@@ -18,6 +18,7 @@ import (
 
 func TestRepositories_CRUD(t *testing.T) {
 	skipIfMissingAuth(t)
+	skipIfWriteDisabled(t)
 
 	repo := createRandomTestRepository(t, "", true)
 
@@ -75,6 +76,7 @@ func TestRepositories_BranchesTags(t *testing.T) {
 
 func TestRepositories_EditBranches(t *testing.T) {
 	skipIfMissingAuth(t)
+	skipIfWriteDisabled(t)
 
 	repo := createRandomTestRepository(t, "", true)
 	defaultBranch := repo.GetDefaultBranch()
@@ -200,6 +202,7 @@ func TestRepositories_DownloadReleaseAsset(t *testing.T) {
 
 func TestRepositories_Autolinks(t *testing.T) {
 	skipIfMissingAuth(t)
+	skipIfWriteDisabled(t)
 
 	repo := createRandomTestRepository(t, "", true)
 

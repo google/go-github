@@ -46,8 +46,20 @@ func skipIfMissingAuth(t *testing.T) {
 	}
 }
 
+// skipIfWriteDisabled skips the rest of the test unless the
+// GITHUB_TEST_WRITE environment variable is "true". Call it before the test
+// creates, changes or deletes any data, so that running the tests with a
+// token does not change the token owner's account unless they ask for it.
+func skipIfWriteDisabled(t *testing.T) {
+	t.Helper()
+	if os.Getenv("GITHUB_TEST_WRITE") != "true" {
+		t.Skipf("GITHUB_TEST_WRITE is not \"true\" - skipping the parts of %v that modify data", t.Name())
+	}
+}
+
 func createRandomTestRepository(t *testing.T, owner string, autoinit bool) *github.Repository {
 	t.Helper()
+	skipIfWriteDisabled(t)
 
 	// determine the owner to use if one wasn't specified
 	if owner == "" {
