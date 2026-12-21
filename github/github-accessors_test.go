@@ -38067,6 +38067,105 @@ func TestPackageRelease_GetURL(tt *testing.T) {
 	p.GetURL()
 }
 
+func TestPackageRubygemsMetadata_GetCommitOID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &PackageRubygemsMetadata{CommitOID: &zeroValue}
+	p.GetCommitOID()
+	p = &PackageRubygemsMetadata{}
+	p.GetCommitOID()
+	p = nil
+	p.GetCommitOID()
+}
+
+func TestPackageRubygemsMetadata_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &PackageRubygemsMetadata{Description: &zeroValue}
+	p.GetDescription()
+	p = &PackageRubygemsMetadata{}
+	p.GetDescription()
+	p = nil
+	p.GetDescription()
+}
+
+func TestPackageRubygemsMetadata_GetHomepage(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &PackageRubygemsMetadata{Homepage: &zeroValue}
+	p.GetHomepage()
+	p = &PackageRubygemsMetadata{}
+	p.GetHomepage()
+	p = nil
+	p.GetHomepage()
+}
+
+func TestPackageRubygemsMetadata_GetMetadata(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := map[string]string{}
+	p := &PackageRubygemsMetadata{Metadata: zeroValue}
+	p.GetMetadata()
+	p = &PackageRubygemsMetadata{}
+	p.GetMetadata()
+	p = nil
+	p.GetMetadata()
+}
+
+func TestPackageRubygemsMetadata_GetName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &PackageRubygemsMetadata{Name: &zeroValue}
+	p.GetName()
+	p = &PackageRubygemsMetadata{}
+	p.GetName()
+	p = nil
+	p.GetName()
+}
+
+func TestPackageRubygemsMetadata_GetPlatform(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &PackageRubygemsMetadata{Platform: &zeroValue}
+	p.GetPlatform()
+	p = &PackageRubygemsMetadata{}
+	p.GetPlatform()
+	p = nil
+	p.GetPlatform()
+}
+
+func TestPackageRubygemsMetadata_GetReadme(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &PackageRubygemsMetadata{Readme: &zeroValue}
+	p.GetReadme()
+	p = &PackageRubygemsMetadata{}
+	p.GetReadme()
+	p = nil
+	p.GetReadme()
+}
+
+func TestPackageRubygemsMetadata_GetRepo(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &PackageRubygemsMetadata{Repo: &zeroValue}
+	p.GetRepo()
+	p = &PackageRubygemsMetadata{}
+	p.GetRepo()
+	p = nil
+	p.GetRepo()
+}
+
+func TestPackageRubygemsMetadata_GetVersionInfo(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := map[string]string{}
+	p := &PackageRubygemsMetadata{VersionInfo: zeroValue}
+	p.GetVersionInfo()
+	p = &PackageRubygemsMetadata{}
+	p.GetVersionInfo()
+	p = nil
+	p.GetVersionInfo()
+}
+
 func TestPackagesBilling_GetIncludedGigabytesBandwidth(tt *testing.T) {
 	tt.Parallel()
 	p := &PackagesBilling{}
@@ -38310,15 +38409,15 @@ func TestPackageVersion_GetRelease(tt *testing.T) {
 	p.GetRelease()
 }
 
-func TestPackageVersion_GetRubyMetadata(tt *testing.T) {
+func TestPackageVersion_GetRubygemsMetadata(tt *testing.T) {
 	tt.Parallel()
-	zeroValue := map[string]any{}
-	p := &PackageVersion{RubyMetadata: zeroValue}
-	p.GetRubyMetadata()
+	zeroValue := []*PackageRubygemsMetadata{}
+	p := &PackageVersion{RubygemsMetadata: zeroValue}
+	p.GetRubygemsMetadata()
 	p = &PackageVersion{}
-	p.GetRubyMetadata()
+	p.GetRubygemsMetadata()
 	p = nil
-	p.GetRubyMetadata()
+	p.GetRubygemsMetadata()
 }
 
 func TestPackageVersion_GetSourceURL(tt *testing.T) {

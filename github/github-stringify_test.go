@@ -1580,6 +1580,23 @@ func TestPackageRelease_String(t *testing.T) {
 	}
 }
 
+func TestPackageRubygemsMetadata_String(t *testing.T) {
+	t.Parallel()
+	v := PackageRubygemsMetadata{
+		Name:        new(""),
+		Description: new(""),
+		Readme:      new(""),
+		Homepage:    new(""),
+		Platform:    new(""),
+		Repo:        new(""),
+		CommitOID:   new(""),
+	}
+	want := `github.PackageRubygemsMetadata{Name:"", Description:"", Readme:"", Homepage:"", Platform:"", Repo:"", CommitOID:""}`
+	if got := v.String(); got != want {
+		t.Errorf("PackageRubygemsMetadata.String = %v, want %v", got, want)
+	}
+}
+
 func TestPackageVersion_String(t *testing.T) {
 	t.Parallel()
 	v := PackageVersion{

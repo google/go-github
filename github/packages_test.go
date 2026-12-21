@@ -227,3 +227,47 @@ func TestPackageVersion_GetRawMetadata(t *testing.T) {
 		})
 	}
 }
+
+func TestPackageVersion_RubygemsMetadata(t *testing.T) {
+	t.Parallel()
+
+	v := &PackageVersion{
+		ID:      new(int64(1)),
+		Version: new("1.0.0"),
+		RubygemsMetadata: []*PackageRubygemsMetadata{
+			{
+				Name:         new("hello"),
+				Description:  new("d"),
+				Readme:       new("r"),
+				Homepage:     new("https://example.com"),
+				VersionInfo:  map[string]string{"version": "1.0.0"},
+				Platform:     new("ruby"),
+				Metadata:     map[string]string{"github_repo": "ssh://github.com/o/r"},
+				Repo:         new("o/r"),
+				Dependencies: []map[string]string{{"rake": "~> 13.0"}},
+				CommitOID:    new("abc"),
+			},
+		},
+	}
+
+	want := `{
+		"id": 1,
+		"version": "1.0.0",
+		"rubygems_metadata": [
+			{
+				"name": "hello",
+				"description": "d",
+				"readme": "r",
+				"homepage": "https://example.com",
+				"version_info": {"version": "1.0.0"},
+				"platform": "ruby",
+				"metadata": {"github_repo": "ssh://github.com/o/r"},
+				"repo": "o/r",
+				"dependencies": [{"rake": "~> 13.0"}],
+				"commit_oid": "abc"
+			}
+		]
+	}`
+
+	testJSONMarshal(t, v, want)
+}
