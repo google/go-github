@@ -1238,7 +1238,7 @@ func newResponse(r *http.Response) *Response {
 // various pagination link values in the Response.
 func (r *Response) populatePageValues() {
 	if links, ok := r.Response.Header["Link"]; ok && len(links) > 0 {
-		for link := range strings.SplitSeq(links[0], ",") {
+		for link := range strings.SplitSeq(strings.Join(links, ","), ",") {
 			segments := strings.Split(strings.TrimSpace(link), ";")
 
 			// link must at least have href and rel
