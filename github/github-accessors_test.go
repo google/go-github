@@ -56816,10 +56816,7 @@ func TestSplunkConfig_GetSSLVerify(tt *testing.T) {
 
 func TestSponsorshipChanges_GetPrivacyLevel(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue string
-	s := &SponsorshipChanges{PrivacyLevel: &zeroValue}
-	s.GetPrivacyLevel()
-	s = &SponsorshipChanges{}
+	s := &SponsorshipChanges{}
 	s.GetPrivacyLevel()
 	s = nil
 	s.GetPrivacyLevel()
@@ -56895,12 +56892,108 @@ func TestSponsorshipEvent_GetSender(tt *testing.T) {
 	s.GetSender()
 }
 
-func TestSponsorshipTier_GetFrom(tt *testing.T) {
+func TestSponsorshipPrivacyLevelChange_GetFrom(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
-	s := &SponsorshipTier{From: &zeroValue}
+	s := &SponsorshipPrivacyLevelChange{From: &zeroValue}
 	s.GetFrom()
+	s = &SponsorshipPrivacyLevelChange{}
+	s.GetFrom()
+	s = nil
+	s.GetFrom()
+}
+
+func TestSponsorshipTier_GetCreatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	s := &SponsorshipTier{CreatedAt: &zeroValue}
+	s.GetCreatedAt()
 	s = &SponsorshipTier{}
+	s.GetCreatedAt()
+	s = nil
+	s.GetCreatedAt()
+}
+
+func TestSponsorshipTier_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SponsorshipTier{Description: &zeroValue}
+	s.GetDescription()
+	s = &SponsorshipTier{}
+	s.GetDescription()
+	s = nil
+	s.GetDescription()
+}
+
+func TestSponsorshipTier_GetIsCustomAmount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	s := &SponsorshipTier{IsCustomAmount: &zeroValue}
+	s.GetIsCustomAmount()
+	s = &SponsorshipTier{}
+	s.GetIsCustomAmount()
+	s = nil
+	s.GetIsCustomAmount()
+}
+
+func TestSponsorshipTier_GetIsOneTime(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	s := &SponsorshipTier{IsOneTime: &zeroValue}
+	s.GetIsOneTime()
+	s = &SponsorshipTier{}
+	s.GetIsOneTime()
+	s = nil
+	s.GetIsOneTime()
+}
+
+func TestSponsorshipTier_GetMonthlyPriceInCents(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int
+	s := &SponsorshipTier{MonthlyPriceInCents: &zeroValue}
+	s.GetMonthlyPriceInCents()
+	s = &SponsorshipTier{}
+	s.GetMonthlyPriceInCents()
+	s = nil
+	s.GetMonthlyPriceInCents()
+}
+
+func TestSponsorshipTier_GetMonthlyPriceInDollars(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int
+	s := &SponsorshipTier{MonthlyPriceInDollars: &zeroValue}
+	s.GetMonthlyPriceInDollars()
+	s = &SponsorshipTier{}
+	s.GetMonthlyPriceInDollars()
+	s = nil
+	s.GetMonthlyPriceInDollars()
+}
+
+func TestSponsorshipTier_GetName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SponsorshipTier{Name: &zeroValue}
+	s.GetName()
+	s = &SponsorshipTier{}
+	s.GetName()
+	s = nil
+	s.GetName()
+}
+
+func TestSponsorshipTier_GetNodeID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SponsorshipTier{NodeID: &zeroValue}
+	s.GetNodeID()
+	s = &SponsorshipTier{}
+	s.GetNodeID()
+	s = nil
+	s.GetNodeID()
+}
+
+func TestSponsorshipTierChange_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	s := &SponsorshipTierChange{}
 	s.GetFrom()
 	s = nil
 	s.GetFrom()
