@@ -30446,6 +30446,78 @@ func (p *PackageRelease) GetURL() string {
 	return *p.URL
 }
 
+// GetCommitOID returns the CommitOID field if it's non-nil, zero value otherwise.
+func (p *PackageRubygemsMetadata) GetCommitOID() string {
+	if p == nil || p.CommitOID == nil {
+		return ""
+	}
+	return *p.CommitOID
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (p *PackageRubygemsMetadata) GetDescription() string {
+	if p == nil || p.Description == nil {
+		return ""
+	}
+	return *p.Description
+}
+
+// GetHomepage returns the Homepage field if it's non-nil, zero value otherwise.
+func (p *PackageRubygemsMetadata) GetHomepage() string {
+	if p == nil || p.Homepage == nil {
+		return ""
+	}
+	return *p.Homepage
+}
+
+// GetMetadata returns the Metadata map if it's non-nil, an empty map otherwise.
+func (p *PackageRubygemsMetadata) GetMetadata() map[string]string {
+	if p == nil || p.Metadata == nil {
+		return map[string]string{}
+	}
+	return p.Metadata
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (p *PackageRubygemsMetadata) GetName() string {
+	if p == nil || p.Name == nil {
+		return ""
+	}
+	return *p.Name
+}
+
+// GetPlatform returns the Platform field if it's non-nil, zero value otherwise.
+func (p *PackageRubygemsMetadata) GetPlatform() string {
+	if p == nil || p.Platform == nil {
+		return ""
+	}
+	return *p.Platform
+}
+
+// GetReadme returns the Readme field if it's non-nil, zero value otherwise.
+func (p *PackageRubygemsMetadata) GetReadme() string {
+	if p == nil || p.Readme == nil {
+		return ""
+	}
+	return *p.Readme
+}
+
+// GetRepo returns the Repo field if it's non-nil, zero value otherwise.
+func (p *PackageRubygemsMetadata) GetRepo() string {
+	if p == nil || p.Repo == nil {
+		return ""
+	}
+	return *p.Repo
+}
+
+// GetVersionInfo returns the VersionInfo map if it's non-nil, an empty map otherwise.
+func (p *PackageRubygemsMetadata) GetVersionInfo() map[string]string {
+	if p == nil || p.VersionInfo == nil {
+		return map[string]string{}
+	}
+	return p.VersionInfo
+}
+
 // GetIncludedGigabytesBandwidth returns the IncludedGigabytesBandwidth field.
 func (p *PackagesBilling) GetIncludedGigabytesBandwidth() int {
 	if p == nil {
@@ -30638,12 +30710,12 @@ func (p *PackageVersion) GetRelease() *PackageRelease {
 	return p.Release
 }
 
-// GetRubyMetadata returns the RubyMetadata map if it's non-nil, an empty map otherwise.
-func (p *PackageVersion) GetRubyMetadata() map[string]any {
-	if p == nil || p.RubyMetadata == nil {
-		return map[string]any{}
+// GetRubygemsMetadata returns the RubygemsMetadata slice if it's non-nil, nil otherwise.
+func (p *PackageVersion) GetRubygemsMetadata() []*PackageRubygemsMetadata {
+	if p == nil || p.RubygemsMetadata == nil {
+		return nil
 	}
-	return p.RubyMetadata
+	return p.RubygemsMetadata
 }
 
 // GetSourceURL returns the SourceURL field if it's non-nil, zero value otherwise.

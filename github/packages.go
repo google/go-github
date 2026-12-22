@@ -66,7 +66,7 @@ type PackageVersion struct {
 	DockerMetadata      []any                          `json:"docker_metadata,omitempty"`
 	NPMMetadata         *PackageNPMMetadata            `json:"npm_metadata,omitempty"`
 	NugetMetadata       []*PackageNugetMetadata        `json:"nuget_metadata,omitempty"`
-	RubyMetadata        map[string]any                 `json:"ruby_metadata,omitempty"`
+	RubygemsMetadata    []*PackageRubygemsMetadata     `json:"rubygems_metadata,omitempty"`
 	PackageFiles        []*PackageFile                 `json:"package_files,omitempty"`
 	PackageURL          *string                        `json:"package_url,omitempty"`
 	Author              *User                          `json:"author,omitempty"`
@@ -271,6 +271,24 @@ type PackageNugetMetadata struct {
 
 func (nm PackageNugetMetadata) String() string {
 	return Stringify(nm)
+}
+
+// PackageRubygemsMetadata represents RubyGems metadata for a GitHub package.
+type PackageRubygemsMetadata struct {
+	Name         *string             `json:"name,omitempty"`
+	Description  *string             `json:"description,omitempty"`
+	Readme       *string             `json:"readme,omitempty"`
+	Homepage     *string             `json:"homepage,omitempty"`
+	VersionInfo  map[string]string   `json:"version_info,omitempty"`
+	Platform     *string             `json:"platform,omitempty"`
+	Metadata     map[string]string   `json:"metadata,omitempty"`
+	Repo         *string             `json:"repo,omitempty"`
+	Dependencies []map[string]string `json:"dependencies,omitempty"`
+	CommitOID    *string             `json:"commit_oid,omitempty"`
+}
+
+func (rm PackageRubygemsMetadata) String() string {
+	return Stringify(rm)
 }
 
 // PackageNPMMetadata represents NPM metadata for a GitHub package.
