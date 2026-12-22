@@ -55232,6 +55232,22 @@ func TestSecretScanningCustomPattern_GetUpdatedAt(tt *testing.T) {
 	s.GetUpdatedAt()
 }
 
+func TestSecretScanningCustomPatternListOptions_GetAfter(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningCustomPatternListOptions{}
+	s.GetAfter()
+	s = nil
+	s.GetAfter()
+}
+
+func TestSecretScanningCustomPatternListOptions_GetBefore(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningCustomPatternListOptions{}
+	s.GetBefore()
+	s = nil
+	s.GetBefore()
+}
+
 func TestSecretScanningCustomPatternListOptions_GetDirection(tt *testing.T) {
 	tt.Parallel()
 	s := &SecretScanningCustomPatternListOptions{}
