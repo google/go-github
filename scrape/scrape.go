@@ -21,6 +21,7 @@ package scrape
 import (
 	"bytes"
 	"encoding/gob"
+	"errors"
 	"fmt"
 	"log"
 	"net/http"
@@ -129,12 +130,22 @@ func (c *Client) Authenticate(username, password, otpseed string) error {
 		values.Set("login", username)
 		values.Set("password", password)
 	}
-	resp, err := fetchAndSubmitForm(c.Client, "https://github.com/login", setPassword)
+	loginURL, err := c.baseURL.Parse("/login")
+	if err != nil {
+		return fmt.Errorf("error parsing login URL: %v", err)
+	}
+	resp, err := fetchAndSubmitForm(c.Client, loginURL.String(), setPassword)
 	if err != nil {
 		return err
 	}
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("received %v response submitting login form", resp.StatusCode)
+	}
+	// A rejected login re-renders the login form with a 200, so the status
+	// alone cannot tell it apart from a successful one. A successful login
+	// leaves the form behind.
+	if atForm(resp, "/session") {
+		return errors.New("login failed: the login form was returned again")
 	}
 
 	if otpseed == "" {
@@ -145,13 +156,26 @@ func (c *Client) Authenticate(username, password, otpseed string) error {
 		otp := gotp.NewDefaultTOTP(strings.ToUpper(otpseed)).Now()
 		values.Set("otp", otp)
 	}
-	resp, err = fetchAndSubmitForm(c.Client, "https://github.com/sessions/two-factor", setOTP)
+	otpURL, err := c.baseURL.Parse("/sessions/two-factor")
+	if err != nil {
+		return fmt.Errorf("error parsing two-factor URL: %v", err)
+	}
+	resp, err = fetchAndSubmitForm(c.Client, otpURL.String(), setOTP)
 	if err != nil {
 		return err
 	}
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("received %v response submitting otp form", resp.StatusCode)
 	}
+	if atForm(resp, "/sessions/two-factor") {
+		return errors.New("two-factor authentication failed: the form was returned again")
+	}
 
 	return nil
+}
+
+// atForm reports whether the response landed back on the form at path, which
+// is how GitHub answers a rejected login or one-time code.
+func atForm(resp *http.Response, path string) bool {
+	return resp.Request != nil && resp.Request.URL != nil && resp.Request.URL.Path == path
 }
