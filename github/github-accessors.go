@@ -30518,30 +30518,6 @@ func (p *PackageRubygemsMetadata) GetVersionInfo() map[string]string {
 	return p.VersionInfo
 }
 
-// GetIncludedGigabytesBandwidth returns the IncludedGigabytesBandwidth field.
-func (p *PackagesBilling) GetIncludedGigabytesBandwidth() int {
-	if p == nil {
-		return 0
-	}
-	return p.IncludedGigabytesBandwidth
-}
-
-// GetTotalGigabytesBandwidthUsed returns the TotalGigabytesBandwidthUsed field.
-func (p *PackagesBilling) GetTotalGigabytesBandwidthUsed() int {
-	if p == nil {
-		return 0
-	}
-	return p.TotalGigabytesBandwidthUsed
-}
-
-// GetTotalPaidGigabytesBandwidthUsed returns the TotalPaidGigabytesBandwidthUsed field.
-func (p *PackagesBilling) GetTotalPaidGigabytesBandwidthUsed() int {
-	if p == nil {
-		return 0
-	}
-	return p.TotalPaidGigabytesBandwidthUsed
-}
-
 // GetAuthor returns the Author field.
 func (p *PackageVersion) GetAuthor() *User {
 	if p == nil {
@@ -46028,30 +46004,6 @@ func (s *StatusEvent) GetUpdatedAt() Timestamp {
 		return Timestamp{}
 	}
 	return *s.UpdatedAt
-}
-
-// GetDaysLeftInBillingCycle returns the DaysLeftInBillingCycle field.
-func (s *StorageBilling) GetDaysLeftInBillingCycle() int {
-	if s == nil {
-		return 0
-	}
-	return s.DaysLeftInBillingCycle
-}
-
-// GetEstimatedPaidStorageForMonth returns the EstimatedPaidStorageForMonth field.
-func (s *StorageBilling) GetEstimatedPaidStorageForMonth() int {
-	if s == nil {
-		return 0
-	}
-	return s.EstimatedPaidStorageForMonth
-}
-
-// GetEstimatedStorageForMonth returns the EstimatedStorageForMonth field.
-func (s *StorageBilling) GetEstimatedStorageForMonth() int {
-	if s == nil {
-		return 0
-	}
-	return s.EstimatedStorageForMonth
 }
 
 // GetAfterID returns the AfterID field if it's non-nil, zero value otherwise.
