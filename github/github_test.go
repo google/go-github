@@ -2226,6 +2226,18 @@ func TestResponse_SinceWithPage(t *testing.T) {
 	}
 }
 
+func TestResponse_multipleLinkHeaders(t *testing.T) {
+	t.Parallel()
+	r := &http.Response{Header: make(http.Header)}
+	r.Header.Add("Link", `<https://api.github.com/?page=1>; rel="prev"`)
+	r.Header.Add("Link", `<https://api.github.com/?page=3>; rel="next", <https://api.github.com/?page=5>; rel="last"`)
+
+	response := newResponse(r)
+	if response.PrevPage != 1 || response.NextPage != 3 || response.LastPage != 5 {
+		t.Errorf("got prev, next, last = %d, %d, %d, want 1, 3, 5", response.PrevPage, response.NextPage, response.LastPage)
+	}
+}
+
 func TestResponse_cursorPagination(t *testing.T) {
 	t.Parallel()
 	r := http.Response{
