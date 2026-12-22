@@ -15222,20 +15222,20 @@ func (c *CustomOrgRole) GetUpdatedAt() Timestamp {
 	return *c.UpdatedAt
 }
 
+// GetPatternName returns the PatternName field if it's non-nil, zero value otherwise.
+func (c *CustomPatternBackfillScan) GetPatternName() string {
+	if c == nil || c.PatternName == nil {
+		return ""
+	}
+	return *c.PatternName
+}
+
 // GetPatternScope returns the PatternScope field if it's non-nil, zero value otherwise.
 func (c *CustomPatternBackfillScan) GetPatternScope() string {
 	if c == nil || c.PatternScope == nil {
 		return ""
 	}
 	return *c.PatternScope
-}
-
-// GetPatternSlug returns the PatternSlug field if it's non-nil, zero value otherwise.
-func (c *CustomPatternBackfillScan) GetPatternSlug() string {
-	if c == nil || c.PatternSlug == nil {
-		return ""
-	}
-	return *c.PatternSlug
 }
 
 // GetAllowedValues returns the AllowedValues slice if it's non-nil, nil otherwise.
