@@ -20,13 +20,11 @@ func TestEnterpriseService_GetOrganizationCustomPropertySchema(t *testing.T) {
 
 	mux.HandleFunc("/enterprises/e/org-properties/schema", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "GET")
-		fmt.Fprint(w, `{
-			"properties": [{
-				"property_name": "team",
-				"value_type": "string",
-				"description": "Team name"
-			}]
-		}`)
+		fmt.Fprint(w, `[{
+			"property_name": "team",
+			"value_type": "string",
+			"description": "Team name"
+		}]`)
 	})
 
 	ctx := t.Context()
@@ -35,13 +33,11 @@ func TestEnterpriseService_GetOrganizationCustomPropertySchema(t *testing.T) {
 		t.Fatalf("Enterprise.GetOrganizationCustomPropertySchema returned error: %v", err)
 	}
 
-	want := &EnterpriseCustomPropertySchema{
-		Properties: []*CustomProperty{
-			{
-				PropertyName: new("team"),
-				ValueType:    PropertyValueTypeString,
-				Description:  new("Team name"),
-			},
+	want := []*CustomProperty{
+		{
+			PropertyName: new("team"),
+			ValueType:    PropertyValueTypeString,
+			Description:  new("Team name"),
 		},
 	}
 
