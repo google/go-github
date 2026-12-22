@@ -56,7 +56,7 @@ func TestGetRejectsNonOKResponse(t *testing.T) {
 	t.Parallel()
 
 	client, mux := setup(t)
-	mux.HandleFunc("/some/page", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/some/page", func(w http.ResponseWriter, _ *http.Request) {
 		http.Error(w, "upstream failure", http.StatusInternalServerError)
 	})
 
