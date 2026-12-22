@@ -38966,12 +38966,12 @@ func (r *RepositoryCodeSecurityConfiguration) GetConfiguration() *CodeSecurityCo
 	return r.Configuration
 }
 
-// GetState returns the State field if it's non-nil, zero value otherwise.
-func (r *RepositoryCodeSecurityConfiguration) GetState() string {
-	if r == nil || r.State == nil {
+// GetStatus returns the Status field if it's non-nil, zero value otherwise.
+func (r *RepositoryCodeSecurityConfiguration) GetStatus() string {
+	if r == nil || r.Status == nil {
 		return ""
 	}
-	return *r.State
+	return *r.Status
 }
 
 // GetAuthorAssociation returns the AuthorAssociation field if it's non-nil, zero value otherwise.

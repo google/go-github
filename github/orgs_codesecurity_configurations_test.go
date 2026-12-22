@@ -572,7 +572,7 @@ func TestOrganizationsService_GetCodeSecurityConfigurationForRepository(t *testi
 	mux.HandleFunc("/repos/o/repo8/code-security-configuration", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "GET")
 		fmt.Fprint(w, `{
-		    "state": "attached",
+		    "status": "attached",
 			"configuration": {
 				"id":42,
 				"name":"config42",
@@ -588,7 +588,7 @@ func TestOrganizationsService_GetCodeSecurityConfigurationForRepository(t *testi
 	}
 	c := &CodeSecurityConfiguration{ID: new(int64(42)), Name: "config42", Description: "desc1", CodeScanningDefaultSetup: new("enabled")}
 	want := &RepositoryCodeSecurityConfiguration{
-		State:         new("attached"),
+		Status:        new("attached"),
 		Configuration: c,
 	}
 	if !cmp.Equal(rc, want) {

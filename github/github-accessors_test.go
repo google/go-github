@@ -48636,15 +48636,15 @@ func TestRepositoryCodeSecurityConfiguration_GetConfiguration(tt *testing.T) {
 	r.GetConfiguration()
 }
 
-func TestRepositoryCodeSecurityConfiguration_GetState(tt *testing.T) {
+func TestRepositoryCodeSecurityConfiguration_GetStatus(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
-	r := &RepositoryCodeSecurityConfiguration{State: &zeroValue}
-	r.GetState()
+	r := &RepositoryCodeSecurityConfiguration{Status: &zeroValue}
+	r.GetStatus()
 	r = &RepositoryCodeSecurityConfiguration{}
-	r.GetState()
+	r.GetStatus()
 	r = nil
-	r.GetState()
+	r.GetStatus()
 }
 
 func TestRepositoryComment_GetAuthorAssociation(tt *testing.T) {

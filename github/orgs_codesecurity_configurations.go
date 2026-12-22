@@ -90,7 +90,7 @@ type CodeSecurityConfigurationWithDefaultForNewRepos struct {
 
 // RepositoryCodeSecurityConfiguration represents a code security configuration for a repository.
 type RepositoryCodeSecurityConfiguration struct {
-	State         *string                    `json:"state,omitempty"`
+	Status        *string                    `json:"status,omitempty"`
 	Configuration *CodeSecurityConfiguration `json:"configuration,omitempty"`
 }
 
