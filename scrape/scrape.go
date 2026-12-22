@@ -104,7 +104,9 @@ func (c *Client) get(urlStr string, a ...any) (*goquery.Document, error) {
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode == http.StatusNotFound {
+	// Anything outside 2xx is an error page, not the page the caller asked for,
+	// so report it rather than parsing it and returning an empty result.
+	if resp.StatusCode < http.StatusOK || resp.StatusCode >= http.StatusMultipleChoices {
 		return nil, fmt.Errorf("received %v response fetching URL %q", resp.StatusCode, u)
 	}
 
