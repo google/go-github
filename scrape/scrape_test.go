@@ -66,3 +66,48 @@ func TestGetRejectsNonOKResponse(t *testing.T) {
 		t.Fatalf("get() error = %q, want it to name the 500 status", err)
 	}
 }
+
+const loginFormHTML = `<html><body><form action="/session" method="post">` +
+	`<input type="hidden" name="authenticity_token" value="tok">` +
+	`<input type="text" name="login"><input type="password" name="password">` +
+	`</form></body></html>`
+
+func TestAuthenticateReportsRejectedLogin(t *testing.T) {
+	t.Parallel()
+
+	client, mux := setup(t)
+	mux.HandleFunc("/login", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		_, _ = w.Write([]byte(loginFormHTML))
+	})
+	// A rejected login re-renders the login form with status 200.
+	mux.HandleFunc("/session", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		_, _ = w.Write([]byte(loginFormHTML))
+	})
+
+	if err := client.Authenticate("someone", "wrong-password", ""); err == nil {
+		t.Fatal("Authenticate returned no error when the login form came back")
+	}
+}
+
+func TestAuthenticateAcceptsSuccessfulLogin(t *testing.T) {
+	t.Parallel()
+
+	client, mux := setup(t)
+	mux.HandleFunc("/login", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		_, _ = w.Write([]byte(loginFormHTML))
+	})
+	mux.HandleFunc("/session", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/", http.StatusSeeOther)
+	})
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		_, _ = w.Write([]byte(`<html><body>dashboard</body></html>`))
+	})
+
+	if err := client.Authenticate("someone", "right-password", ""); err != nil {
+		t.Fatalf("Authenticate returned an error for a successful login: %v", err)
+	}
+}
