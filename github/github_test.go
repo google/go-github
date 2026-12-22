@@ -2234,7 +2234,7 @@ func TestResponse_multipleLinkHeaders(t *testing.T) {
 
 	response := newResponse(r)
 	if response.PrevPage != 1 || response.NextPage != 3 || response.LastPage != 5 {
-		t.Errorf("got prev, next, last = %d, %d, %d, want 1, 3, 5", response.PrevPage, response.NextPage, response.LastPage)
+		t.Errorf("got prev, next, last = %v, %v, %v, want 1, 3, 5", response.PrevPage, response.NextPage, response.LastPage)
 	}
 }
 
