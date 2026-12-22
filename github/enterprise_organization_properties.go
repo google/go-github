@@ -11,7 +11,7 @@ import (
 	"net/url"
 )
 
-// EnterpriseCustomPropertySchema represents the schema response for GetEnterpriseCustomPropertiesSchema.
+// EnterpriseCustomPropertySchema represents the request body for CreateOrUpdateOrganizationCustomPropertySchema.
 type EnterpriseCustomPropertySchema struct {
 	// An ordered list of the custom property defined in the enterprise.
 	Properties []*CustomProperty `json:"properties"`
@@ -41,7 +41,7 @@ type EnterpriseCustomPropertyValuesRequest struct {
 // GitHub API docs: https://docs.github.com/enterprise-cloud@latest/rest/enterprise-admin/custom-properties-for-orgs?apiVersion=2022-11-28#get-organization-custom-properties-schema-for-an-enterprise
 //
 //meta:operation GET /enterprises/{enterprise}/org-properties/schema
-func (s *EnterpriseService) GetOrganizationCustomPropertySchema(ctx context.Context, enterprise string) (*EnterpriseCustomPropertySchema, *Response, error) {
+func (s *EnterpriseService) GetOrganizationCustomPropertySchema(ctx context.Context, enterprise string) ([]*CustomProperty, *Response, error) {
 	u := fmt.Sprintf("enterprises/%v/org-properties/schema", enterprise)
 
 	req, err := s.client.NewRequest(ctx, "GET", u, nil)
@@ -49,13 +49,13 @@ func (s *EnterpriseService) GetOrganizationCustomPropertySchema(ctx context.Cont
 		return nil, nil, err
 	}
 
-	var schema *EnterpriseCustomPropertySchema
-	resp, err := s.client.Do(req, &schema)
+	var properties []*CustomProperty
+	resp, err := s.client.Do(req, &properties)
 	if err != nil {
 		return nil, resp, err
 	}
 
-	return schema, resp, nil
+	return properties, resp, nil
 }
 
 // CreateOrUpdateOrganizationCustomPropertySchema creates new or updates existing organization custom properties defined on an enterprise in a batch.
