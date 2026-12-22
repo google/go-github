@@ -12,6 +12,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -48,5 +49,20 @@ func copyTestFile(t *testing.T, w io.Writer, filename string) {
 	err = f.Close()
 	if err != nil {
 		t.Errorf("failure closing test file: %v", err)
+	}
+}
+
+func TestGetRejectsNonOKResponse(t *testing.T) {
+	t.Parallel()
+
+	client, mux := setup(t)
+	mux.HandleFunc("/some/page", func(w http.ResponseWriter, r *http.Request) {
+		http.Error(w, "upstream failure", http.StatusInternalServerError)
+	})
+
+	if _, err := client.get("/some/page"); err == nil {
+		t.Fatal("get() returned no error for a 500 response, want an error naming the status")
+	} else if !strings.Contains(err.Error(), "500") {
+		t.Fatalf("get() error = %q, want it to name the 500 status", err)
 	}
 }
