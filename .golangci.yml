@@ -213,7 +213,6 @@ linters:
             - Import
             - IssueImportRequest
             - Organization
-            - Repository
             - RepositoryContentFileOptions
             - SourceImportAuthor
           # Body type names exempt from the "Options" suffix rule.
