@@ -860,7 +860,7 @@ func TestParseWebHook_SponsorshipChanges(t *testing.T) {
 				t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, tt.want))
 			}
 		})
-  }
+	}
 }
 
 func TestParseWebHook_DeploymentReviewRequestor(t *testing.T) {
