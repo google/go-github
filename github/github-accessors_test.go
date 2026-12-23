@@ -22359,12 +22359,52 @@ func TestEditChange_GetBody(tt *testing.T) {
 	e.GetBody()
 }
 
+func TestEditChange_GetColor(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetColor()
+	e = nil
+	e.GetColor()
+}
+
 func TestEditChange_GetDefaultBranch(tt *testing.T) {
 	tt.Parallel()
 	e := &EditChange{}
 	e.GetDefaultBranch()
 	e = nil
 	e.GetDefaultBranch()
+}
+
+func TestEditChange_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetDescription()
+	e = nil
+	e.GetDescription()
+}
+
+func TestEditChange_GetDueOn(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetDueOn()
+	e = nil
+	e.GetDueOn()
+}
+
+func TestEditChange_GetHomepage(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetHomepage()
+	e = nil
+	e.GetHomepage()
+}
+
+func TestEditChange_GetName(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetName()
+	e = nil
+	e.GetName()
 }
 
 func TestEditChange_GetOwner(tt *testing.T) {
@@ -22399,12 +22439,67 @@ func TestEditChange_GetTopics(tt *testing.T) {
 	e.GetTopics()
 }
 
+func TestEditColor_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	e := &EditColor{From: &zeroValue}
+	e.GetFrom()
+	e = &EditColor{}
+	e.GetFrom()
+	e = nil
+	e.GetFrom()
+}
+
 func TestEditDefaultBranch_GetFrom(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
 	e := &EditDefaultBranch{From: &zeroValue}
 	e.GetFrom()
 	e = &EditDefaultBranch{}
+	e.GetFrom()
+	e = nil
+	e.GetFrom()
+}
+
+func TestEditDescription_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	e := &EditDescription{From: &zeroValue}
+	e.GetFrom()
+	e = &EditDescription{}
+	e.GetFrom()
+	e = nil
+	e.GetFrom()
+}
+
+func TestEditDueOn_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	e := &EditDueOn{From: &zeroValue}
+	e.GetFrom()
+	e = &EditDueOn{}
+	e.GetFrom()
+	e = nil
+	e.GetFrom()
+}
+
+func TestEditHomepage_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	e := &EditHomepage{From: &zeroValue}
+	e.GetFrom()
+	e = &EditHomepage{}
+	e.GetFrom()
+	e = nil
+	e.GetFrom()
+}
+
+func TestEditName_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	e := &EditName{From: &zeroValue}
+	e.GetFrom()
+	e = &EditName{}
 	e.GetFrom()
 	e = nil
 	e.GetFrom()
