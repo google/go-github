@@ -56,7 +56,7 @@ func TestGetRejectsNonOKResponse(t *testing.T) {
 	t.Parallel()
 
 	client, mux := setup(t)
-	mux.HandleFunc("/some/page", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/some/page", func(w http.ResponseWriter, _ *http.Request) {
 		http.Error(w, "upstream failure", http.StatusInternalServerError)
 	})
 
@@ -76,12 +76,12 @@ func TestAuthenticateReportsRejectedLogin(t *testing.T) {
 	t.Parallel()
 
 	client, mux := setup(t)
-	mux.HandleFunc("/login", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/login", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/html")
 		_, _ = w.Write([]byte(loginFormHTML))
 	})
 	// A rejected login re-renders the login form with status 200.
-	mux.HandleFunc("/session", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/session", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/html")
 		_, _ = w.Write([]byte(loginFormHTML))
 	})
@@ -95,14 +95,14 @@ func TestAuthenticateAcceptsSuccessfulLogin(t *testing.T) {
 	t.Parallel()
 
 	client, mux := setup(t)
-	mux.HandleFunc("/login", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/login", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/html")
 		_, _ = w.Write([]byte(loginFormHTML))
 	})
 	mux.HandleFunc("/session", func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/", http.StatusSeeOther)
 	})
-	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/html")
 		_, _ = w.Write([]byte(`<html><body>dashboard</body></html>`))
 	})
