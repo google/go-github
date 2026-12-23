@@ -32,7 +32,7 @@ import (
 )
 
 const (
-	Version = "v93.0.0"
+	Version = "v94.0.0"
 
 	HeaderRateLimit     = "X-Ratelimit-Limit"
 	HeaderRateRemaining = "X-Ratelimit-Remaining"

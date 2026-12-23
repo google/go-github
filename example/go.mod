@@ -1,4 +1,4 @@
-module github.com/google/go-github/v93/example
+module github.com/google/go-github/v94/example
 
 go 1.26.0
 
@@ -7,8 +7,8 @@ require (
 	github.com/gofri/go-github-pagination v1.0.1
 	github.com/gofri/go-github-ratelimit/v2 v2.0.2
 	github.com/golang/snappy v1.0.0
-	github.com/google/go-github/otel/v93 v93.0.0
-	github.com/google/go-github/v93 v93.0.0
+	github.com/google/go-github/otel/v94 v94.0.0
+	github.com/google/go-github/v94 v94.0.0
 	github.com/jferrl/go-githubauth v1.12.0
 	github.com/sigstore/sigstore-go v1.2.2
 	go.opentelemetry.io/otel/exporters/stdout/stdouttrace v1.48.0
@@ -97,6 +97,6 @@ require (
 )
 
 // Use version at HEAD, not the latest published.
-replace github.com/google/go-github/v93 => ../
+replace github.com/google/go-github/v94 => ../
 
-replace github.com/google/go-github/otel/v93 => ../otel
+replace github.com/google/go-github/otel/v94 => ../otel
