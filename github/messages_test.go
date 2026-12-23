@@ -789,3 +789,22 @@ func TestParseWebHook_DiscussionAnswerChosenBy(t *testing.T) {
 		})
 	}
 }
+
+func TestParseWebHook_DeploymentReviewRequestor(t *testing.T) {
+	t.Parallel()
+	payload := []byte(`{"action":"requested","environment":"production","requestor":{"login":"octocat","id":1}}`)
+
+	got, err := ParseWebHook("deployment_review", payload)
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+
+	want := &DeploymentReviewEvent{
+		Action:      new("requested"),
+		Environment: new("production"),
+		Requestor:   &User{Login: new("octocat"), ID: new(int64(1))},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)
+	}
+}
