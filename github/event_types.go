@@ -2017,10 +2017,23 @@ type SponsorshipEvent struct {
 	Action        *string             `json:"action,omitempty"`
 	EffectiveDate *string             `json:"effective_date,omitempty"`
 	Changes       *SponsorshipChanges `json:"changes,omitempty"`
+	Sponsorship   *Sponsorship        `json:"sponsorship,omitempty"`
+	Enterprise    *Enterprise         `json:"enterprise,omitempty"`
 	Repository    *Repository         `json:"repository,omitempty"`
 	Organization  *Organization       `json:"organization,omitempty"`
 	Sender        *User               `json:"sender,omitempty"`
 	Installation  *Installation       `json:"installation,omitempty"`
+}
+
+// Sponsorship represents a sponsorship between a sponsor and a sponsored account.
+type Sponsorship struct {
+	NodeID       *string          `json:"node_id,omitempty"`
+	CreatedAt    *Timestamp       `json:"created_at,omitempty"`
+	Sponsorable  *User            `json:"sponsorable,omitempty"`
+	Maintainer   *User            `json:"maintainer,omitempty"`
+	Sponsor      *User            `json:"sponsor,omitempty"`
+	PrivacyLevel *string          `json:"privacy_level,omitempty"`
+	Tier         *SponsorshipTier `json:"tier,omitempty"`
 }
 
 // SponsorshipChanges represents changes made to the sponsorship.

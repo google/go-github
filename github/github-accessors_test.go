@@ -56773,6 +56773,71 @@ func TestSplunkConfig_GetSSLVerify(tt *testing.T) {
 	s.GetSSLVerify()
 }
 
+func TestSponsorship_GetCreatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	s := &Sponsorship{CreatedAt: &zeroValue}
+	s.GetCreatedAt()
+	s = &Sponsorship{}
+	s.GetCreatedAt()
+	s = nil
+	s.GetCreatedAt()
+}
+
+func TestSponsorship_GetMaintainer(tt *testing.T) {
+	tt.Parallel()
+	s := &Sponsorship{}
+	s.GetMaintainer()
+	s = nil
+	s.GetMaintainer()
+}
+
+func TestSponsorship_GetNodeID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &Sponsorship{NodeID: &zeroValue}
+	s.GetNodeID()
+	s = &Sponsorship{}
+	s.GetNodeID()
+	s = nil
+	s.GetNodeID()
+}
+
+func TestSponsorship_GetPrivacyLevel(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &Sponsorship{PrivacyLevel: &zeroValue}
+	s.GetPrivacyLevel()
+	s = &Sponsorship{}
+	s.GetPrivacyLevel()
+	s = nil
+	s.GetPrivacyLevel()
+}
+
+func TestSponsorship_GetSponsor(tt *testing.T) {
+	tt.Parallel()
+	s := &Sponsorship{}
+	s.GetSponsor()
+	s = nil
+	s.GetSponsor()
+}
+
+func TestSponsorship_GetSponsorable(tt *testing.T) {
+	tt.Parallel()
+	s := &Sponsorship{}
+	s.GetSponsorable()
+	s = nil
+	s.GetSponsorable()
+}
+
+func TestSponsorship_GetTier(tt *testing.T) {
+	tt.Parallel()
+	s := &Sponsorship{}
+	s.GetTier()
+	s = nil
+	s.GetTier()
+}
+
 func TestSponsorshipChanges_GetPrivacyLevel(tt *testing.T) {
 	tt.Parallel()
 	s := &SponsorshipChanges{}
@@ -56819,6 +56884,14 @@ func TestSponsorshipEvent_GetEffectiveDate(tt *testing.T) {
 	s.GetEffectiveDate()
 }
 
+func TestSponsorshipEvent_GetEnterprise(tt *testing.T) {
+	tt.Parallel()
+	s := &SponsorshipEvent{}
+	s.GetEnterprise()
+	s = nil
+	s.GetEnterprise()
+}
+
 func TestSponsorshipEvent_GetInstallation(tt *testing.T) {
 	tt.Parallel()
 	s := &SponsorshipEvent{}
@@ -56849,6 +56922,14 @@ func TestSponsorshipEvent_GetSender(tt *testing.T) {
 	s.GetSender()
 	s = nil
 	s.GetSender()
+}
+
+func TestSponsorshipEvent_GetSponsorship(tt *testing.T) {
+	tt.Parallel()
+	s := &SponsorshipEvent{}
+	s.GetSponsorship()
+	s = nil
+	s.GetSponsorship()
 }
 
 func TestSponsorshipPrivacyLevelChange_GetFrom(tt *testing.T) {

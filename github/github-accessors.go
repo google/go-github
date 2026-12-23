@@ -45630,6 +45630,62 @@ func (s *SplunkConfig) GetSSLVerify() bool {
 	return s.SSLVerify
 }
 
+// GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
+func (s *Sponsorship) GetCreatedAt() Timestamp {
+	if s == nil || s.CreatedAt == nil {
+		return Timestamp{}
+	}
+	return *s.CreatedAt
+}
+
+// GetMaintainer returns the Maintainer field.
+func (s *Sponsorship) GetMaintainer() *User {
+	if s == nil {
+		return nil
+	}
+	return s.Maintainer
+}
+
+// GetNodeID returns the NodeID field if it's non-nil, zero value otherwise.
+func (s *Sponsorship) GetNodeID() string {
+	if s == nil || s.NodeID == nil {
+		return ""
+	}
+	return *s.NodeID
+}
+
+// GetPrivacyLevel returns the PrivacyLevel field if it's non-nil, zero value otherwise.
+func (s *Sponsorship) GetPrivacyLevel() string {
+	if s == nil || s.PrivacyLevel == nil {
+		return ""
+	}
+	return *s.PrivacyLevel
+}
+
+// GetSponsor returns the Sponsor field.
+func (s *Sponsorship) GetSponsor() *User {
+	if s == nil {
+		return nil
+	}
+	return s.Sponsor
+}
+
+// GetSponsorable returns the Sponsorable field.
+func (s *Sponsorship) GetSponsorable() *User {
+	if s == nil {
+		return nil
+	}
+	return s.Sponsorable
+}
+
+// GetTier returns the Tier field.
+func (s *Sponsorship) GetTier() *SponsorshipTier {
+	if s == nil {
+		return nil
+	}
+	return s.Tier
+}
+
 // GetPrivacyLevel returns the PrivacyLevel field.
 func (s *SponsorshipChanges) GetPrivacyLevel() *SponsorshipPrivacyLevelChange {
 	if s == nil {
@@ -45670,6 +45726,14 @@ func (s *SponsorshipEvent) GetEffectiveDate() string {
 	return *s.EffectiveDate
 }
 
+// GetEnterprise returns the Enterprise field.
+func (s *SponsorshipEvent) GetEnterprise() *Enterprise {
+	if s == nil {
+		return nil
+	}
+	return s.Enterprise
+}
+
 // GetInstallation returns the Installation field.
 func (s *SponsorshipEvent) GetInstallation() *Installation {
 	if s == nil {
@@ -45700,6 +45764,14 @@ func (s *SponsorshipEvent) GetSender() *User {
 		return nil
 	}
 	return s.Sender
+}
+
+// GetSponsorship returns the Sponsorship field.
+func (s *SponsorshipEvent) GetSponsorship() *Sponsorship {
+	if s == nil {
+		return nil
+	}
+	return s.Sponsorship
 }
 
 // GetFrom returns the From field if it's non-nil, zero value otherwise.
