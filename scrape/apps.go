@@ -121,7 +121,9 @@ type AppManifest struct {
 	CallbackURLs []string `json:"callback_urls,omitempty"`
 	// Required. The configuration of the GitHub App's webhook.
 	HookAttributes map[string]string `json:"hook_attributes,omitempty"`
-	// The full URL to redirect to after the person installs the GitHub App.
+	// Required. The full URL to redirect to after the person registers the GitHub App
+	// from the manifest. GitHub's documentation does not mark it as required, but GitHub
+	// rejects a manifest without it.
 	RedirectURL *string `json:"redirect_url,omitempty"`
 	// A description of the GitHub App.
 	Description *string `json:"description,omitempty"`
@@ -134,8 +136,10 @@ type AppManifest struct {
 	DefaultPermissions *github.InstallationPermissions `json:"default_permissions,omitempty"`
 }
 
-// CreateApp creates a new GitHub App with the given manifest configuration.
-// orgName is optional, and if provided, the App will be created within the specified organization.
+// CreateApp starts the registration of a new GitHub App with the given manifest configuration.
+// It does not create the App: GitHub answers with a page where the person has to confirm
+// the registration first.
+// orgName is optional, and if provided, the App will be registered within the specified organization.
 func (c *Client) CreateApp(m *AppManifest, orgName string) (*http.Response, error) {
 	path := "/settings/apps/new"
 
