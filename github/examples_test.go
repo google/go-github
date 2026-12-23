@@ -88,15 +88,15 @@ func ExampleRepositoriesService_CreateFile() {
 	ctx := context.Background()
 	fileContent := []byte("This is the content of my file\nand the 2nd line of it")
 
-	// Note: the file needs to be absent from the repository as you are not
-	// specifying a SHA reference here.
-	opts := &github.RepositoryContentFileOptions{
-		Message:   new("This is my commit message"),
+	// Note: the file needs to be absent from the repository. Use UpdateFile
+	// to change a file that already exists.
+	body := github.CreateFileRequest{
+		Message:   "This is my commit message",
 		Content:   fileContent,
 		Branch:    new("master"),
 		Committer: &github.CommitAuthor{Name: new("FirstName LastName"), Email: new("user@example.com")},
 	}
-	if _, _, err := client.Repositories.CreateFile(ctx, "myOrganization", "myRepository", "myNewFile.md", opts); err != nil {
+	if _, _, err := client.Repositories.CreateFile(ctx, "myOrganization", "myRepository", "myNewFile.md", body); err != nil {
 		log.Fatalf("Error creating file: %v", err)
 	}
 }

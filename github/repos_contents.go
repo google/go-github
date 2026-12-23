@@ -57,11 +57,36 @@ type RepositoryContentResponse struct {
 	Commit  `json:"commit"`
 }
 
-// RepositoryContentFileOptions specifies optional parameters for CreateFile, UpdateFile, and DeleteFile.
-type RepositoryContentFileOptions struct {
-	Message   *string       `json:"message,omitempty"`
-	Content   []byte        `json:"content"` // unencoded
-	SHA       *string       `json:"sha,omitempty"`
+// CreateFileRequest represents a request to create a file in a repository.
+type CreateFileRequest struct {
+	// Message is the commit message.
+	Message string `json:"message"`
+	// Content is the unencoded content of the new file.
+	Content   []byte        `json:"content"`
+	Branch    *string       `json:"branch,omitempty"`
+	Author    *CommitAuthor `json:"author,omitempty"`
+	Committer *CommitAuthor `json:"committer,omitempty"`
+}
+
+// UpdateFileRequest represents a request to update a file in a repository.
+type UpdateFileRequest struct {
+	// Message is the commit message.
+	Message string `json:"message"`
+	// Content is the unencoded new content of the file.
+	Content []byte `json:"content"`
+	// SHA is the blob SHA of the file being replaced.
+	SHA       string        `json:"sha"`
+	Branch    *string       `json:"branch,omitempty"`
+	Author    *CommitAuthor `json:"author,omitempty"`
+	Committer *CommitAuthor `json:"committer,omitempty"`
+}
+
+// DeleteFileRequest represents a request to delete a file from a repository.
+type DeleteFileRequest struct {
+	// Message is the commit message.
+	Message string `json:"message"`
+	// SHA is the blob SHA of the file being deleted.
+	SHA       string        `json:"sha"`
 	Branch    *string       `json:"branch,omitempty"`
 	Author    *CommitAuthor `json:"author,omitempty"`
 	Committer *CommitAuthor `json:"committer,omitempty"`
@@ -269,7 +294,7 @@ func (s *RepositoriesService) GetContents(ctx context.Context, owner, repo, path
 // GitHub API docs: https://docs.github.com/rest/repos/contents?apiVersion=2022-11-28#create-or-update-file-contents
 //
 //meta:operation PUT /repos/{owner}/{repo}/contents/{path}
-func (s *RepositoriesService) CreateFile(ctx context.Context, owner, repo, path string, body *RepositoryContentFileOptions) (*RepositoryContentResponse, *Response, error) {
+func (s *RepositoriesService) CreateFile(ctx context.Context, owner, repo, path string, body CreateFileRequest) (*RepositoryContentResponse, *Response, error) {
 	escapedPath := (&url.URL{Path: path}).EscapedPath()
 	u := fmt.Sprintf("repos/%v/%v/contents/%v", owner, repo, escapedPath)
 	req, err := s.client.NewRequest(ctx, "PUT", u, body)
@@ -294,7 +319,7 @@ func (s *RepositoriesService) CreateFile(ctx context.Context, owner, repo, path 
 // GitHub API docs: https://docs.github.com/rest/repos/contents?apiVersion=2022-11-28#create-or-update-file-contents
 //
 //meta:operation PUT /repos/{owner}/{repo}/contents/{path}
-func (s *RepositoriesService) UpdateFile(ctx context.Context, owner, repo, path string, body *RepositoryContentFileOptions) (*RepositoryContentResponse, *Response, error) {
+func (s *RepositoriesService) UpdateFile(ctx context.Context, owner, repo, path string, body UpdateFileRequest) (*RepositoryContentResponse, *Response, error) {
 	escapedPath := (&url.URL{Path: path}).EscapedPath()
 	u := fmt.Sprintf("repos/%v/%v/contents/%v", owner, repo, escapedPath)
 	req, err := s.client.NewRequest(ctx, "PUT", u, body)
@@ -319,10 +344,10 @@ func (s *RepositoriesService) UpdateFile(ctx context.Context, owner, repo, path 
 // GitHub API docs: https://docs.github.com/rest/repos/contents?apiVersion=2022-11-28#delete-a-file
 //
 //meta:operation DELETE /repos/{owner}/{repo}/contents/{path}
-func (s *RepositoriesService) DeleteFile(ctx context.Context, owner, repo, path string, opts *RepositoryContentFileOptions) (*RepositoryContentResponse, *Response, error) {
+func (s *RepositoriesService) DeleteFile(ctx context.Context, owner, repo, path string, body DeleteFileRequest) (*RepositoryContentResponse, *Response, error) {
 	escapedPath := (&url.URL{Path: path}).EscapedPath()
 	u := fmt.Sprintf("repos/%v/%v/contents/%v", owner, repo, escapedPath)
-	req, err := s.client.NewRequest(ctx, "DELETE", u, opts)
+	req, err := s.client.NewRequest(ctx, "DELETE", u, body)
 	if err != nil {
 		return nil, nil, err
 	}
