@@ -21067,12 +21067,12 @@ func TestDeploymentReviewEvent_GetRepo(tt *testing.T) {
 	d.GetRepo()
 }
 
-func TestDeploymentReviewEvent_GetRequester(tt *testing.T) {
+func TestDeploymentReviewEvent_GetRequestor(tt *testing.T) {
 	tt.Parallel()
 	d := &DeploymentReviewEvent{}
-	d.GetRequester()
+	d.GetRequestor()
 	d = nil
-	d.GetRequester()
+	d.GetRequestor()
 }
 
 func TestDeploymentReviewEvent_GetReviewers(tt *testing.T) {

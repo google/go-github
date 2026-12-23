@@ -16782,12 +16782,12 @@ func (d *DeploymentReviewEvent) GetRepo() *Repository {
 	return d.Repo
 }
 
-// GetRequester returns the Requester field.
-func (d *DeploymentReviewEvent) GetRequester() *User {
+// GetRequestor returns the Requestor field.
+func (d *DeploymentReviewEvent) GetRequestor() *User {
 	if d == nil {
 		return nil
 	}
-	return d.Requester
+	return d.Requestor
 }
 
 // GetReviewers returns the Reviewers slice if it's non-nil, nil otherwise.
