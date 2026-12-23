@@ -1,12 +1,12 @@
 version: v2.13.1 # this is the version of golangci-lint
 plugins:
-  - module: "github.com/google/go-github/v93/tools/extraneousnew"
+  - module: "github.com/google/go-github/v94/tools/extraneousnew"
     path: ./tools/extraneousnew
-  - module: "github.com/google/go-github/v93/tools/fmtpercentv"
+  - module: "github.com/google/go-github/v94/tools/fmtpercentv"
     path: ./tools/fmtpercentv
-  - module: "github.com/google/go-github/v93/tools/paramcheck"
+  - module: "github.com/google/go-github/v94/tools/paramcheck"
     path: ./tools/paramcheck
-  - module: "github.com/google/go-github/v93/tools/sliceofpointers"
+  - module: "github.com/google/go-github/v94/tools/sliceofpointers"
     path: ./tools/sliceofpointers
-  - module: "github.com/google/go-github/v93/tools/structfield"
+  - module: "github.com/google/go-github/v94/tools/structfield"
     path: ./tools/structfield
