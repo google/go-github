@@ -48606,6 +48606,14 @@ func (u *UpdateIssueRequest) GetMilestone() int {
 	return *u.Milestone
 }
 
+// GetRemoveType returns the RemoveType field.
+func (u *UpdateIssueRequest) GetRemoveType() bool {
+	if u == nil {
+		return false
+	}
+	return u.RemoveType
+}
+
 // GetState returns the State field if it's non-nil, zero value otherwise.
 func (u *UpdateIssueRequest) GetState() string {
 	if u == nil || u.State == nil {
