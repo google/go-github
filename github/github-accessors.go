@@ -45630,16 +45630,16 @@ func (s *SplunkConfig) GetSSLVerify() bool {
 	return s.SSLVerify
 }
 
-// GetPrivacyLevel returns the PrivacyLevel field if it's non-nil, zero value otherwise.
-func (s *SponsorshipChanges) GetPrivacyLevel() string {
-	if s == nil || s.PrivacyLevel == nil {
-		return ""
+// GetPrivacyLevel returns the PrivacyLevel field.
+func (s *SponsorshipChanges) GetPrivacyLevel() *SponsorshipPrivacyLevelChange {
+	if s == nil {
+		return nil
 	}
-	return *s.PrivacyLevel
+	return s.PrivacyLevel
 }
 
 // GetTier returns the Tier field.
-func (s *SponsorshipChanges) GetTier() *SponsorshipTier {
+func (s *SponsorshipChanges) GetTier() *SponsorshipTierChange {
 	if s == nil {
 		return nil
 	}
@@ -45703,11 +45703,83 @@ func (s *SponsorshipEvent) GetSender() *User {
 }
 
 // GetFrom returns the From field if it's non-nil, zero value otherwise.
-func (s *SponsorshipTier) GetFrom() string {
+func (s *SponsorshipPrivacyLevelChange) GetFrom() string {
 	if s == nil || s.From == nil {
 		return ""
 	}
 	return *s.From
+}
+
+// GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetCreatedAt() Timestamp {
+	if s == nil || s.CreatedAt == nil {
+		return Timestamp{}
+	}
+	return *s.CreatedAt
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetDescription() string {
+	if s == nil || s.Description == nil {
+		return ""
+	}
+	return *s.Description
+}
+
+// GetIsCustomAmount returns the IsCustomAmount field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetIsCustomAmount() bool {
+	if s == nil || s.IsCustomAmount == nil {
+		return false
+	}
+	return *s.IsCustomAmount
+}
+
+// GetIsOneTime returns the IsOneTime field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetIsOneTime() bool {
+	if s == nil || s.IsOneTime == nil {
+		return false
+	}
+	return *s.IsOneTime
+}
+
+// GetMonthlyPriceInCents returns the MonthlyPriceInCents field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetMonthlyPriceInCents() int {
+	if s == nil || s.MonthlyPriceInCents == nil {
+		return 0
+	}
+	return *s.MonthlyPriceInCents
+}
+
+// GetMonthlyPriceInDollars returns the MonthlyPriceInDollars field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetMonthlyPriceInDollars() int {
+	if s == nil || s.MonthlyPriceInDollars == nil {
+		return 0
+	}
+	return *s.MonthlyPriceInDollars
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetName() string {
+	if s == nil || s.Name == nil {
+		return ""
+	}
+	return *s.Name
+}
+
+// GetNodeID returns the NodeID field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetNodeID() string {
+	if s == nil || s.NodeID == nil {
+		return ""
+	}
+	return *s.NodeID
+}
+
+// GetFrom returns the From field.
+func (s *SponsorshipTierChange) GetFrom() *SponsorshipTier {
+	if s == nil {
+		return nil
+	}
+	return s.From
 }
 
 // GetKey returns the Key field.

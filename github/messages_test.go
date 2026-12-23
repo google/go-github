@@ -15,6 +15,7 @@ import (
 	"net/url"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/google/go-cmp/cmp"
 )
@@ -780,6 +781,78 @@ func TestParseWebHook_DiscussionAnswerChosenBy(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			got, err := ParseWebHook(tt.messageType, []byte(tt.payload))
+			if err != nil {
+				t.Fatalf("ParseWebHook returned error: %v", err)
+			}
+			if !cmp.Equal(got, tt.want) {
+				t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, tt.want))
+			}
+		})
+	}
+}
+
+func TestParseWebHook_SponsorshipChanges(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name    string
+		payload string
+		want    *SponsorshipEvent
+	}{
+		{
+			name: "pending_tier_change",
+			payload: `{
+				"action": "pending_tier_change",
+				"effective_date": "2019-12-30T00:00:00+00:00",
+				"changes": {
+					"tier": {
+						"from": {
+							"node_id": "MDEyOlNwb25zb3JzVGllcjI=",
+							"created_at": "2019-12-20T19:26:26Z",
+							"description": "bar",
+							"monthly_price_in_cents": 1000,
+							"monthly_price_in_dollars": 10,
+							"name": "$10 a month",
+							"is_one_time": false,
+							"is_custom_amount": false
+						}
+					}
+				}
+			}`,
+			want: &SponsorshipEvent{
+				Action:        new("pending_tier_change"),
+				EffectiveDate: new("2019-12-30T00:00:00+00:00"),
+				Changes: &SponsorshipChanges{
+					Tier: &SponsorshipTierChange{
+						From: &SponsorshipTier{
+							NodeID:                new("MDEyOlNwb25zb3JzVGllcjI="),
+							CreatedAt:             &Timestamp{time.Date(2019, time.December, 20, 19, 26, 26, 0, time.UTC)},
+							Description:           new("bar"),
+							MonthlyPriceInCents:   new(1000),
+							MonthlyPriceInDollars: new(10),
+							Name:                  new("$10 a month"),
+							IsOneTime:             new(false),
+							IsCustomAmount:        new(false),
+						},
+					},
+				},
+			},
+		},
+		{
+			name:    "edited",
+			payload: `{"action":"edited","changes":{"privacy_level":{"from":"private"}}}`,
+			want: &SponsorshipEvent{
+				Action: new("edited"),
+				Changes: &SponsorshipChanges{
+					PrivacyLevel: &SponsorshipPrivacyLevelChange{From: new("private")},
+				},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, err := ParseWebHook("sponsorship", []byte(tt.payload))
 			if err != nil {
 				t.Fatalf("ParseWebHook returned error: %v", err)
 			}
