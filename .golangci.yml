@@ -210,11 +210,9 @@ linters:
             - EncryptedSecret
             - EnterpriseSecurityAnalysisSettings
             - Hook
-            - Import
             - IssueImportRequest
             - Organization
             - RepositoryContentFileOptions
-            - SourceImportAuthor
           # Body type names exempt from the "Options" suffix rule.
           # TODO: fix and remove these exceptions.
           body-allowed-wrong-names:
