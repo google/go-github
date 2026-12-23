@@ -50,6 +50,9 @@ func TestAuthorizationsAppOperations(t *testing.T) {
 	}
 	failIfNotStatusCode(t, resp, 404)
 
+	// Resetting and revoking the token changes the user's authorizations.
+	skipIfWriteDisabled(t)
+
 	// Let's reset the token
 	resetAuth, resp, err := appAuthenticatedClient.Authorizations.Reset(t.Context(), clientID, accessToken)
 	failOnError(t, err)

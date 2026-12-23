@@ -27,6 +27,7 @@ func createActivityTestRepository(t *testing.T) (owner, repo string) {
 
 func TestActivity_Starring(t *testing.T) {
 	skipIfMissingAuth(t)
+	skipIfWriteDisabled(t)
 	owner, repo := createActivityTestRepository(t)
 
 	// a new repository is not starred
@@ -118,6 +119,7 @@ func createSubscription(t *testing.T, owner, repo string) {
 
 func TestActivity_Watching(t *testing.T) {
 	skipIfMissingAuth(t)
+	skipIfWriteDisabled(t)
 	owner, repo := createActivityTestRepository(t)
 
 	createSubscription(t, owner, repo)
