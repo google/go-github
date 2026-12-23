@@ -19,20 +19,6 @@ type BillingService service
 // MinutesUsedBreakdown counts the actions minutes used by machine type (e.g. UBUNTU, WINDOWS, MACOS).
 type MinutesUsedBreakdown = map[string]int
 
-// PackagesBilling represents billing of GitHub Packages .
-type PackagesBilling struct {
-	TotalGigabytesBandwidthUsed     int `json:"total_gigabytes_bandwidth_used"`
-	TotalPaidGigabytesBandwidthUsed int `json:"total_paid_gigabytes_bandwidth_used"`
-	IncludedGigabytesBandwidth      int `json:"included_gigabytes_bandwidth"`
-}
-
-// StorageBilling represents a GitHub Storage billing.
-type StorageBilling struct {
-	DaysLeftInBillingCycle       int `json:"days_left_in_billing_cycle"`
-	EstimatedPaidStorageForMonth int `json:"estimated_paid_storage_for_month"`
-	EstimatedStorageForMonth     int `json:"estimated_storage_for_month"`
-}
-
 // ActiveCommittersListOptions specifies optional parameters to the
 // BillingService.GetAdvancedSecurityActiveCommittersOrg method.
 type ActiveCommittersListOptions struct {
@@ -171,53 +157,6 @@ type PremiumRequestUsageReport struct {
 	UsageItems []*PremiumRequestUsageItem `json:"usageItems"`
 }
 
-// GetOrganizationPackagesBilling returns the free and paid storage used for GitHub Packages in gigabytes for an Org.
-//
-// Deprecated: This endpoint has been deprecated by GitHub.
-//
-// GitHub API docs: https://docs.github.com/rest/billing/billing?apiVersion=2022-11-28#get-github-packages-billing-for-an-organization
-//
-//meta:operation GET /orgs/{org}/settings/billing/packages
-func (s *BillingService) GetOrganizationPackagesBilling(ctx context.Context, org string) (*PackagesBilling, *Response, error) {
-	u := fmt.Sprintf("orgs/%v/settings/billing/packages", org)
-	req, err := s.client.NewRequest(ctx, "GET", u, nil)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var result *PackagesBilling
-	resp, err := s.client.Do(req, &result)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return result, resp, nil
-}
-
-// GetOrganizationStorageBilling returns the estimated paid and estimated total storage used for GitHub Actions
-// and GitHub Packages in gigabytes for an Org.
-//
-// Deprecated: This endpoint has been deprecated by GitHub.
-//
-// GitHub API docs: https://docs.github.com/rest/billing/billing?apiVersion=2022-11-28#get-shared-storage-billing-for-an-organization
-//
-//meta:operation GET /orgs/{org}/settings/billing/shared-storage
-func (s *BillingService) GetOrganizationStorageBilling(ctx context.Context, org string) (*StorageBilling, *Response, error) {
-	u := fmt.Sprintf("orgs/%v/settings/billing/shared-storage", org)
-	req, err := s.client.NewRequest(ctx, "GET", u, nil)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var result *StorageBilling
-	resp, err := s.client.Do(req, &result)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return result, resp, nil
-}
-
 // GetOrganizationAdvancedSecurityActiveCommitters returns the GitHub Advanced Security active committers for an organization per repository.
 //
 // GitHub API docs: https://docs.github.com/enterprise-cloud@latest/rest/billing/billing?apiVersion=2022-11-28#get-github-advanced-security-active-committers-for-an-organization
@@ -242,53 +181,6 @@ func (s *BillingService) GetOrganizationAdvancedSecurityActiveCommitters(ctx con
 	}
 
 	return result, resp, nil
-}
-
-// GetPackagesBilling returns the free and paid storage used for GitHub Packages in gigabytes for a user.
-//
-// Deprecated: This endpoint has been deprecated by GitHub.
-//
-// GitHub API docs: https://docs.github.com/rest/billing/billing?apiVersion=2022-11-28#get-github-packages-billing-for-a-user
-//
-//meta:operation GET /users/{username}/settings/billing/packages
-func (s *BillingService) GetPackagesBilling(ctx context.Context, user string) (*PackagesBilling, *Response, error) {
-	u := fmt.Sprintf("users/%v/settings/billing/packages", user)
-	req, err := s.client.NewRequest(ctx, "GET", u, nil)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var packagesUserBilling *PackagesBilling
-	resp, err := s.client.Do(req, &packagesUserBilling)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return packagesUserBilling, resp, nil
-}
-
-// GetStorageBilling returns the estimated paid and estimated total storage used for GitHub Actions
-// and GitHub Packages in gigabytes for a user.
-//
-// Deprecated: This endpoint has been deprecated by GitHub.
-//
-// GitHub API docs: https://docs.github.com/rest/billing/billing?apiVersion=2022-11-28#get-shared-storage-billing-for-a-user
-//
-//meta:operation GET /users/{username}/settings/billing/shared-storage
-func (s *BillingService) GetStorageBilling(ctx context.Context, user string) (*StorageBilling, *Response, error) {
-	u := fmt.Sprintf("users/%v/settings/billing/shared-storage", user)
-	req, err := s.client.NewRequest(ctx, "GET", u, nil)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	var storageUserBilling *StorageBilling
-	resp, err := s.client.Do(req, &storageUserBilling)
-	if err != nil {
-		return nil, resp, err
-	}
-
-	return storageUserBilling, resp, nil
 }
 
 // GetOrganizationUsageReport returns a report of the total usage for an organization using the enhanced billing platform.

@@ -38160,30 +38160,6 @@ func TestPackageRubygemsMetadata_GetVersionInfo(tt *testing.T) {
 	p.GetVersionInfo()
 }
 
-func TestPackagesBilling_GetIncludedGigabytesBandwidth(tt *testing.T) {
-	tt.Parallel()
-	p := &PackagesBilling{}
-	p.GetIncludedGigabytesBandwidth()
-	p = nil
-	p.GetIncludedGigabytesBandwidth()
-}
-
-func TestPackagesBilling_GetTotalGigabytesBandwidthUsed(tt *testing.T) {
-	tt.Parallel()
-	p := &PackagesBilling{}
-	p.GetTotalGigabytesBandwidthUsed()
-	p = nil
-	p.GetTotalGigabytesBandwidthUsed()
-}
-
-func TestPackagesBilling_GetTotalPaidGigabytesBandwidthUsed(tt *testing.T) {
-	tt.Parallel()
-	p := &PackagesBilling{}
-	p.GetTotalPaidGigabytesBandwidthUsed()
-	p = nil
-	p.GetTotalPaidGigabytesBandwidthUsed()
-}
-
 func TestPackageVersion_GetAuthor(tt *testing.T) {
 	tt.Parallel()
 	p := &PackageVersion{}
@@ -57260,30 +57236,6 @@ func TestStatusEvent_GetUpdatedAt(tt *testing.T) {
 	s.GetUpdatedAt()
 	s = nil
 	s.GetUpdatedAt()
-}
-
-func TestStorageBilling_GetDaysLeftInBillingCycle(tt *testing.T) {
-	tt.Parallel()
-	s := &StorageBilling{}
-	s.GetDaysLeftInBillingCycle()
-	s = nil
-	s.GetDaysLeftInBillingCycle()
-}
-
-func TestStorageBilling_GetEstimatedPaidStorageForMonth(tt *testing.T) {
-	tt.Parallel()
-	s := &StorageBilling{}
-	s.GetEstimatedPaidStorageForMonth()
-	s = nil
-	s.GetEstimatedPaidStorageForMonth()
-}
-
-func TestStorageBilling_GetEstimatedStorageForMonth(tt *testing.T) {
-	tt.Parallel()
-	s := &StorageBilling{}
-	s.GetEstimatedStorageForMonth()
-	s = nil
-	s.GetEstimatedStorageForMonth()
 }
 
 func TestSubIssueRequest_GetAfterID(tt *testing.T) {
