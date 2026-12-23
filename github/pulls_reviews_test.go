@@ -234,51 +234,51 @@ func TestPullRequestReviewRequest_isComfortFadePreview(t *testing.T) {
 
 	tests := []struct {
 		name     string
-		review   *PullRequestReviewRequest
+		review   PullRequestReviewRequest
 		wantErr  error
 		wantBool bool
 	}{{
 		name:     "empty review",
-		review:   &PullRequestReviewRequest{},
+		review:   PullRequestReviewRequest{},
 		wantBool: false,
 	}, {
 		name:     "nil comment",
-		review:   &PullRequestReviewRequest{Comments: []*DraftReviewComment{nil}},
+		review:   PullRequestReviewRequest{Comments: []*DraftReviewComment{nil}},
 		wantBool: false,
 	}, {
 		name: "old-style review",
-		review: &PullRequestReviewRequest{
+		review: PullRequestReviewRequest{
 			Comments: []*DraftReviewComment{{
-				Path:     &path,
-				Body:     &body,
+				Path:     path,
+				Body:     body,
 				Position: &pos1,
 			}, {
-				Path:     &path,
-				Body:     &body,
+				Path:     path,
+				Body:     body,
 				Position: &pos2,
 			}, {
-				Path:     &path,
-				Body:     &body,
+				Path:     path,
+				Body:     body,
 				Position: &pos3,
 			}},
 		},
 		wantBool: false,
 	}, {
 		name: "new-style review",
-		review: &PullRequestReviewRequest{
+		review: PullRequestReviewRequest{
 			Comments: []*DraftReviewComment{{
-				Path: &path,
-				Body: &body,
+				Path: path,
+				Body: body,
 				Side: &right,
 				Line: &line1,
 			}, {
-				Path: &path,
-				Body: &body,
+				Path: path,
+				Body: body,
 				Side: &left,
 				Line: &line2,
 			}, {
-				Path: &path,
-				Body: &body,
+				Path: path,
+				Body: body,
 				Side: &right,
 				Line: &line3,
 			}},
@@ -286,10 +286,10 @@ func TestPullRequestReviewRequest_isComfortFadePreview(t *testing.T) {
 		wantBool: true,
 	}, {
 		name: "blended comment",
-		review: &PullRequestReviewRequest{
+		review: PullRequestReviewRequest{
 			Comments: []*DraftReviewComment{{
-				Path:     &path,
-				Body:     &body,
+				Path:     path,
+				Body:     body,
 				Position: &pos1, // can't have both styles.
 				Side:     &right,
 				Line:     &line1,
@@ -298,14 +298,14 @@ func TestPullRequestReviewRequest_isComfortFadePreview(t *testing.T) {
 		wantErr: ErrMixedCommentStyles,
 	}, {
 		name: "position then line",
-		review: &PullRequestReviewRequest{
+		review: PullRequestReviewRequest{
 			Comments: []*DraftReviewComment{{
-				Path:     &path,
-				Body:     &body,
+				Path:     path,
+				Body:     body,
 				Position: &pos1,
 			}, {
-				Path: &path,
-				Body: &body,
+				Path: path,
+				Body: body,
 				Side: &right,
 				Line: &line1,
 			}},
@@ -313,15 +313,15 @@ func TestPullRequestReviewRequest_isComfortFadePreview(t *testing.T) {
 		wantErr: ErrMixedCommentStyles,
 	}, {
 		name: "line then position",
-		review: &PullRequestReviewRequest{
+		review: PullRequestReviewRequest{
 			Comments: []*DraftReviewComment{{
-				Path: &path,
-				Body: &body,
+				Path: path,
+				Body: body,
 				Side: &right,
 				Line: &line1,
 			}, {
-				Path:     &path,
-				Body:     &body,
+				Path:     path,
+				Body:     body,
 				Position: &pos1,
 			}},
 		},
@@ -358,7 +358,7 @@ func TestPullRequestsService_CreateReview(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &PullRequestReviewRequest{
+	body := PullRequestReviewRequest{
 		CommitID: new("commit_id"),
 		Body:     new("b"),
 		Event:    new("APPROVE"),
@@ -366,12 +366,12 @@ func TestPullRequestsService_CreateReview(t *testing.T) {
 
 	mux.HandleFunc("/repos/o/r/pulls/1/reviews", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
-		testJSONBody(t, r, input)
+		testJSONBody(t, r, body)
 		fmt.Fprint(w, `{"id":1}`)
 	})
 
 	ctx := t.Context()
-	review, _, err := client.PullRequests.CreateReview(ctx, "o", "r", 1, input)
+	review, _, err := client.PullRequests.CreateReview(ctx, "o", "r", 1, body)
 	if err != nil {
 		t.Errorf("PullRequests.CreateReview returned error: %v", err)
 	}
@@ -383,12 +383,12 @@ func TestPullRequestsService_CreateReview(t *testing.T) {
 
 	const methodName = "CreateReview"
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, err = client.PullRequests.CreateReview(ctx, "\n", "\n", -1, input)
+		_, _, err = client.PullRequests.CreateReview(ctx, "\n", "\n", -1, body)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		got, resp, err := client.PullRequests.CreateReview(ctx, "o", "r", 1, input)
+		got, resp, err := client.PullRequests.CreateReview(ctx, "o", "r", 1, body)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}
@@ -401,7 +401,7 @@ func TestPullRequestsService_CreateReview_invalidOwner(t *testing.T) {
 	client, _, _ := setup(t)
 
 	ctx := t.Context()
-	_, _, err := client.PullRequests.CreateReview(ctx, "%", "r", 1, &PullRequestReviewRequest{})
+	_, _, err := client.PullRequests.CreateReview(ctx, "%", "r", 1, PullRequestReviewRequest{})
 	testURLParseError(t, err)
 }
 
@@ -413,15 +413,15 @@ func TestPullRequestsService_CreateReview_badReview(t *testing.T) {
 
 	path := "path/to/file.go"
 	body := "this is a comment body"
-	badReview := &PullRequestReviewRequest{
+	badReview := PullRequestReviewRequest{
 		Comments: []*DraftReviewComment{{
-			Path: &path,
-			Body: &body,
+			Path: path,
+			Body: body,
 			Side: new("RIGHT"),
 			Line: new(11),
 		}, {
-			Path:     &path,
-			Body:     &body,
+			Path:     path,
+			Body:     body,
 			Position: new(1),
 		}},
 	}
@@ -437,23 +437,23 @@ func TestPullRequestsService_CreateReview_addHeader(t *testing.T) {
 	client, mux, _ := setup(t)
 
 	path := "path/to/file.go"
-	body := "this is a comment body"
+	commentBody := "this is a comment body"
 	left, right := "LEFT", "RIGHT"
 	line1, line2, line3 := 11, 22, 33
-	input := &PullRequestReviewRequest{
+	body := PullRequestReviewRequest{
 		Comments: []*DraftReviewComment{{
-			Path: &path,
-			Body: &body,
+			Path: path,
+			Body: commentBody,
 			Side: &right,
 			Line: &line1,
 		}, {
-			Path: &path,
-			Body: &body,
+			Path: path,
+			Body: commentBody,
 			Side: &left,
 			Line: &line2,
 		}, {
-			Path: &path,
-			Body: &body,
+			Path: path,
+			Body: commentBody,
 			Side: &right,
 			Line: &line3,
 		}},
@@ -461,13 +461,13 @@ func TestPullRequestsService_CreateReview_addHeader(t *testing.T) {
 
 	mux.HandleFunc("/repos/o/r/pulls/1/reviews", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
-		testJSONBody(t, r, input)
+		testJSONBody(t, r, body)
 		fmt.Fprint(w, `{"id":1}`)
 	})
 
 	ctx := t.Context()
 
-	_, _, err := client.PullRequests.CreateReview(ctx, "o", "r", 1, input)
+	_, _, err := client.PullRequests.CreateReview(ctx, "o", "r", 1, body)
 	if err != nil {
 		t.Errorf("CreateReview addHeader err = %v, want nil", err)
 	}

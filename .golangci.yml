@@ -213,7 +213,6 @@ linters:
             - Import
             - IssueImportRequest
             - Organization
-            - PullRequestReviewRequest
             - Repository
             - RepositoryContentFileOptions
             - SourceImportAuthor

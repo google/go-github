@@ -17726,12 +17726,12 @@ func (d *DispatchRequestOptions) GetEventType() string {
 	return d.EventType
 }
 
-// GetBody returns the Body field if it's non-nil, zero value otherwise.
+// GetBody returns the Body field.
 func (d *DraftReviewComment) GetBody() string {
-	if d == nil || d.Body == nil {
+	if d == nil {
 		return ""
 	}
-	return *d.Body
+	return d.Body
 }
 
 // GetLine returns the Line field if it's non-nil, zero value otherwise.
@@ -17742,12 +17742,12 @@ func (d *DraftReviewComment) GetLine() int {
 	return *d.Line
 }
 
-// GetPath returns the Path field if it's non-nil, zero value otherwise.
+// GetPath returns the Path field.
 func (d *DraftReviewComment) GetPath() string {
-	if d == nil || d.Path == nil {
+	if d == nil {
 		return ""
 	}
-	return *d.Path
+	return d.Path
 }
 
 // GetPosition returns the Position field if it's non-nil, zero value otherwise.
@@ -35548,14 +35548,6 @@ func (p *PullRequestReviewRequest) GetEvent() string {
 		return ""
 	}
 	return *p.Event
-}
-
-// GetNodeID returns the NodeID field if it's non-nil, zero value otherwise.
-func (p *PullRequestReviewRequest) GetNodeID() string {
-	if p == nil || p.NodeID == nil {
-		return ""
-	}
-	return *p.NodeID
 }
 
 // GetBypassPullRequestAllowances returns the BypassPullRequestAllowances field.

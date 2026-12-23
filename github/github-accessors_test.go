@@ -22247,10 +22247,7 @@ func TestDispatchRequestOptions_GetEventType(tt *testing.T) {
 
 func TestDraftReviewComment_GetBody(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue string
-	d := &DraftReviewComment{Body: &zeroValue}
-	d.GetBody()
-	d = &DraftReviewComment{}
+	d := &DraftReviewComment{}
 	d.GetBody()
 	d = nil
 	d.GetBody()
@@ -22269,10 +22266,7 @@ func TestDraftReviewComment_GetLine(tt *testing.T) {
 
 func TestDraftReviewComment_GetPath(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue string
-	d := &DraftReviewComment{Path: &zeroValue}
-	d.GetPath()
-	d = &DraftReviewComment{}
+	d := &DraftReviewComment{}
 	d.GetPath()
 	d = nil
 	d.GetPath()
@@ -44414,17 +44408,6 @@ func TestPullRequestReviewRequest_GetEvent(tt *testing.T) {
 	p.GetEvent()
 	p = nil
 	p.GetEvent()
-}
-
-func TestPullRequestReviewRequest_GetNodeID(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	p := &PullRequestReviewRequest{NodeID: &zeroValue}
-	p.GetNodeID()
-	p = &PullRequestReviewRequest{}
-	p.GetNodeID()
-	p = nil
-	p.GetNodeID()
 }
 
 func TestPullRequestReviewsEnforcement_GetBypassPullRequestAllowances(tt *testing.T) {
