@@ -284,7 +284,7 @@ type DeploymentReviewEvent struct {
 	Action *string `json:"action,omitempty"`
 
 	// The following will be populated only if requested.
-	Requester   *User   `json:"requester,omitempty"`
+	Requestor   *User   `json:"requestor,omitempty"`
 	Environment *string `json:"environment,omitempty"`
 
 	// The following will be populated only if approved or rejected.
