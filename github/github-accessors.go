@@ -16542,6 +16542,14 @@ func (d *DeploymentBranchPolicyResponse) GetTotalCount() int {
 	return *d.TotalCount
 }
 
+// GetAction returns the Action field if it's non-nil, zero value otherwise.
+func (d *DeploymentEvent) GetAction() string {
+	if d == nil || d.Action == nil {
+		return ""
+	}
+	return *d.Action
+}
+
 // GetDeployment returns the Deployment field.
 func (d *DeploymentEvent) GetDeployment() *Deployment {
 	if d == nil {
@@ -16662,6 +16670,14 @@ func (d *DeploymentProtectionRuleEvent) GetPullRequests() []*PullRequest {
 	return d.PullRequests
 }
 
+// GetRef returns the Ref field if it's non-nil, zero value otherwise.
+func (d *DeploymentProtectionRuleEvent) GetRef() string {
+	if d == nil || d.Ref == nil {
+		return ""
+	}
+	return *d.Ref
+}
+
 // GetRepo returns the Repo field.
 func (d *DeploymentProtectionRuleEvent) GetRepo() *Repository {
 	if d == nil {
@@ -16676,6 +16692,14 @@ func (d *DeploymentProtectionRuleEvent) GetSender() *User {
 		return nil
 	}
 	return d.Sender
+}
+
+// GetSHA returns the SHA field if it's non-nil, zero value otherwise.
+func (d *DeploymentProtectionRuleEvent) GetSHA() string {
+	if d == nil || d.SHA == nil {
+		return ""
+	}
+	return *d.SHA
 }
 
 // GetAutoMerge returns the AutoMerge field if it's non-nil, zero value otherwise.
@@ -17022,6 +17046,14 @@ func (d *DeploymentStatusEvent) GetAction() string {
 	return *d.Action
 }
 
+// GetCheckRun returns the CheckRun field.
+func (d *DeploymentStatusEvent) GetCheckRun() *CheckRun {
+	if d == nil {
+		return nil
+	}
+	return d.CheckRun
+}
+
 // GetDeployment returns the Deployment field.
 func (d *DeploymentStatusEvent) GetDeployment() *Deployment {
 	if d == nil {
@@ -17068,6 +17100,22 @@ func (d *DeploymentStatusEvent) GetSender() *User {
 		return nil
 	}
 	return d.Sender
+}
+
+// GetWorkflow returns the Workflow field.
+func (d *DeploymentStatusEvent) GetWorkflow() *Workflow {
+	if d == nil {
+		return nil
+	}
+	return d.Workflow
+}
+
+// GetWorkflowRun returns the WorkflowRun field.
+func (d *DeploymentStatusEvent) GetWorkflowRun() *WorkflowRun {
+	if d == nil {
+		return nil
+	}
+	return d.WorkflowRun
 }
 
 // GetAutoInactive returns the AutoInactive field if it's non-nil, zero value otherwise.
