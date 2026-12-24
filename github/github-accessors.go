@@ -17367,7 +17367,7 @@ func (d *DiscussionCategory) GetUpdatedAt() Timestamp {
 }
 
 // GetFrom returns the From field.
-func (d *DiscussionCategoryFrom) GetFrom() *DiscussionCategory {
+func (d *DiscussionCategoryChange) GetFrom() *DiscussionCategory {
 	if d == nil {
 		return nil
 	}
@@ -17383,7 +17383,7 @@ func (d *DiscussionChange) GetBody() *EditBody {
 }
 
 // GetCategory returns the Category field.
-func (d *DiscussionChange) GetCategory() *DiscussionCategoryFrom {
+func (d *DiscussionChange) GetCategory() *DiscussionCategoryChange {
 	if d == nil {
 		return nil
 	}

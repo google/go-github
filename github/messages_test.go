@@ -845,7 +845,7 @@ func TestParseWebHook_DiscussionActions(t *testing.T) {
 			want: &DiscussionEvent{
 				Action: new("category_changed"),
 				Changes: &DiscussionChange{
-					Category: &DiscussionCategoryFrom{
+					Category: &DiscussionCategoryChange{
 						From: &DiscussionCategory{ID: new(int64(3)), Slug: new("q-a")},
 					},
 				},

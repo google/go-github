@@ -21807,9 +21807,9 @@ func TestDiscussionCategory_GetUpdatedAt(tt *testing.T) {
 	d.GetUpdatedAt()
 }
 
-func TestDiscussionCategoryFrom_GetFrom(tt *testing.T) {
+func TestDiscussionCategoryChange_GetFrom(tt *testing.T) {
 	tt.Parallel()
-	d := &DiscussionCategoryFrom{}
+	d := &DiscussionCategoryChange{}
 	d.GetFrom()
 	d = nil
 	d.GetFrom()

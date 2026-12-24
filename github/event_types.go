@@ -404,15 +404,15 @@ type DiscussionEvent struct {
 // DiscussionChange represents the changes when a discussion has been edited,
 // moved to another category, or transferred to another repository.
 type DiscussionChange struct {
-	Title         *EditTitle              `json:"title,omitempty"`
-	Body          *EditBody               `json:"body,omitempty"`
-	Category      *DiscussionCategoryFrom `json:"category,omitempty"`
-	NewDiscussion *Discussion             `json:"new_discussion,omitempty"`
-	NewRepository *Repository             `json:"new_repository,omitempty"`
+	Title         *EditTitle                `json:"title,omitempty"`
+	Body          *EditBody                 `json:"body,omitempty"`
+	Category      *DiscussionCategoryChange `json:"category,omitempty"`
+	NewDiscussion *Discussion               `json:"new_discussion,omitempty"`
+	NewRepository *Repository               `json:"new_repository,omitempty"`
 }
 
-// DiscussionCategoryFrom represents a change of discussion category.
-type DiscussionCategoryFrom struct {
+// DiscussionCategoryChange represents a change of discussion category.
+type DiscussionCategoryChange struct {
 	From *DiscussionCategory `json:"from,omitempty"`
 }
 
