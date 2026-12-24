@@ -862,7 +862,7 @@ type MergeGroup struct {
 	// The full ref of the branch into which the merge group will be merged.
 	BaseRef *string `json:"base_ref,omitempty"`
 	// An expanded representation of the head_sha commit.
-	HeadCommit *Commit `json:"head_commit,omitempty"`
+	HeadCommit *HeadCommit `json:"head_commit,omitempty"`
 }
 
 // MergeGroupEvent represents activity related to merge groups in a merge queue. The type of activity is specified
