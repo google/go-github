@@ -18051,6 +18051,55 @@ func TestCreateOrgInvitationRequest_GetTeamIDs(tt *testing.T) {
 	c.GetTeamIDs()
 }
 
+func TestCreatePagesDeploymentRequest_GetArtifactID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	c := &CreatePagesDeploymentRequest{ArtifactID: &zeroValue}
+	c.GetArtifactID()
+	c = &CreatePagesDeploymentRequest{}
+	c.GetArtifactID()
+	c = nil
+	c.GetArtifactID()
+}
+
+func TestCreatePagesDeploymentRequest_GetArtifactURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreatePagesDeploymentRequest{ArtifactURL: &zeroValue}
+	c.GetArtifactURL()
+	c = &CreatePagesDeploymentRequest{}
+	c.GetArtifactURL()
+	c = nil
+	c.GetArtifactURL()
+}
+
+func TestCreatePagesDeploymentRequest_GetEnvironment(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreatePagesDeploymentRequest{Environment: &zeroValue}
+	c.GetEnvironment()
+	c = &CreatePagesDeploymentRequest{}
+	c.GetEnvironment()
+	c = nil
+	c.GetEnvironment()
+}
+
+func TestCreatePagesDeploymentRequest_GetOIDCToken(tt *testing.T) {
+	tt.Parallel()
+	c := &CreatePagesDeploymentRequest{}
+	c.GetOIDCToken()
+	c = nil
+	c.GetOIDCToken()
+}
+
+func TestCreatePagesDeploymentRequest_GetPagesBuildVersion(tt *testing.T) {
+	tt.Parallel()
+	c := &CreatePagesDeploymentRequest{}
+	c.GetPagesBuildVersion()
+	c = nil
+	c.GetPagesBuildVersion()
+}
+
 func TestCreatePrivateVulnerabilityReportRequest_GetCVSSVectorString(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -41126,6 +41175,52 @@ func TestPagesBuild_GetURL(tt *testing.T) {
 	p.GetURL()
 	p = nil
 	p.GetURL()
+}
+
+func TestPagesDeployment_GetID(tt *testing.T) {
+	tt.Parallel()
+	p := &PagesDeployment{}
+	p.GetID()
+	p = nil
+	p.GetID()
+}
+
+func TestPagesDeployment_GetPageURL(tt *testing.T) {
+	tt.Parallel()
+	p := &PagesDeployment{}
+	p.GetPageURL()
+	p = nil
+	p.GetPageURL()
+}
+
+func TestPagesDeployment_GetPreviewURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &PagesDeployment{PreviewURL: &zeroValue}
+	p.GetPreviewURL()
+	p = &PagesDeployment{}
+	p.GetPreviewURL()
+	p = nil
+	p.GetPreviewURL()
+}
+
+func TestPagesDeployment_GetStatusURL(tt *testing.T) {
+	tt.Parallel()
+	p := &PagesDeployment{}
+	p.GetStatusURL()
+	p = nil
+	p.GetStatusURL()
+}
+
+func TestPagesDeploymentStatus_GetStatus(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &PagesDeploymentStatus{Status: &zeroValue}
+	p.GetStatus()
+	p = &PagesDeploymentStatus{}
+	p.GetStatus()
+	p = nil
+	p.GetStatus()
 }
 
 func TestPagesDomain_GetCAAError(tt *testing.T) {
