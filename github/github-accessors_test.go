@@ -23478,28 +23478,15 @@ func TestEnterpriseLicensedUsers_GetVisualStudioSubscriptionUser(tt *testing.T) 
 	e.GetVisualStudioSubscriptionUser()
 }
 
-func TestEnterpriseLicenseSyncStatus_GetDescription(tt *testing.T) {
+func TestEnterpriseLicenseSyncStatus_GetServerInstances(tt *testing.T) {
 	tt.Parallel()
-	e := &EnterpriseLicenseSyncStatus{}
-	e.GetDescription()
+	zeroValue := []*ServerInstance{}
+	e := &EnterpriseLicenseSyncStatus{ServerInstances: zeroValue}
+	e.GetServerInstances()
+	e = &EnterpriseLicenseSyncStatus{}
+	e.GetServerInstances()
 	e = nil
-	e.GetDescription()
-}
-
-func TestEnterpriseLicenseSyncStatus_GetProperties(tt *testing.T) {
-	tt.Parallel()
-	e := &EnterpriseLicenseSyncStatus{}
-	e.GetProperties()
-	e = nil
-	e.GetProperties()
-}
-
-func TestEnterpriseLicenseSyncStatus_GetTitle(tt *testing.T) {
-	tt.Parallel()
-	e := &EnterpriseLicenseSyncStatus{}
-	e.GetTitle()
-	e = nil
-	e.GetTitle()
+	e.GetServerInstances()
 }
 
 func TestEnterpriseListBudgets_GetBudgets(tt *testing.T) {
@@ -31861,44 +31848,28 @@ func TestLargeFile_GetSize(tt *testing.T) {
 	l.GetSize()
 }
 
-func TestLastLicenseSync_GetProperties(tt *testing.T) {
-	tt.Parallel()
-	l := &LastLicenseSync{}
-	l.GetProperties()
-	l = nil
-	l.GetProperties()
-}
-
-func TestLastLicenseSync_GetType(tt *testing.T) {
-	tt.Parallel()
-	l := &LastLicenseSync{}
-	l.GetType()
-	l = nil
-	l.GetType()
-}
-
-func TestLastLicenseSyncProperties_GetDate(tt *testing.T) {
+func TestLastLicenseSync_GetDate(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue Timestamp
-	l := &LastLicenseSyncProperties{Date: &zeroValue}
+	l := &LastLicenseSync{Date: &zeroValue}
 	l.GetDate()
-	l = &LastLicenseSyncProperties{}
+	l = &LastLicenseSync{}
 	l.GetDate()
 	l = nil
 	l.GetDate()
 }
 
-func TestLastLicenseSyncProperties_GetError(tt *testing.T) {
+func TestLastLicenseSync_GetError(tt *testing.T) {
 	tt.Parallel()
-	l := &LastLicenseSyncProperties{}
+	l := &LastLicenseSync{}
 	l.GetError()
 	l = nil
 	l.GetError()
 }
 
-func TestLastLicenseSyncProperties_GetStatus(tt *testing.T) {
+func TestLastLicenseSync_GetStatus(tt *testing.T) {
 	tt.Parallel()
-	l := &LastLicenseSyncProperties{}
+	l := &LastLicenseSync{}
 	l.GetStatus()
 	l = nil
 	l.GetStatus()
@@ -56408,68 +56379,28 @@ func TestSelfHostRunnerPermissionsEnterprise_GetDisableSelfHostedRunnersForAllOr
 	s.GetDisableSelfHostedRunnersForAllOrgs()
 }
 
-func TestServerInstanceProperties_GetServerInstances(tt *testing.T) {
+func TestServerInstance_GetHostname(tt *testing.T) {
 	tt.Parallel()
-	s := &ServerInstanceProperties{}
-	s.GetServerInstances()
-	s = nil
-	s.GetServerInstances()
-}
-
-func TestServerInstances_GetItems(tt *testing.T) {
-	tt.Parallel()
-	s := &ServerInstances{}
-	s.GetItems()
-	s = nil
-	s.GetItems()
-}
-
-func TestServerInstances_GetType(tt *testing.T) {
-	tt.Parallel()
-	s := &ServerInstances{}
-	s.GetType()
-	s = nil
-	s.GetType()
-}
-
-func TestServerItemProperties_GetHostname(tt *testing.T) {
-	tt.Parallel()
-	s := &ServerItemProperties{}
+	s := &ServerInstance{}
 	s.GetHostname()
 	s = nil
 	s.GetHostname()
 }
 
-func TestServerItemProperties_GetLastSync(tt *testing.T) {
+func TestServerInstance_GetLastSync(tt *testing.T) {
 	tt.Parallel()
-	s := &ServerItemProperties{}
+	s := &ServerInstance{}
 	s.GetLastSync()
 	s = nil
 	s.GetLastSync()
 }
 
-func TestServerItemProperties_GetServerID(tt *testing.T) {
+func TestServerInstance_GetServerID(tt *testing.T) {
 	tt.Parallel()
-	s := &ServerItemProperties{}
+	s := &ServerInstance{}
 	s.GetServerID()
 	s = nil
 	s.GetServerID()
-}
-
-func TestServiceInstanceItems_GetProperties(tt *testing.T) {
-	tt.Parallel()
-	s := &ServiceInstanceItems{}
-	s.GetProperties()
-	s = nil
-	s.GetProperties()
-}
-
-func TestServiceInstanceItems_GetType(tt *testing.T) {
-	tt.Parallel()
-	s := &ServiceInstanceItems{}
-	s.GetType()
-	s = nil
-	s.GetType()
 }
 
 func TestSetCopilotCustomAgentsSourceRequest_GetCreateRuleset(tt *testing.T) {

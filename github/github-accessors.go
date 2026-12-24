@@ -18758,28 +18758,12 @@ func (e *EnterpriseLicensedUsers) GetVisualStudioSubscriptionUser() bool {
 	return e.VisualStudioSubscriptionUser
 }
 
-// GetDescription returns the Description field.
-func (e *EnterpriseLicenseSyncStatus) GetDescription() string {
-	if e == nil {
-		return ""
-	}
-	return e.Description
-}
-
-// GetProperties returns the Properties field.
-func (e *EnterpriseLicenseSyncStatus) GetProperties() *ServerInstanceProperties {
-	if e == nil {
+// GetServerInstances returns the ServerInstances slice if it's non-nil, nil otherwise.
+func (e *EnterpriseLicenseSyncStatus) GetServerInstances() []*ServerInstance {
+	if e == nil || e.ServerInstances == nil {
 		return nil
 	}
-	return e.Properties
-}
-
-// GetTitle returns the Title field.
-func (e *EnterpriseLicenseSyncStatus) GetTitle() string {
-	if e == nil {
-		return ""
-	}
-	return e.Title
+	return e.ServerInstances
 }
 
 // GetBudgets returns the Budgets slice if it's non-nil, nil otherwise.
@@ -25494,24 +25478,8 @@ func (l *LargeFile) GetSize() int {
 	return *l.Size
 }
 
-// GetProperties returns the Properties field.
-func (l *LastLicenseSync) GetProperties() *LastLicenseSyncProperties {
-	if l == nil {
-		return nil
-	}
-	return l.Properties
-}
-
-// GetType returns the Type field.
-func (l *LastLicenseSync) GetType() string {
-	if l == nil {
-		return ""
-	}
-	return l.Type
-}
-
 // GetDate returns the Date field if it's non-nil, zero value otherwise.
-func (l *LastLicenseSyncProperties) GetDate() Timestamp {
+func (l *LastLicenseSync) GetDate() Timestamp {
 	if l == nil || l.Date == nil {
 		return Timestamp{}
 	}
@@ -25519,7 +25487,7 @@ func (l *LastLicenseSyncProperties) GetDate() Timestamp {
 }
 
 // GetError returns the Error field.
-func (l *LastLicenseSyncProperties) GetError() string {
+func (l *LastLicenseSync) GetError() string {
 	if l == nil {
 		return ""
 	}
@@ -25527,7 +25495,7 @@ func (l *LastLicenseSyncProperties) GetError() string {
 }
 
 // GetStatus returns the Status field.
-func (l *LastLicenseSyncProperties) GetStatus() string {
+func (l *LastLicenseSync) GetStatus() string {
 	if l == nil {
 		return ""
 	}
@@ -45334,32 +45302,8 @@ func (s *SelfHostRunnerPermissionsEnterprise) GetDisableSelfHostedRunnersForAllO
 	return s.DisableSelfHostedRunnersForAllOrgs
 }
 
-// GetServerInstances returns the ServerInstances field.
-func (s *ServerInstanceProperties) GetServerInstances() *ServerInstances {
-	if s == nil {
-		return nil
-	}
-	return s.ServerInstances
-}
-
-// GetItems returns the Items field.
-func (s *ServerInstances) GetItems() *ServiceInstanceItems {
-	if s == nil {
-		return nil
-	}
-	return s.Items
-}
-
-// GetType returns the Type field.
-func (s *ServerInstances) GetType() string {
-	if s == nil {
-		return ""
-	}
-	return s.Type
-}
-
 // GetHostname returns the Hostname field.
-func (s *ServerItemProperties) GetHostname() string {
+func (s *ServerInstance) GetHostname() string {
 	if s == nil {
 		return ""
 	}
@@ -45367,7 +45311,7 @@ func (s *ServerItemProperties) GetHostname() string {
 }
 
 // GetLastSync returns the LastSync field.
-func (s *ServerItemProperties) GetLastSync() *LastLicenseSync {
+func (s *ServerInstance) GetLastSync() *LastLicenseSync {
 	if s == nil {
 		return nil
 	}
@@ -45375,27 +45319,11 @@ func (s *ServerItemProperties) GetLastSync() *LastLicenseSync {
 }
 
 // GetServerID returns the ServerID field.
-func (s *ServerItemProperties) GetServerID() string {
+func (s *ServerInstance) GetServerID() string {
 	if s == nil {
 		return ""
 	}
 	return s.ServerID
-}
-
-// GetProperties returns the Properties field.
-func (s *ServiceInstanceItems) GetProperties() *ServerItemProperties {
-	if s == nil {
-		return nil
-	}
-	return s.Properties
-}
-
-// GetType returns the Type field.
-func (s *ServiceInstanceItems) GetType() string {
-	if s == nil {
-		return ""
-	}
-	return s.Type
 }
 
 // GetCreateRuleset returns the CreateRuleset field if it's non-nil, zero value otherwise.
