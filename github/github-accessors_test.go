@@ -8070,6 +8070,17 @@ func TestCodeSecurityConfiguration_GetDependabotDelegatedAlertDismissal(tt *test
 	c.GetDependabotDelegatedAlertDismissal()
 }
 
+func TestCodeSecurityConfiguration_GetDependabotReachability(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CodeSecurityConfiguration{DependabotReachability: &zeroValue}
+	c.GetDependabotReachability()
+	c = &CodeSecurityConfiguration{}
+	c.GetDependabotReachability()
+	c = nil
+	c.GetDependabotReachability()
+}
+
 func TestCodeSecurityConfiguration_GetDependabotSecurityUpdates(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -8243,6 +8254,17 @@ func TestCodeSecurityConfiguration_GetSecretScanningGenericSecrets(tt *testing.T
 	c.GetSecretScanningGenericSecrets()
 	c = nil
 	c.GetSecretScanningGenericSecrets()
+}
+
+func TestCodeSecurityConfiguration_GetSecretScanningGenericSecretsPushProtection(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CodeSecurityConfiguration{SecretScanningGenericSecretsPushProtection: &zeroValue}
+	c.GetSecretScanningGenericSecretsPushProtection()
+	c = &CodeSecurityConfiguration{}
+	c.GetSecretScanningGenericSecretsPushProtection()
+	c = nil
+	c.GetSecretScanningGenericSecretsPushProtection()
 }
 
 func TestCodeSecurityConfiguration_GetSecretScanningNonProviderPatterns(tt *testing.T) {
