@@ -4294,6 +4294,17 @@ func TestAuthorization_GetCreatedAt(tt *testing.T) {
 	a.GetCreatedAt()
 }
 
+func TestAuthorization_GetExpiresAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	a := &Authorization{ExpiresAt: &zeroValue}
+	a.GetExpiresAt()
+	a = &Authorization{}
+	a.GetExpiresAt()
+	a = nil
+	a.GetExpiresAt()
+}
+
 func TestAuthorization_GetFingerprint(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -4325,6 +4336,14 @@ func TestAuthorization_GetID(tt *testing.T) {
 	a.GetID()
 	a = nil
 	a.GetID()
+}
+
+func TestAuthorization_GetInstallation(tt *testing.T) {
+	tt.Parallel()
+	a := &Authorization{}
+	a.GetInstallation()
+	a = nil
+	a.GetInstallation()
 }
 
 func TestAuthorization_GetNote(tt *testing.T) {
@@ -18576,6 +18595,66 @@ func TestCreateRunnerGroupRequest_GetVisibility(tt *testing.T) {
 	c.GetVisibility()
 	c = nil
 	c.GetVisibility()
+}
+
+func TestCreateScopedTokenRequest_GetAccessToken(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateScopedTokenRequest{}
+	c.GetAccessToken()
+	c = nil
+	c.GetAccessToken()
+}
+
+func TestCreateScopedTokenRequest_GetPermissions(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateScopedTokenRequest{}
+	c.GetPermissions()
+	c = nil
+	c.GetPermissions()
+}
+
+func TestCreateScopedTokenRequest_GetRepositories(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	c := &CreateScopedTokenRequest{Repositories: zeroValue}
+	c.GetRepositories()
+	c = &CreateScopedTokenRequest{}
+	c.GetRepositories()
+	c = nil
+	c.GetRepositories()
+}
+
+func TestCreateScopedTokenRequest_GetRepositoryIDs(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []int64{}
+	c := &CreateScopedTokenRequest{RepositoryIDs: zeroValue}
+	c.GetRepositoryIDs()
+	c = &CreateScopedTokenRequest{}
+	c.GetRepositoryIDs()
+	c = nil
+	c.GetRepositoryIDs()
+}
+
+func TestCreateScopedTokenRequest_GetTarget(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateScopedTokenRequest{Target: &zeroValue}
+	c.GetTarget()
+	c = &CreateScopedTokenRequest{}
+	c.GetTarget()
+	c = nil
+	c.GetTarget()
+}
+
+func TestCreateScopedTokenRequest_GetTargetID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	c := &CreateScopedTokenRequest{TargetID: &zeroValue}
+	c.GetTargetID()
+	c = &CreateScopedTokenRequest{}
+	c.GetTargetID()
+	c = nil
+	c.GetTargetID()
 }
 
 func TestCreateSSHSigningKeyRequest_GetKey(tt *testing.T) {

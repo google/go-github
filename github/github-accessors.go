@@ -3438,6 +3438,14 @@ func (a *Authorization) GetCreatedAt() Timestamp {
 	return *a.CreatedAt
 }
 
+// GetExpiresAt returns the ExpiresAt field if it's non-nil, zero value otherwise.
+func (a *Authorization) GetExpiresAt() Timestamp {
+	if a == nil || a.ExpiresAt == nil {
+		return Timestamp{}
+	}
+	return *a.ExpiresAt
+}
+
 // GetFingerprint returns the Fingerprint field if it's non-nil, zero value otherwise.
 func (a *Authorization) GetFingerprint() string {
 	if a == nil || a.Fingerprint == nil {
@@ -3460,6 +3468,14 @@ func (a *Authorization) GetID() int64 {
 		return 0
 	}
 	return *a.ID
+}
+
+// GetInstallation returns the Installation field.
+func (a *Authorization) GetInstallation() *Installation {
+	if a == nil {
+		return nil
+	}
+	return a.Installation
 }
 
 // GetNote returns the Note field if it's non-nil, zero value otherwise.
@@ -14780,6 +14796,54 @@ func (c *CreateRunnerGroupRequest) GetVisibility() string {
 		return ""
 	}
 	return *c.Visibility
+}
+
+// GetAccessToken returns the AccessToken field.
+func (c *CreateScopedTokenRequest) GetAccessToken() string {
+	if c == nil {
+		return ""
+	}
+	return c.AccessToken
+}
+
+// GetPermissions returns the Permissions field.
+func (c *CreateScopedTokenRequest) GetPermissions() *InstallationPermissions {
+	if c == nil {
+		return nil
+	}
+	return c.Permissions
+}
+
+// GetRepositories returns the Repositories slice if it's non-nil, nil otherwise.
+func (c *CreateScopedTokenRequest) GetRepositories() []string {
+	if c == nil || c.Repositories == nil {
+		return nil
+	}
+	return c.Repositories
+}
+
+// GetRepositoryIDs returns the RepositoryIDs slice if it's non-nil, nil otherwise.
+func (c *CreateScopedTokenRequest) GetRepositoryIDs() []int64 {
+	if c == nil || c.RepositoryIDs == nil {
+		return nil
+	}
+	return c.RepositoryIDs
+}
+
+// GetTarget returns the Target field if it's non-nil, zero value otherwise.
+func (c *CreateScopedTokenRequest) GetTarget() string {
+	if c == nil || c.Target == nil {
+		return ""
+	}
+	return *c.Target
+}
+
+// GetTargetID returns the TargetID field if it's non-nil, zero value otherwise.
+func (c *CreateScopedTokenRequest) GetTargetID() int64 {
+	if c == nil || c.TargetID == nil {
+		return 0
+	}
+	return *c.TargetID
 }
 
 // GetKey returns the Key field.

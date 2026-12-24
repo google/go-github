@@ -165,9 +165,11 @@ func TestAuthorization_String(t *testing.T) {
 		UpdatedAt:      &Timestamp{},
 		CreatedAt:      &Timestamp{},
 		Fingerprint:    new(""),
+		ExpiresAt:      &Timestamp{},
 		User:           &User{},
+		Installation:   &Installation{},
 	}
-	want := `github.Authorization{ID:0, URL:"", Scopes:["(no scope)"], Token:"", TokenLastEight:"", HashedToken:"", App:github.AuthorizationApp{}, Note:"", NoteURL:"", UpdatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, Fingerprint:"", User:github.User{}}`
+	want := `github.Authorization{ID:0, URL:"", Scopes:["(no scope)"], Token:"", TokenLastEight:"", HashedToken:"", App:github.AuthorizationApp{}, Note:"", NoteURL:"", UpdatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, Fingerprint:"", ExpiresAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, User:github.User{}, Installation:github.Installation{}}`
 	if got := v.String(); got != want {
 		t.Errorf("Authorization.String = %v, want %v", got, want)
 	}
