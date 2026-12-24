@@ -172,7 +172,9 @@ func (c *Client) Authenticate(username, password, otpseed string) error {
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("received %v response submitting otp form", resp.StatusCode)
 	}
-	if atForm(resp, "/sessions/two-factor") {
+	// A rejected code comes back as the form, either at the two-factor path or
+	// at the challenge path it was reached from.
+	if atPathPrefix(resp, "/sessions/two-factor") {
 		return errors.New("two-factor authentication failed: the form was returned again")
 	}
 
