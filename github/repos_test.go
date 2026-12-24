@@ -2998,6 +2998,156 @@ func TestRepositoriesService_ListRequiredStatusChecksContexts_branchNotProtected
 	}
 }
 
+func TestRepositoriesService_AddRequiredStatusChecksContexts(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		branch  string
+		urlPath string
+	}{
+		{branch: "b", urlPath: "/repos/o/r/branches/b/protection/required_status_checks/contexts"},
+		{branch: "feat/branch-50%", urlPath: "/repos/o/r/branches/feat%2fbranch-50%25/protection/required_status_checks/contexts"},
+	}
+
+	for _, test := range tests {
+		t.Run(test.branch, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+
+			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "POST")
+				testJSONBodyRaw(t, r, `["y","z"]`)
+				fmt.Fprint(w, `["x","y","z"]`)
+			})
+
+			input := []string{"y", "z"}
+			ctx := t.Context()
+			got, _, err := client.Repositories.AddRequiredStatusChecksContexts(ctx, "o", "r", test.branch, input)
+			if err != nil {
+				t.Errorf("Repositories.AddRequiredStatusChecksContexts returned error: %v", err)
+			}
+
+			want := []string{"x", "y", "z"}
+			if diff := cmp.Diff(want, got); diff != "" {
+				t.Errorf("Repositories.AddRequiredStatusChecksContexts mismatch (-want +got):\n%v", diff)
+			}
+
+			const methodName = "AddRequiredStatusChecksContexts"
+			testBadOptions(t, methodName, func() (err error) {
+				_, _, err = client.Repositories.AddRequiredStatusChecksContexts(ctx, "\n", "\n", "\n", input)
+				return err
+			})
+
+			testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+				got, resp, err := client.Repositories.AddRequiredStatusChecksContexts(ctx, "o", "r", test.branch, input)
+				if got != nil {
+					t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+				}
+				return resp, err
+			})
+		})
+	}
+}
+
+func TestRepositoriesService_ReplaceRequiredStatusChecksContexts(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		branch  string
+		urlPath string
+	}{
+		{branch: "b", urlPath: "/repos/o/r/branches/b/protection/required_status_checks/contexts"},
+		{branch: "feat/branch-50%", urlPath: "/repos/o/r/branches/feat%2fbranch-50%25/protection/required_status_checks/contexts"},
+	}
+
+	for _, test := range tests {
+		t.Run(test.branch, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+
+			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "PUT")
+				testJSONBodyRaw(t, r, `["y","z"]`)
+				fmt.Fprint(w, `["y","z"]`)
+			})
+
+			input := []string{"y", "z"}
+			ctx := t.Context()
+			got, _, err := client.Repositories.ReplaceRequiredStatusChecksContexts(ctx, "o", "r", test.branch, input)
+			if err != nil {
+				t.Errorf("Repositories.ReplaceRequiredStatusChecksContexts returned error: %v", err)
+			}
+
+			want := []string{"y", "z"}
+			if diff := cmp.Diff(want, got); diff != "" {
+				t.Errorf("Repositories.ReplaceRequiredStatusChecksContexts mismatch (-want +got):\n%v", diff)
+			}
+
+			const methodName = "ReplaceRequiredStatusChecksContexts"
+			testBadOptions(t, methodName, func() (err error) {
+				_, _, err = client.Repositories.ReplaceRequiredStatusChecksContexts(ctx, "\n", "\n", "\n", input)
+				return err
+			})
+
+			testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+				got, resp, err := client.Repositories.ReplaceRequiredStatusChecksContexts(ctx, "o", "r", test.branch, input)
+				if got != nil {
+					t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+				}
+				return resp, err
+			})
+		})
+	}
+}
+
+func TestRepositoriesService_RemoveRequiredStatusChecksContexts(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		branch  string
+		urlPath string
+	}{
+		{branch: "b", urlPath: "/repos/o/r/branches/b/protection/required_status_checks/contexts"},
+		{branch: "feat/branch-50%", urlPath: "/repos/o/r/branches/feat%2fbranch-50%25/protection/required_status_checks/contexts"},
+	}
+
+	for _, test := range tests {
+		t.Run(test.branch, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+
+			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "DELETE")
+				testJSONBodyRaw(t, r, `["y","z"]`)
+				fmt.Fprint(w, `["x"]`)
+			})
+
+			input := []string{"y", "z"}
+			ctx := t.Context()
+			got, _, err := client.Repositories.RemoveRequiredStatusChecksContexts(ctx, "o", "r", test.branch, input)
+			if err != nil {
+				t.Errorf("Repositories.RemoveRequiredStatusChecksContexts returned error: %v", err)
+			}
+
+			want := []string{"x"}
+			if diff := cmp.Diff(want, got); diff != "" {
+				t.Errorf("Repositories.RemoveRequiredStatusChecksContexts mismatch (-want +got):\n%v", diff)
+			}
+
+			const methodName = "RemoveRequiredStatusChecksContexts"
+			testBadOptions(t, methodName, func() (err error) {
+				_, _, err = client.Repositories.RemoveRequiredStatusChecksContexts(ctx, "\n", "\n", "\n", input)
+				return err
+			})
+
+			testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+				got, resp, err := client.Repositories.RemoveRequiredStatusChecksContexts(ctx, "o", "r", test.branch, input)
+				if got != nil {
+					t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+				}
+				return resp, err
+			})
+		})
+	}
+}
+
 func TestRepositoriesService_GetPullRequestReviewEnforcement(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
@@ -3729,6 +3879,97 @@ func TestRepositoriesService_ReplaceAllTopics_emptySlice(t *testing.T) {
 	want := []string{}
 	if !cmp.Equal(got, want) {
 		t.Errorf("Repositories.ReplaceAllTopics returned %+v, want %+v", got, want)
+	}
+}
+
+func TestRepositoriesService_GetBranchRestrictions(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		branch  string
+		urlPath string
+	}{
+		{branch: "b", urlPath: "/repos/o/r/branches/b/protection/restrictions"},
+		{branch: "feat/branch-50%", urlPath: "/repos/o/r/branches/feat%2fbranch-50%25/protection/restrictions"},
+	}
+
+	for _, test := range tests {
+		t.Run(test.branch, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+
+			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "GET")
+				fmt.Fprint(w, `{"users":[{"id":1,"login":"u"}],"teams":[{"id":2,"slug":"t"}],"apps":[{"id":3,"slug":"a"}]}`)
+			})
+
+			ctx := t.Context()
+			got, _, err := client.Repositories.GetBranchRestrictions(ctx, "o", "r", test.branch)
+			if err != nil {
+				t.Errorf("Repositories.GetBranchRestrictions returned error: %v", err)
+			}
+
+			want := &BranchRestrictions{
+				Users: []*User{{ID: new(int64(1)), Login: new("u")}},
+				Teams: []*Team{{ID: new(int64(2)), Slug: new("t")}},
+				Apps:  []*App{{ID: new(int64(3)), Slug: new("a")}},
+			}
+			if diff := cmp.Diff(want, got); diff != "" {
+				t.Errorf("Repositories.GetBranchRestrictions mismatch (-want +got):\n%v", diff)
+			}
+
+			const methodName = "GetBranchRestrictions"
+			testBadOptions(t, methodName, func() (err error) {
+				_, _, err = client.Repositories.GetBranchRestrictions(ctx, "\n", "\n", "\n")
+				return err
+			})
+
+			testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+				got, resp, err := client.Repositories.GetBranchRestrictions(ctx, "o", "r", test.branch)
+				if got != nil {
+					t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+				}
+				return resp, err
+			})
+		})
+	}
+}
+
+func TestRepositoriesService_RemoveBranchRestrictions(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		branch  string
+		urlPath string
+	}{
+		{branch: "b", urlPath: "/repos/o/r/branches/b/protection/restrictions"},
+		{branch: "feat/branch-50%", urlPath: "/repos/o/r/branches/feat%2fbranch-50%25/protection/restrictions"},
+	}
+
+	for _, test := range tests {
+		t.Run(test.branch, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+
+			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "DELETE")
+				w.WriteHeader(http.StatusNoContent)
+			})
+
+			ctx := t.Context()
+			_, err := client.Repositories.RemoveBranchRestrictions(ctx, "o", "r", test.branch)
+			if err != nil {
+				t.Errorf("Repositories.RemoveBranchRestrictions returned error: %v", err)
+			}
+
+			const methodName = "RemoveBranchRestrictions"
+			testBadOptions(t, methodName, func() (err error) {
+				_, err = client.Repositories.RemoveBranchRestrictions(ctx, "\n", "\n", "\n")
+				return err
+			})
+
+			testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+				return client.Repositories.RemoveBranchRestrictions(ctx, "o", "r", test.branch)
+			})
+		})
 	}
 }
 
