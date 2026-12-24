@@ -13,7 +13,7 @@ import (
 // CreateIssueTypeRequest represents the parameters to create an issue type.
 type CreateIssueTypeRequest struct {
 	Name        string  `json:"name"`                  // Name of the issue type. (Required.)
-	IsEnabled   bool    `json:"is_enabled"`            // Whether or not the issue type is enabled at the organization level. (Required.)
+	IsEnabled   bool    `json:"is_enabled"`            // Whether or not the issue type is enabled. (Required.)
 	Description *string `json:"description,omitempty"` // Description of the issue type. (Optional.)
 	Color       *string `json:"color,omitempty"`       // Color for the issue type. Can be one of "gray", "blue", "green", "yellow", "orange", "red", "pink", "purple". (Optional.)
 }
@@ -21,7 +21,7 @@ type CreateIssueTypeRequest struct {
 // UpdateIssueTypeRequest represents the parameters to update an issue type.
 type UpdateIssueTypeRequest struct {
 	Name        string  `json:"name"`                  // Name of the issue type. (Required.)
-	IsEnabled   bool    `json:"is_enabled"`            // Whether or not the issue type is enabled at the organization level. (Required.)
+	IsEnabled   bool    `json:"is_enabled"`            // Whether or not the issue type is enabled. (Required.)
 	Description *string `json:"description,omitempty"` // Description of the issue type. (Optional.)
 	Color       *string `json:"color,omitempty"`       // Color for the issue type. Can be one of "gray", "blue", "green", "yellow", "orange", "red", "pink", "purple". (Optional.)
 }
