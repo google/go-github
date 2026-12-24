@@ -21851,6 +21851,54 @@ func TestDiscussionCategory_GetUpdatedAt(tt *testing.T) {
 	d.GetUpdatedAt()
 }
 
+func TestDiscussionCategoryChange_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	d := &DiscussionCategoryChange{}
+	d.GetFrom()
+	d = nil
+	d.GetFrom()
+}
+
+func TestDiscussionChange_GetBody(tt *testing.T) {
+	tt.Parallel()
+	d := &DiscussionChange{}
+	d.GetBody()
+	d = nil
+	d.GetBody()
+}
+
+func TestDiscussionChange_GetCategory(tt *testing.T) {
+	tt.Parallel()
+	d := &DiscussionChange{}
+	d.GetCategory()
+	d = nil
+	d.GetCategory()
+}
+
+func TestDiscussionChange_GetNewDiscussion(tt *testing.T) {
+	tt.Parallel()
+	d := &DiscussionChange{}
+	d.GetNewDiscussion()
+	d = nil
+	d.GetNewDiscussion()
+}
+
+func TestDiscussionChange_GetNewRepository(tt *testing.T) {
+	tt.Parallel()
+	d := &DiscussionChange{}
+	d.GetNewRepository()
+	d = nil
+	d.GetNewRepository()
+}
+
+func TestDiscussionChange_GetTitle(tt *testing.T) {
+	tt.Parallel()
+	d := &DiscussionChange{}
+	d.GetTitle()
+	d = nil
+	d.GetTitle()
+}
+
 func TestDiscussionComment_GetAuthor(tt *testing.T) {
 	tt.Parallel()
 	d := &DiscussionComment{}
@@ -21999,6 +22047,14 @@ func TestDiscussionCommentEvent_GetAction(tt *testing.T) {
 	d.GetAction()
 }
 
+func TestDiscussionCommentEvent_GetChanges(tt *testing.T) {
+	tt.Parallel()
+	d := &DiscussionCommentEvent{}
+	d.GetChanges()
+	d = nil
+	d.GetChanges()
+}
+
 func TestDiscussionCommentEvent_GetComment(tt *testing.T) {
 	tt.Parallel()
 	d := &DiscussionCommentEvent{}
@@ -22066,6 +22122,22 @@ func TestDiscussionEvent_GetAction(tt *testing.T) {
 	d.GetAction()
 }
 
+func TestDiscussionEvent_GetAnswer(tt *testing.T) {
+	tt.Parallel()
+	d := &DiscussionEvent{}
+	d.GetAnswer()
+	d = nil
+	d.GetAnswer()
+}
+
+func TestDiscussionEvent_GetChanges(tt *testing.T) {
+	tt.Parallel()
+	d := &DiscussionEvent{}
+	d.GetChanges()
+	d = nil
+	d.GetChanges()
+}
+
 func TestDiscussionEvent_GetDiscussion(tt *testing.T) {
 	tt.Parallel()
 	d := &DiscussionEvent{}
@@ -22080,6 +22152,22 @@ func TestDiscussionEvent_GetInstallation(tt *testing.T) {
 	d.GetInstallation()
 	d = nil
 	d.GetInstallation()
+}
+
+func TestDiscussionEvent_GetLabel(tt *testing.T) {
+	tt.Parallel()
+	d := &DiscussionEvent{}
+	d.GetLabel()
+	d = nil
+	d.GetLabel()
+}
+
+func TestDiscussionEvent_GetOldAnswer(tt *testing.T) {
+	tt.Parallel()
+	d := &DiscussionEvent{}
+	d.GetOldAnswer()
+	d = nil
+	d.GetOldAnswer()
 }
 
 func TestDiscussionEvent_GetOrg(tt *testing.T) {

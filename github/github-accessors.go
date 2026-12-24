@@ -17398,6 +17398,54 @@ func (d *DiscussionCategory) GetUpdatedAt() Timestamp {
 	return *d.UpdatedAt
 }
 
+// GetFrom returns the From field.
+func (d *DiscussionCategoryChange) GetFrom() *DiscussionCategory {
+	if d == nil {
+		return nil
+	}
+	return d.From
+}
+
+// GetBody returns the Body field.
+func (d *DiscussionChange) GetBody() *EditBody {
+	if d == nil {
+		return nil
+	}
+	return d.Body
+}
+
+// GetCategory returns the Category field.
+func (d *DiscussionChange) GetCategory() *DiscussionCategoryChange {
+	if d == nil {
+		return nil
+	}
+	return d.Category
+}
+
+// GetNewDiscussion returns the NewDiscussion field.
+func (d *DiscussionChange) GetNewDiscussion() *Discussion {
+	if d == nil {
+		return nil
+	}
+	return d.NewDiscussion
+}
+
+// GetNewRepository returns the NewRepository field.
+func (d *DiscussionChange) GetNewRepository() *Repository {
+	if d == nil {
+		return nil
+	}
+	return d.NewRepository
+}
+
+// GetTitle returns the Title field.
+func (d *DiscussionChange) GetTitle() *EditTitle {
+	if d == nil {
+		return nil
+	}
+	return d.Title
+}
+
 // GetAuthor returns the Author field.
 func (d *DiscussionComment) GetAuthor() *User {
 	if d == nil {
@@ -17510,6 +17558,14 @@ func (d *DiscussionCommentEvent) GetAction() string {
 	return *d.Action
 }
 
+// GetChanges returns the Changes field.
+func (d *DiscussionCommentEvent) GetChanges() *EditChange {
+	if d == nil {
+		return nil
+	}
+	return d.Changes
+}
+
 // GetComment returns the Comment field.
 func (d *DiscussionCommentEvent) GetComment() *CommentDiscussion {
 	if d == nil {
@@ -17574,6 +17630,22 @@ func (d *DiscussionEvent) GetAction() string {
 	return *d.Action
 }
 
+// GetAnswer returns the Answer field.
+func (d *DiscussionEvent) GetAnswer() *CommentDiscussion {
+	if d == nil {
+		return nil
+	}
+	return d.Answer
+}
+
+// GetChanges returns the Changes field.
+func (d *DiscussionEvent) GetChanges() *DiscussionChange {
+	if d == nil {
+		return nil
+	}
+	return d.Changes
+}
+
 // GetDiscussion returns the Discussion field.
 func (d *DiscussionEvent) GetDiscussion() *Discussion {
 	if d == nil {
@@ -17588,6 +17660,22 @@ func (d *DiscussionEvent) GetInstallation() *Installation {
 		return nil
 	}
 	return d.Installation
+}
+
+// GetLabel returns the Label field.
+func (d *DiscussionEvent) GetLabel() *Label {
+	if d == nil {
+		return nil
+	}
+	return d.Label
+}
+
+// GetOldAnswer returns the OldAnswer field.
+func (d *DiscussionEvent) GetOldAnswer() *CommentDiscussion {
+	if d == nil {
+		return nil
+	}
+	return d.OldAnswer
 }
 
 // GetOrg returns the Org field.

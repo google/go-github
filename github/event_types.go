@@ -346,6 +346,7 @@ type DiscussionCommentEvent struct {
 	Action       *string            `json:"action,omitempty"`
 	Discussion   *Discussion        `json:"discussion,omitempty"`
 	Comment      *CommentDiscussion `json:"comment,omitempty"`
+	Changes      *EditChange        `json:"changes,omitempty"`
 	Repo         *Repository        `json:"repository,omitempty"`
 	Org          *Organization      `json:"organization,omitempty"`
 	Sender       *User              `json:"sender,omitempty"`
@@ -382,13 +383,37 @@ type CommentDiscussion struct {
 type DiscussionEvent struct {
 	// Action is the action that was performed. Possible values are:
 	// created, edited, deleted, pinned, unpinned, locked, unlocked,
-	// transferred, category_changed, answered, or unanswered.
-	Action       *string       `json:"action,omitempty"`
-	Discussion   *Discussion   `json:"discussion,omitempty"`
-	Repo         *Repository   `json:"repository,omitempty"`
-	Org          *Organization `json:"organization,omitempty"`
-	Sender       *User         `json:"sender,omitempty"`
-	Installation *Installation `json:"installation,omitempty"`
+	// transferred, category_changed, answered, unanswered, labeled,
+	// unlabeled, closed, or reopened.
+	Action     *string     `json:"action,omitempty"`
+	Discussion *Discussion `json:"discussion,omitempty"`
+	// Answer is only populated by the "answered" action.
+	Answer *CommentDiscussion `json:"answer,omitempty"`
+	// OldAnswer is only populated by the "unanswered" action.
+	OldAnswer *CommentDiscussion `json:"old_answer,omitempty"`
+	// Label is only populated by the "labeled" and "unlabeled" actions.
+	Label *Label `json:"label,omitempty"`
+	// Changes is only populated by the "edited", "category_changed" and "transferred" actions.
+	Changes      *DiscussionChange `json:"changes,omitempty"`
+	Repo         *Repository       `json:"repository,omitempty"`
+	Org          *Organization     `json:"organization,omitempty"`
+	Sender       *User             `json:"sender,omitempty"`
+	Installation *Installation     `json:"installation,omitempty"`
+}
+
+// DiscussionChange represents the changes when a discussion has been edited,
+// moved to another category, or transferred to another repository.
+type DiscussionChange struct {
+	Title         *EditTitle                `json:"title,omitempty"`
+	Body          *EditBody                 `json:"body,omitempty"`
+	Category      *DiscussionCategoryChange `json:"category,omitempty"`
+	NewDiscussion *Discussion               `json:"new_discussion,omitempty"`
+	NewRepository *Repository               `json:"new_repository,omitempty"`
+}
+
+// DiscussionCategoryChange represents a change of discussion category.
+type DiscussionCategoryChange struct {
+	From *DiscussionCategory `json:"from,omitempty"`
 }
 
 // Discussion represents a discussion in a GitHub DiscussionEvent.
