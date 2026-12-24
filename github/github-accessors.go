@@ -15390,6 +15390,14 @@ func (c *CustomProperty) GetPropertyName() string {
 	return *c.PropertyName
 }
 
+// GetRegex returns the Regex field if it's non-nil, zero value otherwise.
+func (c *CustomProperty) GetRegex() string {
+	if c == nil || c.Regex == nil {
+		return ""
+	}
+	return *c.Regex
+}
+
 // GetRequired returns the Required field if it's non-nil, zero value otherwise.
 func (c *CustomProperty) GetRequired() bool {
 	if c == nil || c.Required == nil {
