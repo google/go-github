@@ -24995,6 +24995,17 @@ func TestFilePathRestrictionBranchRule_GetParameters(tt *testing.T) {
 	f.GetParameters()
 }
 
+func TestFilePathRestrictionRuleParameters_GetIgnoredFilePaths(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	f := &FilePathRestrictionRuleParameters{IgnoredFilePaths: zeroValue}
+	f.GetIgnoredFilePaths()
+	f = &FilePathRestrictionRuleParameters{}
+	f.GetIgnoredFilePaths()
+	f = nil
+	f.GetIgnoredFilePaths()
+}
+
 func TestFilePathRestrictionRuleParameters_GetRestrictedFilePaths(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []string{}
@@ -34340,6 +34351,17 @@ func TestMaxFileSizeBranchRule_GetParameters(tt *testing.T) {
 	m.GetParameters()
 	m = nil
 	m.GetParameters()
+}
+
+func TestMaxFileSizeRuleParameters_GetIgnoredFilePaths(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	m := &MaxFileSizeRuleParameters{IgnoredFilePaths: zeroValue}
+	m.GetIgnoredFilePaths()
+	m = &MaxFileSizeRuleParameters{}
+	m.GetIgnoredFilePaths()
+	m = nil
+	m.GetIgnoredFilePaths()
 }
 
 func TestMaxFileSizeRuleParameters_GetMaxFileSize(tt *testing.T) {
