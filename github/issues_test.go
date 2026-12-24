@@ -384,6 +384,30 @@ func TestIssuesService_Update(t *testing.T) {
 	})
 }
 
+func TestIssuesService_Update_removeType(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := UpdateIssueRequest{Title: new("t"), RemoveType: true}
+
+	mux.HandleFunc("/repos/o/r/issues/1", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "PATCH")
+		testJSONBodyRaw(t, r, `{"title":"t","type":null}`)
+		fmt.Fprint(w, `{"number":1}`)
+	})
+
+	ctx := t.Context()
+	issue, _, err := client.Issues.Update(ctx, "o", "r", 1, input)
+	if err != nil {
+		t.Errorf("Issues.Update returned error: %v", err)
+	}
+
+	want := &Issue{Number: new(1)}
+	if !cmp.Equal(issue, want) {
+		t.Errorf("Issues.Update returned %+v, want %+v", issue, want)
+	}
+}
+
 func TestIssuesService_RemoveMilestone(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
@@ -454,6 +478,56 @@ func TestIssueRequest_Marshal_LabelsAndAssignees(t *testing.T) {
 			name:  "populated labels and assignees are sent",
 			input: UpdateIssueRequest{Labels: []string{"bug"}, Assignees: []string{"octocat"}},
 			want:  `{"labels":["bug"],"assignees":["octocat"]}`,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			b, err := json.Marshal(tt.input)
+			if err != nil {
+				t.Fatalf("json.Marshal(%#v) returned error: %v", tt.input, err)
+			}
+			if got := string(b); got != tt.want {
+				t.Errorf("json.Marshal(%#v) = %v, want %v", tt.input, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestUpdateIssueRequest_Marshal_RemoveType(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name  string
+		input UpdateIssueRequest
+		want  string
+	}{
+		{
+			name:  "unset type is omitted",
+			input: UpdateIssueRequest{Title: new("t")},
+			want:  `{"title":"t"}`,
+		},
+		{
+			name:  "type is sent",
+			input: UpdateIssueRequest{Type: new("bug")},
+			want:  `{"type":"bug"}`,
+		},
+		{
+			name:  "RemoveType sends a null type",
+			input: UpdateIssueRequest{RemoveType: true},
+			want:  `{"type":null}`,
+		},
+		{
+			name:  "RemoveType wins over Type",
+			input: UpdateIssueRequest{Type: new("bug"), RemoveType: true},
+			want:  `{"type":null}`,
+		},
+		{
+			name:  "RemoveType leaves the other fields as they are",
+			input: UpdateIssueRequest{Title: new("t"), Labels: []string{}, Milestone: new(1), RemoveType: true},
+			want:  `{"title":"t","labels":[],"milestone":1,"type":null}`,
 		},
 	}
 

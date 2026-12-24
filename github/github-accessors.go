@@ -17822,12 +17822,52 @@ func (e *EditChange) GetBody() *EditBody {
 	return e.Body
 }
 
+// GetColor returns the Color field.
+func (e *EditChange) GetColor() *EditColor {
+	if e == nil {
+		return nil
+	}
+	return e.Color
+}
+
 // GetDefaultBranch returns the DefaultBranch field.
 func (e *EditChange) GetDefaultBranch() *EditDefaultBranch {
 	if e == nil {
 		return nil
 	}
 	return e.DefaultBranch
+}
+
+// GetDescription returns the Description field.
+func (e *EditChange) GetDescription() *EditDescription {
+	if e == nil {
+		return nil
+	}
+	return e.Description
+}
+
+// GetDueOn returns the DueOn field.
+func (e *EditChange) GetDueOn() *EditDueOn {
+	if e == nil {
+		return nil
+	}
+	return e.DueOn
+}
+
+// GetHomepage returns the Homepage field.
+func (e *EditChange) GetHomepage() *EditHomepage {
+	if e == nil {
+		return nil
+	}
+	return e.Homepage
+}
+
+// GetName returns the Name field.
+func (e *EditChange) GetName() *EditName {
+	if e == nil {
+		return nil
+	}
+	return e.Name
 }
 
 // GetOwner returns the Owner field.
@@ -17863,7 +17903,47 @@ func (e *EditChange) GetTopics() *EditTopics {
 }
 
 // GetFrom returns the From field if it's non-nil, zero value otherwise.
+func (e *EditColor) GetFrom() string {
+	if e == nil || e.From == nil {
+		return ""
+	}
+	return *e.From
+}
+
+// GetFrom returns the From field if it's non-nil, zero value otherwise.
 func (e *EditDefaultBranch) GetFrom() string {
+	if e == nil || e.From == nil {
+		return ""
+	}
+	return *e.From
+}
+
+// GetFrom returns the From field if it's non-nil, zero value otherwise.
+func (e *EditDescription) GetFrom() string {
+	if e == nil || e.From == nil {
+		return ""
+	}
+	return *e.From
+}
+
+// GetFrom returns the From field if it's non-nil, zero value otherwise.
+func (e *EditDueOn) GetFrom() string {
+	if e == nil || e.From == nil {
+		return ""
+	}
+	return *e.From
+}
+
+// GetFrom returns the From field if it's non-nil, zero value otherwise.
+func (e *EditHomepage) GetFrom() string {
+	if e == nil || e.From == nil {
+		return ""
+	}
+	return *e.From
+}
+
+// GetFrom returns the From field if it's non-nil, zero value otherwise.
+func (e *EditName) GetFrom() string {
 	if e == nil || e.From == nil {
 		return ""
 	}
@@ -20012,6 +20092,14 @@ func (f *FilePathRestrictionBranchRule) GetParameters() FilePathRestrictionRuleP
 		return FilePathRestrictionRuleParameters{}
 	}
 	return f.Parameters
+}
+
+// GetIgnoredFilePaths returns the IgnoredFilePaths slice if it's non-nil, nil otherwise.
+func (f *FilePathRestrictionRuleParameters) GetIgnoredFilePaths() []string {
+	if f == nil || f.IgnoredFilePaths == nil {
+		return nil
+	}
+	return f.IgnoredFilePaths
 }
 
 // GetRestrictedFilePaths returns the RestrictedFilePaths slice if it's non-nil, nil otherwise.
@@ -27532,6 +27620,14 @@ func (m *MaxFileSizeBranchRule) GetParameters() MaxFileSizeRuleParameters {
 		return MaxFileSizeRuleParameters{}
 	}
 	return m.Parameters
+}
+
+// GetIgnoredFilePaths returns the IgnoredFilePaths slice if it's non-nil, nil otherwise.
+func (m *MaxFileSizeRuleParameters) GetIgnoredFilePaths() []string {
+	if m == nil || m.IgnoredFilePaths == nil {
+		return nil
+	}
+	return m.IgnoredFilePaths
 }
 
 // GetMaxFileSize returns the MaxFileSize field.
@@ -48676,6 +48772,14 @@ func (u *UpdateIssueRequest) GetMilestone() int {
 		return 0
 	}
 	return *u.Milestone
+}
+
+// GetRemoveType returns the RemoveType field.
+func (u *UpdateIssueRequest) GetRemoveType() bool {
+	if u == nil {
+		return false
+	}
+	return u.RemoveType
 }
 
 // GetState returns the State field if it's non-nil, zero value otherwise.

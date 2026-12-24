@@ -600,6 +600,8 @@ type PatternRuleParameters struct {
 // FilePathRestrictionRuleParameters represents the file path restriction rule parameters.
 type FilePathRestrictionRuleParameters struct {
 	RestrictedFilePaths []string `json:"restricted_file_paths"`
+	// IgnoredFilePaths lists patterns for files that are allowed even when they also match a restricted path.
+	IgnoredFilePaths []string `json:"ignored_file_paths,omitempty"`
 }
 
 // MaxFilePathLengthRuleParameters represents the max file path length rule parameters.
@@ -615,6 +617,8 @@ type FileExtensionRestrictionRuleParameters struct {
 // MaxFileSizeRuleParameters represents the max file size rule parameters.
 type MaxFileSizeRuleParameters struct {
 	MaxFileSize int64 `json:"max_file_size"`
+	// IgnoredFilePaths lists patterns for files that may exceed the maximum size.
+	IgnoredFilePaths []string `json:"ignored_file_paths,omitempty"`
 }
 
 // WorkflowsRuleParameters represents the workflows rule parameters.

@@ -7,6 +7,7 @@ package github
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"time"
 )
@@ -141,6 +142,24 @@ type UpdateIssueRequest struct {
 	Assignees        []string                  `json:"assignees,omitzero"`
 	Type             *string                   `json:"type,omitempty"`
 	IssueFieldValues []*IssueRequestFieldValue `json:"issue_field_values,omitempty"`
+
+	// RemoveType removes the issue type from the issue when set to true.
+	// Type is ignored in that case.
+	RemoveType bool `json:"-"`
+}
+
+// MarshalJSON implements the json.Marshaler interface.
+func (r UpdateIssueRequest) MarshalJSON() ([]byte, error) {
+	type alias UpdateIssueRequest
+	if !r.RemoveType {
+		return json.Marshal(alias(r))
+	}
+	return json.Marshal(&struct {
+		alias
+		Type *string `json:"type"`
+	}{
+		alias: alias(r),
+	})
 }
 
 // PullRequestLinks object is added to the Issue object when it's an issue included

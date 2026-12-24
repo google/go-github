@@ -1510,3 +1510,43 @@ func TestBranchRules_CodeCoverageInvalidParameters(t *testing.T) {
 		})
 	}
 }
+
+func TestRulesIgnoredFilePathsRoundTrip(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name string
+		rule string
+	}{
+		{
+			name: "file_path_restriction",
+			rule: `{"type":"file_path_restriction","parameters":{"restricted_file_paths":["secrets/**"],"ignored_file_paths":["secrets/README.md"]}}`,
+		},
+		{
+			name: "max_file_size",
+			rule: `{"type":"max_file_size","parameters":{"max_file_size":10,"ignored_file_paths":["assets/**"]}}`,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			want := "[" + tt.rule + "]"
+
+			var rules *RepositoryRulesetRules
+			if err := json.Unmarshal([]byte(want), &rules); err != nil {
+				t.Fatalf("json.Unmarshal returned error: %v", err)
+			}
+
+			got, err := json.Marshal(rules)
+			if err != nil {
+				t.Fatalf("json.Marshal returned error: %v", err)
+			}
+
+			if diff := cmp.Diff(want, string(got)); diff != "" {
+				t.Errorf("round trip mismatch (-want +got):\n%v", diff)
+			}
+		})
+	}
+}
