@@ -6,7 +6,10 @@
 package github
 
 import (
+	"context"
+	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"strings"
 	"testing"
@@ -144,6 +147,68 @@ func TestMigrationService_UserMigrationArchiveURL(t *testing.T) {
 	want := "/go-github"
 	if !strings.HasSuffix(got, want) {
 		t.Errorf("UserMigrationArchiveURL = %v, want = %v", got, want)
+	}
+}
+
+func TestMigrationService_UserMigrationArchiveURL_NoRedirect(t *testing.T) {
+	t.Parallel()
+	client, _, _ := setup(t)
+
+	var closed bool
+	body := &closeRecorder{ReadCloser: io.NopCloser(strings.NewReader("{}")), closed: &closed}
+	client.client.Transport = roundTripperFunc(func(req *http.Request) (*http.Response, error) {
+		return &http.Response{StatusCode: http.StatusOK, Body: body, Request: req}, nil
+	})
+
+	if got, err := client.Migrations.UserMigrationArchiveURL(t.Context(), 1); err == nil {
+		t.Errorf("UserMigrationArchiveURL = %q, nil, want error", got)
+	}
+	if !closed {
+		t.Error("UserMigrationArchiveURL did not close the response body")
+	}
+}
+
+func TestMigrationService_UserMigrationArchiveURL_notFound(t *testing.T) {
+	t.Parallel()
+	client, _, _ := setup(t)
+
+	got, err := client.Migrations.UserMigrationArchiveURL(t.Context(), 1)
+	if _, ok := errors.AsType[*ErrorResponse](err); !ok {
+		t.Errorf("UserMigrationArchiveURL = %q, %v, want *ErrorResponse", got, err)
+	}
+}
+
+func TestMigrationService_UserMigrationArchiveURL_noResponse(t *testing.T) {
+	t.Parallel()
+	client, _, _ := setup(t)
+
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+	if _, err := client.Migrations.UserMigrationArchiveURL(ctx, 1); !errors.Is(err, context.Canceled) {
+		t.Errorf("UserMigrationArchiveURL returned error %v, want %v", err, context.Canceled)
+	}
+}
+
+// Other requests made while the archive URL is being fetched must still follow redirects.
+func TestMigrationService_UserMigrationArchiveURL_otherRequests(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/old", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, baseURLPath+"/repos/o/new", http.StatusMovedPermanently)
+	})
+	mux.HandleFunc("/repos/o/new", func(w http.ResponseWriter, _ *http.Request) {
+		fmt.Fprint(w, `{"id":1}`)
+	})
+	mux.HandleFunc("/user/migrations/1/archive", func(w http.ResponseWriter, r *http.Request) {
+		if _, _, err := client.Repositories.Get(r.Context(), "o", "old"); err != nil {
+			t.Errorf("Repositories.Get returned error: %v", err)
+		}
+		http.Redirect(w, r, "/go-github", http.StatusFound)
+	})
+
+	if _, err := client.Migrations.UserMigrationArchiveURL(t.Context(), 1); err != nil {
+		t.Errorf("UserMigrationArchiveURL returned error: %v", err)
 	}
 }
 
