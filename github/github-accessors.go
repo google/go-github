@@ -5151,7 +5151,7 @@ func (c *CheckSuite) GetHeadBranch() string {
 }
 
 // GetHeadCommit returns the HeadCommit field.
-func (c *CheckSuite) GetHeadCommit() *Commit {
+func (c *CheckSuite) GetHeadCommit() *HeadCommit {
 	if c == nil {
 		return nil
 	}
@@ -27647,7 +27647,7 @@ func (m *MergeGroup) GetBaseSHA() string {
 }
 
 // GetHeadCommit returns the HeadCommit field.
-func (m *MergeGroup) GetHeadCommit() *Commit {
+func (m *MergeGroup) GetHeadCommit() *HeadCommit {
 	if m == nil {
 		return nil
 	}

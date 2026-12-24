@@ -84,11 +84,10 @@ type CheckSuite struct {
 	Repository   *Repository    `json:"repository,omitempty"`
 	PullRequests []*PullRequest `json:"pull_requests,omitempty"`
 
-	// The following fields are only populated by Webhook events.
-	HeadCommit           *Commit `json:"head_commit,omitempty"`
-	LatestCheckRunsCount *int64  `json:"latest_check_runs_count,omitempty"`
-	Rerequestable        *bool   `json:"rerequestable,omitempty"`
-	RunsRerequestable    *bool   `json:"runs_rerequestable,omitempty"`
+	HeadCommit           *HeadCommit `json:"head_commit,omitempty"`
+	LatestCheckRunsCount *int64      `json:"latest_check_runs_count,omitempty"`
+	Rerequestable        *bool       `json:"rerequestable,omitempty"`
+	RunsRerequestable    *bool       `json:"runs_rerequestable,omitempty"`
 }
 
 func (c CheckRun) String() string {

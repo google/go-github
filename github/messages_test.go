@@ -939,3 +939,52 @@ func TestParseWebHook_DeploymentReviewRequestor(t *testing.T) {
 		t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)
 	}
 }
+
+func TestParseWebHook_HeadCommit(t *testing.T) {
+	t.Parallel()
+	headCommit := &HeadCommit{
+		ID:        new("ec26c3e"),
+		TreeID:    new("31b122c"),
+		Message:   new("Update README.md"),
+		Timestamp: &Timestamp{time.Date(2019, time.May, 15, 15, 20, 30, 0, time.UTC)},
+		Author:    &CommitAuthor{Name: new("Codertocat")},
+		Committer: &CommitAuthor{Name: new("Codertocat")},
+	}
+	const headCommitJSON = `{"id":"ec26c3e","tree_id":"31b122c","message":"Update README.md","timestamp":"2019-05-15T15:20:30Z","author":{"name":"Codertocat"},"committer":{"name":"Codertocat"}}`
+
+	tests := []struct {
+		messageType string
+		payload     string
+		want        any
+	}{
+		{
+			messageType: "check_suite",
+			payload:     `{"action":"completed","check_suite":{"id":1,"head_commit":` + headCommitJSON + `}}`,
+			want: &CheckSuiteEvent{
+				Action:     new("completed"),
+				CheckSuite: &CheckSuite{ID: new(int64(1)), HeadCommit: headCommit},
+			},
+		},
+		{
+			messageType: "merge_group",
+			payload:     `{"action":"checks_requested","merge_group":{"head_sha":"ec26c3e","head_commit":` + headCommitJSON + `}}`,
+			want: &MergeGroupEvent{
+				Action:     new("checks_requested"),
+				MergeGroup: &MergeGroup{HeadSHA: new("ec26c3e"), HeadCommit: headCommit},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.messageType, func(t *testing.T) {
+			t.Parallel()
+			got, err := ParseWebHook(tt.messageType, []byte(tt.payload))
+			if err != nil {
+				t.Fatalf("ParseWebHook returned error: %v", err)
+			}
+			if !cmp.Equal(got, tt.want) {
+				t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, tt.want))
+			}
+		})
+	}
+}
