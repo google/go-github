@@ -18118,46 +18118,6 @@ func (e *EditTopics) GetFrom() []string {
 	return e.From
 }
 
-// GetEncryptedValue returns the EncryptedValue field.
-func (e *EncryptedSecret) GetEncryptedValue() string {
-	if e == nil {
-		return ""
-	}
-	return e.EncryptedValue
-}
-
-// GetKeyID returns the KeyID field.
-func (e *EncryptedSecret) GetKeyID() string {
-	if e == nil {
-		return ""
-	}
-	return e.KeyID
-}
-
-// GetName returns the Name field.
-func (e *EncryptedSecret) GetName() string {
-	if e == nil {
-		return ""
-	}
-	return e.Name
-}
-
-// GetSelectedRepositoryIDs returns the SelectedRepositoryIDs field.
-func (e *EncryptedSecret) GetSelectedRepositoryIDs() SelectedRepoIDs {
-	if e == nil {
-		return nil
-	}
-	return e.SelectedRepositoryIDs
-}
-
-// GetVisibility returns the Visibility field.
-func (e *EncryptedSecret) GetVisibility() string {
-	if e == nil {
-		return ""
-	}
-	return e.Visibility
-}
-
 // GetAvatarURL returns the AvatarURL field if it's non-nil, zero value otherwise.
 func (e *Enterprise) GetAvatarURL() string {
 	if e == nil || e.AvatarURL == nil {
@@ -44764,6 +44724,30 @@ func (s *SecretsScan) GetType() string {
 		return ""
 	}
 	return s.Type
+}
+
+// GetEncryptedValue returns the EncryptedValue field if it's non-nil, zero value otherwise.
+func (s *SecretUserRequest) GetEncryptedValue() string {
+	if s == nil || s.EncryptedValue == nil {
+		return ""
+	}
+	return *s.EncryptedValue
+}
+
+// GetKeyID returns the KeyID field.
+func (s *SecretUserRequest) GetKeyID() string {
+	if s == nil {
+		return ""
+	}
+	return s.KeyID
+}
+
+// GetSelectedRepositoryIDs returns the SelectedRepositoryIDs slice if it's non-nil, nil otherwise.
+func (s *SecretUserRequest) GetSelectedRepositoryIDs() []int64 {
+	if s == nil || s.SelectedRepositoryIDs == nil {
+		return nil
+	}
+	return s.SelectedRepositoryIDs
 }
 
 // GetAuthor returns the Author field.

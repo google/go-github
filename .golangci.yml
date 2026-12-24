@@ -207,7 +207,6 @@ linters:
             - ConfigSettings
             - CreateUpdateEnvironment
             - CustomProperty
-            - EncryptedSecret
             - EnterpriseSecurityAnalysisSettings
             - Hook
             - IssueImportRequest
@@ -305,8 +304,6 @@ linters:
             - DismissalRestrictionsRequest.Apps # TODO: Repositories
             - DismissalRestrictionsRequest.Teams # TODO: Repositories
             - DismissalRestrictionsRequest.Users # TODO: Repositories
-            - EncryptedSecret.SelectedRepositoryIDs # TODO: Actions
-            - EncryptedSecret.Visibility # TODO: Actions
             - ErrorBlock.Reason # TODO: Common
             - ErrorResponse.DocumentationURL # TODO: Common
             - GetAuditLogOptions.Include
