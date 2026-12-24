@@ -936,38 +936,6 @@ func TestHookStats_String(t *testing.T) {
 	}
 }
 
-func TestImport_String(t *testing.T) {
-	t.Parallel()
-	v := Import{
-		VCSURL:          new(""),
-		VCS:             new(""),
-		VCSUsername:     new(""),
-		VCSPassword:     new(""),
-		TFVCProject:     new(""),
-		UseLFS:          new(""),
-		HasLargeFiles:   new(false),
-		LargeFilesSize:  new(0),
-		LargeFilesCount: new(0),
-		Status:          new(""),
-		CommitCount:     new(0),
-		StatusText:      new(""),
-		AuthorsCount:    new(0),
-		Percent:         new(0),
-		PushPercent:     new(0),
-		URL:             new(""),
-		HTMLURL:         new(""),
-		AuthorsURL:      new(""),
-		RepositoryURL:   new(""),
-		Message:         new(""),
-		FailedStep:      new(""),
-		HumanName:       new(""),
-	}
-	want := `github.Import{VCSURL:"", VCS:"", VCSUsername:"", VCSPassword:"", TFVCProject:"", UseLFS:"", HasLargeFiles:false, LargeFilesSize:0, LargeFilesCount:0, Status:"", CommitCount:0, StatusText:"", AuthorsCount:0, Percent:0, PushPercent:0, URL:"", HTMLURL:"", AuthorsURL:"", RepositoryURL:"", Message:"", FailedStep:"", HumanName:""}`
-	if got := v.String(); got != want {
-		t.Errorf("Import.String = %v, want %v", got, want)
-	}
-}
-
 func TestInstallation_String(t *testing.T) {
 	t.Parallel()
 	v := Installation{
@@ -1190,20 +1158,6 @@ func TestLabelResult_String(t *testing.T) {
 	want := `github.LabelResult{ID:0, URL:"", Name:"", Color:"", Default:false, Description:"", Score:0}`
 	if got := v.String(); got != want {
 		t.Errorf("LabelResult.String = %v, want %v", got, want)
-	}
-}
-
-func TestLargeFile_String(t *testing.T) {
-	t.Parallel()
-	v := LargeFile{
-		RefName: new(""),
-		Path:    new(""),
-		OID:     new(""),
-		Size:    new(0),
-	}
-	want := `github.LargeFile{RefName:"", Path:"", OID:"", Size:0}`
-	if got := v.String(); got != want {
-		t.Errorf("LargeFile.String = %v, want %v", got, want)
 	}
 }
 
@@ -2384,23 +2338,6 @@ func TestSelfHostedRunnersSettingsOrganization_String(t *testing.T) {
 	want := `github.SelfHostedRunnersSettingsOrganization{EnabledRepositories:"", SelectedRepositoriesURL:""}`
 	if got := v.String(); got != want {
 		t.Errorf("SelfHostedRunnersSettingsOrganization.String = %v, want %v", got, want)
-	}
-}
-
-func TestSourceImportAuthor_String(t *testing.T) {
-	t.Parallel()
-	v := SourceImportAuthor{
-		ID:         new(int64(0)),
-		RemoteID:   new(""),
-		RemoteName: new(""),
-		Email:      new(""),
-		Name:       new(""),
-		URL:        new(""),
-		ImportURL:  new(""),
-	}
-	want := `github.SourceImportAuthor{ID:0, RemoteID:"", RemoteName:"", Email:"", Name:"", URL:"", ImportURL:""}`
-	if got := v.String(); got != want {
-		t.Errorf("SourceImportAuthor.String = %v, want %v", got, want)
 	}
 }
 
