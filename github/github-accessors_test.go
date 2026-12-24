@@ -56892,10 +56892,7 @@ func TestSplunkConfig_GetSSLVerify(tt *testing.T) {
 
 func TestSponsorship_GetCreatedAt(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue Timestamp
-	s := &Sponsorship{CreatedAt: &zeroValue}
-	s.GetCreatedAt()
-	s = &Sponsorship{}
+	s := &Sponsorship{}
 	s.GetCreatedAt()
 	s = nil
 	s.GetCreatedAt()
@@ -56911,10 +56908,7 @@ func TestSponsorship_GetMaintainer(tt *testing.T) {
 
 func TestSponsorship_GetNodeID(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue string
-	s := &Sponsorship{NodeID: &zeroValue}
-	s.GetNodeID()
-	s = &Sponsorship{}
+	s := &Sponsorship{}
 	s.GetNodeID()
 	s = nil
 	s.GetNodeID()
@@ -56922,10 +56916,7 @@ func TestSponsorship_GetNodeID(tt *testing.T) {
 
 func TestSponsorship_GetPrivacyLevel(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue string
-	s := &Sponsorship{PrivacyLevel: &zeroValue}
-	s.GetPrivacyLevel()
-	s = &Sponsorship{}
+	s := &Sponsorship{}
 	s.GetPrivacyLevel()
 	s = nil
 	s.GetPrivacyLevel()

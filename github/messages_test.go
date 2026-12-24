@@ -879,12 +879,12 @@ func TestParseWebHook_Sponsorship(t *testing.T) {
 			want: &SponsorshipEvent{
 				Action: new("created"),
 				Sponsorship: &Sponsorship{
-					NodeID:       new("MDExOlNwb25zb3JzaGlwMQ=="),
-					CreatedAt:    &Timestamp{time.Date(2019, time.December, 20, 19, 24, 46, 0, time.UTC)},
+					NodeID:       "MDExOlNwb25zb3JzaGlwMQ==",
+					CreatedAt:    Timestamp{time.Date(2019, time.December, 20, 19, 24, 46, 0, time.UTC)},
 					Sponsorable:  &User{Login: new("octocat"), ID: new(int64(5))},
 					Maintainer:   &User{Login: new("hubot"), ID: new(int64(3))},
 					Sponsor:      &User{Login: new("monalisa"), ID: new(int64(2))},
-					PrivacyLevel: new("public"),
+					PrivacyLevel: "public",
 					Tier: &SponsorshipTier{
 						NodeID:              new("MDEyOlNwb25zb3JzVGllcjE="),
 						MonthlyPriceInCents: new(500),

@@ -45726,12 +45726,12 @@ func (s *SplunkConfig) GetSSLVerify() bool {
 	return s.SSLVerify
 }
 
-// GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
+// GetCreatedAt returns the CreatedAt field.
 func (s *Sponsorship) GetCreatedAt() Timestamp {
-	if s == nil || s.CreatedAt == nil {
+	if s == nil {
 		return Timestamp{}
 	}
-	return *s.CreatedAt
+	return s.CreatedAt
 }
 
 // GetMaintainer returns the Maintainer field.
@@ -45742,20 +45742,20 @@ func (s *Sponsorship) GetMaintainer() *User {
 	return s.Maintainer
 }
 
-// GetNodeID returns the NodeID field if it's non-nil, zero value otherwise.
+// GetNodeID returns the NodeID field.
 func (s *Sponsorship) GetNodeID() string {
-	if s == nil || s.NodeID == nil {
+	if s == nil {
 		return ""
 	}
-	return *s.NodeID
+	return s.NodeID
 }
 
-// GetPrivacyLevel returns the PrivacyLevel field if it's non-nil, zero value otherwise.
+// GetPrivacyLevel returns the PrivacyLevel field.
 func (s *Sponsorship) GetPrivacyLevel() string {
-	if s == nil || s.PrivacyLevel == nil {
+	if s == nil {
 		return ""
 	}
-	return *s.PrivacyLevel
+	return s.PrivacyLevel
 }
 
 // GetSponsor returns the Sponsor field.
