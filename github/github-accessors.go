@@ -11286,12 +11286,44 @@ func (c *CopilotMetricsThirdPartyAgent) GetUserInitiatedInteractionCount() int {
 	return *c.UserInitiatedInteractionCount
 }
 
+// GetCLI returns the CLI field if it's non-nil, zero value otherwise.
+func (c *CopilotOrganizationDetails) GetCLI() string {
+	if c == nil || c.CLI == nil {
+		return ""
+	}
+	return *c.CLI
+}
+
 // GetCopilotChat returns the CopilotChat field.
 func (c *CopilotOrganizationDetails) GetCopilotChat() string {
 	if c == nil {
 		return ""
 	}
 	return c.CopilotChat
+}
+
+// GetIDEChat returns the IDEChat field if it's non-nil, zero value otherwise.
+func (c *CopilotOrganizationDetails) GetIDEChat() string {
+	if c == nil || c.IDEChat == nil {
+		return ""
+	}
+	return *c.IDEChat
+}
+
+// GetPlanType returns the PlanType field if it's non-nil, zero value otherwise.
+func (c *CopilotOrganizationDetails) GetPlanType() string {
+	if c == nil || c.PlanType == nil {
+		return ""
+	}
+	return *c.PlanType
+}
+
+// GetPlatformChat returns the PlatformChat field if it's non-nil, zero value otherwise.
+func (c *CopilotOrganizationDetails) GetPlatformChat() string {
+	if c == nil || c.PlatformChat == nil {
+		return ""
+	}
+	return *c.PlatformChat
 }
 
 // GetPublicCodeSuggestions returns the PublicCodeSuggestions field.
