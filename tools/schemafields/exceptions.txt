@@ -12,6 +12,10 @@
 # that no line here grandfathers. It drops the lines that no finding needs any
 # more, so the file can only shrink.
 #
+# CreateUpdateEnvironmentRequest always sends its fields, because null (or 0 for WaitTimer)
+# clears the existing setting. CanAdminsBypass is not in the schema, and MarshalJSON sends
+# true when it is nil.
+#
 # CreateRepositoryRequest.AllowForking and CreateRepositoryRequest.AllowUpdateBranch
 # preserve fields previously available through the Repository request body,
 # although they are absent from the pinned repository creation request schemas.
@@ -23,6 +27,10 @@ CodeSecurityConfiguration.Description
 CreateRepositoryRequest.AllowForking
 CreateRepositoryRequest.AllowUpdateBranch
 CreateTeamRequest.LDAPDN
+CreateUpdateEnvironmentRequest.CanAdminsBypass
+CreateUpdateEnvironmentRequest.DeploymentBranchPolicy
+CreateUpdateEnvironmentRequest.Reviewers
+CreateUpdateEnvironmentRequest.WaitTimer
 IDPGroupList.Groups
 OIDCSubjectClaimCustomTemplate.UseDefault
 ReviewCustomDeploymentProtectionRuleRequest.Comment

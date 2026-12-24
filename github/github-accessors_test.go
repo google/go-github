@@ -18693,53 +18693,53 @@ func TestCreateTeamRequest_GetRepoNames(tt *testing.T) {
 	c.GetRepoNames()
 }
 
-func TestCreateUpdateEnvironment_GetCanAdminsBypass(tt *testing.T) {
+func TestCreateUpdateEnvironmentRequest_GetCanAdminsBypass(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue bool
-	c := &CreateUpdateEnvironment{CanAdminsBypass: &zeroValue}
+	c := &CreateUpdateEnvironmentRequest{CanAdminsBypass: &zeroValue}
 	c.GetCanAdminsBypass()
-	c = &CreateUpdateEnvironment{}
+	c = &CreateUpdateEnvironmentRequest{}
 	c.GetCanAdminsBypass()
 	c = nil
 	c.GetCanAdminsBypass()
 }
 
-func TestCreateUpdateEnvironment_GetDeploymentBranchPolicy(tt *testing.T) {
+func TestCreateUpdateEnvironmentRequest_GetDeploymentBranchPolicy(tt *testing.T) {
 	tt.Parallel()
-	c := &CreateUpdateEnvironment{}
+	c := &CreateUpdateEnvironmentRequest{}
 	c.GetDeploymentBranchPolicy()
 	c = nil
 	c.GetDeploymentBranchPolicy()
 }
 
-func TestCreateUpdateEnvironment_GetPreventSelfReview(tt *testing.T) {
+func TestCreateUpdateEnvironmentRequest_GetPreventSelfReview(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue bool
-	c := &CreateUpdateEnvironment{PreventSelfReview: &zeroValue}
+	c := &CreateUpdateEnvironmentRequest{PreventSelfReview: &zeroValue}
 	c.GetPreventSelfReview()
-	c = &CreateUpdateEnvironment{}
+	c = &CreateUpdateEnvironmentRequest{}
 	c.GetPreventSelfReview()
 	c = nil
 	c.GetPreventSelfReview()
 }
 
-func TestCreateUpdateEnvironment_GetReviewers(tt *testing.T) {
+func TestCreateUpdateEnvironmentRequest_GetReviewers(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []*EnvReviewers{}
-	c := &CreateUpdateEnvironment{Reviewers: zeroValue}
+	c := &CreateUpdateEnvironmentRequest{Reviewers: zeroValue}
 	c.GetReviewers()
-	c = &CreateUpdateEnvironment{}
+	c = &CreateUpdateEnvironmentRequest{}
 	c.GetReviewers()
 	c = nil
 	c.GetReviewers()
 }
 
-func TestCreateUpdateEnvironment_GetWaitTimer(tt *testing.T) {
+func TestCreateUpdateEnvironmentRequest_GetWaitTimer(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue int
-	c := &CreateUpdateEnvironment{WaitTimer: &zeroValue}
+	c := &CreateUpdateEnvironmentRequest{WaitTimer: &zeroValue}
 	c.GetWaitTimer()
-	c = &CreateUpdateEnvironment{}
+	c = &CreateUpdateEnvironmentRequest{}
 	c.GetWaitTimer()
 	c = nil
 	c.GetWaitTimer()

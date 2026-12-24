@@ -205,7 +205,6 @@ linters:
             - AuthorizationRequest
             - ConfigApplyOptions
             - ConfigSettings
-            - CreateUpdateEnvironment
             - CustomProperty
             - EncryptedSecret
             - EnterpriseSecurityAnalysisSettings
