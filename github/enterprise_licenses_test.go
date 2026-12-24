@@ -106,28 +106,21 @@ func TestEnterpriseService_GetLicenseSyncStatus(t *testing.T) {
 	mux.HandleFunc("/enterprises/e/license-sync-status", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "GET")
 		fmt.Fprint(w, `{
-			"title": "Enterprise License Sync Status",
-			"description": "Status of license synchronization",
-			"properties": {
-				"server_instances": {
-					"type": "array",
-					"items": {
-						"type": "object",
-						"properties": {
-							"server_id": "ghes-1",
-							"hostname": "github.enterprise.local",
-							"last_sync": {
-								"type": "object",
-								"properties": {
-									"date": `+referenceTimeStr+`,
-									"status": "success",
-									"error": ""
-								}
-							}
-						}
+			"server_instances": [
+				{
+					"server_id": "ghes-1",
+					"hostname": "github.enterprise.local",
+					"last_sync": {
+						"date": `+referenceTimeStr+`,
+						"status": "success",
+						"error": ""
 					}
+				},
+				{
+					"server_id": "ghes-2",
+					"hostname": "github2.enterprise.local"
 				}
-			}
+			]
 		}`)
 	})
 
@@ -138,26 +131,19 @@ func TestEnterpriseService_GetLicenseSyncStatus(t *testing.T) {
 	}
 
 	want := &EnterpriseLicenseSyncStatus{
-		Title:       "Enterprise License Sync Status",
-		Description: "Status of license synchronization",
-		Properties: &ServerInstanceProperties{
-			ServerInstances: &ServerInstances{
-				Type: "array",
-				Items: &ServiceInstanceItems{
-					Type: "object",
-					Properties: &ServerItemProperties{
-						ServerID: "ghes-1",
-						Hostname: "github.enterprise.local",
-						LastSync: &LastLicenseSync{
-							Type: "object",
-							Properties: &LastLicenseSyncProperties{
-								Date:   &referenceTimestamp,
-								Status: "success",
-								Error:  "",
-							},
-						},
-					},
+		ServerInstances: []*LicenseSyncServerInstance{
+			{
+				ServerID: new("ghes-1"),
+				Hostname: new("github.enterprise.local"),
+				LastSync: &LastLicenseSync{
+					Date:   &referenceTimestamp,
+					Status: new("success"),
+					Error:  new(""),
 				},
+			},
+			{
+				ServerID: new("ghes-2"),
+				Hostname: new("github2.enterprise.local"),
 			},
 		},
 	}
