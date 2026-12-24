@@ -284,7 +284,7 @@ type DeploymentReviewEvent struct {
 	Action *string `json:"action,omitempty"`
 
 	// The following will be populated only if requested.
-	Requester   *User   `json:"requester,omitempty"`
+	Requestor   *User   `json:"requestor,omitempty"`
 	Environment *string `json:"environment,omitempty"`
 
 	// The following will be populated only if approved or rejected.
@@ -2025,11 +2025,29 @@ type SponsorshipEvent struct {
 
 // SponsorshipChanges represents changes made to the sponsorship.
 type SponsorshipChanges struct {
-	Tier         *SponsorshipTier `json:"tier,omitempty"`
-	PrivacyLevel *string          `json:"privacy_level,omitempty"`
+	Tier         *SponsorshipTierChange         `json:"tier,omitempty"`
+	PrivacyLevel *SponsorshipPrivacyLevelChange `json:"privacy_level,omitempty"`
+}
+
+// SponsorshipTierChange represents a change of the tier of a sponsorship.
+// From is the tier before the change or the pending change.
+type SponsorshipTierChange struct {
+	From *SponsorshipTier `json:"from,omitempty"`
+}
+
+// SponsorshipPrivacyLevelChange represents a change of the privacy level of a sponsorship.
+type SponsorshipPrivacyLevelChange struct {
+	From *string `json:"from,omitempty"`
 }
 
 // SponsorshipTier represents the tier information of a sponsorship.
 type SponsorshipTier struct {
-	From *string `json:"from,omitempty"`
+	NodeID                *string    `json:"node_id,omitempty"`
+	CreatedAt             *Timestamp `json:"created_at,omitempty"`
+	Description           *string    `json:"description,omitempty"`
+	MonthlyPriceInCents   *int       `json:"monthly_price_in_cents,omitempty"`
+	MonthlyPriceInDollars *int       `json:"monthly_price_in_dollars,omitempty"`
+	Name                  *string    `json:"name,omitempty"`
+	IsOneTime             *bool      `json:"is_one_time,omitempty"`
+	IsCustomAmount        *bool      `json:"is_custom_amount,omitempty"`
 }

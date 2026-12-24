@@ -717,12 +717,48 @@ func (s *RepositoriesService) GetHashAlgorithm(ctx context.Context, owner, repo 
 	return hashAlgorithm, resp, nil
 }
 
-// Edit updates a repository.
+// UpdateRepositoryRequest represents a request to update a repository.
+type UpdateRepositoryRequest struct {
+	Name        *string `json:"name,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Homepage    *string `json:"homepage,omitempty"`
+
+	Private             *bool                `json:"private,omitempty"`
+	Visibility          *string              `json:"visibility,omitempty"`
+	SecurityAndAnalysis *SecurityAndAnalysis `json:"security_and_analysis,omitempty"`
+
+	HasIssues                 *bool   `json:"has_issues,omitempty"`
+	HasProjects               *bool   `json:"has_projects,omitempty"`
+	HasWiki                   *bool   `json:"has_wiki,omitempty"`
+	HasPullRequests           *bool   `json:"has_pull_requests,omitempty"`
+	PullRequestCreationPolicy *string `json:"pull_request_creation_policy,omitempty"`
+	IsTemplate                *bool   `json:"is_template,omitempty"`
+	DefaultBranch             *string `json:"default_branch,omitempty"`
+
+	AllowSquashMerge          *bool   `json:"allow_squash_merge,omitempty"`
+	AllowMergeCommit          *bool   `json:"allow_merge_commit,omitempty"`
+	AllowRebaseMerge          *bool   `json:"allow_rebase_merge,omitempty"`
+	AllowAutoMerge            *bool   `json:"allow_auto_merge,omitempty"`
+	DeleteBranchOnMerge       *bool   `json:"delete_branch_on_merge,omitempty"`
+	AllowUpdateBranch         *bool   `json:"allow_update_branch,omitempty"`
+	UseSquashPRTitleAsDefault *bool   `json:"use_squash_pr_title_as_default,omitempty"` // Deprecated: GitHub REST API version 2026-03-10 removes the UseSquashPRTitleAsDefault field. Use SquashMergeCommitTitle instead.
+	SquashMergeCommitTitle    *string `json:"squash_merge_commit_title,omitempty"`
+	SquashMergeCommitMessage  *string `json:"squash_merge_commit_message,omitempty"`
+	MergeCommitTitle          *string `json:"merge_commit_title,omitempty"`
+	MergeCommitMessage        *string `json:"merge_commit_message,omitempty"`
+	Archived                  *bool   `json:"archived,omitempty"`
+	AllowForking              *bool   `json:"allow_forking,omitempty"`
+	WebCommitSignoffRequired  *bool   `json:"web_commit_signoff_required,omitempty"`
+}
+
+func (r UpdateRepositoryRequest) String() string { return Stringify(r) }
+
+// Update updates a repository.
 //
 // GitHub API docs: https://docs.github.com/rest/repos/repos?apiVersion=2022-11-28#update-a-repository
 //
 //meta:operation PATCH /repos/{owner}/{repo}
-func (s *RepositoriesService) Edit(ctx context.Context, owner, repo string, body *Repository) (*Repository, *Response, error) {
+func (s *RepositoriesService) Update(ctx context.Context, owner, repo string, body UpdateRepositoryRequest) (*Repository, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v", owner, repo)
 	req, err := s.client.NewRequest(ctx, "PATCH", u, body)
 	if err != nil {

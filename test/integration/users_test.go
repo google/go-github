@@ -12,7 +12,7 @@ import (
 	"math/rand"
 	"testing"
 
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 )
 
 func TestUsers_Get(t *testing.T) {
@@ -63,6 +63,8 @@ func TestUsers_Update(t *testing.T) {
 		location = *u.Location
 	}
 
+	skipIfWriteDisabled(t)
+
 	// update location to test value
 	testLoc := fmt.Sprintf("test-%v", rand.Int())
 
@@ -95,6 +97,8 @@ func TestUsers_Emails(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Users.ListEmails() returned error: %v", err)
 	}
+
+	skipIfWriteDisabled(t)
 
 	// create random address not currently in user's emails
 	var email string
@@ -170,6 +174,8 @@ func TestUsers_Keys(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Users.ListKeys('') returned error: %v", err)
 	}
+
+	skipIfWriteDisabled(t)
 
 	// ssh public key for testing (fingerprint: a7:22:ad:8c:36:9f:68:65:eb:ae:a1:e4:59:73:c1:76)
 	key := "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCy/RIqaMFj2wjkOEjx9EAU0ReLAIhodga82/feo5nnT9UUkHLbL9xrIavfdLHx28lD3xYgPfAoSicUMaAeNwuQhmuerr2c2LFGxzrdXP8pVsQ+Ol7y7OdmFPfe0KrzoZaLJs9aSiZ4VKyY4z5Se/k2UgcJTdgQVlLfw/P96aqCx8yUu94BiWqkDqYEvgWKRNHrTiIo1EXeVBCCcfgNZe1suFfNJUJSUU2T3EG2bpwBbSOCjE3FyH8+Lz3K3BOGzm3df8E7Regj9j4YIcD8cWJYO86jLJoGgQ0L5MSOq+ishNaHQXech22Ix03D1lVMjCvDT7S/C94Z1LzhI2lhvyff"

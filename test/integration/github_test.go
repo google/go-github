@@ -8,6 +8,7 @@
 package integration
 
 import (
+	"context"
 	"fmt"
 	"log"
 	"math/rand"
@@ -16,7 +17,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 )
 
 // client is a github.Client with the default http.Client. It is authorized if auth is true.
@@ -45,19 +46,33 @@ func skipIfMissingAuth(t *testing.T) {
 	}
 }
 
+// skipIfWriteDisabled skips the rest of the test unless the
+// GITHUB_TEST_WRITE environment variable is "true". Call it before the test
+// creates, changes or deletes any data, so that running the tests with a
+// token does not change the token owner's account unless they ask for it.
+func skipIfWriteDisabled(t *testing.T) {
+	t.Helper()
+	if os.Getenv("GITHUB_TEST_WRITE") != "true" {
+		t.Skipf("GITHUB_TEST_WRITE is not \"true\" - skipping the parts of %v that modify data", t.Name())
+	}
+}
+
 func createRandomTestRepository(t *testing.T, owner string, autoinit bool) *github.Repository {
 	t.Helper()
+	skipIfWriteDisabled(t)
 
 	// determine the owner to use if one wasn't specified
 	if owner == "" {
 		owner = os.Getenv("GITHUB_OWNER")
-		if owner == "" {
-			me, _, err := client.Users.Get(t.Context(), "")
-			if err != nil {
-				t.Fatalf("Users.Get returned error: %v", err)
-			}
-			owner = *me.Login
+	}
+	// an empty org creates the repository for the authenticated user
+	org := owner
+	if owner == "" {
+		me, _, err := client.Users.Get(t.Context(), "")
+		if err != nil {
+			t.Fatalf("Users.Get returned error: %v", err)
 		}
+		owner = *me.Login
 	}
 
 	// create random repo name that does not currently exist
@@ -78,7 +93,7 @@ func createRandomTestRepository(t *testing.T, owner string, autoinit bool) *gith
 	// create the repository
 	repo, _, err := client.Repositories.Create(
 		t.Context(),
-		owner,
+		org,
 		github.CreateRepositoryRequest{
 			Name:     repoName,
 			AutoInit: &autoinit,
@@ -87,6 +102,15 @@ func createRandomTestRepository(t *testing.T, owner string, autoinit bool) *gith
 	if err != nil {
 		t.Fatalf("Repositories.Create returned error: %v", err)
 	}
+
+	// delete the repository when the test ends, even if it fails
+	t.Cleanup(func() {
+		// t.Context is canceled before cleanup functions run.
+		resp, err := client.Repositories.Delete(context.WithoutCancel(t.Context()), owner, repoName)
+		if err != nil && (resp == nil || resp.StatusCode != http.StatusNotFound) {
+			t.Errorf("Repositories.Delete(%q, %q) returned error: %v", owner, repoName, err)
+		}
+	})
 
 	return repo
 }

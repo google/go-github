@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 )
 
 const (
@@ -49,6 +49,9 @@ func TestAuthorizationsAppOperations(t *testing.T) {
 		t.Fatal("An error should have been returned because of the invalid token.")
 	}
 	failIfNotStatusCode(t, resp, 404)
+
+	// Resetting and revoking the token changes the user's authorizations.
+	skipIfWriteDisabled(t)
 
 	// Let's reset the token
 	resetAuth, resp, err := appAuthenticatedClient.Authorizations.Reset(t.Context(), clientID, accessToken)

@@ -39,9 +39,9 @@ func (p PullRequestReview) String() string {
 
 // DraftReviewComment represents a comment part of the review.
 type DraftReviewComment struct {
-	Path     *string `json:"path,omitempty"`
-	Position *int    `json:"position,omitempty"`
-	Body     *string `json:"body,omitempty"`
+	Path     string `json:"path"`
+	Position *int   `json:"position,omitempty"`
+	Body     string `json:"body"`
 
 	// The new comfort-fade-preview fields
 	StartSide *string `json:"start_side,omitempty"`
@@ -56,7 +56,6 @@ func (c DraftReviewComment) String() string {
 
 // PullRequestReviewRequest represents a request to create a review.
 type PullRequestReviewRequest struct {
-	NodeID   *string               `json:"node_id,omitempty"`
 	CommitID *string               `json:"commit_id,omitempty"`
 	Body     *string               `json:"body,omitempty"`
 	Event    *string               `json:"event,omitempty"`
@@ -67,7 +66,7 @@ func (r PullRequestReviewRequest) String() string {
 	return Stringify(r)
 }
 
-func (r *PullRequestReviewRequest) isComfortFadePreview() (bool, error) {
+func (r PullRequestReviewRequest) isComfortFadePreview() (bool, error) {
 	var isCF *bool
 	for _, comment := range r.Comments {
 		if comment == nil {
@@ -244,7 +243,7 @@ func (s *PullRequestsService) ListReviewComments(ctx context.Context, owner, rep
 // GitHub API docs: https://docs.github.com/rest/pulls/reviews?apiVersion=2022-11-28#create-a-review-for-a-pull-request
 //
 //meta:operation POST /repos/{owner}/{repo}/pulls/{pull_number}/reviews
-func (s *PullRequestsService) CreateReview(ctx context.Context, owner, repo string, number int, body *PullRequestReviewRequest) (*PullRequestReview, *Response, error) {
+func (s *PullRequestsService) CreateReview(ctx context.Context, owner, repo string, number int, body PullRequestReviewRequest) (*PullRequestReview, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/pulls/%v/reviews", owner, repo, number)
 
 	req, err := s.client.NewRequest(ctx, "POST", u, body)

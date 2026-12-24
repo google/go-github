@@ -590,39 +590,39 @@ func TestRepositoriesService_GetHashAlgorithm(t *testing.T) {
 	})
 }
 
-func TestRepositoriesService_Edit(t *testing.T) {
+func TestRepositoriesService_Update(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &Repository{HasIssues: new(true)}
+	body := UpdateRepositoryRequest{HasIssues: new(true)}
 
 	wantAcceptHeaders := []string{mediaTypeRepositoryTemplatePreview, mediaTypeRepositoryVisibilityPreview}
 	mux.HandleFunc("/repos/o/r", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PATCH")
 		testHeader(t, r, "Accept", strings.Join(wantAcceptHeaders, ", "))
-		testJSONBody(t, r, input)
+		testJSONBodyRaw(t, r, `{"has_issues":true}`)
 		fmt.Fprint(w, `{"id":1}`)
 	})
 
 	ctx := t.Context()
-	got, _, err := client.Repositories.Edit(ctx, "o", "r", input)
+	got, _, err := client.Repositories.Update(ctx, "o", "r", body)
 	if err != nil {
-		t.Errorf("Repositories.Edit returned error: %v", err)
+		t.Errorf("Repositories.Update returned error: %v", err)
 	}
 
 	want := &Repository{ID: new(int64(1))}
 	if !cmp.Equal(got, want) {
-		t.Errorf("Repositories.Edit returned %+v, want %+v", got, want)
+		t.Errorf("Repositories.Update returned %+v, want %+v", got, want)
 	}
 
-	const methodName = "Edit"
+	const methodName = "Update"
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, err = client.Repositories.Edit(ctx, "\n", "\n", input)
+		_, _, err = client.Repositories.Update(ctx, "\n", "\n", body)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		got, resp, err := client.Repositories.Edit(ctx, "o", "r", input)
+		got, resp, err := client.Repositories.Update(ctx, "o", "r", body)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}
@@ -664,12 +664,12 @@ func TestRepositoriesService_Get_invalidOwner(t *testing.T) {
 	testURLParseError(t, err)
 }
 
-func TestRepositoriesService_Edit_invalidOwner(t *testing.T) {
+func TestRepositoriesService_Update_invalidOwner(t *testing.T) {
 	t.Parallel()
 	client, _, _ := setup(t)
 
 	ctx := t.Context()
-	_, _, err := client.Repositories.Edit(ctx, "%", "r", nil)
+	_, _, err := client.Repositories.Update(ctx, "%", "r", UpdateRepositoryRequest{})
 	testURLParseError(t, err)
 }
 

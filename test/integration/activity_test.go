@@ -8,36 +8,35 @@
 package integration
 
 import (
+	"slices"
 	"testing"
 
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 )
 
-const (
-	owner = "google"
-	repo  = "go-github"
-)
+// createActivityTestRepository creates a repository owned by the authenticated
+// user. Listing stargazers and watchers is limited to the repository's admins
+// and collaborators, so these tests cannot use a repository that the user does
+// not own.
+func createActivityTestRepository(t *testing.T) (owner, repo string) {
+	t.Helper()
+
+	r := createRandomTestRepository(t, "", false)
+	return r.GetOwner().GetLogin(), r.GetName()
+}
 
 func TestActivity_Starring(t *testing.T) {
-	stargazers, _, err := client.Activity.ListStargazers(t.Context(), owner, repo, nil)
-	if err != nil {
-		t.Fatalf("Activity.ListStargazers returned error: %v", err)
-	}
-
-	if len(stargazers) == 0 {
-		t.Errorf("Activity.ListStargazers(%q, %q) returned no stargazers", owner, repo)
-	}
-
-	// the rest of the tests requires auth
 	skipIfMissingAuth(t)
+	skipIfWriteDisabled(t)
+	owner, repo := createActivityTestRepository(t)
 
-	// first, check if already starred the target repository
+	// a new repository is not starred
 	star, _, err := client.Activity.IsStarred(t.Context(), owner, repo)
 	if err != nil {
 		t.Fatalf("Activity.IsStarred returned error: %v", err)
 	}
 	if star {
-		t.Fatalf("Already starring %v/%v. Please manually unstar it first.", owner, repo)
+		t.Fatalf("Already starring %v/%v.", owner, repo)
 	}
 
 	// star the target repository
@@ -55,13 +54,21 @@ func TestActivity_Starring(t *testing.T) {
 		t.Fatalf("Not starred %v/%v after starring it.", owner, repo)
 	}
 
+	stargazers, _, err := client.Activity.ListStargazers(t.Context(), owner, repo, nil)
+	if err != nil {
+		t.Fatalf("Activity.ListStargazers returned error: %v", err)
+	}
+	if len(stargazers) != 1 || stargazers[0].GetUser().GetLogin() != owner {
+		t.Errorf("Activity.ListStargazers(%q, %q) returned %v, want only %v", owner, repo, stargazers, owner)
+	}
+
 	// unstar
 	_, err = client.Activity.Unstar(t.Context(), owner, repo)
 	if err != nil {
 		t.Fatalf("Activity.Unstar returned error: %v", err)
 	}
 
-	// check again and verify not watching
+	// check again and verify not starred
 	star, _, err = client.Activity.IsStarred(t.Context(), owner, repo)
 	if err != nil {
 		t.Fatalf("Activity.IsStarred returned error: %v", err)
@@ -71,7 +78,9 @@ func TestActivity_Starring(t *testing.T) {
 	}
 }
 
-func deleteSubscription(t *testing.T) {
+func deleteSubscription(t *testing.T, owner, repo string) {
+	t.Helper()
+
 	// delete subscription
 	_, err := client.Activity.DeleteRepositorySubscription(t.Context(), owner, repo)
 	if err != nil {
@@ -88,7 +97,9 @@ func deleteSubscription(t *testing.T) {
 	}
 }
 
-func createSubscription(t *testing.T) {
+func createSubscription(t *testing.T, owner, repo string) {
+	t.Helper()
+
 	// watch the target repository
 	body := github.SetRepositorySubscriptionRequest{Subscribed: new(true)}
 	_, _, err := client.Activity.SetRepositorySubscription(t.Context(), owner, repo, body)
@@ -107,29 +118,19 @@ func createSubscription(t *testing.T) {
 }
 
 func TestActivity_Watching(t *testing.T) {
+	skipIfMissingAuth(t)
+	skipIfWriteDisabled(t)
+	owner, repo := createActivityTestRepository(t)
+
+	createSubscription(t, owner, repo)
+
 	watchers, _, err := client.Activity.ListWatchers(t.Context(), owner, repo, nil)
 	if err != nil {
 		t.Fatalf("Activity.ListWatchers returned error: %v", err)
 	}
-
-	if len(watchers) == 0 {
-		t.Errorf("Activity.ListWatchers(%q, %q) returned no watchers", owner, repo)
+	if !slices.ContainsFunc(watchers, func(u *github.User) bool { return u.GetLogin() == owner }) {
+		t.Errorf("Activity.ListWatchers(%q, %q) returned %v, want it to include %v", owner, repo, watchers, owner)
 	}
 
-	// the rest of the tests requires auth
-	skipIfMissingAuth(t)
-
-	// first, check if already watching the target repository
-	sub, _, err := client.Activity.GetRepositorySubscription(t.Context(), owner, repo)
-	if err != nil {
-		t.Fatalf("Activity.GetRepositorySubscription returned error: %v", err)
-	}
-
-	if sub != nil { // If already subscribing, delete then recreate subscription.
-		deleteSubscription(t)
-		createSubscription(t)
-	} else { // Otherwise, create subscription and then delete it.
-		createSubscription(t)
-		deleteSubscription(t)
-	}
+	deleteSubscription(t, owner, repo)
 }

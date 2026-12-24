@@ -16782,12 +16782,12 @@ func (d *DeploymentReviewEvent) GetRepo() *Repository {
 	return d.Repo
 }
 
-// GetRequester returns the Requester field.
-func (d *DeploymentReviewEvent) GetRequester() *User {
+// GetRequestor returns the Requestor field.
+func (d *DeploymentReviewEvent) GetRequestor() *User {
 	if d == nil {
 		return nil
 	}
-	return d.Requester
+	return d.Requestor
 }
 
 // GetReviewers returns the Reviewers slice if it's non-nil, nil otherwise.
@@ -17726,12 +17726,12 @@ func (d *DispatchRequestOptions) GetEventType() string {
 	return d.EventType
 }
 
-// GetBody returns the Body field if it's non-nil, zero value otherwise.
+// GetBody returns the Body field.
 func (d *DraftReviewComment) GetBody() string {
-	if d == nil || d.Body == nil {
+	if d == nil {
 		return ""
 	}
-	return *d.Body
+	return d.Body
 }
 
 // GetLine returns the Line field if it's non-nil, zero value otherwise.
@@ -17742,12 +17742,12 @@ func (d *DraftReviewComment) GetLine() int {
 	return *d.Line
 }
 
-// GetPath returns the Path field if it's non-nil, zero value otherwise.
+// GetPath returns the Path field.
 func (d *DraftReviewComment) GetPath() string {
-	if d == nil || d.Path == nil {
+	if d == nil {
 		return ""
 	}
-	return *d.Path
+	return d.Path
 }
 
 // GetPosition returns the Position field if it's non-nil, zero value otherwise.
@@ -30518,30 +30518,6 @@ func (p *PackageRubygemsMetadata) GetVersionInfo() map[string]string {
 	return p.VersionInfo
 }
 
-// GetIncludedGigabytesBandwidth returns the IncludedGigabytesBandwidth field.
-func (p *PackagesBilling) GetIncludedGigabytesBandwidth() int {
-	if p == nil {
-		return 0
-	}
-	return p.IncludedGigabytesBandwidth
-}
-
-// GetTotalGigabytesBandwidthUsed returns the TotalGigabytesBandwidthUsed field.
-func (p *PackagesBilling) GetTotalGigabytesBandwidthUsed() int {
-	if p == nil {
-		return 0
-	}
-	return p.TotalGigabytesBandwidthUsed
-}
-
-// GetTotalPaidGigabytesBandwidthUsed returns the TotalPaidGigabytesBandwidthUsed field.
-func (p *PackagesBilling) GetTotalPaidGigabytesBandwidthUsed() int {
-	if p == nil {
-		return 0
-	}
-	return p.TotalPaidGigabytesBandwidthUsed
-}
-
 // GetAuthor returns the Author field.
 func (p *PackageVersion) GetAuthor() *User {
 	if p == nil {
@@ -35548,14 +35524,6 @@ func (p *PullRequestReviewRequest) GetEvent() string {
 		return ""
 	}
 	return *p.Event
-}
-
-// GetNodeID returns the NodeID field if it's non-nil, zero value otherwise.
-func (p *PullRequestReviewRequest) GetNodeID() string {
-	if p == nil || p.NodeID == nil {
-		return ""
-	}
-	return *p.NodeID
 }
 
 // GetBypassPullRequestAllowances returns the BypassPullRequestAllowances field.
@@ -44374,6 +44342,22 @@ func (s *SecretScanningCustomPattern) GetUpdatedAt() Timestamp {
 	return *s.UpdatedAt
 }
 
+// GetAfter returns the After field.
+func (s *SecretScanningCustomPatternListOptions) GetAfter() string {
+	if s == nil {
+		return ""
+	}
+	return s.After
+}
+
+// GetBefore returns the Before field.
+func (s *SecretScanningCustomPatternListOptions) GetBefore() string {
+	if s == nil {
+		return ""
+	}
+	return s.Before
+}
+
 // GetDirection returns the Direction field.
 func (s *SecretScanningCustomPatternListOptions) GetDirection() string {
 	if s == nil {
@@ -45646,16 +45630,16 @@ func (s *SplunkConfig) GetSSLVerify() bool {
 	return s.SSLVerify
 }
 
-// GetPrivacyLevel returns the PrivacyLevel field if it's non-nil, zero value otherwise.
-func (s *SponsorshipChanges) GetPrivacyLevel() string {
-	if s == nil || s.PrivacyLevel == nil {
-		return ""
+// GetPrivacyLevel returns the PrivacyLevel field.
+func (s *SponsorshipChanges) GetPrivacyLevel() *SponsorshipPrivacyLevelChange {
+	if s == nil {
+		return nil
 	}
-	return *s.PrivacyLevel
+	return s.PrivacyLevel
 }
 
 // GetTier returns the Tier field.
-func (s *SponsorshipChanges) GetTier() *SponsorshipTier {
+func (s *SponsorshipChanges) GetTier() *SponsorshipTierChange {
 	if s == nil {
 		return nil
 	}
@@ -45719,11 +45703,83 @@ func (s *SponsorshipEvent) GetSender() *User {
 }
 
 // GetFrom returns the From field if it's non-nil, zero value otherwise.
-func (s *SponsorshipTier) GetFrom() string {
+func (s *SponsorshipPrivacyLevelChange) GetFrom() string {
 	if s == nil || s.From == nil {
 		return ""
 	}
 	return *s.From
+}
+
+// GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetCreatedAt() Timestamp {
+	if s == nil || s.CreatedAt == nil {
+		return Timestamp{}
+	}
+	return *s.CreatedAt
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetDescription() string {
+	if s == nil || s.Description == nil {
+		return ""
+	}
+	return *s.Description
+}
+
+// GetIsCustomAmount returns the IsCustomAmount field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetIsCustomAmount() bool {
+	if s == nil || s.IsCustomAmount == nil {
+		return false
+	}
+	return *s.IsCustomAmount
+}
+
+// GetIsOneTime returns the IsOneTime field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetIsOneTime() bool {
+	if s == nil || s.IsOneTime == nil {
+		return false
+	}
+	return *s.IsOneTime
+}
+
+// GetMonthlyPriceInCents returns the MonthlyPriceInCents field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetMonthlyPriceInCents() int {
+	if s == nil || s.MonthlyPriceInCents == nil {
+		return 0
+	}
+	return *s.MonthlyPriceInCents
+}
+
+// GetMonthlyPriceInDollars returns the MonthlyPriceInDollars field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetMonthlyPriceInDollars() int {
+	if s == nil || s.MonthlyPriceInDollars == nil {
+		return 0
+	}
+	return *s.MonthlyPriceInDollars
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetName() string {
+	if s == nil || s.Name == nil {
+		return ""
+	}
+	return *s.Name
+}
+
+// GetNodeID returns the NodeID field if it's non-nil, zero value otherwise.
+func (s *SponsorshipTier) GetNodeID() string {
+	if s == nil || s.NodeID == nil {
+		return ""
+	}
+	return *s.NodeID
+}
+
+// GetFrom returns the From field.
+func (s *SponsorshipTierChange) GetFrom() *SponsorshipTier {
+	if s == nil {
+		return nil
+	}
+	return s.From
 }
 
 // GetKey returns the Key field.
@@ -46028,30 +46084,6 @@ func (s *StatusEvent) GetUpdatedAt() Timestamp {
 		return Timestamp{}
 	}
 	return *s.UpdatedAt
-}
-
-// GetDaysLeftInBillingCycle returns the DaysLeftInBillingCycle field.
-func (s *StorageBilling) GetDaysLeftInBillingCycle() int {
-	if s == nil {
-		return 0
-	}
-	return s.DaysLeftInBillingCycle
-}
-
-// GetEstimatedPaidStorageForMonth returns the EstimatedPaidStorageForMonth field.
-func (s *StorageBilling) GetEstimatedPaidStorageForMonth() int {
-	if s == nil {
-		return 0
-	}
-	return s.EstimatedPaidStorageForMonth
-}
-
-// GetEstimatedStorageForMonth returns the EstimatedStorageForMonth field.
-func (s *StorageBilling) GetEstimatedStorageForMonth() int {
-	if s == nil {
-		return 0
-	}
-	return s.EstimatedStorageForMonth
 }
 
 // GetAfterID returns the AfterID field if it's non-nil, zero value otherwise.
@@ -49172,6 +49204,222 @@ func (u *UpdateReleaseRequest) GetTargetCommitish() string {
 		return ""
 	}
 	return *u.TargetCommitish
+}
+
+// GetAllowAutoMerge returns the AllowAutoMerge field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetAllowAutoMerge() bool {
+	if u == nil || u.AllowAutoMerge == nil {
+		return false
+	}
+	return *u.AllowAutoMerge
+}
+
+// GetAllowForking returns the AllowForking field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetAllowForking() bool {
+	if u == nil || u.AllowForking == nil {
+		return false
+	}
+	return *u.AllowForking
+}
+
+// GetAllowMergeCommit returns the AllowMergeCommit field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetAllowMergeCommit() bool {
+	if u == nil || u.AllowMergeCommit == nil {
+		return false
+	}
+	return *u.AllowMergeCommit
+}
+
+// GetAllowRebaseMerge returns the AllowRebaseMerge field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetAllowRebaseMerge() bool {
+	if u == nil || u.AllowRebaseMerge == nil {
+		return false
+	}
+	return *u.AllowRebaseMerge
+}
+
+// GetAllowSquashMerge returns the AllowSquashMerge field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetAllowSquashMerge() bool {
+	if u == nil || u.AllowSquashMerge == nil {
+		return false
+	}
+	return *u.AllowSquashMerge
+}
+
+// GetAllowUpdateBranch returns the AllowUpdateBranch field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetAllowUpdateBranch() bool {
+	if u == nil || u.AllowUpdateBranch == nil {
+		return false
+	}
+	return *u.AllowUpdateBranch
+}
+
+// GetArchived returns the Archived field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetArchived() bool {
+	if u == nil || u.Archived == nil {
+		return false
+	}
+	return *u.Archived
+}
+
+// GetDefaultBranch returns the DefaultBranch field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetDefaultBranch() string {
+	if u == nil || u.DefaultBranch == nil {
+		return ""
+	}
+	return *u.DefaultBranch
+}
+
+// GetDeleteBranchOnMerge returns the DeleteBranchOnMerge field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetDeleteBranchOnMerge() bool {
+	if u == nil || u.DeleteBranchOnMerge == nil {
+		return false
+	}
+	return *u.DeleteBranchOnMerge
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetDescription() string {
+	if u == nil || u.Description == nil {
+		return ""
+	}
+	return *u.Description
+}
+
+// GetHasIssues returns the HasIssues field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetHasIssues() bool {
+	if u == nil || u.HasIssues == nil {
+		return false
+	}
+	return *u.HasIssues
+}
+
+// GetHasProjects returns the HasProjects field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetHasProjects() bool {
+	if u == nil || u.HasProjects == nil {
+		return false
+	}
+	return *u.HasProjects
+}
+
+// GetHasPullRequests returns the HasPullRequests field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetHasPullRequests() bool {
+	if u == nil || u.HasPullRequests == nil {
+		return false
+	}
+	return *u.HasPullRequests
+}
+
+// GetHasWiki returns the HasWiki field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetHasWiki() bool {
+	if u == nil || u.HasWiki == nil {
+		return false
+	}
+	return *u.HasWiki
+}
+
+// GetHomepage returns the Homepage field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetHomepage() string {
+	if u == nil || u.Homepage == nil {
+		return ""
+	}
+	return *u.Homepage
+}
+
+// GetIsTemplate returns the IsTemplate field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetIsTemplate() bool {
+	if u == nil || u.IsTemplate == nil {
+		return false
+	}
+	return *u.IsTemplate
+}
+
+// GetMergeCommitMessage returns the MergeCommitMessage field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetMergeCommitMessage() string {
+	if u == nil || u.MergeCommitMessage == nil {
+		return ""
+	}
+	return *u.MergeCommitMessage
+}
+
+// GetMergeCommitTitle returns the MergeCommitTitle field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetMergeCommitTitle() string {
+	if u == nil || u.MergeCommitTitle == nil {
+		return ""
+	}
+	return *u.MergeCommitTitle
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetName() string {
+	if u == nil || u.Name == nil {
+		return ""
+	}
+	return *u.Name
+}
+
+// GetPrivate returns the Private field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetPrivate() bool {
+	if u == nil || u.Private == nil {
+		return false
+	}
+	return *u.Private
+}
+
+// GetPullRequestCreationPolicy returns the PullRequestCreationPolicy field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetPullRequestCreationPolicy() string {
+	if u == nil || u.PullRequestCreationPolicy == nil {
+		return ""
+	}
+	return *u.PullRequestCreationPolicy
+}
+
+// GetSecurityAndAnalysis returns the SecurityAndAnalysis field.
+func (u *UpdateRepositoryRequest) GetSecurityAndAnalysis() *SecurityAndAnalysis {
+	if u == nil {
+		return nil
+	}
+	return u.SecurityAndAnalysis
+}
+
+// GetSquashMergeCommitMessage returns the SquashMergeCommitMessage field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetSquashMergeCommitMessage() string {
+	if u == nil || u.SquashMergeCommitMessage == nil {
+		return ""
+	}
+	return *u.SquashMergeCommitMessage
+}
+
+// GetSquashMergeCommitTitle returns the SquashMergeCommitTitle field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetSquashMergeCommitTitle() string {
+	if u == nil || u.SquashMergeCommitTitle == nil {
+		return ""
+	}
+	return *u.SquashMergeCommitTitle
+}
+
+// GetUseSquashPRTitleAsDefault returns the UseSquashPRTitleAsDefault field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetUseSquashPRTitleAsDefault() bool {
+	if u == nil || u.UseSquashPRTitleAsDefault == nil {
+		return false
+	}
+	return *u.UseSquashPRTitleAsDefault
+}
+
+// GetVisibility returns the Visibility field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetVisibility() string {
+	if u == nil || u.Visibility == nil {
+		return ""
+	}
+	return *u.Visibility
+}
+
+// GetWebCommitSignoffRequired returns the WebCommitSignoffRequired field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositoryRequest) GetWebCommitSignoffRequired() bool {
+	if u == nil || u.WebCommitSignoffRequired == nil {
+		return false
+	}
+	return *u.WebCommitSignoffRequired
 }
 
 // GetChecks returns the Checks slice if it's non-nil, nil otherwise.

@@ -602,9 +602,9 @@ func TestDiscussionComment_String(t *testing.T) {
 func TestDraftReviewComment_String(t *testing.T) {
 	t.Parallel()
 	v := DraftReviewComment{
-		Path:      new(""),
+		Path:      "",
 		Position:  new(0),
-		Body:      new(""),
+		Body:      "",
 		StartSide: new(""),
 		Side:      new(""),
 		StartLine: new(0),
@@ -1868,12 +1868,11 @@ func TestPullRequestReview_String(t *testing.T) {
 func TestPullRequestReviewRequest_String(t *testing.T) {
 	t.Parallel()
 	v := PullRequestReviewRequest{
-		NodeID:   new(""),
 		CommitID: new(""),
 		Body:     new(""),
 		Event:    new(""),
 	}
-	want := `github.PullRequestReviewRequest{NodeID:"", CommitID:"", Body:"", Event:""}`
+	want := `github.PullRequestReviewRequest{CommitID:"", Body:"", Event:""}`
 	if got := v.String(); got != want {
 		t.Errorf("PullRequestReviewRequest.String = %v, want %v", got, want)
 	}
@@ -2523,6 +2522,43 @@ func TestTreeEntry_String(t *testing.T) {
 	want := `github.TreeEntry{SHA:"", Path:"", Mode:"", Type:"", Size:0, Content:"", URL:""}`
 	if got := v.String(); got != want {
 		t.Errorf("TreeEntry.String = %v, want %v", got, want)
+	}
+}
+
+func TestUpdateRepositoryRequest_String(t *testing.T) {
+	t.Parallel()
+	v := UpdateRepositoryRequest{
+		Name:                      new(""),
+		Description:               new(""),
+		Homepage:                  new(""),
+		Private:                   new(false),
+		Visibility:                new(""),
+		SecurityAndAnalysis:       &SecurityAndAnalysis{},
+		HasIssues:                 new(false),
+		HasProjects:               new(false),
+		HasWiki:                   new(false),
+		HasPullRequests:           new(false),
+		PullRequestCreationPolicy: new(""),
+		IsTemplate:                new(false),
+		DefaultBranch:             new(""),
+		AllowSquashMerge:          new(false),
+		AllowMergeCommit:          new(false),
+		AllowRebaseMerge:          new(false),
+		AllowAutoMerge:            new(false),
+		DeleteBranchOnMerge:       new(false),
+		AllowUpdateBranch:         new(false),
+		UseSquashPRTitleAsDefault: new(false),
+		SquashMergeCommitTitle:    new(""),
+		SquashMergeCommitMessage:  new(""),
+		MergeCommitTitle:          new(""),
+		MergeCommitMessage:        new(""),
+		Archived:                  new(false),
+		AllowForking:              new(false),
+		WebCommitSignoffRequired:  new(false),
+	}
+	want := `github.UpdateRepositoryRequest{Name:"", Description:"", Homepage:"", Private:false, Visibility:"", SecurityAndAnalysis:github.SecurityAndAnalysis{}, HasIssues:false, HasProjects:false, HasWiki:false, HasPullRequests:false, PullRequestCreationPolicy:"", IsTemplate:false, DefaultBranch:"", AllowSquashMerge:false, AllowMergeCommit:false, AllowRebaseMerge:false, AllowAutoMerge:false, DeleteBranchOnMerge:false, AllowUpdateBranch:false, UseSquashPRTitleAsDefault:false, SquashMergeCommitTitle:"", SquashMergeCommitMessage:"", MergeCommitTitle:"", MergeCommitMessage:"", Archived:false, AllowForking:false, WebCommitSignoffRequired:false}`
+	if got := v.String(); got != want {
+		t.Errorf("UpdateRepositoryRequest.String = %v, want %v", got, want)
 	}
 }
 

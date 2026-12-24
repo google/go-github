@@ -9,16 +9,16 @@
 package scrape
 
 import (
-	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 
 	"github.com/PuerkitoBio/goquery"
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 )
 
 // AppRestrictionsEnabled returns whether the specified organization has
@@ -137,21 +137,23 @@ type AppManifest struct {
 // CreateApp creates a new GitHub App with the given manifest configuration.
 // orgName is optional, and if provided, the App will be created within the specified organization.
 func (c *Client) CreateApp(m *AppManifest, orgName string) (*http.Response, error) {
-	url := "/settings/apps/new"
+	path := "/settings/apps/new"
 
 	if orgName != "" {
-		url = fmt.Sprintf("/organizations/%v/settings/apps/new", orgName)
+		path = fmt.Sprintf("/organizations/%v/settings/apps/new", orgName)
 	}
 
-	u, err := c.baseURL.Parse(url)
+	u, err := c.baseURL.Parse(path)
 	if err != nil {
 		return nil, err
 	}
 
-	body, err := json.Marshal(map[string]*AppManifest{"manifest": m})
+	manifest, err := json.Marshal(m)
 	if err != nil {
 		return nil, err
 	}
 
-	return c.Client.Post(u.String(), "json", bytes.NewReader(body))
+	// The manifest flow takes the manifest as a form parameter named
+	// "manifest", not as a JSON request body.
+	return c.Client.PostForm(u.String(), url.Values{"manifest": {string(manifest)}})
 }

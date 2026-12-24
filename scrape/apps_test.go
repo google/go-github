@@ -6,7 +6,9 @@
 package scrape
 
 import (
+	"encoding/json"
 	"net/http"
+	"strings"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -126,5 +128,36 @@ func Test_CreateAppWithOrg(t *testing.T) {
 		},
 	}, "example"); err != nil {
 		t.Fatalf("CreateAppWithOrg: %v", err)
+	}
+}
+
+func TestCreateAppPostsManifestAsFormField(t *testing.T) {
+	t.Parallel()
+
+	client, mux := setup(t)
+	var contentType, manifest string
+	mux.HandleFunc("/settings/apps/new", func(w http.ResponseWriter, r *http.Request) {
+		contentType = r.Header.Get("Content-Type")
+		_ = r.ParseForm()
+		manifest = r.PostFormValue("manifest")
+		w.WriteHeader(http.StatusCreated)
+	})
+
+	name := "test-app"
+	if _, err := client.CreateApp(&AppManifest{Name: &name}, ""); err != nil {
+		t.Fatalf("CreateApp: %v", err)
+	}
+	if !strings.HasPrefix(contentType, "application/x-www-form-urlencoded") {
+		t.Fatalf("content type = %q, want form-encoded", contentType)
+	}
+	if manifest == "" {
+		t.Fatal("manifest was not sent as a form field")
+	}
+	var got AppManifest
+	if err := json.Unmarshal([]byte(manifest), &got); err != nil {
+		t.Fatalf("manifest field is not the JSON manifest: %v", err)
+	}
+	if got.Name == nil || *got.Name != "test-app" {
+		t.Fatalf("manifest name = %v, want test-app", got.Name)
 	}
 }

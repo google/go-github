@@ -3376,6 +3376,190 @@ func TestCopilotService_DeleteUserCopilotSpaceResource(t *testing.T) {
 	})
 }
 
+func TestCopilotService_ListUserCopilotSpaceCollaborators(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/users/u/copilot-spaces/6/collaborators", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{"collaborators": [
+			{"actor_type": "User", "role": "admin", "login": "u", "id": 1, "type": "User"}
+		]}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Copilot.ListUserCopilotSpaceCollaborators(ctx, "u", 6)
+	if err != nil {
+		t.Errorf("Copilot.ListUserCopilotSpaceCollaborators returned error: %v", err)
+	}
+
+	want := &CopilotSpaceCollaboratorsList{
+		Collaborators: []*CopilotSpaceCollaborator{
+			{
+				ActorType: "User",
+				Role:      "admin",
+				User:      &User{Login: new("u"), ID: new(int64(1)), Type: new("User"), Role: new("admin")},
+			},
+		},
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Copilot.ListUserCopilotSpaceCollaborators returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "ListUserCopilotSpaceCollaborators"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Copilot.ListUserCopilotSpaceCollaborators(ctx, "\n", 6)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Copilot.ListUserCopilotSpaceCollaborators(ctx, "u", 6)
+		if got != nil {
+			t.Errorf("Copilot.ListUserCopilotSpaceCollaborators returned %+v, want nil", got)
+		}
+		return resp, err
+	})
+}
+
+func TestCopilotService_AddUserCopilotSpaceCollaborator(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	body := AddCopilotSpaceCollaboratorRequest{
+		ActorType:       "User",
+		ActorIdentifier: "octocat",
+		Role:            "reader",
+	}
+
+	mux.HandleFunc("/users/u/copilot-spaces/6/collaborators", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{"actor_type":"User","actor_identifier":"octocat","role":"reader"}`)
+		w.WriteHeader(http.StatusCreated)
+		fmt.Fprint(w, `{"actor_type": "User", "role": "reader", "login": "octocat", "id": 2, "type": "User"}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Copilot.AddUserCopilotSpaceCollaborator(ctx, "u", 6, body)
+	if err != nil {
+		t.Errorf("Copilot.AddUserCopilotSpaceCollaborator returned error: %v", err)
+	}
+
+	want := &CopilotSpaceCollaborator{
+		ActorType: "User",
+		Role:      "reader",
+		User:      &User{Login: new("octocat"), ID: new(int64(2)), Type: new("User"), Role: new("reader")},
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Copilot.AddUserCopilotSpaceCollaborator returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "AddUserCopilotSpaceCollaborator"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Copilot.AddUserCopilotSpaceCollaborator(ctx, "\n", 6, body)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Copilot.AddUserCopilotSpaceCollaborator(ctx, "u", 6, body)
+		if got != nil {
+			t.Errorf("Copilot.AddUserCopilotSpaceCollaborator returned %+v, want nil", got)
+		}
+		return resp, err
+	})
+}
+
+func TestCopilotService_UpdateUserCopilotSpaceCollaborator(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	body := UpdateCopilotSpaceCollaboratorRequest{Role: "writer"}
+
+	mux.HandleFunc("/users/u/copilot-spaces/6/collaborators/User/u", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "PUT")
+		testJSONBodyRaw(t, r, `{"role":"writer"}`)
+		fmt.Fprint(w, `{"actor_type": "User", "role": "writer", "login": "u", "id": 1}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Copilot.UpdateUserCopilotSpaceCollaborator(ctx, "u", 6, "User", "u", body)
+	if err != nil {
+		t.Errorf("Copilot.UpdateUserCopilotSpaceCollaborator returned error: %v", err)
+	}
+
+	want := &CopilotSpaceCollaborator{
+		ActorType: "User",
+		Role:      "writer",
+		User:      &User{Login: new("u"), ID: new(int64(1)), Role: new("writer")},
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Copilot.UpdateUserCopilotSpaceCollaborator returned %+v, want %+v", got, want)
+	}
+
+	const methodName = "UpdateUserCopilotSpaceCollaborator"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Copilot.UpdateUserCopilotSpaceCollaborator(ctx, "\n", 6, "User", "u", body)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Copilot.UpdateUserCopilotSpaceCollaborator(ctx, "u", 6, "User", "u", body)
+		if got != nil {
+			t.Errorf("Copilot.UpdateUserCopilotSpaceCollaborator returned %+v, want nil", got)
+		}
+		return resp, err
+	})
+}
+
+func TestCopilotService_UpdateUserCopilotSpaceCollaborator_noAccess(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/users/u/copilot-spaces/6/collaborators/User/a%20b", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "PUT")
+		testJSONBodyRaw(t, r, `{"role":"no_access"}`)
+		w.WriteHeader(http.StatusNoContent)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Copilot.UpdateUserCopilotSpaceCollaborator(ctx, "u", 6, "User", "a b", UpdateCopilotSpaceCollaboratorRequest{Role: "no_access"})
+	if err != nil {
+		t.Errorf("Copilot.UpdateUserCopilotSpaceCollaborator returned error: %v", err)
+	}
+	if got != nil {
+		t.Errorf("Copilot.UpdateUserCopilotSpaceCollaborator returned %+v, want nil", got)
+	}
+}
+
+func TestCopilotService_RemoveUserCopilotSpaceCollaborator(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/users/u/copilot-spaces/6/collaborators/User/u", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "DELETE")
+		w.WriteHeader(http.StatusNoContent)
+	})
+
+	ctx := t.Context()
+	_, err := client.Copilot.RemoveUserCopilotSpaceCollaborator(ctx, "u", 6, "User", "u")
+	if err != nil {
+		t.Errorf("Copilot.RemoveUserCopilotSpaceCollaborator returned error: %v", err)
+	}
+
+	const methodName = "RemoveUserCopilotSpaceCollaborator"
+
+	testBadOptions(t, methodName, func() (err error) {
+		_, err = client.Copilot.RemoveUserCopilotSpaceCollaborator(ctx, "\n", 6, "User", "u")
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		return client.Copilot.RemoveUserCopilotSpaceCollaborator(ctx, "u", 6, "User", "u")
+	})
+}
+
 func TestCopilotService_GetSeatDetails(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
