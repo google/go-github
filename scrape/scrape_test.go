@@ -118,7 +118,7 @@ func setupTwoFactorLogin(t *testing.T, acceptCode bool) *Client {
 		_, _ = w.Write([]byte(otpFormHTML))
 	})
 	mux.HandleFunc("/sessions/two-factor", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method == http.MethodGet {
+		if r.Method == "GET" {
 			w.Header().Set("Content-Type", "text/html")
 			_, _ = w.Write([]byte(otpFormHTML))
 			return
@@ -127,9 +127,9 @@ func setupTwoFactorLogin(t *testing.T, acceptCode bool) *Client {
 			http.Redirect(w, r, "/", http.StatusSeeOther)
 			return
 		}
-		// A rejected code re-renders the form with status 200.
-		w.Header().Set("Content-Type", "text/html")
-		_, _ = w.Write([]byte(otpFormHTML))
+		// A rejected code sends the browser back to the challenge, which
+		// re-renders the form with status 200.
+		http.Redirect(w, r, "/sessions/two-factor/app", http.StatusSeeOther)
 	})
 	mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/html")
