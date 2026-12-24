@@ -888,6 +888,50 @@ func TestParseWebHook_DiscussionActions(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_OrganizationActions(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name        string
+		messageType string
+		payload     string
+		want        any
+	}{
+		{
+			name:        "renamed",
+			messageType: "organization",
+			payload:     `{"action":"renamed","changes":{"login":{"from":"old-org"}},"organization":{"login":"new-org"}}`,
+			want: &OrganizationEvent{
+				Action:       new("renamed"),
+				Changes:      &OrganizationChanges{Login: &OrganizationLoginChange{From: new("old-org")}},
+				Organization: &Organization{Login: new("new-org")},
+			},
+		},
+		{
+			name:        "member_invited",
+			messageType: "organization",
+			payload:     `{"action":"member_invited","invitation":{"id":1},"user":{"login":"octocat"}}`,
+			want: &OrganizationEvent{
+				Action:     new("member_invited"),
+				Invitation: &Invitation{ID: new(int64(1))},
+				User:       &User{Login: new("octocat")},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, err := ParseWebHook(tt.messageType, []byte(tt.payload))
+			if err != nil {
+				t.Fatalf("ParseWebHook returned error: %v", err)
+			}
+			if !cmp.Equal(got, tt.want) {
+				t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, tt.want))
+			}
+		})
+	}
+}
+
 func TestParseWebHook_EditedChanges(t *testing.T) {
 	t.Parallel()
 	tests := []struct {

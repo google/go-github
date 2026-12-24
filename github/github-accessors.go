@@ -29382,6 +29382,14 @@ func (o *Organization) GetWebCommitSignoffRequired() bool {
 	return *o.WebCommitSignoffRequired
 }
 
+// GetLogin returns the Login field.
+func (o *OrganizationChanges) GetLogin() *OrganizationLoginChange {
+	if o == nil {
+		return nil
+	}
+	return o.Login
+}
+
 // GetProperties returns the Properties slice if it's non-nil, nil otherwise.
 func (o *OrganizationCustomPropertyValues) GetProperties() []*CustomPropertyValue {
 	if o == nil || o.Properties == nil {
@@ -29430,6 +29438,14 @@ func (o *OrganizationEvent) GetAction() string {
 	return *o.Action
 }
 
+// GetChanges returns the Changes field.
+func (o *OrganizationEvent) GetChanges() *OrganizationChanges {
+	if o == nil {
+		return nil
+	}
+	return o.Changes
+}
+
 // GetInstallation returns the Installation field.
 func (o *OrganizationEvent) GetInstallation() *Installation {
 	if o == nil {
@@ -29470,6 +29486,14 @@ func (o *OrganizationEvent) GetSender() *User {
 	return o.Sender
 }
 
+// GetUser returns the User field.
+func (o *OrganizationEvent) GetUser() *User {
+	if o == nil {
+		return nil
+	}
+	return o.User
+}
+
 // GetDescription returns the Description field.
 func (o *OrganizationFineGrainedPermission) GetDescription() string {
 	if o == nil {
@@ -29500,6 +29524,14 @@ func (o *OrganizationInstallations) GetTotalCount() int {
 		return 0
 	}
 	return *o.TotalCount
+}
+
+// GetFrom returns the From field if it's non-nil, zero value otherwise.
+func (o *OrganizationLoginChange) GetFrom() string {
+	if o == nil || o.From == nil {
+		return ""
+	}
+	return *o.From
 }
 
 // GetPerPage returns the PerPage field.

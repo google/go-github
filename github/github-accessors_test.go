@@ -36667,6 +36667,14 @@ func TestOrganization_GetWebCommitSignoffRequired(tt *testing.T) {
 	o.GetWebCommitSignoffRequired()
 }
 
+func TestOrganizationChanges_GetLogin(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationChanges{}
+	o.GetLogin()
+	o = nil
+	o.GetLogin()
+}
+
 func TestOrganizationCustomPropertyValues_GetProperties(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []*CustomPropertyValue{}
@@ -36733,6 +36741,14 @@ func TestOrganizationEvent_GetAction(tt *testing.T) {
 	o.GetAction()
 }
 
+func TestOrganizationEvent_GetChanges(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationEvent{}
+	o.GetChanges()
+	o = nil
+	o.GetChanges()
+}
+
 func TestOrganizationEvent_GetInstallation(tt *testing.T) {
 	tt.Parallel()
 	o := &OrganizationEvent{}
@@ -36773,6 +36789,14 @@ func TestOrganizationEvent_GetSender(tt *testing.T) {
 	o.GetSender()
 }
 
+func TestOrganizationEvent_GetUser(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationEvent{}
+	o.GetUser()
+	o = nil
+	o.GetUser()
+}
+
 func TestOrganizationFineGrainedPermission_GetDescription(tt *testing.T) {
 	tt.Parallel()
 	o := &OrganizationFineGrainedPermission{}
@@ -36809,6 +36833,17 @@ func TestOrganizationInstallations_GetTotalCount(tt *testing.T) {
 	o.GetTotalCount()
 	o = nil
 	o.GetTotalCount()
+}
+
+func TestOrganizationLoginChange_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	o := &OrganizationLoginChange{From: &zeroValue}
+	o.GetFrom()
+	o = &OrganizationLoginChange{}
+	o.GetFrom()
+	o = nil
+	o.GetFrom()
 }
 
 func TestOrganizationsListOptions_GetPerPage(tt *testing.T) {
