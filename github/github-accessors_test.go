@@ -7454,6 +7454,280 @@ func TestCodeQLDatabase_GetURL(tt *testing.T) {
 	c.GetURL()
 }
 
+func TestCodeQLVariantAnalysis_GetActionsWorkflowRunID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	c := &CodeQLVariantAnalysis{ActionsWorkflowRunID: &zeroValue}
+	c.GetActionsWorkflowRunID()
+	c = &CodeQLVariantAnalysis{}
+	c.GetActionsWorkflowRunID()
+	c = nil
+	c.GetActionsWorkflowRunID()
+}
+
+func TestCodeQLVariantAnalysis_GetActor(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeQLVariantAnalysis{}
+	c.GetActor()
+	c = nil
+	c.GetActor()
+}
+
+func TestCodeQLVariantAnalysis_GetCompletedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	c := &CodeQLVariantAnalysis{CompletedAt: &zeroValue}
+	c.GetCompletedAt()
+	c = &CodeQLVariantAnalysis{}
+	c.GetCompletedAt()
+	c = nil
+	c.GetCompletedAt()
+}
+
+func TestCodeQLVariantAnalysis_GetControllerRepo(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeQLVariantAnalysis{}
+	c.GetControllerRepo()
+	c = nil
+	c.GetControllerRepo()
+}
+
+func TestCodeQLVariantAnalysis_GetCreatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	c := &CodeQLVariantAnalysis{CreatedAt: &zeroValue}
+	c.GetCreatedAt()
+	c = &CodeQLVariantAnalysis{}
+	c.GetCreatedAt()
+	c = nil
+	c.GetCreatedAt()
+}
+
+func TestCodeQLVariantAnalysis_GetFailureReason(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CodeQLVariantAnalysis{FailureReason: &zeroValue}
+	c.GetFailureReason()
+	c = &CodeQLVariantAnalysis{}
+	c.GetFailureReason()
+	c = nil
+	c.GetFailureReason()
+}
+
+func TestCodeQLVariantAnalysis_GetID(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeQLVariantAnalysis{}
+	c.GetID()
+	c = nil
+	c.GetID()
+}
+
+func TestCodeQLVariantAnalysis_GetQueryLanguage(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeQLVariantAnalysis{}
+	c.GetQueryLanguage()
+	c = nil
+	c.GetQueryLanguage()
+}
+
+func TestCodeQLVariantAnalysis_GetQueryPackURL(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeQLVariantAnalysis{}
+	c.GetQueryPackURL()
+	c = nil
+	c.GetQueryPackURL()
+}
+
+func TestCodeQLVariantAnalysis_GetScannedRepositories(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*CodeQLVariantAnalysisRepo{}
+	c := &CodeQLVariantAnalysis{ScannedRepositories: zeroValue}
+	c.GetScannedRepositories()
+	c = &CodeQLVariantAnalysis{}
+	c.GetScannedRepositories()
+	c = nil
+	c.GetScannedRepositories()
+}
+
+func TestCodeQLVariantAnalysis_GetSkippedRepositories(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeQLVariantAnalysis{}
+	c.GetSkippedRepositories()
+	c = nil
+	c.GetSkippedRepositories()
+}
+
+func TestCodeQLVariantAnalysis_GetStatus(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeQLVariantAnalysis{}
+	c.GetStatus()
+	c = nil
+	c.GetStatus()
+}
+
+func TestCodeQLVariantAnalysis_GetUpdatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	c := &CodeQLVariantAnalysis{UpdatedAt: &zeroValue}
+	c.GetUpdatedAt()
+	c = &CodeQLVariantAnalysis{}
+	c.GetUpdatedAt()
+	c = nil
+	c.GetUpdatedAt()
+}
+
+func TestCodeQLVariantAnalysisNotFoundRepoGroup_GetRepositoryCount(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeQLVariantAnalysisNotFoundRepoGroup{}
+	c.GetRepositoryCount()
+	c = nil
+	c.GetRepositoryCount()
+}
+
+func TestCodeQLVariantAnalysisNotFoundRepoGroup_GetRepositoryFullNames(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	c := &CodeQLVariantAnalysisNotFoundRepoGroup{RepositoryFullNames: zeroValue}
+	c.GetRepositoryFullNames()
+	c = &CodeQLVariantAnalysisNotFoundRepoGroup{}
+	c.GetRepositoryFullNames()
+	c = nil
+	c.GetRepositoryFullNames()
+}
+
+func TestCodeQLVariantAnalysisRepo_GetAnalysisStatus(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeQLVariantAnalysisRepo{}
+	c.GetAnalysisStatus()
+	c = nil
+	c.GetAnalysisStatus()
+}
+
+func TestCodeQLVariantAnalysisRepo_GetArtifactSizeInBytes(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	c := &CodeQLVariantAnalysisRepo{ArtifactSizeInBytes: &zeroValue}
+	c.GetArtifactSizeInBytes()
+	c = &CodeQLVariantAnalysisRepo{}
+	c.GetArtifactSizeInBytes()
+	c = nil
+	c.GetArtifactSizeInBytes()
+}
+
+func TestCodeQLVariantAnalysisRepo_GetArtifactURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CodeQLVariantAnalysisRepo{ArtifactURL: &zeroValue}
+	c.GetArtifactURL()
+	c = &CodeQLVariantAnalysisRepo{}
+	c.GetArtifactURL()
+	c = nil
+	c.GetArtifactURL()
+}
+
+func TestCodeQLVariantAnalysisRepo_GetDatabaseCommitSHA(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CodeQLVariantAnalysisRepo{DatabaseCommitSHA: &zeroValue}
+	c.GetDatabaseCommitSHA()
+	c = &CodeQLVariantAnalysisRepo{}
+	c.GetDatabaseCommitSHA()
+	c = nil
+	c.GetDatabaseCommitSHA()
+}
+
+func TestCodeQLVariantAnalysisRepo_GetFailureMessage(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CodeQLVariantAnalysisRepo{FailureMessage: &zeroValue}
+	c.GetFailureMessage()
+	c = &CodeQLVariantAnalysisRepo{}
+	c.GetFailureMessage()
+	c = nil
+	c.GetFailureMessage()
+}
+
+func TestCodeQLVariantAnalysisRepo_GetRepository(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeQLVariantAnalysisRepo{}
+	c.GetRepository()
+	c = nil
+	c.GetRepository()
+}
+
+func TestCodeQLVariantAnalysisRepo_GetResultCount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int
+	c := &CodeQLVariantAnalysisRepo{ResultCount: &zeroValue}
+	c.GetResultCount()
+	c = &CodeQLVariantAnalysisRepo{}
+	c.GetResultCount()
+	c = nil
+	c.GetResultCount()
+}
+
+func TestCodeQLVariantAnalysisRepo_GetSourceLocationPrefix(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CodeQLVariantAnalysisRepo{SourceLocationPrefix: &zeroValue}
+	c.GetSourceLocationPrefix()
+	c = &CodeQLVariantAnalysisRepo{}
+	c.GetSourceLocationPrefix()
+	c = nil
+	c.GetSourceLocationPrefix()
+}
+
+func TestCodeQLVariantAnalysisSkippedRepoGroup_GetRepositories(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*Repository{}
+	c := &CodeQLVariantAnalysisSkippedRepoGroup{Repositories: zeroValue}
+	c.GetRepositories()
+	c = &CodeQLVariantAnalysisSkippedRepoGroup{}
+	c.GetRepositories()
+	c = nil
+	c.GetRepositories()
+}
+
+func TestCodeQLVariantAnalysisSkippedRepoGroup_GetRepositoryCount(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeQLVariantAnalysisSkippedRepoGroup{}
+	c.GetRepositoryCount()
+	c = nil
+	c.GetRepositoryCount()
+}
+
+func TestCodeQLVariantAnalysisSkippedRepos_GetAccessMismatchRepos(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeQLVariantAnalysisSkippedRepos{}
+	c.GetAccessMismatchRepos()
+	c = nil
+	c.GetAccessMismatchRepos()
+}
+
+func TestCodeQLVariantAnalysisSkippedRepos_GetNoCodeQLDBRepos(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeQLVariantAnalysisSkippedRepos{}
+	c.GetNoCodeQLDBRepos()
+	c = nil
+	c.GetNoCodeQLDBRepos()
+}
+
+func TestCodeQLVariantAnalysisSkippedRepos_GetNotFoundRepos(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeQLVariantAnalysisSkippedRepos{}
+	c.GetNotFoundRepos()
+	c = nil
+	c.GetNotFoundRepos()
+}
+
+func TestCodeQLVariantAnalysisSkippedRepos_GetOverLimitRepos(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeQLVariantAnalysisSkippedRepos{}
+	c.GetOverLimitRepos()
+	c = nil
+	c.GetOverLimitRepos()
+}
+
 func TestCodeQualityBranchRule_GetParameters(tt *testing.T) {
 	tt.Parallel()
 	c := &CodeQualityBranchRule{}
@@ -16403,6 +16677,55 @@ func TestCreateCheckSuiteRequest_GetHeadSHA(tt *testing.T) {
 	c.GetHeadSHA()
 	c = nil
 	c.GetHeadSHA()
+}
+
+func TestCreateCodeQLVariantAnalysisRequest_GetLanguage(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateCodeQLVariantAnalysisRequest{}
+	c.GetLanguage()
+	c = nil
+	c.GetLanguage()
+}
+
+func TestCreateCodeQLVariantAnalysisRequest_GetQueryPack(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateCodeQLVariantAnalysisRequest{}
+	c.GetQueryPack()
+	c = nil
+	c.GetQueryPack()
+}
+
+func TestCreateCodeQLVariantAnalysisRequest_GetRepositories(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	c := &CreateCodeQLVariantAnalysisRequest{Repositories: zeroValue}
+	c.GetRepositories()
+	c = &CreateCodeQLVariantAnalysisRequest{}
+	c.GetRepositories()
+	c = nil
+	c.GetRepositories()
+}
+
+func TestCreateCodeQLVariantAnalysisRequest_GetRepositoryLists(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	c := &CreateCodeQLVariantAnalysisRequest{RepositoryLists: zeroValue}
+	c.GetRepositoryLists()
+	c = &CreateCodeQLVariantAnalysisRequest{}
+	c.GetRepositoryLists()
+	c = nil
+	c.GetRepositoryLists()
+}
+
+func TestCreateCodeQLVariantAnalysisRequest_GetRepositoryOwners(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	c := &CreateCodeQLVariantAnalysisRequest{RepositoryOwners: zeroValue}
+	c.GetRepositoryOwners()
+	c = &CreateCodeQLVariantAnalysisRequest{}
+	c.GetRepositoryOwners()
+	c = nil
+	c.GetRepositoryOwners()
 }
 
 func TestCreateCodespaceForUserRequest_GetClientIP(tt *testing.T) {

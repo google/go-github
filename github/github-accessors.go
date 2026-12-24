@@ -5926,6 +5926,238 @@ func (c *CodeQLDatabase) GetURL() string {
 	return *c.URL
 }
 
+// GetActionsWorkflowRunID returns the ActionsWorkflowRunID field if it's non-nil, zero value otherwise.
+func (c *CodeQLVariantAnalysis) GetActionsWorkflowRunID() int64 {
+	if c == nil || c.ActionsWorkflowRunID == nil {
+		return 0
+	}
+	return *c.ActionsWorkflowRunID
+}
+
+// GetActor returns the Actor field.
+func (c *CodeQLVariantAnalysis) GetActor() *User {
+	if c == nil {
+		return nil
+	}
+	return c.Actor
+}
+
+// GetCompletedAt returns the CompletedAt field if it's non-nil, zero value otherwise.
+func (c *CodeQLVariantAnalysis) GetCompletedAt() Timestamp {
+	if c == nil || c.CompletedAt == nil {
+		return Timestamp{}
+	}
+	return *c.CompletedAt
+}
+
+// GetControllerRepo returns the ControllerRepo field.
+func (c *CodeQLVariantAnalysis) GetControllerRepo() *Repository {
+	if c == nil {
+		return nil
+	}
+	return c.ControllerRepo
+}
+
+// GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
+func (c *CodeQLVariantAnalysis) GetCreatedAt() Timestamp {
+	if c == nil || c.CreatedAt == nil {
+		return Timestamp{}
+	}
+	return *c.CreatedAt
+}
+
+// GetFailureReason returns the FailureReason field if it's non-nil, zero value otherwise.
+func (c *CodeQLVariantAnalysis) GetFailureReason() string {
+	if c == nil || c.FailureReason == nil {
+		return ""
+	}
+	return *c.FailureReason
+}
+
+// GetID returns the ID field.
+func (c *CodeQLVariantAnalysis) GetID() int64 {
+	if c == nil {
+		return 0
+	}
+	return c.ID
+}
+
+// GetQueryLanguage returns the QueryLanguage field.
+func (c *CodeQLVariantAnalysis) GetQueryLanguage() string {
+	if c == nil {
+		return ""
+	}
+	return c.QueryLanguage
+}
+
+// GetQueryPackURL returns the QueryPackURL field.
+func (c *CodeQLVariantAnalysis) GetQueryPackURL() string {
+	if c == nil {
+		return ""
+	}
+	return c.QueryPackURL
+}
+
+// GetScannedRepositories returns the ScannedRepositories slice if it's non-nil, nil otherwise.
+func (c *CodeQLVariantAnalysis) GetScannedRepositories() []*CodeQLVariantAnalysisRepo {
+	if c == nil || c.ScannedRepositories == nil {
+		return nil
+	}
+	return c.ScannedRepositories
+}
+
+// GetSkippedRepositories returns the SkippedRepositories field.
+func (c *CodeQLVariantAnalysis) GetSkippedRepositories() *CodeQLVariantAnalysisSkippedRepos {
+	if c == nil {
+		return nil
+	}
+	return c.SkippedRepositories
+}
+
+// GetStatus returns the Status field.
+func (c *CodeQLVariantAnalysis) GetStatus() string {
+	if c == nil {
+		return ""
+	}
+	return c.Status
+}
+
+// GetUpdatedAt returns the UpdatedAt field if it's non-nil, zero value otherwise.
+func (c *CodeQLVariantAnalysis) GetUpdatedAt() Timestamp {
+	if c == nil || c.UpdatedAt == nil {
+		return Timestamp{}
+	}
+	return *c.UpdatedAt
+}
+
+// GetRepositoryCount returns the RepositoryCount field.
+func (c *CodeQLVariantAnalysisNotFoundRepoGroup) GetRepositoryCount() int {
+	if c == nil {
+		return 0
+	}
+	return c.RepositoryCount
+}
+
+// GetRepositoryFullNames returns the RepositoryFullNames slice if it's non-nil, nil otherwise.
+func (c *CodeQLVariantAnalysisNotFoundRepoGroup) GetRepositoryFullNames() []string {
+	if c == nil || c.RepositoryFullNames == nil {
+		return nil
+	}
+	return c.RepositoryFullNames
+}
+
+// GetAnalysisStatus returns the AnalysisStatus field.
+func (c *CodeQLVariantAnalysisRepo) GetAnalysisStatus() string {
+	if c == nil {
+		return ""
+	}
+	return c.AnalysisStatus
+}
+
+// GetArtifactSizeInBytes returns the ArtifactSizeInBytes field if it's non-nil, zero value otherwise.
+func (c *CodeQLVariantAnalysisRepo) GetArtifactSizeInBytes() int64 {
+	if c == nil || c.ArtifactSizeInBytes == nil {
+		return 0
+	}
+	return *c.ArtifactSizeInBytes
+}
+
+// GetArtifactURL returns the ArtifactURL field if it's non-nil, zero value otherwise.
+func (c *CodeQLVariantAnalysisRepo) GetArtifactURL() string {
+	if c == nil || c.ArtifactURL == nil {
+		return ""
+	}
+	return *c.ArtifactURL
+}
+
+// GetDatabaseCommitSHA returns the DatabaseCommitSHA field if it's non-nil, zero value otherwise.
+func (c *CodeQLVariantAnalysisRepo) GetDatabaseCommitSHA() string {
+	if c == nil || c.DatabaseCommitSHA == nil {
+		return ""
+	}
+	return *c.DatabaseCommitSHA
+}
+
+// GetFailureMessage returns the FailureMessage field if it's non-nil, zero value otherwise.
+func (c *CodeQLVariantAnalysisRepo) GetFailureMessage() string {
+	if c == nil || c.FailureMessage == nil {
+		return ""
+	}
+	return *c.FailureMessage
+}
+
+// GetRepository returns the Repository field.
+func (c *CodeQLVariantAnalysisRepo) GetRepository() *Repository {
+	if c == nil {
+		return nil
+	}
+	return c.Repository
+}
+
+// GetResultCount returns the ResultCount field if it's non-nil, zero value otherwise.
+func (c *CodeQLVariantAnalysisRepo) GetResultCount() int {
+	if c == nil || c.ResultCount == nil {
+		return 0
+	}
+	return *c.ResultCount
+}
+
+// GetSourceLocationPrefix returns the SourceLocationPrefix field if it's non-nil, zero value otherwise.
+func (c *CodeQLVariantAnalysisRepo) GetSourceLocationPrefix() string {
+	if c == nil || c.SourceLocationPrefix == nil {
+		return ""
+	}
+	return *c.SourceLocationPrefix
+}
+
+// GetRepositories returns the Repositories slice if it's non-nil, nil otherwise.
+func (c *CodeQLVariantAnalysisSkippedRepoGroup) GetRepositories() []*Repository {
+	if c == nil || c.Repositories == nil {
+		return nil
+	}
+	return c.Repositories
+}
+
+// GetRepositoryCount returns the RepositoryCount field.
+func (c *CodeQLVariantAnalysisSkippedRepoGroup) GetRepositoryCount() int {
+	if c == nil {
+		return 0
+	}
+	return c.RepositoryCount
+}
+
+// GetAccessMismatchRepos returns the AccessMismatchRepos field.
+func (c *CodeQLVariantAnalysisSkippedRepos) GetAccessMismatchRepos() *CodeQLVariantAnalysisSkippedRepoGroup {
+	if c == nil {
+		return nil
+	}
+	return c.AccessMismatchRepos
+}
+
+// GetNoCodeQLDBRepos returns the NoCodeQLDBRepos field.
+func (c *CodeQLVariantAnalysisSkippedRepos) GetNoCodeQLDBRepos() *CodeQLVariantAnalysisSkippedRepoGroup {
+	if c == nil {
+		return nil
+	}
+	return c.NoCodeQLDBRepos
+}
+
+// GetNotFoundRepos returns the NotFoundRepos field.
+func (c *CodeQLVariantAnalysisSkippedRepos) GetNotFoundRepos() *CodeQLVariantAnalysisNotFoundRepoGroup {
+	if c == nil {
+		return nil
+	}
+	return c.NotFoundRepos
+}
+
+// GetOverLimitRepos returns the OverLimitRepos field.
+func (c *CodeQLVariantAnalysisSkippedRepos) GetOverLimitRepos() *CodeQLVariantAnalysisSkippedRepoGroup {
+	if c == nil {
+		return nil
+	}
+	return c.OverLimitRepos
+}
+
 // GetParameters returns the Parameters field.
 func (c *CodeQualityBranchRule) GetParameters() CodeQualityRuleParameters {
 	if c == nil {
@@ -13084,6 +13316,46 @@ func (c *CreateCheckSuiteRequest) GetHeadSHA() string {
 		return ""
 	}
 	return c.HeadSHA
+}
+
+// GetLanguage returns the Language field.
+func (c *CreateCodeQLVariantAnalysisRequest) GetLanguage() string {
+	if c == nil {
+		return ""
+	}
+	return c.Language
+}
+
+// GetQueryPack returns the QueryPack field.
+func (c *CreateCodeQLVariantAnalysisRequest) GetQueryPack() string {
+	if c == nil {
+		return ""
+	}
+	return c.QueryPack
+}
+
+// GetRepositories returns the Repositories slice if it's non-nil, nil otherwise.
+func (c *CreateCodeQLVariantAnalysisRequest) GetRepositories() []string {
+	if c == nil || c.Repositories == nil {
+		return nil
+	}
+	return c.Repositories
+}
+
+// GetRepositoryLists returns the RepositoryLists slice if it's non-nil, nil otherwise.
+func (c *CreateCodeQLVariantAnalysisRequest) GetRepositoryLists() []string {
+	if c == nil || c.RepositoryLists == nil {
+		return nil
+	}
+	return c.RepositoryLists
+}
+
+// GetRepositoryOwners returns the RepositoryOwners slice if it's non-nil, nil otherwise.
+func (c *CreateCodeQLVariantAnalysisRequest) GetRepositoryOwners() []string {
+	if c == nil || c.RepositoryOwners == nil {
+		return nil
+	}
+	return c.RepositoryOwners
 }
 
 // GetClientIP returns the ClientIP field if it's non-nil, zero value otherwise.
