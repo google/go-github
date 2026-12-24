@@ -149,6 +149,11 @@ func (c *Client) Authenticate(username, password, otpseed string) error {
 	}
 
 	if otpseed == "" {
+		// A login that lands on the two-factor form is not complete, but there
+		// is no seed here to answer the challenge with.
+		if atPathPrefix(resp, "/sessions/two-factor") {
+			return errors.New("login failed: two-factor authentication is required but no OTP seed was provided")
+		}
 		return nil
 	}
 
@@ -178,4 +183,11 @@ func (c *Client) Authenticate(username, password, otpseed string) error {
 // is how GitHub answers a rejected login or one-time code.
 func atForm(resp *http.Response, path string) bool {
 	return resp.Request != nil && resp.Request.URL != nil && resp.Request.URL.Path == path
+}
+
+// atPathPrefix reports whether the response landed on a path beginning with
+// prefix, which is how GitHub sends a login on to the two-factor challenge.
+func atPathPrefix(resp *http.Response, prefix string) bool {
+	return resp.Request != nil && resp.Request.URL != nil &&
+		strings.HasPrefix(resp.Request.URL.Path, prefix)
 }
