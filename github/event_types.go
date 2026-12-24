@@ -1375,7 +1375,7 @@ func (p PushEvent) String() string {
 	return Stringify(p)
 }
 
-// HeadCommit represents a git commit in a GitHub PushEvent.
+// HeadCommit represents a git commit in webhook events, check suites, merge groups and workflow runs.
 type HeadCommit struct {
 	Message  *string       `json:"message,omitempty"`
 	Author   *CommitAuthor `json:"author,omitempty"`
