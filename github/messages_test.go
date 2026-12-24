@@ -791,6 +791,103 @@ func TestParseWebHook_DiscussionAnswerChosenBy(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_DiscussionActions(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name        string
+		messageType string
+		payload     string
+		want        any
+	}{
+		{
+			name:        "answered",
+			messageType: "discussion",
+			payload:     `{"action":"answered","answer":{"id":1,"body":"Use v2"}}`,
+			want: &DiscussionEvent{
+				Action: new("answered"),
+				Answer: &CommentDiscussion{ID: new(int64(1)), Body: new("Use v2")},
+			},
+		},
+		{
+			name:        "unanswered",
+			messageType: "discussion",
+			payload:     `{"action":"unanswered","old_answer":{"id":1,"body":"Use v2"}}`,
+			want: &DiscussionEvent{
+				Action:    new("unanswered"),
+				OldAnswer: &CommentDiscussion{ID: new(int64(1)), Body: new("Use v2")},
+			},
+		},
+		{
+			name:        "labeled",
+			messageType: "discussion",
+			payload:     `{"action":"labeled","label":{"id":2,"name":"bug"}}`,
+			want: &DiscussionEvent{
+				Action: new("labeled"),
+				Label:  &Label{ID: 2, Name: "bug"},
+			},
+		},
+		{
+			name:        "edited",
+			messageType: "discussion",
+			payload:     `{"action":"edited","changes":{"title":{"from":"Old title"},"body":{"from":"Old body"}}}`,
+			want: &DiscussionEvent{
+				Action: new("edited"),
+				Changes: &DiscussionChange{
+					Title: &EditTitle{From: new("Old title")},
+					Body:  &EditBody{From: new("Old body")},
+				},
+			},
+		},
+		{
+			name:        "category_changed",
+			messageType: "discussion",
+			payload:     `{"action":"category_changed","changes":{"category":{"from":{"id":3,"slug":"q-a"}}}}`,
+			want: &DiscussionEvent{
+				Action: new("category_changed"),
+				Changes: &DiscussionChange{
+					Category: &DiscussionCategoryFrom{
+						From: &DiscussionCategory{ID: new(int64(3)), Slug: new("q-a")},
+					},
+				},
+			},
+		},
+		{
+			name:        "transferred",
+			messageType: "discussion",
+			payload:     `{"action":"transferred","changes":{"new_discussion":{"number":4},"new_repository":{"full_name":"o/r"}}}`,
+			want: &DiscussionEvent{
+				Action: new("transferred"),
+				Changes: &DiscussionChange{
+					NewDiscussion: &Discussion{Number: new(4)},
+					NewRepository: &Repository{FullName: new("o/r")},
+				},
+			},
+		},
+		{
+			name:        "comment edited",
+			messageType: "discussion_comment",
+			payload:     `{"action":"edited","changes":{"body":{"from":"Old body"}}}`,
+			want: &DiscussionCommentEvent{
+				Action:  new("edited"),
+				Changes: &EditChange{Body: &EditBody{From: new("Old body")}},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, err := ParseWebHook(tt.messageType, []byte(tt.payload))
+			if err != nil {
+				t.Fatalf("ParseWebHook returned error: %v", err)
+			}
+			if !cmp.Equal(got, tt.want) {
+				t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, tt.want))
+			}
+		})
+	}
+}
+
 func TestParseWebHook_EditedChanges(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
