@@ -888,6 +888,25 @@ func TestParseWebHook_DiscussionActions(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_MemberEditedOldPermission(t *testing.T) {
+	t.Parallel()
+	payload := `{"action":"edited","changes":{"old_permission":{"from":"write"}}}`
+
+	got, err := ParseWebHook("member", []byte(payload))
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+	want := &MemberEvent{
+		Action: new("edited"),
+		Changes: &MemberChanges{
+			OldPermission: &MemberChangesOldPermission{From: new("write")},
+		},
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, want))
+	}
+}
+
 func TestParseWebHook_EditedChanges(t *testing.T) {
 	t.Parallel()
 	tests := []struct {

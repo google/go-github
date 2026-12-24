@@ -853,6 +853,11 @@ type MemberChangesPermission struct {
 	To   *string `json:"to,omitempty"`
 }
 
+// MemberChangesOldPermission represents a repository collaborator's previous permission.
+type MemberChangesOldPermission struct {
+	From *string `json:"from,omitempty"`
+}
+
 // MemberChangesRoleName represents changes to a repository collaborator's role.
 type MemberChangesRoleName struct {
 	From *string `json:"from,omitempty"`
@@ -863,6 +868,9 @@ type MemberChangesRoleName struct {
 type MemberChanges struct {
 	Permission *MemberChangesPermission `json:"permission,omitempty"`
 	RoleName   *MemberChangesRoleName   `json:"role_name,omitempty"`
+
+	// OldPermission is the previous permission if the action is "edited".
+	OldPermission *MemberChangesOldPermission `json:"old_permission,omitempty"`
 }
 
 // MemberEvent is triggered when a user's membership as a collaborator to a repository changes.
