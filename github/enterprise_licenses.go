@@ -42,51 +42,23 @@ type EnterpriseLicensedUsers struct {
 // EnterpriseLicenseSyncStatus represents the synchronization status of
 // GitHub Enterprise Server instances with an enterprise account.
 type EnterpriseLicenseSyncStatus struct {
-	Title       string                    `json:"title"`
-	Description string                    `json:"description"`
-	Properties  *ServerInstanceProperties `json:"properties,omitempty"`
+	ServerInstances []*LicenseSyncServerInstance `json:"server_instances,omitempty"`
 }
 
-// ServerInstanceProperties contains the collection of server instances.
-type ServerInstanceProperties struct {
-	ServerInstances *ServerInstances `json:"server_instances,omitempty"`
-}
-
-// ServerInstances represents a collection of GitHub Enterprise Server instances
-// and their synchronization status.
-type ServerInstances struct {
-	Type  string                `json:"type"`
-	Items *ServiceInstanceItems `json:"items,omitempty"`
-}
-
-// ServiceInstanceItems defines the structure and properties of individual server instances
-// in the collection.
-type ServiceInstanceItems struct {
-	Type       string                `json:"type"`
-	Properties *ServerItemProperties `json:"properties,omitempty"`
-}
-
-// ServerItemProperties represents the properties of a GitHub Enterprise Server instance,
+// LicenseSyncServerInstance represents a GitHub Enterprise Server instance,
 // including its identifier, hostname, and last synchronization status.
-type ServerItemProperties struct {
-	ServerID string           `json:"server_id"`
-	Hostname string           `json:"hostname"`
+type LicenseSyncServerInstance struct {
+	ServerID *string          `json:"server_id,omitempty"`
+	Hostname *string          `json:"hostname,omitempty"`
 	LastSync *LastLicenseSync `json:"last_sync,omitempty"`
 }
 
-// LastLicenseSync contains information about the most recent license synchronization
-// attempt for a server instance.
+// LastLicenseSync represents the most recent license synchronization attempt
+// for a server instance, including the date, status, and any error that occurred.
 type LastLicenseSync struct {
-	Type       string                     `json:"type"`
-	Properties *LastLicenseSyncProperties `json:"properties,omitempty"`
-}
-
-// LastLicenseSyncProperties represents the details of the last synchronization attempt,
-// including the date, status, and any error that occurred.
-type LastLicenseSyncProperties struct {
 	Date   *Timestamp `json:"date,omitempty"`
-	Status string     `json:"status"`
-	Error  string     `json:"error"`
+	Status *string    `json:"status,omitempty"`
+	Error  *string    `json:"error,omitempty"`
 }
 
 // VisualStudioSubscriptionAssignment represents a user's Visual Studio subscription assignment.
