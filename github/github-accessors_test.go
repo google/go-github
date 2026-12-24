@@ -60715,6 +60715,14 @@ func TestUpdateIssueRequest_GetMilestone(tt *testing.T) {
 	u.GetMilestone()
 }
 
+func TestUpdateIssueRequest_GetRemoveType(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateIssueRequest{}
+	u.GetRemoveType()
+	u = nil
+	u.GetRemoveType()
+}
+
 func TestUpdateIssueRequest_GetState(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
