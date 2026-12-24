@@ -42,14 +42,14 @@ type EnterpriseLicensedUsers struct {
 // EnterpriseLicenseSyncStatus represents the synchronization status of
 // GitHub Enterprise Server instances with an enterprise account.
 type EnterpriseLicenseSyncStatus struct {
-	ServerInstances []*ServerInstance `json:"server_instances,omitempty"`
+	ServerInstances []*LicenseSyncServerInstance `json:"server_instances,omitempty"`
 }
 
-// ServerInstance represents a GitHub Enterprise Server instance,
+// LicenseSyncServerInstance represents a GitHub Enterprise Server instance,
 // including its identifier, hostname, and last synchronization status.
-type ServerInstance struct {
-	ServerID string           `json:"server_id"`
-	Hostname string           `json:"hostname"`
+type LicenseSyncServerInstance struct {
+	ServerID *string          `json:"server_id,omitempty"`
+	Hostname *string          `json:"hostname,omitempty"`
 	LastSync *LastLicenseSync `json:"last_sync,omitempty"`
 }
 
@@ -57,8 +57,8 @@ type ServerInstance struct {
 // for a server instance, including the date, status, and any error that occurred.
 type LastLicenseSync struct {
 	Date   *Timestamp `json:"date,omitempty"`
-	Status string     `json:"status"`
-	Error  string     `json:"error"`
+	Status *string    `json:"status,omitempty"`
+	Error  *string    `json:"error,omitempty"`
 }
 
 // VisualStudioSubscriptionAssignment represents a user's Visual Studio subscription assignment.

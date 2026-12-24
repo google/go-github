@@ -23480,7 +23480,7 @@ func TestEnterpriseLicensedUsers_GetVisualStudioSubscriptionUser(tt *testing.T) 
 
 func TestEnterpriseLicenseSyncStatus_GetServerInstances(tt *testing.T) {
 	tt.Parallel()
-	zeroValue := []*ServerInstance{}
+	zeroValue := []*LicenseSyncServerInstance{}
 	e := &EnterpriseLicenseSyncStatus{ServerInstances: zeroValue}
 	e.GetServerInstances()
 	e = &EnterpriseLicenseSyncStatus{}
@@ -31861,7 +31861,10 @@ func TestLastLicenseSync_GetDate(tt *testing.T) {
 
 func TestLastLicenseSync_GetError(tt *testing.T) {
 	tt.Parallel()
-	l := &LastLicenseSync{}
+	var zeroValue string
+	l := &LastLicenseSync{Error: &zeroValue}
+	l.GetError()
+	l = &LastLicenseSync{}
 	l.GetError()
 	l = nil
 	l.GetError()
@@ -31869,7 +31872,10 @@ func TestLastLicenseSync_GetError(tt *testing.T) {
 
 func TestLastLicenseSync_GetStatus(tt *testing.T) {
 	tt.Parallel()
-	l := &LastLicenseSync{}
+	var zeroValue string
+	l := &LastLicenseSync{Status: &zeroValue}
+	l.GetStatus()
+	l = &LastLicenseSync{}
 	l.GetStatus()
 	l = nil
 	l.GetStatus()
@@ -32214,6 +32220,36 @@ func TestLicenseStatus_GetUnlimitedSeating(tt *testing.T) {
 	l.GetUnlimitedSeating()
 	l = nil
 	l.GetUnlimitedSeating()
+}
+
+func TestLicenseSyncServerInstance_GetHostname(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	l := &LicenseSyncServerInstance{Hostname: &zeroValue}
+	l.GetHostname()
+	l = &LicenseSyncServerInstance{}
+	l.GetHostname()
+	l = nil
+	l.GetHostname()
+}
+
+func TestLicenseSyncServerInstance_GetLastSync(tt *testing.T) {
+	tt.Parallel()
+	l := &LicenseSyncServerInstance{}
+	l.GetLastSync()
+	l = nil
+	l.GetLastSync()
+}
+
+func TestLicenseSyncServerInstance_GetServerID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	l := &LicenseSyncServerInstance{ServerID: &zeroValue}
+	l.GetServerID()
+	l = &LicenseSyncServerInstance{}
+	l.GetServerID()
+	l = nil
+	l.GetServerID()
 }
 
 func TestLinearHistoryRequirementEnforcementLevelChanges_GetFrom(tt *testing.T) {
@@ -56377,30 +56413,6 @@ func TestSelfHostRunnerPermissionsEnterprise_GetDisableSelfHostedRunnersForAllOr
 	s.GetDisableSelfHostedRunnersForAllOrgs()
 	s = nil
 	s.GetDisableSelfHostedRunnersForAllOrgs()
-}
-
-func TestServerInstance_GetHostname(tt *testing.T) {
-	tt.Parallel()
-	s := &ServerInstance{}
-	s.GetHostname()
-	s = nil
-	s.GetHostname()
-}
-
-func TestServerInstance_GetLastSync(tt *testing.T) {
-	tt.Parallel()
-	s := &ServerInstance{}
-	s.GetLastSync()
-	s = nil
-	s.GetLastSync()
-}
-
-func TestServerInstance_GetServerID(tt *testing.T) {
-	tt.Parallel()
-	s := &ServerInstance{}
-	s.GetServerID()
-	s = nil
-	s.GetServerID()
 }
 
 func TestSetCopilotCustomAgentsSourceRequest_GetCreateRuleset(tt *testing.T) {

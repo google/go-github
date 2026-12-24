@@ -131,19 +131,19 @@ func TestEnterpriseService_GetLicenseSyncStatus(t *testing.T) {
 	}
 
 	want := &EnterpriseLicenseSyncStatus{
-		ServerInstances: []*ServerInstance{
+		ServerInstances: []*LicenseSyncServerInstance{
 			{
-				ServerID: "ghes-1",
-				Hostname: "github.enterprise.local",
+				ServerID: new("ghes-1"),
+				Hostname: new("github.enterprise.local"),
 				LastSync: &LastLicenseSync{
 					Date:   &referenceTimestamp,
-					Status: "success",
-					Error:  "",
+					Status: new("success"),
+					Error:  new(""),
 				},
 			},
 			{
-				ServerID: "ghes-2",
-				Hostname: "github2.enterprise.local",
+				ServerID: new("ghes-2"),
+				Hostname: new("github2.enterprise.local"),
 			},
 		},
 	}

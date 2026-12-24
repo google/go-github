@@ -18759,7 +18759,7 @@ func (e *EnterpriseLicensedUsers) GetVisualStudioSubscriptionUser() bool {
 }
 
 // GetServerInstances returns the ServerInstances slice if it's non-nil, nil otherwise.
-func (e *EnterpriseLicenseSyncStatus) GetServerInstances() []*ServerInstance {
+func (e *EnterpriseLicenseSyncStatus) GetServerInstances() []*LicenseSyncServerInstance {
 	if e == nil || e.ServerInstances == nil {
 		return nil
 	}
@@ -25486,20 +25486,20 @@ func (l *LastLicenseSync) GetDate() Timestamp {
 	return *l.Date
 }
 
-// GetError returns the Error field.
+// GetError returns the Error field if it's non-nil, zero value otherwise.
 func (l *LastLicenseSync) GetError() string {
-	if l == nil {
+	if l == nil || l.Error == nil {
 		return ""
 	}
-	return l.Error
+	return *l.Error
 }
 
-// GetStatus returns the Status field.
+// GetStatus returns the Status field if it's non-nil, zero value otherwise.
 func (l *LastLicenseSync) GetStatus() string {
-	if l == nil {
+	if l == nil || l.Status == nil {
 		return ""
 	}
-	return l.Status
+	return *l.Status
 }
 
 // GetBody returns the Body field if it's non-nil, zero value otherwise.
@@ -25748,6 +25748,30 @@ func (l *LicenseStatus) GetUnlimitedSeating() bool {
 		return false
 	}
 	return *l.UnlimitedSeating
+}
+
+// GetHostname returns the Hostname field if it's non-nil, zero value otherwise.
+func (l *LicenseSyncServerInstance) GetHostname() string {
+	if l == nil || l.Hostname == nil {
+		return ""
+	}
+	return *l.Hostname
+}
+
+// GetLastSync returns the LastSync field.
+func (l *LicenseSyncServerInstance) GetLastSync() *LastLicenseSync {
+	if l == nil {
+		return nil
+	}
+	return l.LastSync
+}
+
+// GetServerID returns the ServerID field if it's non-nil, zero value otherwise.
+func (l *LicenseSyncServerInstance) GetServerID() string {
+	if l == nil || l.ServerID == nil {
+		return ""
+	}
+	return *l.ServerID
 }
 
 // GetFrom returns the From field if it's non-nil, zero value otherwise.
@@ -45300,30 +45324,6 @@ func (s *SelfHostRunnerPermissionsEnterprise) GetDisableSelfHostedRunnersForAllO
 		return false
 	}
 	return s.DisableSelfHostedRunnersForAllOrgs
-}
-
-// GetHostname returns the Hostname field.
-func (s *ServerInstance) GetHostname() string {
-	if s == nil {
-		return ""
-	}
-	return s.Hostname
-}
-
-// GetLastSync returns the LastSync field.
-func (s *ServerInstance) GetLastSync() *LastLicenseSync {
-	if s == nil {
-		return nil
-	}
-	return s.LastSync
-}
-
-// GetServerID returns the ServerID field.
-func (s *ServerInstance) GetServerID() string {
-	if s == nil {
-		return ""
-	}
-	return s.ServerID
 }
 
 // GetCreateRuleset returns the CreateRuleset field if it's non-nil, zero value otherwise.
