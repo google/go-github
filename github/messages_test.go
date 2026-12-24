@@ -791,6 +791,64 @@ func TestParseWebHook_DiscussionAnswerChosenBy(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_EditedChanges(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		messageType string
+		payload     string
+		want        any
+	}{
+		{
+			messageType: "label",
+			payload:     `{"action":"edited","changes":{"name":{"from":"bug"},"color":{"from":"cb1f00"},"description":{"from":"Broken"}}}`,
+			want: &LabelEvent{
+				Action: new("edited"),
+				Changes: &EditChange{
+					Name:        &EditName{From: new("bug")},
+					Color:       &EditColor{From: new("cb1f00")},
+					Description: &EditDescription{From: new("Broken")},
+				},
+			},
+		},
+		{
+			messageType: "milestone",
+			payload:     `{"action":"edited","changes":{"title":{"from":"v1"},"description":{"from":"First"},"due_on":{"from":"2026-12-01T08:00:00Z"}}}`,
+			want: &MilestoneEvent{
+				Action: new("edited"),
+				Changes: &EditChange{
+					Title:       &EditTitle{From: new("v1")},
+					Description: &EditDescription{From: new("First")},
+					DueOn:       &EditDueOn{From: new("2026-12-01T08:00:00Z")},
+				},
+			},
+		},
+		{
+			messageType: "repository",
+			payload:     `{"action":"edited","changes":{"description":{"from":null},"homepage":{"from":"https://example.com"}}}`,
+			want: &RepositoryEvent{
+				Action: new("edited"),
+				Changes: &EditChange{
+					Description: &EditDescription{},
+					Homepage:    &EditHomepage{From: new("https://example.com")},
+				},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.messageType, func(t *testing.T) {
+			t.Parallel()
+			got, err := ParseWebHook(tt.messageType, []byte(tt.payload))
+			if err != nil {
+				t.Fatalf("ParseWebHook returned error: %v", err)
+			}
+			if !cmp.Equal(got, tt.want) {
+				t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, tt.want))
+			}
+		})
+	}
+}
+
 func TestParseWebHook_SponsorshipChanges(t *testing.T) {
 	t.Parallel()
 	tests := []struct {

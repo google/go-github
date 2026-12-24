@@ -489,7 +489,7 @@ type GollumEvent struct {
 }
 
 // EditChange represents the changes when an issue, pull request, comment,
-// or repository has been edited.
+// label, milestone, or repository has been edited.
 type EditChange struct {
 	Title         *EditTitle         `json:"title,omitempty"`
 	Body          *EditBody          `json:"body,omitempty"`
@@ -498,6 +498,11 @@ type EditChange struct {
 	Owner         *EditOwner         `json:"owner,omitempty"`
 	DefaultBranch *EditDefaultBranch `json:"default_branch,omitempty"`
 	Topics        *EditTopics        `json:"topics,omitempty"`
+	Name          *EditName          `json:"name,omitempty"`
+	Description   *EditDescription   `json:"description,omitempty"`
+	Color         *EditColor         `json:"color,omitempty"`
+	DueOn         *EditDueOn         `json:"due_on,omitempty"`
+	Homepage      *EditHomepage      `json:"homepage,omitempty"`
 }
 
 // EditTitle represents a pull-request title change.
@@ -554,6 +559,31 @@ type EditSHA struct {
 
 // EditDefaultBranch represents a change of repository's default branch name.
 type EditDefaultBranch struct {
+	From *string `json:"from,omitempty"`
+}
+
+// EditName represents a change of label name.
+type EditName struct {
+	From *string `json:"from,omitempty"`
+}
+
+// EditDescription represents a change of label, milestone, or repository description.
+type EditDescription struct {
+	From *string `json:"from,omitempty"`
+}
+
+// EditColor represents a change of label color.
+type EditColor struct {
+	From *string `json:"from,omitempty"`
+}
+
+// EditDueOn represents a change of milestone due date.
+type EditDueOn struct {
+	From *string `json:"from,omitempty"`
+}
+
+// EditHomepage represents a change of repository homepage.
+type EditHomepage struct {
 	From *string `json:"from,omitempty"`
 }
 
