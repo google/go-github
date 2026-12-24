@@ -46858,6 +46858,14 @@ func TestRegistryPackageEvent_GetSender(tt *testing.T) {
 	r.GetSender()
 }
 
+func TestRelatedIssueRequest_GetIssueID(tt *testing.T) {
+	tt.Parallel()
+	r := &RelatedIssueRequest{}
+	r.GetIssueID()
+	r = nil
+	r.GetIssueID()
+}
+
 func TestReleaseAsset_GetBrowserDownloadURL(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
