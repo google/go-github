@@ -131,6 +131,47 @@ func TestDependabotService_ListOrgAlerts(t *testing.T) {
 	})
 }
 
+func TestDependabotService_ListEnterpriseAlerts(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	opts := &ListAlertsOptions{State: new("open"), ListCursorOptions: ListCursorOptions{After: "c"}}
+
+	mux.HandleFunc("/enterprises/e/dependabot/alerts", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		testFormValues(t, r, values{"state": "open", "after": "c"})
+		fmt.Fprint(w, `[{"number":1,"state":"open","repository":{"id":1}},{"number":42,"state":"open","repository":{"id":2}}]`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Dependabot.ListEnterpriseAlerts(ctx, "e", opts)
+	if err != nil {
+		t.Errorf("Dependabot.ListEnterpriseAlerts returned error: %v", err)
+	}
+
+	want := []*DependabotAlert{
+		{Number: new(1), State: new("open"), Repository: &Repository{ID: new(int64(1))}},
+		{Number: new(42), State: new("open"), Repository: &Repository{ID: new(int64(2))}},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("Dependabot.ListEnterpriseAlerts mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "ListEnterpriseAlerts"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Dependabot.ListEnterpriseAlerts(ctx, "\n", opts)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Dependabot.ListEnterpriseAlerts(ctx, "e", opts)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
 func TestDependabotService_UpdateAlert(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
