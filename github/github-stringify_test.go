@@ -184,22 +184,6 @@ func TestAuthorizationApp_String(t *testing.T) {
 	}
 }
 
-func TestAuthorizationRequest_String(t *testing.T) {
-	t.Parallel()
-	v := AuthorizationRequest{
-		Scopes:       []Scope{ScopeNone},
-		Note:         new(""),
-		NoteURL:      new(""),
-		ClientID:     new(""),
-		ClientSecret: new(""),
-		Fingerprint:  new(""),
-	}
-	want := `github.AuthorizationRequest{Scopes:["(no scope)"], Note:"", NoteURL:"", ClientID:"", ClientSecret:"", Fingerprint:""}`
-	if got := v.String(); got != want {
-		t.Errorf("AuthorizationRequest.String = %v, want %v", got, want)
-	}
-}
-
 func TestAuthorizationUpdateRequest_String(t *testing.T) {
 	t.Parallel()
 	v := AuthorizationUpdateRequest{

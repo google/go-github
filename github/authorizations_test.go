@@ -162,7 +162,7 @@ func TestAuthorizationsService_CreateImpersonation(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	req := &AuthorizationRequest{Scopes: []Scope{ScopePublicRepo}}
+	req := CreateUserImpersonationRequest{Scopes: []string{string(ScopePublicRepo)}}
 
 	mux.HandleFunc("/admin/users/u/authorizations", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
