@@ -391,6 +391,125 @@ func (s *CodeScanningService) ListAlertInstances(ctx context.Context, owner, rep
 	return alertInstances, resp, nil
 }
 
+// CodeScanningAutofix represents an autofix for a code scanning alert.
+type CodeScanningAutofix struct {
+	// Status is the status of the autofix. Possible values are: "pending", "error", "success", "outdated".
+	Status string `json:"status"`
+	// Description is the description of the autofix. It is nil while the autofix is being generated.
+	Description *string   `json:"description,omitempty"`
+	StartedAt   Timestamp `json:"started_at"`
+}
+
+// GetAutofix gets the status and description of an autofix for a code scanning alert on the default branch of a repository.
+//
+// GitHub API docs: https://docs.github.com/rest/code-scanning/code-scanning?apiVersion=2022-11-28#get-the-status-of-an-autofix-for-a-code-scanning-alert
+//
+//meta:operation GET /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix
+func (s *CodeScanningService) GetAutofix(ctx context.Context, owner, repo string, alertNumber int64) (*CodeScanningAutofix, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/code-scanning/alerts/%v/autofix", owner, repo, alertNumber)
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var autofix *CodeScanningAutofix
+	resp, err := s.client.Do(req, &autofix)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return autofix, resp, nil
+}
+
+// CreateAutofix creates an autofix for a code scanning alert on the default branch of a repository.
+//
+// GitHub generates the autofix in the background and responds with 202 Accepted until it is ready.
+// In this case, this method returns the autofix without an error. Use GetAutofix to check its status.
+// If an autofix already exists for the alert, it is returned.
+//
+// GitHub API docs: https://docs.github.com/rest/code-scanning/code-scanning?apiVersion=2022-11-28#create-an-autofix-for-a-code-scanning-alert
+//
+//meta:operation POST /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix
+func (s *CodeScanningService) CreateAutofix(ctx context.Context, owner, repo string, alertNumber int64) (*CodeScanningAutofix, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/code-scanning/alerts/%v/autofix", owner, repo, alertNumber)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var autofix *CodeScanningAutofix
+	resp, err := s.client.doAccepted(req, &autofix)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return autofix, resp, nil
+}
+
+// CommitCodeScanningAutofixRequest represents a request to commit an autofix for a code scanning alert.
+type CommitCodeScanningAutofixRequest struct {
+	// TargetRef is the Git reference of the target branch for the commit. The branch must already exist.
+	TargetRef *string `json:"target_ref,omitempty"`
+	// Message is the commit message to be used.
+	Message *string `json:"message,omitempty"`
+}
+
+// CodeScanningAutofixCommit represents a commit of an autofix for a code scanning alert.
+type CodeScanningAutofixCommit struct {
+	// TargetRef is the Git reference of the target branch for the commit.
+	TargetRef *string `json:"target_ref,omitempty"`
+	// SHA is the SHA of the commit with the autofix.
+	SHA *string `json:"sha,omitempty"`
+}
+
+// CommitAutofix commits an autofix for a code scanning alert.
+//
+// GitHub API docs: https://docs.github.com/rest/code-scanning/code-scanning?apiVersion=2022-11-28#commit-an-autofix-for-a-code-scanning-alert
+//
+//meta:operation POST /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix/commits
+func (s *CodeScanningService) CommitAutofix(ctx context.Context, owner, repo string, alertNumber int64, body CommitCodeScanningAutofixRequest) (*CodeScanningAutofixCommit, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/code-scanning/alerts/%v/autofix/commits", owner, repo, alertNumber)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var commit *CodeScanningAutofixCommit
+	resp, err := s.client.Do(req, &commit)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return commit, resp, nil
+}
+
+// CreateAgenticAutofixRequest represents a request to fix code scanning alerts in an agentic autofix session.
+type CreateAgenticAutofixRequest struct {
+	// AlertNumbers is the numbers of the code scanning alerts to fix. It must have between 1 and 25 numbers.
+	AlertNumbers []int64 `json:"alert_numbers"`
+}
+
+// CreateAgenticAutofix starts a single agentic autofix session that attempts to fix all of the given code scanning alerts together.
+//
+// The session runs in the background. GitHub responds with 202 Accepted when the session is queued.
+//
+// GitHub API docs: https://docs.github.com/rest/code-scanning/code-scanning?apiVersion=2022-11-28#send-code-scanning-alerts-to-agentic-autofix
+//
+//meta:operation POST /repos/{owner}/{repo}/code-scanning/agentic-autofixes
+func (s *CodeScanningService) CreateAgenticAutofix(ctx context.Context, owner, repo string, body CreateAgenticAutofixRequest) (*Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/code-scanning/agentic-autofixes", owner, repo)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, err
+	}
+
+	return s.client.doAccepted(req, nil)
+}
+
 // UploadSarif uploads the result of code scanning job to GitHub.
 //
 // For the parameter sarif, you must first compress your SARIF file using gzip and then translate the contents of the file into a Base64 encoding string.

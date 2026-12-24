@@ -6318,6 +6318,46 @@ func (c *CodeScanningAlertEvent) GetSender() *User {
 	return c.Sender
 }
 
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (c *CodeScanningAutofix) GetDescription() string {
+	if c == nil || c.Description == nil {
+		return ""
+	}
+	return *c.Description
+}
+
+// GetStartedAt returns the StartedAt field.
+func (c *CodeScanningAutofix) GetStartedAt() Timestamp {
+	if c == nil {
+		return Timestamp{}
+	}
+	return c.StartedAt
+}
+
+// GetStatus returns the Status field.
+func (c *CodeScanningAutofix) GetStatus() string {
+	if c == nil {
+		return ""
+	}
+	return c.Status
+}
+
+// GetSHA returns the SHA field if it's non-nil, zero value otherwise.
+func (c *CodeScanningAutofixCommit) GetSHA() string {
+	if c == nil || c.SHA == nil {
+		return ""
+	}
+	return *c.SHA
+}
+
+// GetTargetRef returns the TargetRef field if it's non-nil, zero value otherwise.
+func (c *CodeScanningAutofixCommit) GetTargetRef() string {
+	if c == nil || c.TargetRef == nil {
+		return ""
+	}
+	return *c.TargetRef
+}
+
 // GetParameters returns the Parameters field.
 func (c *CodeScanningBranchRule) GetParameters() CodeScanningRuleParameters {
 	if c == nil {
@@ -7596,6 +7636,22 @@ func (c *CommitAuthor) GetName() string {
 		return ""
 	}
 	return *c.Name
+}
+
+// GetMessage returns the Message field if it's non-nil, zero value otherwise.
+func (c *CommitCodeScanningAutofixRequest) GetMessage() string {
+	if c == nil || c.Message == nil {
+		return ""
+	}
+	return *c.Message
+}
+
+// GetTargetRef returns the TargetRef field if it's non-nil, zero value otherwise.
+func (c *CommitCodeScanningAutofixRequest) GetTargetRef() string {
+	if c == nil || c.TargetRef == nil {
+		return ""
+	}
+	return *c.TargetRef
 }
 
 // GetAction returns the Action field if it's non-nil, zero value otherwise.
@@ -12708,6 +12764,14 @@ func (c *CreateActionsPolicyRequest) GetRules() []*ActionsPolicyRule {
 		return nil
 	}
 	return c.Rules
+}
+
+// GetAlertNumbers returns the AlertNumbers slice if it's non-nil, nil otherwise.
+func (c *CreateAgenticAutofixRequest) GetAlertNumbers() []int64 {
+	if c == nil || c.AlertNumbers == nil {
+		return nil
+	}
+	return c.AlertNumbers
 }
 
 // GetBaseRef returns the BaseRef field if it's non-nil, zero value otherwise.

@@ -1533,3 +1533,198 @@ func TestCodeScanningService_UpdateDefaultSetupConfiguration(t *testing.T) {
 		return resp, err
 	})
 }
+
+func TestCodeScanningService_GetAutofix(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/code-scanning/alerts/1/autofix", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{
+			"status": "success",
+			"description": "This fixes an XSS vulnerability by escaping the user input.",
+			"started_at": `+referenceTimeStr+`
+		}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.CodeScanning.GetAutofix(ctx, "o", "r", 1)
+	if err != nil {
+		t.Errorf("CodeScanning.GetAutofix returned error: %v", err)
+	}
+
+	want := &CodeScanningAutofix{
+		Status:      "success",
+		Description: new("This fixes an XSS vulnerability by escaping the user input."),
+		StartedAt:   referenceTimestamp,
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("CodeScanning.GetAutofix mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "GetAutofix"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.CodeScanning.GetAutofix(ctx, "\n", "\n", 1)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.CodeScanning.GetAutofix(ctx, "o", "r", 1)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestCodeScanningService_CreateAutofix(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/code-scanning/alerts/1/autofix", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		fmt.Fprint(w, `{"status": "success", "description": "d", "started_at": `+referenceTimeStr+`}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.CodeScanning.CreateAutofix(ctx, "o", "r", 1)
+	if err != nil {
+		t.Errorf("CodeScanning.CreateAutofix returned error: %v", err)
+	}
+
+	want := &CodeScanningAutofix{Status: "success", Description: new("d"), StartedAt: referenceTimestamp}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("CodeScanning.CreateAutofix mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "CreateAutofix"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.CodeScanning.CreateAutofix(ctx, "\n", "\n", 1)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.CodeScanning.CreateAutofix(ctx, "o", "r", 1)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestCodeScanningService_CreateAutofix_accepted(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/code-scanning/alerts/1/autofix", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		w.WriteHeader(http.StatusAccepted)
+		fmt.Fprint(w, `{"status": "pending", "description": null, "started_at": `+referenceTimeStr+`}`)
+	})
+
+	got, resp, err := client.CodeScanning.CreateAutofix(t.Context(), "o", "r", 1)
+	if err != nil {
+		t.Errorf("CodeScanning.CreateAutofix returned error: %v", err)
+	}
+	if resp.StatusCode != http.StatusAccepted {
+		t.Errorf("CodeScanning.CreateAutofix returned status %v, want %v", resp.StatusCode, http.StatusAccepted)
+	}
+
+	want := &CodeScanningAutofix{Status: "pending", StartedAt: referenceTimestamp}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("CodeScanning.CreateAutofix mismatch (-want +got):\n%v", diff)
+	}
+}
+
+func TestCodeScanningService_CreateAutofix_acceptedInvalidJSON(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/code-scanning/alerts/1/autofix", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		w.WriteHeader(http.StatusAccepted)
+		fmt.Fprint(w, `{`)
+	})
+
+	got, _, err := client.CodeScanning.CreateAutofix(t.Context(), "o", "r", 1)
+	if err == nil {
+		t.Error("CodeScanning.CreateAutofix returned nil error, want a JSON error")
+	}
+	if got != nil {
+		t.Errorf("CodeScanning.CreateAutofix = %#v, want nil", got)
+	}
+}
+
+func TestCodeScanningService_CommitAutofix(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	body := CommitCodeScanningAutofixRequest{
+		TargetRef: new("refs/heads/fix-bug"),
+		Message:   new("Fix this"),
+	}
+
+	mux.HandleFunc("/repos/o/r/code-scanning/alerts/1/autofix/commits", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{"target_ref":"refs/heads/fix-bug","message":"Fix this"}`)
+		w.WriteHeader(http.StatusCreated)
+		fmt.Fprint(w, `{"target_ref": "refs/heads/fix-bug", "sha": "178f4f6090b3fccad4a65b3e83d076a622d59652"}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.CodeScanning.CommitAutofix(ctx, "o", "r", 1, body)
+	if err != nil {
+		t.Errorf("CodeScanning.CommitAutofix returned error: %v", err)
+	}
+
+	want := &CodeScanningAutofixCommit{
+		TargetRef: new("refs/heads/fix-bug"),
+		SHA:       new("178f4f6090b3fccad4a65b3e83d076a622d59652"),
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("CodeScanning.CommitAutofix mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "CommitAutofix"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.CodeScanning.CommitAutofix(ctx, "\n", "\n", 1, body)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.CodeScanning.CommitAutofix(ctx, "o", "r", 1, body)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestCodeScanningService_CreateAgenticAutofix(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	body := CreateAgenticAutofixRequest{AlertNumbers: []int64{1, 3, 5}}
+
+	mux.HandleFunc("/repos/o/r/code-scanning/agentic-autofixes", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{"alert_numbers":[1,3,5]}`)
+		w.WriteHeader(http.StatusAccepted)
+	})
+
+	ctx := t.Context()
+	_, err := client.CodeScanning.CreateAgenticAutofix(ctx, "o", "r", body)
+	if err != nil {
+		t.Errorf("CodeScanning.CreateAgenticAutofix returned error: %v", err)
+	}
+
+	const methodName = "CreateAgenticAutofix"
+	testBadOptions(t, methodName, func() (err error) {
+		_, err = client.CodeScanning.CreateAgenticAutofix(ctx, "\n", "\n", body)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		return client.CodeScanning.CreateAgenticAutofix(ctx, "o", "r", body)
+	})
+}

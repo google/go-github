@@ -7924,6 +7924,55 @@ func TestCodeScanningAlertEvent_GetSender(tt *testing.T) {
 	c.GetSender()
 }
 
+func TestCodeScanningAutofix_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CodeScanningAutofix{Description: &zeroValue}
+	c.GetDescription()
+	c = &CodeScanningAutofix{}
+	c.GetDescription()
+	c = nil
+	c.GetDescription()
+}
+
+func TestCodeScanningAutofix_GetStartedAt(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeScanningAutofix{}
+	c.GetStartedAt()
+	c = nil
+	c.GetStartedAt()
+}
+
+func TestCodeScanningAutofix_GetStatus(tt *testing.T) {
+	tt.Parallel()
+	c := &CodeScanningAutofix{}
+	c.GetStatus()
+	c = nil
+	c.GetStatus()
+}
+
+func TestCodeScanningAutofixCommit_GetSHA(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CodeScanningAutofixCommit{SHA: &zeroValue}
+	c.GetSHA()
+	c = &CodeScanningAutofixCommit{}
+	c.GetSHA()
+	c = nil
+	c.GetSHA()
+}
+
+func TestCodeScanningAutofixCommit_GetTargetRef(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CodeScanningAutofixCommit{TargetRef: &zeroValue}
+	c.GetTargetRef()
+	c = &CodeScanningAutofixCommit{}
+	c.GetTargetRef()
+	c = nil
+	c.GetTargetRef()
+}
+
 func TestCodeScanningBranchRule_GetParameters(tt *testing.T) {
 	tt.Parallel()
 	c := &CodeScanningBranchRule{}
@@ -9580,6 +9629,28 @@ func TestCommitAuthor_GetName(tt *testing.T) {
 	c.GetName()
 	c = nil
 	c.GetName()
+}
+
+func TestCommitCodeScanningAutofixRequest_GetMessage(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CommitCodeScanningAutofixRequest{Message: &zeroValue}
+	c.GetMessage()
+	c = &CommitCodeScanningAutofixRequest{}
+	c.GetMessage()
+	c = nil
+	c.GetMessage()
+}
+
+func TestCommitCodeScanningAutofixRequest_GetTargetRef(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CommitCodeScanningAutofixRequest{TargetRef: &zeroValue}
+	c.GetTargetRef()
+	c = &CommitCodeScanningAutofixRequest{}
+	c.GetTargetRef()
+	c = nil
+	c.GetTargetRef()
 }
 
 func TestCommitCommentEvent_GetAction(tt *testing.T) {
@@ -15940,6 +16011,17 @@ func TestCreateActionsPolicyRequest_GetRules(tt *testing.T) {
 	c.GetRules()
 	c = nil
 	c.GetRules()
+}
+
+func TestCreateAgenticAutofixRequest_GetAlertNumbers(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []int64{}
+	c := &CreateAgenticAutofixRequest{AlertNumbers: zeroValue}
+	c.GetAlertNumbers()
+	c = &CreateAgenticAutofixRequest{}
+	c.GetAlertNumbers()
+	c = nil
+	c.GetAlertNumbers()
 }
 
 func TestCreateAgentTaskRequest_GetBaseRef(tt *testing.T) {
