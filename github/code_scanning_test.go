@@ -1432,8 +1432,12 @@ func TestCodeScanningService_GetDefaultSetupConfiguration(t *testing.T) {
 			"javascript-typescript",
 			"typescript"
 		],
+		"runner_type": "labeled",
+		"runner_label": "code-scanning",
 		"query_suite": "default",
-		"updated_at": `+referenceTimeStr+`
+		"threat_model": "remote_and_local",
+		"updated_at": `+referenceTimeStr+`,
+		"schedule": "weekly"
 		}`)
 		if err != nil {
 			t.Fatal(err)
@@ -1447,10 +1451,14 @@ func TestCodeScanningService_GetDefaultSetupConfiguration(t *testing.T) {
 	}
 
 	want := &DefaultSetupConfiguration{
-		State:      new("configured"),
-		Languages:  []string{"javascript", "javascript-typescript", "typescript"},
-		QuerySuite: new("default"),
-		UpdatedAt:  &referenceTimestamp,
+		State:       new("configured"),
+		Languages:   []string{"javascript", "javascript-typescript", "typescript"},
+		RunnerType:  new("labeled"),
+		RunnerLabel: new("code-scanning"),
+		QuerySuite:  new("default"),
+		ThreatModel: new("remote_and_local"),
+		UpdatedAt:   &referenceTimestamp,
+		Schedule:    new("weekly"),
 	}
 	if !cmp.Equal(cfg, want) {
 		t.Errorf("CodeScanning.GetDefaultSetupConfiguration returned %+v, want %+v", cfg, want)
