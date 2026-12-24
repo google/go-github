@@ -8086,6 +8086,14 @@ func (c *CommunityHealthMetrics) GetUpdatedAt() Timestamp {
 	return *c.UpdatedAt
 }
 
+// GetName returns the Name field.
+func (c *CompareDependenciesOptions) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
 // GetGroupMembers returns the GroupMembers slice if it's non-nil, nil otherwise.
 func (c *ConcurrencyGroup) GetGroupMembers() []*ConcurrencyGroupMember {
 	if c == nil || c.GroupMembers == nil {
@@ -16332,6 +16340,118 @@ func (d *Dependency) GetScope() string {
 		return ""
 	}
 	return *d.Scope
+}
+
+// GetChangeType returns the ChangeType field.
+func (d *DependencyChange) GetChangeType() string {
+	if d == nil {
+		return ""
+	}
+	return d.ChangeType
+}
+
+// GetEcosystem returns the Ecosystem field.
+func (d *DependencyChange) GetEcosystem() string {
+	if d == nil {
+		return ""
+	}
+	return d.Ecosystem
+}
+
+// GetLicense returns the License field if it's non-nil, zero value otherwise.
+func (d *DependencyChange) GetLicense() string {
+	if d == nil || d.License == nil {
+		return ""
+	}
+	return *d.License
+}
+
+// GetManifest returns the Manifest field.
+func (d *DependencyChange) GetManifest() string {
+	if d == nil {
+		return ""
+	}
+	return d.Manifest
+}
+
+// GetName returns the Name field.
+func (d *DependencyChange) GetName() string {
+	if d == nil {
+		return ""
+	}
+	return d.Name
+}
+
+// GetPackageURL returns the PackageURL field if it's non-nil, zero value otherwise.
+func (d *DependencyChange) GetPackageURL() string {
+	if d == nil || d.PackageURL == nil {
+		return ""
+	}
+	return *d.PackageURL
+}
+
+// GetScope returns the Scope field.
+func (d *DependencyChange) GetScope() string {
+	if d == nil {
+		return ""
+	}
+	return d.Scope
+}
+
+// GetSourceRepositoryURL returns the SourceRepositoryURL field if it's non-nil, zero value otherwise.
+func (d *DependencyChange) GetSourceRepositoryURL() string {
+	if d == nil || d.SourceRepositoryURL == nil {
+		return ""
+	}
+	return *d.SourceRepositoryURL
+}
+
+// GetVersion returns the Version field.
+func (d *DependencyChange) GetVersion() string {
+	if d == nil {
+		return ""
+	}
+	return d.Version
+}
+
+// GetVulnerabilities returns the Vulnerabilities slice if it's non-nil, nil otherwise.
+func (d *DependencyChange) GetVulnerabilities() []*DependencyChangeVulnerability {
+	if d == nil || d.Vulnerabilities == nil {
+		return nil
+	}
+	return d.Vulnerabilities
+}
+
+// GetAdvisoryGHSAID returns the AdvisoryGHSAID field.
+func (d *DependencyChangeVulnerability) GetAdvisoryGHSAID() string {
+	if d == nil {
+		return ""
+	}
+	return d.AdvisoryGHSAID
+}
+
+// GetAdvisorySummary returns the AdvisorySummary field.
+func (d *DependencyChangeVulnerability) GetAdvisorySummary() string {
+	if d == nil {
+		return ""
+	}
+	return d.AdvisorySummary
+}
+
+// GetAdvisoryURL returns the AdvisoryURL field.
+func (d *DependencyChangeVulnerability) GetAdvisoryURL() string {
+	if d == nil {
+		return ""
+	}
+	return d.AdvisoryURL
+}
+
+// GetSeverity returns the Severity field.
+func (d *DependencyChangeVulnerability) GetSeverity() string {
+	if d == nil {
+		return ""
+	}
+	return d.Severity
 }
 
 // GetLabeledRunners returns the LabeledRunners field if it's non-nil, zero value otherwise.
