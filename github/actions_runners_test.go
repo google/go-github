@@ -536,3 +536,429 @@ func TestActionsService_RemoveOrganizationRunner(t *testing.T) {
 		return client.Actions.RemoveOrganizationRunner(ctx, "o", 21)
 	})
 }
+
+func TestActionsService_ListRunnerLabels(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/actions/runners/23/labels", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{"total_count":2,"labels":[{"id":5,"name":"self-hosted","type":"read-only"},{"id":20,"name":"gpu","type":"custom"}]}`)
+	})
+
+	ctx := t.Context()
+	labels, _, err := client.Actions.ListRunnerLabels(ctx, "o", "r", 23)
+	if err != nil {
+		t.Errorf("Actions.ListRunnerLabels returned error: %v", err)
+	}
+
+	want := &RunnerLabelList{
+		TotalCount: 2,
+		Labels: []*RunnerLabels{
+			{ID: new(int64(5)), Name: new("self-hosted"), Type: new("read-only")},
+			{ID: new(int64(20)), Name: new("gpu"), Type: new("custom")},
+		},
+	}
+	if !cmp.Equal(labels, want) {
+		t.Errorf("Actions.ListRunnerLabels returned %+v, want %+v", labels, want)
+	}
+
+	const methodName = "ListRunnerLabels"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Actions.ListRunnerLabels(ctx, "\n", "\n", -1)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Actions.ListRunnerLabels(ctx, "o", "r", 23)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestActionsService_AddRunnerLabels(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := RunnerLabelsRequest{Labels: []string{"gpu"}}
+
+	mux.HandleFunc("/repos/o/r/actions/runners/23/labels", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBody(t, r, input)
+		fmt.Fprint(w, `{"total_count":2,"labels":[{"id":5,"name":"self-hosted","type":"read-only"},{"id":20,"name":"gpu","type":"custom"}]}`)
+	})
+
+	ctx := t.Context()
+	labels, _, err := client.Actions.AddRunnerLabels(ctx, "o", "r", 23, input)
+	if err != nil {
+		t.Errorf("Actions.AddRunnerLabels returned error: %v", err)
+	}
+
+	want := &RunnerLabelList{
+		TotalCount: 2,
+		Labels: []*RunnerLabels{
+			{ID: new(int64(5)), Name: new("self-hosted"), Type: new("read-only")},
+			{ID: new(int64(20)), Name: new("gpu"), Type: new("custom")},
+		},
+	}
+	if !cmp.Equal(labels, want) {
+		t.Errorf("Actions.AddRunnerLabels returned %+v, want %+v", labels, want)
+	}
+
+	const methodName = "AddRunnerLabels"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Actions.AddRunnerLabels(ctx, "\n", "\n", -1, input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Actions.AddRunnerLabels(ctx, "o", "r", 23, input)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestActionsService_SetRunnerLabels(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := RunnerLabelsRequest{Labels: []string{"gpu"}}
+
+	mux.HandleFunc("/repos/o/r/actions/runners/23/labels", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "PUT")
+		testJSONBody(t, r, input)
+		fmt.Fprint(w, `{"total_count":2,"labels":[{"id":5,"name":"self-hosted","type":"read-only"},{"id":20,"name":"gpu","type":"custom"}]}`)
+	})
+
+	ctx := t.Context()
+	labels, _, err := client.Actions.SetRunnerLabels(ctx, "o", "r", 23, input)
+	if err != nil {
+		t.Errorf("Actions.SetRunnerLabels returned error: %v", err)
+	}
+
+	want := &RunnerLabelList{
+		TotalCount: 2,
+		Labels: []*RunnerLabels{
+			{ID: new(int64(5)), Name: new("self-hosted"), Type: new("read-only")},
+			{ID: new(int64(20)), Name: new("gpu"), Type: new("custom")},
+		},
+	}
+	if !cmp.Equal(labels, want) {
+		t.Errorf("Actions.SetRunnerLabels returned %+v, want %+v", labels, want)
+	}
+
+	const methodName = "SetRunnerLabels"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Actions.SetRunnerLabels(ctx, "\n", "\n", -1, input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Actions.SetRunnerLabels(ctx, "o", "r", 23, input)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestActionsService_RemoveAllRunnerLabels(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/actions/runners/23/labels", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "DELETE")
+		fmt.Fprint(w, `{"total_count":1,"labels":[{"id":5,"name":"self-hosted","type":"read-only"}]}`)
+	})
+
+	ctx := t.Context()
+	labels, _, err := client.Actions.RemoveAllRunnerLabels(ctx, "o", "r", 23)
+	if err != nil {
+		t.Errorf("Actions.RemoveAllRunnerLabels returned error: %v", err)
+	}
+
+	want := &RunnerLabelList{
+		TotalCount: 1,
+		Labels: []*RunnerLabels{
+			{ID: new(int64(5)), Name: new("self-hosted"), Type: new("read-only")},
+		},
+	}
+	if !cmp.Equal(labels, want) {
+		t.Errorf("Actions.RemoveAllRunnerLabels returned %+v, want %+v", labels, want)
+	}
+
+	const methodName = "RemoveAllRunnerLabels"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Actions.RemoveAllRunnerLabels(ctx, "\n", "\n", -1)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Actions.RemoveAllRunnerLabels(ctx, "o", "r", 23)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestActionsService_RemoveRunnerLabel(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/actions/runners/23/labels/{name}", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "DELETE")
+		if got, want := r.PathValue("name"), "a/b c"; got != want {
+			t.Errorf("label name = %q, want %q", got, want)
+		}
+		fmt.Fprint(w, `{"total_count":2,"labels":[{"id":5,"name":"self-hosted","type":"read-only"},{"id":20,"name":"gpu","type":"custom"}]}`)
+	})
+
+	ctx := t.Context()
+	labels, _, err := client.Actions.RemoveRunnerLabel(ctx, "o", "r", 23, "a/b c")
+	if err != nil {
+		t.Errorf("Actions.RemoveRunnerLabel returned error: %v", err)
+	}
+
+	want := &RunnerLabelList{
+		TotalCount: 2,
+		Labels: []*RunnerLabels{
+			{ID: new(int64(5)), Name: new("self-hosted"), Type: new("read-only")},
+			{ID: new(int64(20)), Name: new("gpu"), Type: new("custom")},
+		},
+	}
+	if !cmp.Equal(labels, want) {
+		t.Errorf("Actions.RemoveRunnerLabel returned %+v, want %+v", labels, want)
+	}
+
+	const methodName = "RemoveRunnerLabel"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Actions.RemoveRunnerLabel(ctx, "\n", "\n", -1, "a/b c")
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Actions.RemoveRunnerLabel(ctx, "o", "r", 23, "a/b c")
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestActionsService_ListOrganizationRunnerLabels(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/orgs/o/actions/runners/23/labels", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{"total_count":2,"labels":[{"id":5,"name":"self-hosted","type":"read-only"},{"id":20,"name":"gpu","type":"custom"}]}`)
+	})
+
+	ctx := t.Context()
+	labels, _, err := client.Actions.ListOrganizationRunnerLabels(ctx, "o", 23)
+	if err != nil {
+		t.Errorf("Actions.ListOrganizationRunnerLabels returned error: %v", err)
+	}
+
+	want := &RunnerLabelList{
+		TotalCount: 2,
+		Labels: []*RunnerLabels{
+			{ID: new(int64(5)), Name: new("self-hosted"), Type: new("read-only")},
+			{ID: new(int64(20)), Name: new("gpu"), Type: new("custom")},
+		},
+	}
+	if !cmp.Equal(labels, want) {
+		t.Errorf("Actions.ListOrganizationRunnerLabels returned %+v, want %+v", labels, want)
+	}
+
+	const methodName = "ListOrganizationRunnerLabels"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Actions.ListOrganizationRunnerLabels(ctx, "\n", -1)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Actions.ListOrganizationRunnerLabels(ctx, "o", 23)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestActionsService_AddOrganizationRunnerLabels(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := RunnerLabelsRequest{Labels: []string{"gpu"}}
+
+	mux.HandleFunc("/orgs/o/actions/runners/23/labels", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBody(t, r, input)
+		fmt.Fprint(w, `{"total_count":2,"labels":[{"id":5,"name":"self-hosted","type":"read-only"},{"id":20,"name":"gpu","type":"custom"}]}`)
+	})
+
+	ctx := t.Context()
+	labels, _, err := client.Actions.AddOrganizationRunnerLabels(ctx, "o", 23, input)
+	if err != nil {
+		t.Errorf("Actions.AddOrganizationRunnerLabels returned error: %v", err)
+	}
+
+	want := &RunnerLabelList{
+		TotalCount: 2,
+		Labels: []*RunnerLabels{
+			{ID: new(int64(5)), Name: new("self-hosted"), Type: new("read-only")},
+			{ID: new(int64(20)), Name: new("gpu"), Type: new("custom")},
+		},
+	}
+	if !cmp.Equal(labels, want) {
+		t.Errorf("Actions.AddOrganizationRunnerLabels returned %+v, want %+v", labels, want)
+	}
+
+	const methodName = "AddOrganizationRunnerLabels"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Actions.AddOrganizationRunnerLabels(ctx, "\n", -1, input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Actions.AddOrganizationRunnerLabels(ctx, "o", 23, input)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestActionsService_SetOrganizationRunnerLabels(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := RunnerLabelsRequest{Labels: []string{"gpu"}}
+
+	mux.HandleFunc("/orgs/o/actions/runners/23/labels", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "PUT")
+		testJSONBody(t, r, input)
+		fmt.Fprint(w, `{"total_count":2,"labels":[{"id":5,"name":"self-hosted","type":"read-only"},{"id":20,"name":"gpu","type":"custom"}]}`)
+	})
+
+	ctx := t.Context()
+	labels, _, err := client.Actions.SetOrganizationRunnerLabels(ctx, "o", 23, input)
+	if err != nil {
+		t.Errorf("Actions.SetOrganizationRunnerLabels returned error: %v", err)
+	}
+
+	want := &RunnerLabelList{
+		TotalCount: 2,
+		Labels: []*RunnerLabels{
+			{ID: new(int64(5)), Name: new("self-hosted"), Type: new("read-only")},
+			{ID: new(int64(20)), Name: new("gpu"), Type: new("custom")},
+		},
+	}
+	if !cmp.Equal(labels, want) {
+		t.Errorf("Actions.SetOrganizationRunnerLabels returned %+v, want %+v", labels, want)
+	}
+
+	const methodName = "SetOrganizationRunnerLabels"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Actions.SetOrganizationRunnerLabels(ctx, "\n", -1, input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Actions.SetOrganizationRunnerLabels(ctx, "o", 23, input)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestActionsService_RemoveAllOrganizationRunnerLabels(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/orgs/o/actions/runners/23/labels", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "DELETE")
+		fmt.Fprint(w, `{"total_count":1,"labels":[{"id":5,"name":"self-hosted","type":"read-only"}]}`)
+	})
+
+	ctx := t.Context()
+	labels, _, err := client.Actions.RemoveAllOrganizationRunnerLabels(ctx, "o", 23)
+	if err != nil {
+		t.Errorf("Actions.RemoveAllOrganizationRunnerLabels returned error: %v", err)
+	}
+
+	want := &RunnerLabelList{
+		TotalCount: 1,
+		Labels: []*RunnerLabels{
+			{ID: new(int64(5)), Name: new("self-hosted"), Type: new("read-only")},
+		},
+	}
+	if !cmp.Equal(labels, want) {
+		t.Errorf("Actions.RemoveAllOrganizationRunnerLabels returned %+v, want %+v", labels, want)
+	}
+
+	const methodName = "RemoveAllOrganizationRunnerLabels"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Actions.RemoveAllOrganizationRunnerLabels(ctx, "\n", -1)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Actions.RemoveAllOrganizationRunnerLabels(ctx, "o", 23)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestActionsService_RemoveOrganizationRunnerLabel(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/orgs/o/actions/runners/23/labels/{name}", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "DELETE")
+		if got, want := r.PathValue("name"), "a/b c"; got != want {
+			t.Errorf("label name = %q, want %q", got, want)
+		}
+		fmt.Fprint(w, `{"total_count":2,"labels":[{"id":5,"name":"self-hosted","type":"read-only"},{"id":20,"name":"gpu","type":"custom"}]}`)
+	})
+
+	ctx := t.Context()
+	labels, _, err := client.Actions.RemoveOrganizationRunnerLabel(ctx, "o", 23, "a/b c")
+	if err != nil {
+		t.Errorf("Actions.RemoveOrganizationRunnerLabel returned error: %v", err)
+	}
+
+	want := &RunnerLabelList{
+		TotalCount: 2,
+		Labels: []*RunnerLabels{
+			{ID: new(int64(5)), Name: new("self-hosted"), Type: new("read-only")},
+			{ID: new(int64(20)), Name: new("gpu"), Type: new("custom")},
+		},
+	}
+	if !cmp.Equal(labels, want) {
+		t.Errorf("Actions.RemoveOrganizationRunnerLabel returned %+v, want %+v", labels, want)
+	}
+
+	const methodName = "RemoveOrganizationRunnerLabel"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Actions.RemoveOrganizationRunnerLabel(ctx, "\n", -1, "a/b c")
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Actions.RemoveOrganizationRunnerLabel(ctx, "o", 23, "a/b c")
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}

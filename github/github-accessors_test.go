@@ -55149,6 +55149,25 @@ func TestRunnerGroups_GetTotalCount(tt *testing.T) {
 	r.GetTotalCount()
 }
 
+func TestRunnerLabelList_GetLabels(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*RunnerLabels{}
+	r := &RunnerLabelList{Labels: zeroValue}
+	r.GetLabels()
+	r = &RunnerLabelList{}
+	r.GetLabels()
+	r = nil
+	r.GetLabels()
+}
+
+func TestRunnerLabelList_GetTotalCount(tt *testing.T) {
+	tt.Parallel()
+	r := &RunnerLabelList{}
+	r.GetTotalCount()
+	r = nil
+	r.GetTotalCount()
+}
+
 func TestRunnerLabels_GetID(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue int64
@@ -55180,6 +55199,17 @@ func TestRunnerLabels_GetType(tt *testing.T) {
 	r.GetType()
 	r = nil
 	r.GetType()
+}
+
+func TestRunnerLabelsRequest_GetLabels(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	r := &RunnerLabelsRequest{Labels: zeroValue}
+	r.GetLabels()
+	r = &RunnerLabelsRequest{}
+	r.GetLabels()
+	r = nil
+	r.GetLabels()
 }
 
 func TestRunners_GetRunners(tt *testing.T) {

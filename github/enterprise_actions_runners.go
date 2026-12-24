@@ -8,6 +8,7 @@ package github
 import (
 	"context"
 	"fmt"
+	"net/url"
 )
 
 // ListRunnerApplicationDownloads lists self-hosted runner application binaries that can be downloaded and run.
@@ -136,4 +137,119 @@ func (s *EnterpriseService) RemoveRunner(ctx context.Context, enterprise string,
 	}
 
 	return s.client.Do(req, nil)
+}
+
+// ListRunnerLabels lists all labels for a self-hosted runner in an enterprise.
+//
+// GitHub API docs: https://docs.github.com/enterprise-cloud@latest/rest/actions/self-hosted-runners?apiVersion=2022-11-28#list-labels-for-a-self-hosted-runner-for-an-enterprise
+//
+//meta:operation GET /enterprises/{enterprise}/actions/runners/{runner_id}/labels
+func (s *EnterpriseService) ListRunnerLabels(ctx context.Context, enterprise string, runnerID int64) (*RunnerLabelList, *Response, error) {
+	u := fmt.Sprintf("enterprises/%v/actions/runners/%v/labels", enterprise, runnerID)
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var labels *RunnerLabelList
+	resp, err := s.client.Do(req, &labels)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return labels, resp, nil
+}
+
+// AddRunnerLabels adds custom labels to a self-hosted runner in an enterprise.
+//
+// GitHub API docs: https://docs.github.com/enterprise-cloud@latest/rest/actions/self-hosted-runners?apiVersion=2022-11-28#add-custom-labels-to-a-self-hosted-runner-for-an-enterprise
+//
+//meta:operation POST /enterprises/{enterprise}/actions/runners/{runner_id}/labels
+func (s *EnterpriseService) AddRunnerLabels(ctx context.Context, enterprise string, runnerID int64, body RunnerLabelsRequest) (*RunnerLabelList, *Response, error) {
+	u := fmt.Sprintf("enterprises/%v/actions/runners/%v/labels", enterprise, runnerID)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var labels *RunnerLabelList
+	resp, err := s.client.Do(req, &labels)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return labels, resp, nil
+}
+
+// SetRunnerLabels replaces all custom labels of a self-hosted runner in an enterprise.
+// An empty, non-nil slice of labels removes all custom labels.
+//
+// GitHub API docs: https://docs.github.com/enterprise-cloud@latest/rest/actions/self-hosted-runners?apiVersion=2022-11-28#set-custom-labels-for-a-self-hosted-runner-for-an-enterprise
+//
+//meta:operation PUT /enterprises/{enterprise}/actions/runners/{runner_id}/labels
+func (s *EnterpriseService) SetRunnerLabels(ctx context.Context, enterprise string, runnerID int64, body RunnerLabelsRequest) (*RunnerLabelList, *Response, error) {
+	u := fmt.Sprintf("enterprises/%v/actions/runners/%v/labels", enterprise, runnerID)
+
+	req, err := s.client.NewRequest(ctx, "PUT", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var labels *RunnerLabelList
+	resp, err := s.client.Do(req, &labels)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return labels, resp, nil
+}
+
+// RemoveAllRunnerLabels removes all custom labels from a self-hosted runner in an enterprise.
+// It returns the remaining read-only labels.
+//
+// GitHub API docs: https://docs.github.com/enterprise-cloud@latest/rest/actions/self-hosted-runners?apiVersion=2022-11-28#remove-all-custom-labels-from-a-self-hosted-runner-for-an-enterprise
+//
+//meta:operation DELETE /enterprises/{enterprise}/actions/runners/{runner_id}/labels
+func (s *EnterpriseService) RemoveAllRunnerLabels(ctx context.Context, enterprise string, runnerID int64) (*RunnerLabelList, *Response, error) {
+	u := fmt.Sprintf("enterprises/%v/actions/runners/%v/labels", enterprise, runnerID)
+
+	req, err := s.client.NewRequest(ctx, "DELETE", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var labels *RunnerLabelList
+	resp, err := s.client.Do(req, &labels)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return labels, resp, nil
+}
+
+// RemoveRunnerLabel removes a custom label from a self-hosted runner in an enterprise.
+// It returns the remaining labels.
+//
+// Note: the label name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
+// GitHub API docs: https://docs.github.com/enterprise-cloud@latest/rest/actions/self-hosted-runners?apiVersion=2022-11-28#remove-a-custom-label-from-a-self-hosted-runner-for-an-enterprise
+//
+//meta:operation DELETE /enterprises/{enterprise}/actions/runners/{runner_id}/labels/{name}
+func (s *EnterpriseService) RemoveRunnerLabel(ctx context.Context, enterprise string, runnerID int64, name string) (*RunnerLabelList, *Response, error) {
+	u := fmt.Sprintf("enterprises/%v/actions/runners/%v/labels/%v", enterprise, runnerID, url.PathEscape(name))
+
+	req, err := s.client.NewRequest(ctx, "DELETE", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var labels *RunnerLabelList
+	resp, err := s.client.Do(req, &labels)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return labels, resp, nil
 }
