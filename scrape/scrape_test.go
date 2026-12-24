@@ -67,6 +67,8 @@ func TestGetRejectsNonOKResponse(t *testing.T) {
 	}
 }
 
+const testOTPSeed = "ABCDEFGHIJKLMNOP"
+
 const loginFormHTML = `<html><body><form action="/session" method="post">` +
 	`<input type="hidden" name="authenticity_token" value="tok">` +
 	`<input type="text" name="login"><input type="password" name="password">` +
@@ -88,6 +90,78 @@ func TestAuthenticateReportsRejectedLogin(t *testing.T) {
 
 	if err := client.Authenticate("someone", "wrong-password", ""); err == nil {
 		t.Fatal("Authenticate returned no error when the login form came back")
+	}
+}
+
+const otpFormHTML = `<html><body><form action="/sessions/two-factor" method="post">` +
+	`<input type="hidden" name="authenticity_token" value="tok">` +
+	`<input type="text" name="otp">` +
+	`</form></body></html>`
+
+// setupTwoFactorLogin wires a test server that accepts the password and then
+// asks for a one-time code, the way GitHub does for an account with two-factor
+// authentication enabled. acceptCode decides whether the submitted code is
+// accepted or the form is re-rendered.
+func setupTwoFactorLogin(t *testing.T, acceptCode bool) *Client {
+	t.Helper()
+
+	client, mux := setup(t)
+	mux.HandleFunc("/login", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		_, _ = w.Write([]byte(loginFormHTML))
+	})
+	mux.HandleFunc("/session", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/sessions/two-factor/app", http.StatusSeeOther)
+	})
+	mux.HandleFunc("/sessions/two-factor/app", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		_, _ = w.Write([]byte(otpFormHTML))
+	})
+	mux.HandleFunc("/sessions/two-factor", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodGet {
+			w.Header().Set("Content-Type", "text/html")
+			_, _ = w.Write([]byte(otpFormHTML))
+			return
+		}
+		if acceptCode {
+			http.Redirect(w, r, "/", http.StatusSeeOther)
+			return
+		}
+		// A rejected code re-renders the form with status 200.
+		w.Header().Set("Content-Type", "text/html")
+		_, _ = w.Write([]byte(otpFormHTML))
+	})
+	mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		_, _ = w.Write([]byte(`<html><body>dashboard</body></html>`))
+	})
+	return client
+}
+
+func TestAuthenticateReportsRejectedOneTimeCode(t *testing.T) {
+	t.Parallel()
+
+	client := setupTwoFactorLogin(t, false)
+	if err := client.Authenticate("someone", "right-password", testOTPSeed); err == nil {
+		t.Fatal("Authenticate returned no error when the two-factor form came back")
+	}
+}
+
+func TestAuthenticateAcceptsOneTimeCode(t *testing.T) {
+	t.Parallel()
+
+	client := setupTwoFactorLogin(t, true)
+	if err := client.Authenticate("someone", "right-password", testOTPSeed); err != nil {
+		t.Fatalf("Authenticate returned an error for an accepted one-time code: %v", err)
+	}
+}
+
+func TestAuthenticateRequiresSeedForTwoFactorAccount(t *testing.T) {
+	t.Parallel()
+
+	client := setupTwoFactorLogin(t, true)
+	if err := client.Authenticate("someone", "right-password", ""); err == nil {
+		t.Fatal("Authenticate returned no error for a two-factor account without an OTP seed")
 	}
 }
 
