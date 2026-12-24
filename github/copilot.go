@@ -843,6 +843,18 @@ type CopilotOrganizationDetails struct {
 	PublicCodeSuggestions string                `json:"public_code_suggestions"`
 	CopilotChat           string                `json:"copilot_chat"`
 	SeatManagementSetting string                `json:"seat_management_setting"`
+	// IDEChat is the policy for Copilot Chat in the IDE.
+	// Possible values are: "enabled", "disabled", "unconfigured".
+	IDEChat *string `json:"ide_chat,omitempty"`
+	// PlatformChat is the policy for Copilot features on GitHub.com.
+	// Possible values are: "enabled", "disabled", "unconfigured".
+	PlatformChat *string `json:"platform_chat,omitempty"`
+	// CLI is the policy for Copilot CLI.
+	// Possible values are: "enabled", "disabled", "unconfigured".
+	CLI *string `json:"cli,omitempty"`
+	// PlanType is the Copilot plan of the organization, or of the parent enterprise.
+	// Possible values are: "business", "enterprise", "access".
+	PlanType *string `json:"plan_type,omitempty"`
 }
 
 // CopilotSeatBreakdown represents the breakdown of Copilot for Business seats for the organization.

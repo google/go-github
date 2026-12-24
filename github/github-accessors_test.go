@@ -14212,12 +14212,56 @@ func TestCopilotMetricsThirdPartyAgent_GetUserInitiatedInteractionCount(tt *test
 	c.GetUserInitiatedInteractionCount()
 }
 
+func TestCopilotOrganizationDetails_GetCLI(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CopilotOrganizationDetails{CLI: &zeroValue}
+	c.GetCLI()
+	c = &CopilotOrganizationDetails{}
+	c.GetCLI()
+	c = nil
+	c.GetCLI()
+}
+
 func TestCopilotOrganizationDetails_GetCopilotChat(tt *testing.T) {
 	tt.Parallel()
 	c := &CopilotOrganizationDetails{}
 	c.GetCopilotChat()
 	c = nil
 	c.GetCopilotChat()
+}
+
+func TestCopilotOrganizationDetails_GetIDEChat(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CopilotOrganizationDetails{IDEChat: &zeroValue}
+	c.GetIDEChat()
+	c = &CopilotOrganizationDetails{}
+	c.GetIDEChat()
+	c = nil
+	c.GetIDEChat()
+}
+
+func TestCopilotOrganizationDetails_GetPlanType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CopilotOrganizationDetails{PlanType: &zeroValue}
+	c.GetPlanType()
+	c = &CopilotOrganizationDetails{}
+	c.GetPlanType()
+	c = nil
+	c.GetPlanType()
+}
+
+func TestCopilotOrganizationDetails_GetPlatformChat(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CopilotOrganizationDetails{PlatformChat: &zeroValue}
+	c.GetPlatformChat()
+	c = &CopilotOrganizationDetails{}
+	c.GetPlatformChat()
+	c = nil
+	c.GetPlatformChat()
 }
 
 func TestCopilotOrganizationDetails_GetPublicCodeSuggestions(tt *testing.T) {

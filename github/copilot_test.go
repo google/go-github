@@ -540,7 +540,11 @@ func TestCopilotService_GetCopilotBilling(t *testing.T) {
 				"inactive_this_cycle": 11
 			},
 			"seat_management_setting": "assign_selected",
-			"public_code_suggestions": "block"
+			"ide_chat": "enabled",
+			"platform_chat": "disabled",
+			"cli": "unconfigured",
+			"public_code_suggestions": "block",
+			"plan_type": "business"
 			}`)
 	})
 
@@ -562,6 +566,10 @@ func TestCopilotService_GetCopilotBilling(t *testing.T) {
 		PublicCodeSuggestions: "block",
 		CopilotChat:           "",
 		SeatManagementSetting: "assign_selected",
+		IDEChat:               new("enabled"),
+		PlatformChat:          new("disabled"),
+		CLI:                   new("unconfigured"),
+		PlanType:              new("business"),
 	}
 	if !cmp.Equal(got, want) {
 		t.Errorf("Copilot.GetCopilotBilling returned %+v, want %+v", got, want)
