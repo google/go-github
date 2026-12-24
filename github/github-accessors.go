@@ -20014,6 +20014,14 @@ func (f *FilePathRestrictionBranchRule) GetParameters() FilePathRestrictionRuleP
 	return f.Parameters
 }
 
+// GetIgnoredFilePaths returns the IgnoredFilePaths slice if it's non-nil, nil otherwise.
+func (f *FilePathRestrictionRuleParameters) GetIgnoredFilePaths() []string {
+	if f == nil || f.IgnoredFilePaths == nil {
+		return nil
+	}
+	return f.IgnoredFilePaths
+}
+
 // GetRestrictedFilePaths returns the RestrictedFilePaths slice if it's non-nil, nil otherwise.
 func (f *FilePathRestrictionRuleParameters) GetRestrictedFilePaths() []string {
 	if f == nil || f.RestrictedFilePaths == nil {
@@ -27532,6 +27540,14 @@ func (m *MaxFileSizeBranchRule) GetParameters() MaxFileSizeRuleParameters {
 		return MaxFileSizeRuleParameters{}
 	}
 	return m.Parameters
+}
+
+// GetIgnoredFilePaths returns the IgnoredFilePaths slice if it's non-nil, nil otherwise.
+func (m *MaxFileSizeRuleParameters) GetIgnoredFilePaths() []string {
+	if m == nil || m.IgnoredFilePaths == nil {
+		return nil
+	}
+	return m.IgnoredFilePaths
 }
 
 // GetMaxFileSize returns the MaxFileSize field.
