@@ -7230,6 +7230,14 @@ func (c *CombinedStatus) GetName() string {
 	return *c.Name
 }
 
+// GetRepository returns the Repository field.
+func (c *CombinedStatus) GetRepository() *Repository {
+	if c == nil {
+		return nil
+	}
+	return c.Repository
+}
+
 // GetRepositoryURL returns the RepositoryURL field if it's non-nil, zero value otherwise.
 func (c *CombinedStatus) GetRepositoryURL() string {
 	if c == nil || c.RepositoryURL == nil {
@@ -7268,6 +7276,14 @@ func (c *CombinedStatus) GetTotalCount() int {
 		return 0
 	}
 	return *c.TotalCount
+}
+
+// GetURL returns the URL field if it's non-nil, zero value otherwise.
+func (c *CombinedStatus) GetURL() string {
+	if c == nil || c.URL == nil {
+		return ""
+	}
+	return *c.URL
 }
 
 // GetBody returns the Body field.

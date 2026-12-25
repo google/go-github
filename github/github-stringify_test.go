@@ -373,10 +373,12 @@ func TestCombinedStatus_String(t *testing.T) {
 		Name:          new(""),
 		SHA:           new(""),
 		TotalCount:    new(0),
+		Repository:    &Repository{},
 		CommitURL:     new(""),
 		RepositoryURL: new(""),
+		URL:           new(""),
 	}
-	want := `github.CombinedStatus{State:"", Name:"", SHA:"", TotalCount:0, CommitURL:"", RepositoryURL:""}`
+	want := `github.CombinedStatus{State:"", Name:"", SHA:"", TotalCount:0, Repository:github.Repository{}, CommitURL:"", RepositoryURL:"", URL:""}`
 	if got := v.String(); got != want {
 		t.Errorf("CombinedStatus.String = %v, want %v", got, want)
 	}
