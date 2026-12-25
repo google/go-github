@@ -17097,6 +17097,52 @@ func TestCreateEvent_GetSender(tt *testing.T) {
 	c.GetSender()
 }
 
+func TestCreateFileRequest_GetAuthor(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateFileRequest{}
+	c.GetAuthor()
+	c = nil
+	c.GetAuthor()
+}
+
+func TestCreateFileRequest_GetBranch(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateFileRequest{Branch: &zeroValue}
+	c.GetBranch()
+	c = &CreateFileRequest{}
+	c.GetBranch()
+	c = nil
+	c.GetBranch()
+}
+
+func TestCreateFileRequest_GetCommitter(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateFileRequest{}
+	c.GetCommitter()
+	c = nil
+	c.GetCommitter()
+}
+
+func TestCreateFileRequest_GetContent(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []byte{}
+	c := &CreateFileRequest{Content: zeroValue}
+	c.GetContent()
+	c = &CreateFileRequest{}
+	c.GetContent()
+	c = nil
+	c.GetContent()
+}
+
+func TestCreateFileRequest_GetMessage(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateFileRequest{}
+	c.GetMessage()
+	c = nil
+	c.GetMessage()
+}
+
 func TestCreateForkRequest_GetDefaultBranchOnly(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue bool
@@ -19865,6 +19911,49 @@ func TestDeleteEvent_GetSender(tt *testing.T) {
 	d.GetSender()
 	d = nil
 	d.GetSender()
+}
+
+func TestDeleteFileRequest_GetAuthor(tt *testing.T) {
+	tt.Parallel()
+	d := &DeleteFileRequest{}
+	d.GetAuthor()
+	d = nil
+	d.GetAuthor()
+}
+
+func TestDeleteFileRequest_GetBranch(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DeleteFileRequest{Branch: &zeroValue}
+	d.GetBranch()
+	d = &DeleteFileRequest{}
+	d.GetBranch()
+	d = nil
+	d.GetBranch()
+}
+
+func TestDeleteFileRequest_GetCommitter(tt *testing.T) {
+	tt.Parallel()
+	d := &DeleteFileRequest{}
+	d.GetCommitter()
+	d = nil
+	d.GetCommitter()
+}
+
+func TestDeleteFileRequest_GetMessage(tt *testing.T) {
+	tt.Parallel()
+	d := &DeleteFileRequest{}
+	d.GetMessage()
+	d = nil
+	d.GetMessage()
+}
+
+func TestDeleteFileRequest_GetSHA(tt *testing.T) {
+	tt.Parallel()
+	d := &DeleteFileRequest{}
+	d.GetSHA()
+	d = nil
+	d.GetSHA()
 }
 
 func TestDependabotAlert_GetAssignees(tt *testing.T) {
@@ -49211,66 +49300,6 @@ func TestRepositoryContent_GetURL(tt *testing.T) {
 	r.GetURL()
 }
 
-func TestRepositoryContentFileOptions_GetAuthor(tt *testing.T) {
-	tt.Parallel()
-	r := &RepositoryContentFileOptions{}
-	r.GetAuthor()
-	r = nil
-	r.GetAuthor()
-}
-
-func TestRepositoryContentFileOptions_GetBranch(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	r := &RepositoryContentFileOptions{Branch: &zeroValue}
-	r.GetBranch()
-	r = &RepositoryContentFileOptions{}
-	r.GetBranch()
-	r = nil
-	r.GetBranch()
-}
-
-func TestRepositoryContentFileOptions_GetCommitter(tt *testing.T) {
-	tt.Parallel()
-	r := &RepositoryContentFileOptions{}
-	r.GetCommitter()
-	r = nil
-	r.GetCommitter()
-}
-
-func TestRepositoryContentFileOptions_GetContent(tt *testing.T) {
-	tt.Parallel()
-	zeroValue := []byte{}
-	r := &RepositoryContentFileOptions{Content: zeroValue}
-	r.GetContent()
-	r = &RepositoryContentFileOptions{}
-	r.GetContent()
-	r = nil
-	r.GetContent()
-}
-
-func TestRepositoryContentFileOptions_GetMessage(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	r := &RepositoryContentFileOptions{Message: &zeroValue}
-	r.GetMessage()
-	r = &RepositoryContentFileOptions{}
-	r.GetMessage()
-	r = nil
-	r.GetMessage()
-}
-
-func TestRepositoryContentFileOptions_GetSHA(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	r := &RepositoryContentFileOptions{SHA: &zeroValue}
-	r.GetSHA()
-	r = &RepositoryContentFileOptions{}
-	r.GetSHA()
-	r = nil
-	r.GetSHA()
-}
-
 func TestRepositoryContentGetOptions_GetRef(tt *testing.T) {
 	tt.Parallel()
 	r := &RepositoryContentGetOptions{}
@@ -60383,6 +60412,60 @@ func TestUpdateEnterpriseRunnerGroupRequest_GetVisibility(tt *testing.T) {
 	u.GetVisibility()
 	u = nil
 	u.GetVisibility()
+}
+
+func TestUpdateFileRequest_GetAuthor(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateFileRequest{}
+	u.GetAuthor()
+	u = nil
+	u.GetAuthor()
+}
+
+func TestUpdateFileRequest_GetBranch(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateFileRequest{Branch: &zeroValue}
+	u.GetBranch()
+	u = &UpdateFileRequest{}
+	u.GetBranch()
+	u = nil
+	u.GetBranch()
+}
+
+func TestUpdateFileRequest_GetCommitter(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateFileRequest{}
+	u.GetCommitter()
+	u = nil
+	u.GetCommitter()
+}
+
+func TestUpdateFileRequest_GetContent(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []byte{}
+	u := &UpdateFileRequest{Content: zeroValue}
+	u.GetContent()
+	u = &UpdateFileRequest{}
+	u.GetContent()
+	u = nil
+	u.GetContent()
+}
+
+func TestUpdateFileRequest_GetMessage(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateFileRequest{}
+	u.GetMessage()
+	u = nil
+	u.GetMessage()
+}
+
+func TestUpdateFileRequest_GetSHA(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateFileRequest{}
+	u.GetSHA()
+	u = nil
+	u.GetSHA()
 }
 
 func TestUpdateGistCommentRequest_GetBody(tt *testing.T) {

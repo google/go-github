@@ -13622,6 +13622,46 @@ func (c *CreateEvent) GetSender() *User {
 	return c.Sender
 }
 
+// GetAuthor returns the Author field.
+func (c *CreateFileRequest) GetAuthor() *CommitAuthor {
+	if c == nil {
+		return nil
+	}
+	return c.Author
+}
+
+// GetBranch returns the Branch field if it's non-nil, zero value otherwise.
+func (c *CreateFileRequest) GetBranch() string {
+	if c == nil || c.Branch == nil {
+		return ""
+	}
+	return *c.Branch
+}
+
+// GetCommitter returns the Committer field.
+func (c *CreateFileRequest) GetCommitter() *CommitAuthor {
+	if c == nil {
+		return nil
+	}
+	return c.Committer
+}
+
+// GetContent returns the Content slice if it's non-nil, nil otherwise.
+func (c *CreateFileRequest) GetContent() []byte {
+	if c == nil || c.Content == nil {
+		return nil
+	}
+	return c.Content
+}
+
+// GetMessage returns the Message field.
+func (c *CreateFileRequest) GetMessage() string {
+	if c == nil {
+		return ""
+	}
+	return c.Message
+}
+
 // GetDefaultBranchOnly returns the DefaultBranchOnly field if it's non-nil, zero value otherwise.
 func (c *CreateForkRequest) GetDefaultBranchOnly() bool {
 	if c == nil || c.DefaultBranchOnly == nil {
@@ -15796,6 +15836,46 @@ func (d *DeleteEvent) GetSender() *User {
 		return nil
 	}
 	return d.Sender
+}
+
+// GetAuthor returns the Author field.
+func (d *DeleteFileRequest) GetAuthor() *CommitAuthor {
+	if d == nil {
+		return nil
+	}
+	return d.Author
+}
+
+// GetBranch returns the Branch field if it's non-nil, zero value otherwise.
+func (d *DeleteFileRequest) GetBranch() string {
+	if d == nil || d.Branch == nil {
+		return ""
+	}
+	return *d.Branch
+}
+
+// GetCommitter returns the Committer field.
+func (d *DeleteFileRequest) GetCommitter() *CommitAuthor {
+	if d == nil {
+		return nil
+	}
+	return d.Committer
+}
+
+// GetMessage returns the Message field.
+func (d *DeleteFileRequest) GetMessage() string {
+	if d == nil {
+		return ""
+	}
+	return d.Message
+}
+
+// GetSHA returns the SHA field.
+func (d *DeleteFileRequest) GetSHA() string {
+	if d == nil {
+		return ""
+	}
+	return d.SHA
 }
 
 // GetAssignees returns the Assignees slice if it's non-nil, nil otherwise.
@@ -39430,54 +39510,6 @@ func (r *RepositoryContent) GetURL() string {
 	return *r.URL
 }
 
-// GetAuthor returns the Author field.
-func (r *RepositoryContentFileOptions) GetAuthor() *CommitAuthor {
-	if r == nil {
-		return nil
-	}
-	return r.Author
-}
-
-// GetBranch returns the Branch field if it's non-nil, zero value otherwise.
-func (r *RepositoryContentFileOptions) GetBranch() string {
-	if r == nil || r.Branch == nil {
-		return ""
-	}
-	return *r.Branch
-}
-
-// GetCommitter returns the Committer field.
-func (r *RepositoryContentFileOptions) GetCommitter() *CommitAuthor {
-	if r == nil {
-		return nil
-	}
-	return r.Committer
-}
-
-// GetContent returns the Content slice if it's non-nil, nil otherwise.
-func (r *RepositoryContentFileOptions) GetContent() []byte {
-	if r == nil || r.Content == nil {
-		return nil
-	}
-	return r.Content
-}
-
-// GetMessage returns the Message field if it's non-nil, zero value otherwise.
-func (r *RepositoryContentFileOptions) GetMessage() string {
-	if r == nil || r.Message == nil {
-		return ""
-	}
-	return *r.Message
-}
-
-// GetSHA returns the SHA field if it's non-nil, zero value otherwise.
-func (r *RepositoryContentFileOptions) GetSHA() string {
-	if r == nil || r.SHA == nil {
-		return ""
-	}
-	return *r.SHA
-}
-
 // GetRef returns the Ref field.
 func (r *RepositoryContentGetOptions) GetRef() string {
 	if r == nil {
@@ -48484,6 +48516,54 @@ func (u *UpdateEnterpriseRunnerGroupRequest) GetVisibility() string {
 		return ""
 	}
 	return *u.Visibility
+}
+
+// GetAuthor returns the Author field.
+func (u *UpdateFileRequest) GetAuthor() *CommitAuthor {
+	if u == nil {
+		return nil
+	}
+	return u.Author
+}
+
+// GetBranch returns the Branch field if it's non-nil, zero value otherwise.
+func (u *UpdateFileRequest) GetBranch() string {
+	if u == nil || u.Branch == nil {
+		return ""
+	}
+	return *u.Branch
+}
+
+// GetCommitter returns the Committer field.
+func (u *UpdateFileRequest) GetCommitter() *CommitAuthor {
+	if u == nil {
+		return nil
+	}
+	return u.Committer
+}
+
+// GetContent returns the Content slice if it's non-nil, nil otherwise.
+func (u *UpdateFileRequest) GetContent() []byte {
+	if u == nil || u.Content == nil {
+		return nil
+	}
+	return u.Content
+}
+
+// GetMessage returns the Message field.
+func (u *UpdateFileRequest) GetMessage() string {
+	if u == nil {
+		return ""
+	}
+	return u.Message
+}
+
+// GetSHA returns the SHA field.
+func (u *UpdateFileRequest) GetSHA() string {
+	if u == nil {
+		return ""
+	}
+	return u.SHA
 }
 
 // GetBody returns the Body field.

@@ -75,10 +75,9 @@ func main() {
 		"repoOwner",
 		"sample-repo",
 		"example/foo.txt",
-		&github.RepositoryContentFileOptions{
+		github.CreateFileRequest{
 			Content: []byte("foo"),
-			Message: new("sample commit"),
-			SHA:     nil,
+			Message: "sample commit",
 		},
 	)
 	if err != nil {
