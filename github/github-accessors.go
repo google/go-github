@@ -6422,6 +6422,14 @@ func (c *CodeSecurityConfiguration) GetDependabotDelegatedAlertDismissal() strin
 	return *c.DependabotDelegatedAlertDismissal
 }
 
+// GetDependabotReachability returns the DependabotReachability field if it's non-nil, zero value otherwise.
+func (c *CodeSecurityConfiguration) GetDependabotReachability() string {
+	if c == nil || c.DependabotReachability == nil {
+		return ""
+	}
+	return *c.DependabotReachability
+}
+
 // GetDependabotSecurityUpdates returns the DependabotSecurityUpdates field if it's non-nil, zero value otherwise.
 func (c *CodeSecurityConfiguration) GetDependabotSecurityUpdates() string {
 	if c == nil || c.DependabotSecurityUpdates == nil {
@@ -6556,6 +6564,14 @@ func (c *CodeSecurityConfiguration) GetSecretScanningGenericSecrets() string {
 		return ""
 	}
 	return *c.SecretScanningGenericSecrets
+}
+
+// GetSecretScanningGenericSecretsPushProtection returns the SecretScanningGenericSecretsPushProtection field if it's non-nil, zero value otherwise.
+func (c *CodeSecurityConfiguration) GetSecretScanningGenericSecretsPushProtection() string {
+	if c == nil || c.SecretScanningGenericSecretsPushProtection == nil {
+		return ""
+	}
+	return *c.SecretScanningGenericSecretsPushProtection
 }
 
 // GetSecretScanningNonProviderPatterns returns the SecretScanningNonProviderPatterns field if it's non-nil, zero value otherwise.
