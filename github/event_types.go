@@ -989,6 +989,16 @@ type MilestoneEvent struct {
 	Installation *Installation `json:"installation,omitempty"`
 }
 
+// OrganizationLoginChange represents a change of an organization's login.
+type OrganizationLoginChange struct {
+	From *string `json:"from,omitempty"`
+}
+
+// OrganizationChanges represents the changes of an organization when it has been renamed.
+type OrganizationChanges struct {
+	Login *OrganizationLoginChange `json:"login,omitempty"`
+}
+
 // OrganizationEvent is triggered when an organization is deleted and renamed, and when a user is added,
 // removed, or invited to an organization.
 // Events of this type are not visible in timelines. These events are only used to trigger organization hooks.
@@ -1002,6 +1012,12 @@ type OrganizationEvent struct {
 
 	// Invitation is the invitation for the user or email if the action is "member_invited".
 	Invitation *Invitation `json:"invitation,omitempty"`
+
+	// User is the invited user if the action is "member_invited".
+	User *User `json:"user,omitempty"`
+
+	// Changes has the previous login if the action is "renamed".
+	Changes *OrganizationChanges `json:"changes,omitempty"`
 
 	// Membership is the membership between the user and the organization.
 	// Not present when the action is "member_invited".
