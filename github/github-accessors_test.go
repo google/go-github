@@ -22773,6 +22773,38 @@ func TestEditChange_GetName(tt *testing.T) {
 	e.GetName()
 }
 
+func TestEditChange_GetNewIssue(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetNewIssue()
+	e = nil
+	e.GetNewIssue()
+}
+
+func TestEditChange_GetNewRepository(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetNewRepository()
+	e = nil
+	e.GetNewRepository()
+}
+
+func TestEditChange_GetOldIssue(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetOldIssue()
+	e = nil
+	e.GetOldIssue()
+}
+
+func TestEditChange_GetOldRepository(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetOldRepository()
+	e = nil
+	e.GetOldRepository()
+}
+
 func TestEditChange_GetOwner(tt *testing.T) {
 	tt.Parallel()
 	e := &EditChange{}

@@ -523,7 +523,7 @@ type GollumEvent struct {
 }
 
 // EditChange represents the changes when an issue, pull request, comment,
-// label, milestone, or repository has been edited.
+// label, milestone, or repository has been edited, or an issue has been transferred.
 type EditChange struct {
 	Title         *EditTitle         `json:"title,omitempty"`
 	Body          *EditBody          `json:"body,omitempty"`
@@ -537,6 +537,13 @@ type EditChange struct {
 	Color         *EditColor         `json:"color,omitempty"`
 	DueOn         *EditDueOn         `json:"due_on,omitempty"`
 	Homepage      *EditHomepage      `json:"homepage,omitempty"`
+	// NewIssue and NewRepository are only populated by the "transferred" action of issues.
+	NewIssue      *Issue      `json:"new_issue,omitempty"`
+	NewRepository *Repository `json:"new_repository,omitempty"`
+	// OldIssue and OldRepository are only populated by the "opened" action of an issue
+	// that was transferred from another repository.
+	OldIssue      *Issue      `json:"old_issue,omitempty"`
+	OldRepository *Repository `json:"old_repository,omitempty"`
 }
 
 // EditTitle represents a pull-request title change.

@@ -1100,6 +1100,59 @@ func TestParseWebHook_EditedChanges(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_TransferredIssue(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name    string
+		payload string
+		want    *IssuesEvent
+	}{
+		{
+			name:    "transferred",
+			payload: `{"action":"transferred","changes":{"new_issue":{"number":4},"new_repository":{"full_name":"o/new"}}}`,
+			want: &IssuesEvent{
+				Action: new("transferred"),
+				Changes: &EditChange{
+					NewIssue:      &Issue{Number: new(4)},
+					NewRepository: &Repository{FullName: new("o/new")},
+				},
+			},
+		},
+		{
+			name:    "opened by a transfer",
+			payload: `{"action":"opened","changes":{"old_issue":{"number":1},"old_repository":{"full_name":"o/old"}}}`,
+			want: &IssuesEvent{
+				Action: new("opened"),
+				Changes: &EditChange{
+					OldIssue:      &Issue{Number: new(1)},
+					OldRepository: &Repository{FullName: new("o/old")},
+				},
+			},
+		},
+		{
+			name:    "opened by a transfer with a null old issue",
+			payload: `{"action":"opened","changes":{"old_issue":null,"old_repository":{"full_name":"o/old"}}}`,
+			want: &IssuesEvent{
+				Action:  new("opened"),
+				Changes: &EditChange{OldRepository: &Repository{FullName: new("o/old")}},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, err := ParseWebHook("issues", []byte(tt.payload))
+			if err != nil {
+				t.Fatalf("ParseWebHook returned error: %v", err)
+			}
+			if !cmp.Equal(got, any(tt.want)) {
+				t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, any(tt.want)))
+			}
+		})
+	}
+}
+
 func TestParseWebHook_Sponsorship(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
