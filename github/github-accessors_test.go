@@ -9137,6 +9137,14 @@ func TestCombinedStatus_GetName(tt *testing.T) {
 	c.GetName()
 }
 
+func TestCombinedStatus_GetRepository(tt *testing.T) {
+	tt.Parallel()
+	c := &CombinedStatus{}
+	c.GetRepository()
+	c = nil
+	c.GetRepository()
+}
+
 func TestCombinedStatus_GetRepositoryURL(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -9190,6 +9198,17 @@ func TestCombinedStatus_GetTotalCount(tt *testing.T) {
 	c.GetTotalCount()
 	c = nil
 	c.GetTotalCount()
+}
+
+func TestCombinedStatus_GetURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CombinedStatus{URL: &zeroValue}
+	c.GetURL()
+	c = &CombinedStatus{}
+	c.GetURL()
+	c = nil
+	c.GetURL()
 }
 
 func TestComment_GetBody(tt *testing.T) {

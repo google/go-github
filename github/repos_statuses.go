@@ -107,8 +107,10 @@ type CombinedStatus struct {
 	TotalCount *int          `json:"total_count,omitempty"`
 	Statuses   []*RepoStatus `json:"statuses,omitempty"`
 
-	CommitURL     *string `json:"commit_url,omitempty"`
-	RepositoryURL *string `json:"repository_url,omitempty"`
+	Repository    *Repository `json:"repository,omitempty"`
+	CommitURL     *string     `json:"commit_url,omitempty"`
+	RepositoryURL *string     `json:"repository_url,omitempty"`
+	URL           *string     `json:"url,omitempty"`
 }
 
 func (s CombinedStatus) String() string {
