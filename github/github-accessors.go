@@ -23486,6 +23486,14 @@ func (i *InstallationRepositoriesEvent) GetRepositorySelection() string {
 	return *i.RepositorySelection
 }
 
+// GetRequester returns the Requester field.
+func (i *InstallationRepositoriesEvent) GetRequester() *User {
+	if i == nil {
+		return nil
+	}
+	return i.Requester
+}
+
 // GetSender returns the Sender field.
 func (i *InstallationRepositoriesEvent) GetSender() *User {
 	if i == nil {

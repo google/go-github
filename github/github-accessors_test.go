@@ -29397,6 +29397,14 @@ func TestInstallationRepositoriesEvent_GetRepositorySelection(tt *testing.T) {
 	i.GetRepositorySelection()
 }
 
+func TestInstallationRepositoriesEvent_GetRequester(tt *testing.T) {
+	tt.Parallel()
+	i := &InstallationRepositoriesEvent{}
+	i.GetRequester()
+	i = nil
+	i.GetRequester()
+}
+
 func TestInstallationRepositoriesEvent_GetSender(tt *testing.T) {
 	tt.Parallel()
 	i := &InstallationRepositoriesEvent{}
