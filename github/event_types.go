@@ -242,6 +242,8 @@ type DeployKeyEvent struct {
 //
 // GitHub API docs: https://docs.github.com/developers/webhooks-and-events/webhook-events-and-payloads#deployment
 type DeploymentEvent struct {
+	// Action is the action that was performed. Possible value is: "created".
+	Action      *string      `json:"action,omitempty"`
 	Deployment  *Deployment  `json:"deployment,omitempty"`
 	Repo        *Repository  `json:"repository,omitempty"`
 	Workflow    *Workflow    `json:"workflow,omitempty"`
@@ -264,6 +266,10 @@ type DeploymentProtectionRuleEvent struct {
 	Action      *string `json:"action,omitempty"`
 	Environment *string `json:"environment,omitempty"`
 	Event       *string `json:"event,omitempty"`
+
+	// SHA and Ref are the commit and the branch or tag that triggered the workflow.
+	SHA *string `json:"sha,omitempty"`
+	Ref *string `json:"ref,omitempty"`
 
 	// The URL GitHub provides for a third-party to use in order to pass/fail a deployment gate
 	DeploymentCallbackURL *string        `json:"deployment_callback_url,omitempty"`
@@ -325,6 +331,9 @@ type DeploymentStatusEvent struct {
 	Action           *string           `json:"action,omitempty"`
 	Deployment       *Deployment       `json:"deployment,omitempty"`
 	DeploymentStatus *DeploymentStatus `json:"deployment_status,omitempty"`
+	CheckRun         *CheckRun         `json:"check_run,omitempty"`
+	Workflow         *Workflow         `json:"workflow,omitempty"`
+	WorkflowRun      *WorkflowRun      `json:"workflow_run,omitempty"`
 	Repo             *Repository       `json:"repository,omitempty"`
 
 	// The following fields are only populated by Webhook events.
@@ -855,7 +864,7 @@ type MemberChangesPermission struct {
 
 // MemberChangesOldPermission represents a repository collaborator's previous permission.
 type MemberChangesOldPermission struct {
-	From *string `json:"from,omitempty"`
+	From string `json:"from"`
 }
 
 // MemberChangesRoleName represents changes to a repository collaborator's role.
@@ -988,6 +997,16 @@ type MilestoneEvent struct {
 	Installation *Installation `json:"installation,omitempty"`
 }
 
+// OrganizationLoginChange represents a change of an organization's login.
+type OrganizationLoginChange struct {
+	From *string `json:"from,omitempty"`
+}
+
+// OrganizationChanges represents the changes of an organization when it has been renamed.
+type OrganizationChanges struct {
+	Login *OrganizationLoginChange `json:"login,omitempty"`
+}
+
 // OrganizationEvent is triggered when an organization is deleted and renamed, and when a user is added,
 // removed, or invited to an organization.
 // Events of this type are not visible in timelines. These events are only used to trigger organization hooks.
@@ -1001,6 +1020,12 @@ type OrganizationEvent struct {
 
 	// Invitation is the invitation for the user or email if the action is "member_invited".
 	Invitation *Invitation `json:"invitation,omitempty"`
+
+	// User is the invited user if the action is "member_invited".
+	User *User `json:"user,omitempty"`
+
+	// Changes has the previous login if the action is "renamed".
+	Changes *OrganizationChanges `json:"changes,omitempty"`
 
 	// Membership is the membership between the user and the organization.
 	// Not present when the action is "member_invited".

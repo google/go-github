@@ -15582,12 +15582,44 @@ func (d *DefaultSetupConfiguration) GetQuerySuite() string {
 	return *d.QuerySuite
 }
 
+// GetRunnerLabel returns the RunnerLabel field if it's non-nil, zero value otherwise.
+func (d *DefaultSetupConfiguration) GetRunnerLabel() string {
+	if d == nil || d.RunnerLabel == nil {
+		return ""
+	}
+	return *d.RunnerLabel
+}
+
+// GetRunnerType returns the RunnerType field if it's non-nil, zero value otherwise.
+func (d *DefaultSetupConfiguration) GetRunnerType() string {
+	if d == nil || d.RunnerType == nil {
+		return ""
+	}
+	return *d.RunnerType
+}
+
+// GetSchedule returns the Schedule field if it's non-nil, zero value otherwise.
+func (d *DefaultSetupConfiguration) GetSchedule() string {
+	if d == nil || d.Schedule == nil {
+		return ""
+	}
+	return *d.Schedule
+}
+
 // GetState returns the State field if it's non-nil, zero value otherwise.
 func (d *DefaultSetupConfiguration) GetState() string {
 	if d == nil || d.State == nil {
 		return ""
 	}
 	return *d.State
+}
+
+// GetThreatModel returns the ThreatModel field if it's non-nil, zero value otherwise.
+func (d *DefaultSetupConfiguration) GetThreatModel() string {
+	if d == nil || d.ThreatModel == nil {
+		return ""
+	}
+	return *d.ThreatModel
 }
 
 // GetUpdatedAt returns the UpdatedAt field if it's non-nil, zero value otherwise.
@@ -16542,6 +16574,14 @@ func (d *DeploymentBranchPolicyResponse) GetTotalCount() int {
 	return *d.TotalCount
 }
 
+// GetAction returns the Action field if it's non-nil, zero value otherwise.
+func (d *DeploymentEvent) GetAction() string {
+	if d == nil || d.Action == nil {
+		return ""
+	}
+	return *d.Action
+}
+
 // GetDeployment returns the Deployment field.
 func (d *DeploymentEvent) GetDeployment() *Deployment {
 	if d == nil {
@@ -16662,6 +16702,14 @@ func (d *DeploymentProtectionRuleEvent) GetPullRequests() []*PullRequest {
 	return d.PullRequests
 }
 
+// GetRef returns the Ref field if it's non-nil, zero value otherwise.
+func (d *DeploymentProtectionRuleEvent) GetRef() string {
+	if d == nil || d.Ref == nil {
+		return ""
+	}
+	return *d.Ref
+}
+
 // GetRepo returns the Repo field.
 func (d *DeploymentProtectionRuleEvent) GetRepo() *Repository {
 	if d == nil {
@@ -16676,6 +16724,14 @@ func (d *DeploymentProtectionRuleEvent) GetSender() *User {
 		return nil
 	}
 	return d.Sender
+}
+
+// GetSHA returns the SHA field if it's non-nil, zero value otherwise.
+func (d *DeploymentProtectionRuleEvent) GetSHA() string {
+	if d == nil || d.SHA == nil {
+		return ""
+	}
+	return *d.SHA
 }
 
 // GetAutoMerge returns the AutoMerge field if it's non-nil, zero value otherwise.
@@ -17022,6 +17078,14 @@ func (d *DeploymentStatusEvent) GetAction() string {
 	return *d.Action
 }
 
+// GetCheckRun returns the CheckRun field.
+func (d *DeploymentStatusEvent) GetCheckRun() *CheckRun {
+	if d == nil {
+		return nil
+	}
+	return d.CheckRun
+}
+
 // GetDeployment returns the Deployment field.
 func (d *DeploymentStatusEvent) GetDeployment() *Deployment {
 	if d == nil {
@@ -17068,6 +17132,22 @@ func (d *DeploymentStatusEvent) GetSender() *User {
 		return nil
 	}
 	return d.Sender
+}
+
+// GetWorkflow returns the Workflow field.
+func (d *DeploymentStatusEvent) GetWorkflow() *Workflow {
+	if d == nil {
+		return nil
+	}
+	return d.Workflow
+}
+
+// GetWorkflowRun returns the WorkflowRun field.
+func (d *DeploymentStatusEvent) GetWorkflowRun() *WorkflowRun {
+	if d == nil {
+		return nil
+	}
+	return d.WorkflowRun
 }
 
 // GetAutoInactive returns the AutoInactive field if it's non-nil, zero value otherwise.
@@ -27558,12 +27638,12 @@ func (m *MemberChanges) GetRoleName() *MemberChangesRoleName {
 	return m.RoleName
 }
 
-// GetFrom returns the From field if it's non-nil, zero value otherwise.
+// GetFrom returns the From field.
 func (m *MemberChangesOldPermission) GetFrom() string {
-	if m == nil || m.From == nil {
+	if m == nil {
 		return ""
 	}
-	return *m.From
+	return m.From
 }
 
 // GetFrom returns the From field if it's non-nil, zero value otherwise.
@@ -29398,6 +29478,14 @@ func (o *Organization) GetWebCommitSignoffRequired() bool {
 	return *o.WebCommitSignoffRequired
 }
 
+// GetLogin returns the Login field.
+func (o *OrganizationChanges) GetLogin() *OrganizationLoginChange {
+	if o == nil {
+		return nil
+	}
+	return o.Login
+}
+
 // GetProperties returns the Properties slice if it's non-nil, nil otherwise.
 func (o *OrganizationCustomPropertyValues) GetProperties() []*CustomPropertyValue {
 	if o == nil || o.Properties == nil {
@@ -29446,6 +29534,14 @@ func (o *OrganizationEvent) GetAction() string {
 	return *o.Action
 }
 
+// GetChanges returns the Changes field.
+func (o *OrganizationEvent) GetChanges() *OrganizationChanges {
+	if o == nil {
+		return nil
+	}
+	return o.Changes
+}
+
 // GetInstallation returns the Installation field.
 func (o *OrganizationEvent) GetInstallation() *Installation {
 	if o == nil {
@@ -29486,6 +29582,14 @@ func (o *OrganizationEvent) GetSender() *User {
 	return o.Sender
 }
 
+// GetUser returns the User field.
+func (o *OrganizationEvent) GetUser() *User {
+	if o == nil {
+		return nil
+	}
+	return o.User
+}
+
 // GetDescription returns the Description field.
 func (o *OrganizationFineGrainedPermission) GetDescription() string {
 	if o == nil {
@@ -29516,6 +29620,14 @@ func (o *OrganizationInstallations) GetTotalCount() int {
 		return 0
 	}
 	return *o.TotalCount
+}
+
+// GetFrom returns the From field if it's non-nil, zero value otherwise.
+func (o *OrganizationLoginChange) GetFrom() string {
+	if o == nil || o.From == nil {
+		return ""
+	}
+	return *o.From
 }
 
 // GetPerPage returns the PerPage field.
