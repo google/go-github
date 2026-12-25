@@ -19528,6 +19528,39 @@ func TestDefaultSetupConfiguration_GetQuerySuite(tt *testing.T) {
 	d.GetQuerySuite()
 }
 
+func TestDefaultSetupConfiguration_GetRunnerLabel(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DefaultSetupConfiguration{RunnerLabel: &zeroValue}
+	d.GetRunnerLabel()
+	d = &DefaultSetupConfiguration{}
+	d.GetRunnerLabel()
+	d = nil
+	d.GetRunnerLabel()
+}
+
+func TestDefaultSetupConfiguration_GetRunnerType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DefaultSetupConfiguration{RunnerType: &zeroValue}
+	d.GetRunnerType()
+	d = &DefaultSetupConfiguration{}
+	d.GetRunnerType()
+	d = nil
+	d.GetRunnerType()
+}
+
+func TestDefaultSetupConfiguration_GetSchedule(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DefaultSetupConfiguration{Schedule: &zeroValue}
+	d.GetSchedule()
+	d = &DefaultSetupConfiguration{}
+	d.GetSchedule()
+	d = nil
+	d.GetSchedule()
+}
+
 func TestDefaultSetupConfiguration_GetState(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -19537,6 +19570,17 @@ func TestDefaultSetupConfiguration_GetState(tt *testing.T) {
 	d.GetState()
 	d = nil
 	d.GetState()
+}
+
+func TestDefaultSetupConfiguration_GetThreatModel(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DefaultSetupConfiguration{ThreatModel: &zeroValue}
+	d.GetThreatModel()
+	d = &DefaultSetupConfiguration{}
+	d.GetThreatModel()
+	d = nil
+	d.GetThreatModel()
 }
 
 func TestDefaultSetupConfiguration_GetUpdatedAt(tt *testing.T) {
@@ -20728,6 +20772,17 @@ func TestDeploymentBranchPolicyResponse_GetTotalCount(tt *testing.T) {
 	d.GetTotalCount()
 }
 
+func TestDeploymentEvent_GetAction(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DeploymentEvent{Action: &zeroValue}
+	d.GetAction()
+	d = &DeploymentEvent{}
+	d.GetAction()
+	d = nil
+	d.GetAction()
+}
+
 func TestDeploymentEvent_GetDeployment(tt *testing.T) {
 	tt.Parallel()
 	d := &DeploymentEvent{}
@@ -20863,6 +20918,17 @@ func TestDeploymentProtectionRuleEvent_GetPullRequests(tt *testing.T) {
 	d.GetPullRequests()
 }
 
+func TestDeploymentProtectionRuleEvent_GetRef(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DeploymentProtectionRuleEvent{Ref: &zeroValue}
+	d.GetRef()
+	d = &DeploymentProtectionRuleEvent{}
+	d.GetRef()
+	d = nil
+	d.GetRef()
+}
+
 func TestDeploymentProtectionRuleEvent_GetRepo(tt *testing.T) {
 	tt.Parallel()
 	d := &DeploymentProtectionRuleEvent{}
@@ -20877,6 +20943,17 @@ func TestDeploymentProtectionRuleEvent_GetSender(tt *testing.T) {
 	d.GetSender()
 	d = nil
 	d.GetSender()
+}
+
+func TestDeploymentProtectionRuleEvent_GetSHA(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DeploymentProtectionRuleEvent{SHA: &zeroValue}
+	d.GetSHA()
+	d = &DeploymentProtectionRuleEvent{}
+	d.GetSHA()
+	d = nil
+	d.GetSHA()
 }
 
 func TestDeploymentRequest_GetAutoMerge(tt *testing.T) {
@@ -21304,6 +21381,14 @@ func TestDeploymentStatusEvent_GetAction(tt *testing.T) {
 	d.GetAction()
 }
 
+func TestDeploymentStatusEvent_GetCheckRun(tt *testing.T) {
+	tt.Parallel()
+	d := &DeploymentStatusEvent{}
+	d.GetCheckRun()
+	d = nil
+	d.GetCheckRun()
+}
+
 func TestDeploymentStatusEvent_GetDeployment(tt *testing.T) {
 	tt.Parallel()
 	d := &DeploymentStatusEvent{}
@@ -21350,6 +21435,22 @@ func TestDeploymentStatusEvent_GetSender(tt *testing.T) {
 	d.GetSender()
 	d = nil
 	d.GetSender()
+}
+
+func TestDeploymentStatusEvent_GetWorkflow(tt *testing.T) {
+	tt.Parallel()
+	d := &DeploymentStatusEvent{}
+	d.GetWorkflow()
+	d = nil
+	d.GetWorkflow()
+}
+
+func TestDeploymentStatusEvent_GetWorkflowRun(tt *testing.T) {
+	tt.Parallel()
+	d := &DeploymentStatusEvent{}
+	d.GetWorkflowRun()
+	d = nil
+	d.GetWorkflowRun()
 }
 
 func TestDeploymentStatusRequest_GetAutoInactive(tt *testing.T) {
@@ -36601,6 +36702,14 @@ func TestOrganization_GetWebCommitSignoffRequired(tt *testing.T) {
 	o.GetWebCommitSignoffRequired()
 }
 
+func TestOrganizationChanges_GetLogin(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationChanges{}
+	o.GetLogin()
+	o = nil
+	o.GetLogin()
+}
+
 func TestOrganizationCustomPropertyValues_GetProperties(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []*CustomPropertyValue{}
@@ -36667,6 +36776,14 @@ func TestOrganizationEvent_GetAction(tt *testing.T) {
 	o.GetAction()
 }
 
+func TestOrganizationEvent_GetChanges(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationEvent{}
+	o.GetChanges()
+	o = nil
+	o.GetChanges()
+}
+
 func TestOrganizationEvent_GetInstallation(tt *testing.T) {
 	tt.Parallel()
 	o := &OrganizationEvent{}
@@ -36707,6 +36824,14 @@ func TestOrganizationEvent_GetSender(tt *testing.T) {
 	o.GetSender()
 }
 
+func TestOrganizationEvent_GetUser(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationEvent{}
+	o.GetUser()
+	o = nil
+	o.GetUser()
+}
+
 func TestOrganizationFineGrainedPermission_GetDescription(tt *testing.T) {
 	tt.Parallel()
 	o := &OrganizationFineGrainedPermission{}
@@ -36743,6 +36868,17 @@ func TestOrganizationInstallations_GetTotalCount(tt *testing.T) {
 	o.GetTotalCount()
 	o = nil
 	o.GetTotalCount()
+}
+
+func TestOrganizationLoginChange_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	o := &OrganizationLoginChange{From: &zeroValue}
+	o.GetFrom()
+	o = &OrganizationLoginChange{}
+	o.GetFrom()
+	o = nil
+	o.GetFrom()
 }
 
 func TestOrganizationsListOptions_GetPerPage(tt *testing.T) {

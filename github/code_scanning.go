@@ -626,10 +626,14 @@ func (s *CodeScanningService) DeleteCodeQLDatabase(ctx context.Context, owner, r
 
 // DefaultSetupConfiguration represents a code scanning default setup configuration.
 type DefaultSetupConfiguration struct {
-	State      *string    `json:"state,omitempty"`
-	Languages  []string   `json:"languages,omitempty"`
-	QuerySuite *string    `json:"query_suite,omitempty"`
-	UpdatedAt  *Timestamp `json:"updated_at,omitempty"`
+	State       *string    `json:"state,omitempty"`
+	Languages   []string   `json:"languages,omitempty"`
+	RunnerType  *string    `json:"runner_type,omitempty"`
+	RunnerLabel *string    `json:"runner_label,omitempty"`
+	QuerySuite  *string    `json:"query_suite,omitempty"`
+	ThreatModel *string    `json:"threat_model,omitempty"`
+	UpdatedAt   *Timestamp `json:"updated_at,omitempty"`
+	Schedule    *string    `json:"schedule,omitempty"`
 }
 
 // GetDefaultSetupConfiguration gets a code scanning default setup configuration.
