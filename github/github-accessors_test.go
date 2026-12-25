@@ -20838,6 +20838,17 @@ func TestDeploymentBranchPolicyResponse_GetTotalCount(tt *testing.T) {
 	d.GetTotalCount()
 }
 
+func TestDeploymentEvent_GetAction(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DeploymentEvent{Action: &zeroValue}
+	d.GetAction()
+	d = &DeploymentEvent{}
+	d.GetAction()
+	d = nil
+	d.GetAction()
+}
+
 func TestDeploymentEvent_GetDeployment(tt *testing.T) {
 	tt.Parallel()
 	d := &DeploymentEvent{}
@@ -20973,6 +20984,17 @@ func TestDeploymentProtectionRuleEvent_GetPullRequests(tt *testing.T) {
 	d.GetPullRequests()
 }
 
+func TestDeploymentProtectionRuleEvent_GetRef(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DeploymentProtectionRuleEvent{Ref: &zeroValue}
+	d.GetRef()
+	d = &DeploymentProtectionRuleEvent{}
+	d.GetRef()
+	d = nil
+	d.GetRef()
+}
+
 func TestDeploymentProtectionRuleEvent_GetRepo(tt *testing.T) {
 	tt.Parallel()
 	d := &DeploymentProtectionRuleEvent{}
@@ -20987,6 +21009,17 @@ func TestDeploymentProtectionRuleEvent_GetSender(tt *testing.T) {
 	d.GetSender()
 	d = nil
 	d.GetSender()
+}
+
+func TestDeploymentProtectionRuleEvent_GetSHA(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DeploymentProtectionRuleEvent{SHA: &zeroValue}
+	d.GetSHA()
+	d = &DeploymentProtectionRuleEvent{}
+	d.GetSHA()
+	d = nil
+	d.GetSHA()
 }
 
 func TestDeploymentRequest_GetAutoMerge(tt *testing.T) {
@@ -21414,6 +21447,14 @@ func TestDeploymentStatusEvent_GetAction(tt *testing.T) {
 	d.GetAction()
 }
 
+func TestDeploymentStatusEvent_GetCheckRun(tt *testing.T) {
+	tt.Parallel()
+	d := &DeploymentStatusEvent{}
+	d.GetCheckRun()
+	d = nil
+	d.GetCheckRun()
+}
+
 func TestDeploymentStatusEvent_GetDeployment(tt *testing.T) {
 	tt.Parallel()
 	d := &DeploymentStatusEvent{}
@@ -21460,6 +21501,22 @@ func TestDeploymentStatusEvent_GetSender(tt *testing.T) {
 	d.GetSender()
 	d = nil
 	d.GetSender()
+}
+
+func TestDeploymentStatusEvent_GetWorkflow(tt *testing.T) {
+	tt.Parallel()
+	d := &DeploymentStatusEvent{}
+	d.GetWorkflow()
+	d = nil
+	d.GetWorkflow()
+}
+
+func TestDeploymentStatusEvent_GetWorkflowRun(tt *testing.T) {
+	tt.Parallel()
+	d := &DeploymentStatusEvent{}
+	d.GetWorkflowRun()
+	d = nil
+	d.GetWorkflowRun()
 }
 
 func TestDeploymentStatusRequest_GetAutoInactive(tt *testing.T) {

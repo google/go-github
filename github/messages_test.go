@@ -888,6 +888,60 @@ func TestParseWebHook_DiscussionActions(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_DeploymentWorkflow(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name        string
+		messageType string
+		payload     string
+		want        any
+	}{
+		{
+			name:        "deployment",
+			messageType: "deployment",
+			payload:     `{"action":"created","deployment":{"id":1}}`,
+			want: &DeploymentEvent{
+				Action:     new("created"),
+				Deployment: &Deployment{ID: new(int64(1))},
+			},
+		},
+		{
+			name:        "deployment_status",
+			messageType: "deployment_status",
+			payload:     `{"action":"created","check_run":{"id":1},"workflow":{"id":2},"workflow_run":{"id":3}}`,
+			want: &DeploymentStatusEvent{
+				Action:      new("created"),
+				CheckRun:    &CheckRun{ID: new(int64(1))},
+				Workflow:    &Workflow{ID: new(int64(2))},
+				WorkflowRun: &WorkflowRun{ID: new(int64(3))},
+			},
+		},
+		{
+			name:        "deployment_protection_rule",
+			messageType: "deployment_protection_rule",
+			payload:     `{"action":"requested","sha":"abc123","ref":"main"}`,
+			want: &DeploymentProtectionRuleEvent{
+				Action: new("requested"),
+				SHA:    new("abc123"),
+				Ref:    new("main"),
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, err := ParseWebHook(tt.messageType, []byte(tt.payload))
+			if err != nil {
+				t.Fatalf("ParseWebHook returned error: %v", err)
+			}
+			if !cmp.Equal(got, tt.want) {
+				t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, tt.want))
+			}
+		})
+	}
+}
+
 func TestParseWebHook_EditedChanges(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
