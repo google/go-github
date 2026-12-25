@@ -113,6 +113,8 @@ func TestOrganizationsService_CreateCodeSecurityConfiguration(t *testing.T) {
 		Name:                     "config1",
 		Description:              "desc1",
 		CodeScanningDefaultSetup: new("enabled"),
+		DependabotReachability:   new("enabled"),
+		SecretScanningGenericSecretsPushProtection: new("enabled"),
 	}
 
 	mux.HandleFunc("/orgs/o/code-security/configurations", func(w http.ResponseWriter, r *http.Request) {
@@ -121,7 +123,9 @@ func TestOrganizationsService_CreateCodeSecurityConfiguration(t *testing.T) {
 			"id":1,
 			"name":"config1",
 			"description":"desc1",
-			"code_scanning_default_setup": "enabled"
+			"code_scanning_default_setup": "enabled",
+			"dependabot_reachability": "enabled",
+			"secret_scanning_generic_secrets_push_protection": "enabled"
 		}`)
 	})
 
@@ -130,7 +134,7 @@ func TestOrganizationsService_CreateCodeSecurityConfiguration(t *testing.T) {
 		t.Errorf("Organizations.CreateCodeSecurityConfiguration returned error: %v", err)
 	}
 
-	want := &CodeSecurityConfiguration{ID: new(int64(1)), Name: "config1", Description: "desc1", CodeScanningDefaultSetup: new("enabled")}
+	want := &CodeSecurityConfiguration{ID: new(int64(1)), Name: "config1", Description: "desc1", CodeScanningDefaultSetup: new("enabled"), DependabotReachability: new("enabled"), SecretScanningGenericSecretsPushProtection: new("enabled")}
 	if !cmp.Equal(configuration, want) {
 		t.Errorf("Organizations.CreateCodeSecurityConfiguration returned %+v, want %+v", configuration, want)
 	}
