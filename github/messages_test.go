@@ -986,6 +986,25 @@ func TestParseWebHook_DeploymentWorkflow(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_PullRequestMilestone(t *testing.T) {
+	t.Parallel()
+	payload := `{"action":"demilestoned","number":1,"milestone":{"title":"v1.0"},"pull_request":{"milestone":null}}`
+
+	got, err := ParseWebHook("pull_request", []byte(payload))
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+	want := &PullRequestEvent{
+		Action:      new("demilestoned"),
+		Number:      new(1),
+		Milestone:   &Milestone{Title: new("v1.0")},
+		PullRequest: &PullRequest{},
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, want))
+	}
+}
+
 func TestParseWebHook_EditedChanges(t *testing.T) {
 	t.Parallel()
 	tests := []struct {

@@ -35126,6 +35126,14 @@ func (p *PullRequestEvent) GetLabel() *Label {
 	return p.Label
 }
 
+// GetMilestone returns the Milestone field.
+func (p *PullRequestEvent) GetMilestone() *Milestone {
+	if p == nil {
+		return nil
+	}
+	return p.Milestone
+}
+
 // GetNumber returns the Number field if it's non-nil, zero value otherwise.
 func (p *PullRequestEvent) GetNumber() int {
 	if p == nil || p.Number == nil {
