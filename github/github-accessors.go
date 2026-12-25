@@ -15582,12 +15582,44 @@ func (d *DefaultSetupConfiguration) GetQuerySuite() string {
 	return *d.QuerySuite
 }
 
+// GetRunnerLabel returns the RunnerLabel field if it's non-nil, zero value otherwise.
+func (d *DefaultSetupConfiguration) GetRunnerLabel() string {
+	if d == nil || d.RunnerLabel == nil {
+		return ""
+	}
+	return *d.RunnerLabel
+}
+
+// GetRunnerType returns the RunnerType field if it's non-nil, zero value otherwise.
+func (d *DefaultSetupConfiguration) GetRunnerType() string {
+	if d == nil || d.RunnerType == nil {
+		return ""
+	}
+	return *d.RunnerType
+}
+
+// GetSchedule returns the Schedule field if it's non-nil, zero value otherwise.
+func (d *DefaultSetupConfiguration) GetSchedule() string {
+	if d == nil || d.Schedule == nil {
+		return ""
+	}
+	return *d.Schedule
+}
+
 // GetState returns the State field if it's non-nil, zero value otherwise.
 func (d *DefaultSetupConfiguration) GetState() string {
 	if d == nil || d.State == nil {
 		return ""
 	}
 	return *d.State
+}
+
+// GetThreatModel returns the ThreatModel field if it's non-nil, zero value otherwise.
+func (d *DefaultSetupConfiguration) GetThreatModel() string {
+	if d == nil || d.ThreatModel == nil {
+		return ""
+	}
+	return *d.ThreatModel
 }
 
 // GetUpdatedAt returns the UpdatedAt field if it's non-nil, zero value otherwise.

@@ -19594,6 +19594,39 @@ func TestDefaultSetupConfiguration_GetQuerySuite(tt *testing.T) {
 	d.GetQuerySuite()
 }
 
+func TestDefaultSetupConfiguration_GetRunnerLabel(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DefaultSetupConfiguration{RunnerLabel: &zeroValue}
+	d.GetRunnerLabel()
+	d = &DefaultSetupConfiguration{}
+	d.GetRunnerLabel()
+	d = nil
+	d.GetRunnerLabel()
+}
+
+func TestDefaultSetupConfiguration_GetRunnerType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DefaultSetupConfiguration{RunnerType: &zeroValue}
+	d.GetRunnerType()
+	d = &DefaultSetupConfiguration{}
+	d.GetRunnerType()
+	d = nil
+	d.GetRunnerType()
+}
+
+func TestDefaultSetupConfiguration_GetSchedule(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DefaultSetupConfiguration{Schedule: &zeroValue}
+	d.GetSchedule()
+	d = &DefaultSetupConfiguration{}
+	d.GetSchedule()
+	d = nil
+	d.GetSchedule()
+}
+
 func TestDefaultSetupConfiguration_GetState(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -19603,6 +19636,17 @@ func TestDefaultSetupConfiguration_GetState(tt *testing.T) {
 	d.GetState()
 	d = nil
 	d.GetState()
+}
+
+func TestDefaultSetupConfiguration_GetThreatModel(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DefaultSetupConfiguration{ThreatModel: &zeroValue}
+	d.GetThreatModel()
+	d = &DefaultSetupConfiguration{}
+	d.GetThreatModel()
+	d = nil
+	d.GetThreatModel()
 }
 
 func TestDefaultSetupConfiguration_GetUpdatedAt(tt *testing.T) {
