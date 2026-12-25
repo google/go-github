@@ -1042,6 +1042,25 @@ func TestParseWebHook_SecretScanningAlertAssignee(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_InstallationRepositoriesRequester(t *testing.T) {
+	t.Parallel()
+	payload := `{"action":"added","requester":{"login":"r"},"sender":{"login":"s"}}`
+
+	got, err := ParseWebHook("installation_repositories", []byte(payload))
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+
+	want := &InstallationRepositoriesEvent{
+		Action:    new("added"),
+		Requester: &User{Login: new("r")},
+		Sender:    &User{Login: new("s")},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)
+	}
+}
+
 func TestParseWebHook_EditedChanges(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
