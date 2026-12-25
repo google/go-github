@@ -3,14 +3,11 @@
 > [!IMPORTANT]
 > **This repository is ARCHIVED and is no longer maintained as of December 31, 2026.**
 >
-> Development continues in a community fork:
-> **[aletheia-works/go-github](https://github.com/aletheia-works/go-github)**
+> The project's new home is being discussed in
+> [#4636](https://github.com/google/go-github/issues/4636). Please check there for
+> updates.
 >
-> To switch to the fork, replace `github.com/google/go-github` with
-> `github.com/aletheia-works/go-github` in your imports, then run `go mod tidy`.
->
-> Please open new issues and pull requests in the fork. Issues and pull requests
-> opened here will be closed automatically.
+> Issues and pull requests opened here will be closed automatically.
 
 [![go-github release (latest SemVer)](https://img.shields.io/github/v/release/google/go-github?sort=semver)](https://github.com/google/go-github/releases)
 [![Go Reference](https://img.shields.io/static/v1?label=godoc&message=reference&color=blue)](https://pkg.go.dev/github.com/google/go-github/v94/github)
