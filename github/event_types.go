@@ -242,6 +242,8 @@ type DeployKeyEvent struct {
 //
 // GitHub API docs: https://docs.github.com/developers/webhooks-and-events/webhook-events-and-payloads#deployment
 type DeploymentEvent struct {
+	// Action is the action that was performed. Possible value is: "created".
+	Action      *string      `json:"action,omitempty"`
 	Deployment  *Deployment  `json:"deployment,omitempty"`
 	Repo        *Repository  `json:"repository,omitempty"`
 	Workflow    *Workflow    `json:"workflow,omitempty"`
@@ -264,6 +266,10 @@ type DeploymentProtectionRuleEvent struct {
 	Action      *string `json:"action,omitempty"`
 	Environment *string `json:"environment,omitempty"`
 	Event       *string `json:"event,omitempty"`
+
+	// SHA and Ref are the commit and the branch or tag that triggered the workflow.
+	SHA *string `json:"sha,omitempty"`
+	Ref *string `json:"ref,omitempty"`
 
 	// The URL GitHub provides for a third-party to use in order to pass/fail a deployment gate
 	DeploymentCallbackURL *string        `json:"deployment_callback_url,omitempty"`
@@ -325,6 +331,9 @@ type DeploymentStatusEvent struct {
 	Action           *string           `json:"action,omitempty"`
 	Deployment       *Deployment       `json:"deployment,omitempty"`
 	DeploymentStatus *DeploymentStatus `json:"deployment_status,omitempty"`
+	CheckRun         *CheckRun         `json:"check_run,omitempty"`
+	Workflow         *Workflow         `json:"workflow,omitempty"`
+	WorkflowRun      *WorkflowRun      `json:"workflow_run,omitempty"`
 	Repo             *Repository       `json:"repository,omitempty"`
 
 	// The following fields are only populated by Webhook events.
