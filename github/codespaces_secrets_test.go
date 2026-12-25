@@ -215,14 +215,9 @@ func TestCodespacesService_CreateOrUpdateSecret(t *testing.T) {
 	type test struct {
 		name       string
 		handleFunc func(*http.ServeMux)
-		call       func(context.Context, *Client, *EncryptedSecret) (*Response, error)
-		badCall    func(context.Context, *Client, *EncryptedSecret) (*Response, error)
+		call       func(context.Context, *Client) (*Response, error)
+		badCall    func(context.Context, *Client) (*Response, error)
 		methodName string
-	}
-
-	want := &EncryptedSecret{
-		EncryptedValue: "QIv=",
-		KeyID:          "1234",
 	}
 
 	tests := []*test{
@@ -232,15 +227,15 @@ func TestCodespacesService_CreateOrUpdateSecret(t *testing.T) {
 				mux.HandleFunc("/user/codespaces/secrets/NAME", func(w http.ResponseWriter, r *http.Request) {
 					testMethod(t, r, "PUT")
 					testHeader(t, r, "Content-Type", "application/json")
-					testJSONBody(t, r, want)
+					testJSONBodyRaw(t, r, `{"key_id":"1234","encrypted_value":"QIv=","selected_repository_ids":[1,2]}`)
 					w.WriteHeader(http.StatusCreated)
 				})
 			},
-			call: func(ctx context.Context, client *Client, e *EncryptedSecret) (*Response, error) {
-				return client.Codespaces.CreateOrUpdateUserSecret(ctx, e)
+			call: func(ctx context.Context, client *Client) (*Response, error) {
+				return client.Codespaces.CreateOrUpdateUserSecret(ctx, "NAME", SecretUserRequest{KeyID: "1234", EncryptedValue: new("QIv="), SelectedRepositoryIDs: []int64{1, 2}})
 			},
-			badCall: func(ctx context.Context, client *Client, _ *EncryptedSecret) (*Response, error) {
-				return client.Codespaces.CreateOrUpdateUserSecret(ctx, nil)
+			badCall: func(ctx context.Context, client *Client) (*Response, error) {
+				return client.Codespaces.CreateOrUpdateUserSecret(ctx, "\n", SecretUserRequest{})
 			},
 			methodName: "CreateOrUpdateUserSecret",
 		},
@@ -250,15 +245,15 @@ func TestCodespacesService_CreateOrUpdateSecret(t *testing.T) {
 				mux.HandleFunc("/orgs/o/codespaces/secrets/NAME", func(w http.ResponseWriter, r *http.Request) {
 					testMethod(t, r, "PUT")
 					testHeader(t, r, "Content-Type", "application/json")
-					testJSONBody(t, r, want)
+					testJSONBodyRaw(t, r, `{"key_id":"1234","encrypted_value":"QIv=","visibility":"selected","selected_repository_ids":[1,2]}`)
 					w.WriteHeader(http.StatusCreated)
 				})
 			},
-			call: func(ctx context.Context, client *Client, e *EncryptedSecret) (*Response, error) {
-				return client.Codespaces.CreateOrUpdateOrgSecret(ctx, "o", e)
+			call: func(ctx context.Context, client *Client) (*Response, error) {
+				return client.Codespaces.CreateOrUpdateOrgSecret(ctx, "o", "NAME", SecretOrgRequest{KeyID: "1234", EncryptedValue: "QIv=", Visibility: "selected", SelectedRepositoryIDs: []int64{1, 2}})
 			},
-			badCall: func(ctx context.Context, client *Client, e *EncryptedSecret) (*Response, error) {
-				return client.Codespaces.CreateOrUpdateOrgSecret(ctx, "\n", e)
+			badCall: func(ctx context.Context, client *Client) (*Response, error) {
+				return client.Codespaces.CreateOrUpdateOrgSecret(ctx, "\n", "\n", SecretOrgRequest{})
 			},
 			methodName: "CreateOrUpdateOrgSecret",
 		},
@@ -268,15 +263,15 @@ func TestCodespacesService_CreateOrUpdateSecret(t *testing.T) {
 				mux.HandleFunc("/repos/o/r/codespaces/secrets/NAME", func(w http.ResponseWriter, r *http.Request) {
 					testMethod(t, r, "PUT")
 					testHeader(t, r, "Content-Type", "application/json")
-					testJSONBody(t, r, want)
+					testJSONBodyRaw(t, r, `{"key_id":"1234","encrypted_value":"QIv="}`)
 					w.WriteHeader(http.StatusCreated)
 				})
 			},
-			call: func(ctx context.Context, client *Client, e *EncryptedSecret) (*Response, error) {
-				return client.Codespaces.CreateOrUpdateRepoSecret(ctx, "o", "r", e)
+			call: func(ctx context.Context, client *Client) (*Response, error) {
+				return client.Codespaces.CreateOrUpdateRepoSecret(ctx, "o", "r", "NAME", SecretRequest{KeyID: "1234", EncryptedValue: "QIv="})
 			},
-			badCall: func(ctx context.Context, client *Client, e *EncryptedSecret) (*Response, error) {
-				return client.Codespaces.CreateOrUpdateRepoSecret(ctx, "\n", "\n", e)
+			badCall: func(ctx context.Context, client *Client) (*Response, error) {
+				return client.Codespaces.CreateOrUpdateRepoSecret(ctx, "\n", "\n", "\n", SecretRequest{})
 			},
 			methodName: "CreateOrUpdateRepoSecret",
 		},
@@ -289,27 +284,59 @@ func TestCodespacesService_CreateOrUpdateSecret(t *testing.T) {
 
 			tt.handleFunc(mux)
 
-			input := &EncryptedSecret{
-				Name:           "NAME",
-				EncryptedValue: "QIv=",
-				KeyID:          "1234",
-			}
 			ctx := t.Context()
-			_, err := tt.call(ctx, client, input)
+			_, err := tt.call(ctx, client)
 			if err != nil {
 				t.Errorf("Codespaces.%v returned error: %v", tt.methodName, err)
 			}
 
 			if tt.badCall != nil {
 				testBadOptions(t, tt.methodName, func() (err error) {
-					_, err = tt.badCall(ctx, client, input)
+					_, err = tt.badCall(ctx, client)
 					return err
 				})
 			}
 
 			testNewRequestAndDoFailure(t, tt.methodName, client, func() (*Response, error) {
-				return tt.call(ctx, client, input)
+				return tt.call(ctx, client)
 			})
+		})
+	}
+}
+
+func TestCodespacesService_CreateOrUpdateUserSecret_optionalFields(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name string
+		body SecretUserRequest
+		want string
+	}{
+		{
+			name: "unset fields are omitted",
+			body: SecretUserRequest{KeyID: "1234"},
+			want: `{"key_id":"1234"}`,
+		},
+		{
+			name: "empty repository list is sent",
+			body: SecretUserRequest{KeyID: "1234", SelectedRepositoryIDs: []int64{}},
+			want: `{"key_id":"1234","selected_repository_ids":[]}`,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+
+			mux.HandleFunc("/user/codespaces/secrets/NAME", func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "PUT")
+				testJSONBodyRaw(t, r, tt.want)
+				w.WriteHeader(http.StatusNoContent)
+			})
+
+			if _, err := client.Codespaces.CreateOrUpdateUserSecret(t.Context(), "NAME", tt.body); err != nil {
+				t.Errorf("Codespaces.CreateOrUpdateUserSecret returned error: %v", err)
+			}
 		})
 	}
 }

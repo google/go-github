@@ -308,19 +308,6 @@ func (s *ActionsService) GetEnvSecret(ctx context.Context, owner, repo, env, sec
 // SelectedRepoIDs are the repository IDs that have access to the actions secrets.
 type SelectedRepoIDs []int64
 
-// EncryptedSecret represents a secret that is encrypted using a public key.
-//
-// The value of EncryptedValue must be your secret, encrypted with
-// LibSodium (see documentation here: https://libsodium.gitbook.io/doc/bindings_for_other_languages)
-// using the public key retrieved using the GetPublicKey method.
-type EncryptedSecret struct {
-	Name                  string          `json:"-"`
-	KeyID                 string          `json:"key_id"`
-	EncryptedValue        string          `json:"encrypted_value"`
-	Visibility            string          `json:"visibility,omitempty"`
-	SelectedRepositoryIDs SelectedRepoIDs `json:"selected_repository_ids,omitempty"`
-}
-
 // SecretOrgRequest represents a request to create or update a secret for an
 // organization.
 //

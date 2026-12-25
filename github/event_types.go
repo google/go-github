@@ -862,6 +862,11 @@ type MemberChangesPermission struct {
 	To   *string `json:"to,omitempty"`
 }
 
+// MemberChangesOldPermission represents a repository collaborator's previous permission.
+type MemberChangesOldPermission struct {
+	From string `json:"from"`
+}
+
 // MemberChangesRoleName represents changes to a repository collaborator's role.
 type MemberChangesRoleName struct {
 	From *string `json:"from,omitempty"`
@@ -872,6 +877,9 @@ type MemberChangesRoleName struct {
 type MemberChanges struct {
 	Permission *MemberChangesPermission `json:"permission,omitempty"`
 	RoleName   *MemberChangesRoleName   `json:"role_name,omitempty"`
+
+	// OldPermission is the previous permission if the action is "edited".
+	OldPermission *MemberChangesOldPermission `json:"old_permission,omitempty"`
 }
 
 // MemberEvent is triggered when a user's membership as a collaborator to a repository changes.
@@ -1275,8 +1283,9 @@ type PullRequestEvent struct {
 	Repo          *Repository   `json:"repository,omitempty"`
 	Sender        *User         `json:"sender,omitempty"`
 	Installation  *Installation `json:"installation,omitempty"`
-	Label         *Label        `json:"label,omitempty"`  // Populated in "labeled" event deliveries.
-	Reason        *string       `json:"reason,omitempty"` // Populated in "dequeued" event deliveries.
+	Label         *Label        `json:"label,omitempty"`     // Populated in "labeled" event deliveries.
+	Milestone     *Milestone    `json:"milestone,omitempty"` // Populated in "milestoned" and "demilestoned" event deliveries.
+	Reason        *string       `json:"reason,omitempty"`    // Populated in "dequeued" event deliveries.
 
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
@@ -2102,10 +2111,23 @@ type SponsorshipEvent struct {
 	Action        *string             `json:"action,omitempty"`
 	EffectiveDate *string             `json:"effective_date,omitempty"`
 	Changes       *SponsorshipChanges `json:"changes,omitempty"`
+	Sponsorship   *Sponsorship        `json:"sponsorship"`
+	Enterprise    *Enterprise         `json:"enterprise,omitempty"`
 	Repository    *Repository         `json:"repository,omitempty"`
 	Organization  *Organization       `json:"organization,omitempty"`
 	Sender        *User               `json:"sender,omitempty"`
 	Installation  *Installation       `json:"installation,omitempty"`
+}
+
+// Sponsorship represents a sponsorship between a sponsor and a sponsored account.
+type Sponsorship struct {
+	NodeID       string           `json:"node_id"`
+	CreatedAt    Timestamp        `json:"created_at"`
+	Sponsorable  *User            `json:"sponsorable,omitempty"`
+	Maintainer   *User            `json:"maintainer,omitempty"`
+	Sponsor      *User            `json:"sponsor,omitempty"`
+	PrivacyLevel string           `json:"privacy_level"`
+	Tier         *SponsorshipTier `json:"tier"`
 }
 
 // SponsorshipChanges represents changes made to the sponsorship.

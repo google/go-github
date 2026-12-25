@@ -117,13 +117,12 @@ func getSecretValue(secretName string) (string, error) {
 //
 // Fourth, the secret is encrypted with box.SealAnonymous using the repo's decoded public key.
 //
-// Fifth, the encrypted secret is encoded as a base64 string to be used in a github.EncryptedSecret type.
+// Fifth, the encrypted secret is encoded as a base64 string to be used in a github.SecretRequest type.
 //
-// Sixth, the other two properties of the github.EncryptedSecret type are determined: the name of the secret to be added
-// (string not base64), and the KeyID of the public key used to encrypt the secret.
-// This can be retrieved via the public key's GetKeyID method.
+// Sixth, the other property of the github.SecretRequest type is determined: the KeyID of the public key used to encrypt
+// the secret. This can be retrieved via the public key's GetKeyID method.
 //
-// Finally, the github.EncryptedSecret is passed into the GitHub client.Actions.CreateOrUpdateRepoSecret method to
+// Finally, the github.SecretRequest is passed into the GitHub client.Actions.CreateOrUpdateRepoSecret method to
 // populate the secret in the GitHub repo.
 func addRepoSecret(ctx context.Context, client *github.Client, owner, repo, secretName, secretValue string) error {
 	publicKey, _, err := client.Actions.GetRepoPublicKey(ctx, owner, repo)

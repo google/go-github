@@ -6422,6 +6422,14 @@ func (c *CodeSecurityConfiguration) GetDependabotDelegatedAlertDismissal() strin
 	return *c.DependabotDelegatedAlertDismissal
 }
 
+// GetDependabotReachability returns the DependabotReachability field if it's non-nil, zero value otherwise.
+func (c *CodeSecurityConfiguration) GetDependabotReachability() string {
+	if c == nil || c.DependabotReachability == nil {
+		return ""
+	}
+	return *c.DependabotReachability
+}
+
 // GetDependabotSecurityUpdates returns the DependabotSecurityUpdates field if it's non-nil, zero value otherwise.
 func (c *CodeSecurityConfiguration) GetDependabotSecurityUpdates() string {
 	if c == nil || c.DependabotSecurityUpdates == nil {
@@ -6556,6 +6564,14 @@ func (c *CodeSecurityConfiguration) GetSecretScanningGenericSecrets() string {
 		return ""
 	}
 	return *c.SecretScanningGenericSecrets
+}
+
+// GetSecretScanningGenericSecretsPushProtection returns the SecretScanningGenericSecretsPushProtection field if it's non-nil, zero value otherwise.
+func (c *CodeSecurityConfiguration) GetSecretScanningGenericSecretsPushProtection() string {
+	if c == nil || c.SecretScanningGenericSecretsPushProtection == nil {
+		return ""
+	}
+	return *c.SecretScanningGenericSecretsPushProtection
 }
 
 // GetSecretScanningNonProviderPatterns returns the SecretScanningNonProviderPatterns field if it's non-nil, zero value otherwise.
@@ -13606,6 +13622,46 @@ func (c *CreateEvent) GetSender() *User {
 	return c.Sender
 }
 
+// GetAuthor returns the Author field.
+func (c *CreateFileRequest) GetAuthor() *CommitAuthor {
+	if c == nil {
+		return nil
+	}
+	return c.Author
+}
+
+// GetBranch returns the Branch field if it's non-nil, zero value otherwise.
+func (c *CreateFileRequest) GetBranch() string {
+	if c == nil || c.Branch == nil {
+		return ""
+	}
+	return *c.Branch
+}
+
+// GetCommitter returns the Committer field.
+func (c *CreateFileRequest) GetCommitter() *CommitAuthor {
+	if c == nil {
+		return nil
+	}
+	return c.Committer
+}
+
+// GetContent returns the Content slice if it's non-nil, nil otherwise.
+func (c *CreateFileRequest) GetContent() []byte {
+	if c == nil || c.Content == nil {
+		return nil
+	}
+	return c.Content
+}
+
+// GetMessage returns the Message field.
+func (c *CreateFileRequest) GetMessage() string {
+	if c == nil {
+		return ""
+	}
+	return c.Message
+}
+
 // GetDefaultBranchOnly returns the DefaultBranchOnly field if it's non-nil, zero value otherwise.
 func (c *CreateForkRequest) GetDefaultBranchOnly() bool {
 	if c == nil || c.DefaultBranchOnly == nil {
@@ -14871,7 +14927,7 @@ func (c *CreateTeamRequest) GetRepoNames() []string {
 }
 
 // GetCanAdminsBypass returns the CanAdminsBypass field if it's non-nil, zero value otherwise.
-func (c *CreateUpdateEnvironment) GetCanAdminsBypass() bool {
+func (c *CreateUpdateEnvironmentRequest) GetCanAdminsBypass() bool {
 	if c == nil || c.CanAdminsBypass == nil {
 		return false
 	}
@@ -14879,7 +14935,7 @@ func (c *CreateUpdateEnvironment) GetCanAdminsBypass() bool {
 }
 
 // GetDeploymentBranchPolicy returns the DeploymentBranchPolicy field.
-func (c *CreateUpdateEnvironment) GetDeploymentBranchPolicy() *BranchPolicy {
+func (c *CreateUpdateEnvironmentRequest) GetDeploymentBranchPolicy() *BranchPolicy {
 	if c == nil {
 		return nil
 	}
@@ -14887,7 +14943,7 @@ func (c *CreateUpdateEnvironment) GetDeploymentBranchPolicy() *BranchPolicy {
 }
 
 // GetPreventSelfReview returns the PreventSelfReview field if it's non-nil, zero value otherwise.
-func (c *CreateUpdateEnvironment) GetPreventSelfReview() bool {
+func (c *CreateUpdateEnvironmentRequest) GetPreventSelfReview() bool {
 	if c == nil || c.PreventSelfReview == nil {
 		return false
 	}
@@ -14895,7 +14951,7 @@ func (c *CreateUpdateEnvironment) GetPreventSelfReview() bool {
 }
 
 // GetReviewers returns the Reviewers slice if it's non-nil, nil otherwise.
-func (c *CreateUpdateEnvironment) GetReviewers() []*EnvReviewers {
+func (c *CreateUpdateEnvironmentRequest) GetReviewers() []*EnvReviewers {
 	if c == nil || c.Reviewers == nil {
 		return nil
 	}
@@ -14903,7 +14959,7 @@ func (c *CreateUpdateEnvironment) GetReviewers() []*EnvReviewers {
 }
 
 // GetWaitTimer returns the WaitTimer field if it's non-nil, zero value otherwise.
-func (c *CreateUpdateEnvironment) GetWaitTimer() int {
+func (c *CreateUpdateEnvironmentRequest) GetWaitTimer() int {
 	if c == nil || c.WaitTimer == nil {
 		return 0
 	}
@@ -15780,6 +15836,46 @@ func (d *DeleteEvent) GetSender() *User {
 		return nil
 	}
 	return d.Sender
+}
+
+// GetAuthor returns the Author field.
+func (d *DeleteFileRequest) GetAuthor() *CommitAuthor {
+	if d == nil {
+		return nil
+	}
+	return d.Author
+}
+
+// GetBranch returns the Branch field if it's non-nil, zero value otherwise.
+func (d *DeleteFileRequest) GetBranch() string {
+	if d == nil || d.Branch == nil {
+		return ""
+	}
+	return *d.Branch
+}
+
+// GetCommitter returns the Committer field.
+func (d *DeleteFileRequest) GetCommitter() *CommitAuthor {
+	if d == nil {
+		return nil
+	}
+	return d.Committer
+}
+
+// GetMessage returns the Message field.
+func (d *DeleteFileRequest) GetMessage() string {
+	if d == nil {
+		return ""
+	}
+	return d.Message
+}
+
+// GetSHA returns the SHA field.
+func (d *DeleteFileRequest) GetSHA() string {
+	if d == nil {
+		return ""
+	}
+	return d.SHA
 }
 
 // GetAssignees returns the Assignees slice if it's non-nil, nil otherwise.
@@ -18196,46 +18292,6 @@ func (e *EditTopics) GetFrom() []string {
 		return nil
 	}
 	return e.From
-}
-
-// GetEncryptedValue returns the EncryptedValue field.
-func (e *EncryptedSecret) GetEncryptedValue() string {
-	if e == nil {
-		return ""
-	}
-	return e.EncryptedValue
-}
-
-// GetKeyID returns the KeyID field.
-func (e *EncryptedSecret) GetKeyID() string {
-	if e == nil {
-		return ""
-	}
-	return e.KeyID
-}
-
-// GetName returns the Name field.
-func (e *EncryptedSecret) GetName() string {
-	if e == nil {
-		return ""
-	}
-	return e.Name
-}
-
-// GetSelectedRepositoryIDs returns the SelectedRepositoryIDs field.
-func (e *EncryptedSecret) GetSelectedRepositoryIDs() SelectedRepoIDs {
-	if e == nil {
-		return nil
-	}
-	return e.SelectedRepositoryIDs
-}
-
-// GetVisibility returns the Visibility field.
-func (e *EncryptedSecret) GetVisibility() string {
-	if e == nil {
-		return ""
-	}
-	return e.Visibility
 }
 
 // GetAvatarURL returns the AvatarURL field if it's non-nil, zero value otherwise.
@@ -27614,6 +27670,14 @@ func (m *MaxFileSizeRuleParameters) GetMaxFileSize() int64 {
 	return m.MaxFileSize
 }
 
+// GetOldPermission returns the OldPermission field.
+func (m *MemberChanges) GetOldPermission() *MemberChangesOldPermission {
+	if m == nil {
+		return nil
+	}
+	return m.OldPermission
+}
+
 // GetPermission returns the Permission field.
 func (m *MemberChanges) GetPermission() *MemberChangesPermission {
 	if m == nil {
@@ -27628,6 +27692,14 @@ func (m *MemberChanges) GetRoleName() *MemberChangesRoleName {
 		return nil
 	}
 	return m.RoleName
+}
+
+// GetFrom returns the From field.
+func (m *MemberChangesOldPermission) GetFrom() string {
+	if m == nil {
+		return ""
+	}
+	return m.From
 }
 
 // GetFrom returns the From field if it's non-nil, zero value otherwise.
@@ -35030,6 +35102,14 @@ func (p *PullRequestEvent) GetLabel() *Label {
 	return p.Label
 }
 
+// GetMilestone returns the Milestone field.
+func (p *PullRequestEvent) GetMilestone() *Milestone {
+	if p == nil {
+		return nil
+	}
+	return p.Milestone
+}
+
 // GetNumber returns the Number field if it's non-nil, zero value otherwise.
 func (p *PullRequestEvent) GetNumber() int {
 	if p == nil || p.Number == nil {
@@ -39412,54 +39492,6 @@ func (r *RepositoryContent) GetURL() string {
 		return ""
 	}
 	return *r.URL
-}
-
-// GetAuthor returns the Author field.
-func (r *RepositoryContentFileOptions) GetAuthor() *CommitAuthor {
-	if r == nil {
-		return nil
-	}
-	return r.Author
-}
-
-// GetBranch returns the Branch field if it's non-nil, zero value otherwise.
-func (r *RepositoryContentFileOptions) GetBranch() string {
-	if r == nil || r.Branch == nil {
-		return ""
-	}
-	return *r.Branch
-}
-
-// GetCommitter returns the Committer field.
-func (r *RepositoryContentFileOptions) GetCommitter() *CommitAuthor {
-	if r == nil {
-		return nil
-	}
-	return r.Committer
-}
-
-// GetContent returns the Content slice if it's non-nil, nil otherwise.
-func (r *RepositoryContentFileOptions) GetContent() []byte {
-	if r == nil || r.Content == nil {
-		return nil
-	}
-	return r.Content
-}
-
-// GetMessage returns the Message field if it's non-nil, zero value otherwise.
-func (r *RepositoryContentFileOptions) GetMessage() string {
-	if r == nil || r.Message == nil {
-		return ""
-	}
-	return *r.Message
-}
-
-// GetSHA returns the SHA field if it's non-nil, zero value otherwise.
-func (r *RepositoryContentFileOptions) GetSHA() string {
-	if r == nil || r.SHA == nil {
-		return ""
-	}
-	return *r.SHA
 }
 
 // GetRef returns the Ref field.
@@ -44886,6 +44918,30 @@ func (s *SecretsScan) GetType() string {
 	return s.Type
 }
 
+// GetEncryptedValue returns the EncryptedValue field if it's non-nil, zero value otherwise.
+func (s *SecretUserRequest) GetEncryptedValue() string {
+	if s == nil || s.EncryptedValue == nil {
+		return ""
+	}
+	return *s.EncryptedValue
+}
+
+// GetKeyID returns the KeyID field.
+func (s *SecretUserRequest) GetKeyID() string {
+	if s == nil {
+		return ""
+	}
+	return s.KeyID
+}
+
+// GetSelectedRepositoryIDs returns the SelectedRepositoryIDs slice if it's non-nil, nil otherwise.
+func (s *SecretUserRequest) GetSelectedRepositoryIDs() []int64 {
+	if s == nil || s.SelectedRepositoryIDs == nil {
+		return nil
+	}
+	return s.SelectedRepositoryIDs
+}
+
 // GetAuthor returns the Author field.
 func (s *SecurityAdvisory) GetAuthor() *User {
 	if s == nil {
@@ -45622,6 +45678,62 @@ func (s *SplunkConfig) GetSSLVerify() bool {
 	return s.SSLVerify
 }
 
+// GetCreatedAt returns the CreatedAt field.
+func (s *Sponsorship) GetCreatedAt() Timestamp {
+	if s == nil {
+		return Timestamp{}
+	}
+	return s.CreatedAt
+}
+
+// GetMaintainer returns the Maintainer field.
+func (s *Sponsorship) GetMaintainer() *User {
+	if s == nil {
+		return nil
+	}
+	return s.Maintainer
+}
+
+// GetNodeID returns the NodeID field.
+func (s *Sponsorship) GetNodeID() string {
+	if s == nil {
+		return ""
+	}
+	return s.NodeID
+}
+
+// GetPrivacyLevel returns the PrivacyLevel field.
+func (s *Sponsorship) GetPrivacyLevel() string {
+	if s == nil {
+		return ""
+	}
+	return s.PrivacyLevel
+}
+
+// GetSponsor returns the Sponsor field.
+func (s *Sponsorship) GetSponsor() *User {
+	if s == nil {
+		return nil
+	}
+	return s.Sponsor
+}
+
+// GetSponsorable returns the Sponsorable field.
+func (s *Sponsorship) GetSponsorable() *User {
+	if s == nil {
+		return nil
+	}
+	return s.Sponsorable
+}
+
+// GetTier returns the Tier field.
+func (s *Sponsorship) GetTier() *SponsorshipTier {
+	if s == nil {
+		return nil
+	}
+	return s.Tier
+}
+
 // GetPrivacyLevel returns the PrivacyLevel field.
 func (s *SponsorshipChanges) GetPrivacyLevel() *SponsorshipPrivacyLevelChange {
 	if s == nil {
@@ -45662,6 +45774,14 @@ func (s *SponsorshipEvent) GetEffectiveDate() string {
 	return *s.EffectiveDate
 }
 
+// GetEnterprise returns the Enterprise field.
+func (s *SponsorshipEvent) GetEnterprise() *Enterprise {
+	if s == nil {
+		return nil
+	}
+	return s.Enterprise
+}
+
 // GetInstallation returns the Installation field.
 func (s *SponsorshipEvent) GetInstallation() *Installation {
 	if s == nil {
@@ -45692,6 +45812,14 @@ func (s *SponsorshipEvent) GetSender() *User {
 		return nil
 	}
 	return s.Sender
+}
+
+// GetSponsorship returns the Sponsorship field.
+func (s *SponsorshipEvent) GetSponsorship() *Sponsorship {
+	if s == nil {
+		return nil
+	}
+	return s.Sponsorship
 }
 
 // GetFrom returns the From field if it's non-nil, zero value otherwise.
@@ -48404,6 +48532,54 @@ func (u *UpdateEnterpriseRunnerGroupRequest) GetVisibility() string {
 		return ""
 	}
 	return *u.Visibility
+}
+
+// GetAuthor returns the Author field.
+func (u *UpdateFileRequest) GetAuthor() *CommitAuthor {
+	if u == nil {
+		return nil
+	}
+	return u.Author
+}
+
+// GetBranch returns the Branch field if it's non-nil, zero value otherwise.
+func (u *UpdateFileRequest) GetBranch() string {
+	if u == nil || u.Branch == nil {
+		return ""
+	}
+	return *u.Branch
+}
+
+// GetCommitter returns the Committer field.
+func (u *UpdateFileRequest) GetCommitter() *CommitAuthor {
+	if u == nil {
+		return nil
+	}
+	return u.Committer
+}
+
+// GetContent returns the Content slice if it's non-nil, nil otherwise.
+func (u *UpdateFileRequest) GetContent() []byte {
+	if u == nil || u.Content == nil {
+		return nil
+	}
+	return u.Content
+}
+
+// GetMessage returns the Message field.
+func (u *UpdateFileRequest) GetMessage() string {
+	if u == nil {
+		return ""
+	}
+	return u.Message
+}
+
+// GetSHA returns the SHA field.
+func (u *UpdateFileRequest) GetSHA() string {
+	if u == nil {
+		return ""
+	}
+	return u.SHA
 }
 
 // GetBody returns the Body field.

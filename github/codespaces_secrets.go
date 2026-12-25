@@ -178,6 +178,18 @@ func (s *CodespacesService) getSecret(ctx context.Context, url string) (*Secret,
 	return secret, resp, nil
 }
 
+// SecretUserRequest represents a request to create or update a Codespaces
+// secret for the authenticated user.
+//
+// The value of EncryptedValue must be your secret, encrypted with
+// LibSodium (see documentation here: https://libsodium.gitbook.io/doc/bindings_for_other_languages)
+// using the public key retrieved using the GetUserPublicKey method.
+type SecretUserRequest struct {
+	KeyID                 string  `json:"key_id"`
+	EncryptedValue        *string `json:"encrypted_value,omitempty"`
+	SelectedRepositoryIDs []int64 `json:"selected_repository_ids,omitzero"`
+}
+
 // CreateOrUpdateUserSecret creates or updates a users codespace secret
 //
 // Creates or updates a secret for a user's codespace with an encrypted value. Encrypt your secret using LibSodium.
@@ -187,12 +199,8 @@ func (s *CodespacesService) getSecret(ctx context.Context, url string) (*Secret,
 // GitHub API docs: https://docs.github.com/rest/codespaces/secrets?apiVersion=2022-11-28#create-or-update-a-secret-for-the-authenticated-user
 //
 //meta:operation PUT /user/codespaces/secrets/{secret_name}
-func (s *CodespacesService) CreateOrUpdateUserSecret(ctx context.Context, body *EncryptedSecret) (*Response, error) {
-	if body == nil {
-		return nil, errors.New("encrypted secret must be provided")
-	}
-
-	u := fmt.Sprintf("user/codespaces/secrets/%v", body.Name)
+func (s *CodespacesService) CreateOrUpdateUserSecret(ctx context.Context, name string, body SecretUserRequest) (*Response, error) {
+	u := fmt.Sprintf("user/codespaces/secrets/%v", name)
 	return s.createOrUpdateSecret(ctx, u, body)
 }
 
@@ -203,12 +211,8 @@ func (s *CodespacesService) CreateOrUpdateUserSecret(ctx context.Context, body *
 // GitHub API docs: https://docs.github.com/rest/codespaces/organization-secrets?apiVersion=2022-11-28#create-or-update-an-organization-secret
 //
 //meta:operation PUT /orgs/{org}/codespaces/secrets/{secret_name}
-func (s *CodespacesService) CreateOrUpdateOrgSecret(ctx context.Context, org string, body *EncryptedSecret) (*Response, error) {
-	if body == nil {
-		return nil, errors.New("encrypted secret must be provided")
-	}
-
-	u := fmt.Sprintf("orgs/%v/codespaces/secrets/%v", org, body.Name)
+func (s *CodespacesService) CreateOrUpdateOrgSecret(ctx context.Context, org, name string, body SecretOrgRequest) (*Response, error) {
+	u := fmt.Sprintf("orgs/%v/codespaces/secrets/%v", org, name)
 	return s.createOrUpdateSecret(ctx, u, body)
 }
 
@@ -219,16 +223,12 @@ func (s *CodespacesService) CreateOrUpdateOrgSecret(ctx context.Context, org str
 // GitHub API docs: https://docs.github.com/rest/codespaces/repository-secrets?apiVersion=2022-11-28#create-or-update-a-repository-secret
 //
 //meta:operation PUT /repos/{owner}/{repo}/codespaces/secrets/{secret_name}
-func (s *CodespacesService) CreateOrUpdateRepoSecret(ctx context.Context, owner, repo string, body *EncryptedSecret) (*Response, error) {
-	if body == nil {
-		return nil, errors.New("encrypted secret must be provided")
-	}
-
-	u := fmt.Sprintf("repos/%v/%v/codespaces/secrets/%v", owner, repo, body.Name)
+func (s *CodespacesService) CreateOrUpdateRepoSecret(ctx context.Context, owner, repo, name string, body SecretRequest) (*Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/codespaces/secrets/%v", owner, repo, name)
 	return s.createOrUpdateSecret(ctx, u, body)
 }
 
-func (s *CodespacesService) createOrUpdateSecret(ctx context.Context, url string, body *EncryptedSecret) (*Response, error) {
+func (s *CodespacesService) createOrUpdateSecret(ctx context.Context, url string, body any) (*Response, error) {
 	req, err := s.client.NewRequest(ctx, "PUT", url, body)
 	if err != nil {
 		return nil, err

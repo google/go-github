@@ -800,6 +800,7 @@ func TestRepositoriesService_CreateFile(t *testing.T) {
 
 	mux.HandleFunc("/repos/o/r/contents/p", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
+		testJSONBodyRaw(t, r, `{"message":"m","content":"Yw==","committer":{"name":"n","email":"e"}}`)
 		fmt.Fprint(w, `{
 			"content":{
 				"name":"p"
@@ -810,13 +811,13 @@ func TestRepositoriesService_CreateFile(t *testing.T) {
 			}
 		}`)
 	})
-	repositoryContentsOptions := &RepositoryContentFileOptions{
-		Message:   new("m"),
+	body := CreateFileRequest{
+		Message:   "m",
 		Content:   []byte("c"),
 		Committer: &CommitAuthor{Name: new("n"), Email: new("e")},
 	}
 	ctx := t.Context()
-	createResponse, _, err := client.Repositories.CreateFile(ctx, "o", "r", "p", repositoryContentsOptions)
+	createResponse, _, err := client.Repositories.CreateFile(ctx, "o", "r", "p", body)
 	if err != nil {
 		t.Errorf("Repositories.CreateFile returned error: %v", err)
 	}
@@ -833,12 +834,12 @@ func TestRepositoriesService_CreateFile(t *testing.T) {
 
 	const methodName = "CreateFile"
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, err = client.Repositories.CreateFile(ctx, "\n", "\n", "\n", repositoryContentsOptions)
+		_, _, err = client.Repositories.CreateFile(ctx, "\n", "\n", "\n", body)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		got, resp, err := client.Repositories.CreateFile(ctx, "o", "r", "p", repositoryContentsOptions)
+		got, resp, err := client.Repositories.CreateFile(ctx, "o", "r", "p", body)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}
@@ -852,6 +853,7 @@ func TestRepositoriesService_UpdateFile(t *testing.T) {
 
 	mux.HandleFunc("/repos/o/r/contents/p", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
+		testJSONBodyRaw(t, r, `{"message":"m","content":"Yw==","sha":"f5f369044773ff9c6383c087466d12adb6fa0828","committer":{"name":"n","email":"e"}}`)
 		fmt.Fprint(w, `{
 			"content":{
 				"name":"p"
@@ -862,14 +864,14 @@ func TestRepositoriesService_UpdateFile(t *testing.T) {
 			}
 		}`)
 	})
-	repositoryContentsOptions := &RepositoryContentFileOptions{
-		Message:   new("m"),
+	body := UpdateFileRequest{
+		Message:   "m",
 		Content:   []byte("c"),
-		SHA:       new("f5f369044773ff9c6383c087466d12adb6fa0828"),
+		SHA:       "f5f369044773ff9c6383c087466d12adb6fa0828",
 		Committer: &CommitAuthor{Name: new("n"), Email: new("e")},
 	}
 	ctx := t.Context()
-	updateResponse, _, err := client.Repositories.UpdateFile(ctx, "o", "r", "p", repositoryContentsOptions)
+	updateResponse, _, err := client.Repositories.UpdateFile(ctx, "o", "r", "p", body)
 	if err != nil {
 		t.Errorf("Repositories.UpdateFile returned error: %v", err)
 	}
@@ -886,12 +888,12 @@ func TestRepositoriesService_UpdateFile(t *testing.T) {
 
 	const methodName = "UpdateFile"
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, err = client.Repositories.UpdateFile(ctx, "\n", "\n", "\n", repositoryContentsOptions)
+		_, _, err = client.Repositories.UpdateFile(ctx, "\n", "\n", "\n", body)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		got, resp, err := client.Repositories.UpdateFile(ctx, "o", "r", "p", repositoryContentsOptions)
+		got, resp, err := client.Repositories.UpdateFile(ctx, "o", "r", "p", body)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}
@@ -905,6 +907,7 @@ func TestRepositoriesService_DeleteFile(t *testing.T) {
 
 	mux.HandleFunc("/repos/o/r/contents/p", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "DELETE")
+		testJSONBodyRaw(t, r, `{"message":"m","sha":"f5f369044773ff9c6383c087466d12adb6fa0828","committer":{"name":"n","email":"e"}}`)
 		fmt.Fprint(w, `{
 			"content": null,
 			"commit":{
@@ -913,13 +916,13 @@ func TestRepositoriesService_DeleteFile(t *testing.T) {
 			}
 		}`)
 	})
-	repositoryContentsOptions := &RepositoryContentFileOptions{
-		Message:   new("m"),
-		SHA:       new("f5f369044773ff9c6383c087466d12adb6fa0828"),
+	body := DeleteFileRequest{
+		Message:   "m",
+		SHA:       "f5f369044773ff9c6383c087466d12adb6fa0828",
 		Committer: &CommitAuthor{Name: new("n"), Email: new("e")},
 	}
 	ctx := t.Context()
-	deleteResponse, _, err := client.Repositories.DeleteFile(ctx, "o", "r", "p", repositoryContentsOptions)
+	deleteResponse, _, err := client.Repositories.DeleteFile(ctx, "o", "r", "p", body)
 	if err != nil {
 		t.Errorf("Repositories.DeleteFile returned error: %v", err)
 	}
@@ -936,12 +939,12 @@ func TestRepositoriesService_DeleteFile(t *testing.T) {
 
 	const methodName = "DeleteFile"
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, err = client.Repositories.DeleteFile(ctx, "\n", "\n", "\n", repositoryContentsOptions)
+		_, _, err = client.Repositories.DeleteFile(ctx, "\n", "\n", "\n", body)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		got, resp, err := client.Repositories.DeleteFile(ctx, "o", "r", "p", repositoryContentsOptions)
+		got, resp, err := client.Repositories.DeleteFile(ctx, "o", "r", "p", body)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}
@@ -972,7 +975,7 @@ func TestRepositoriesService_CreateUpdateDeleteFile_EscapesPath(t *testing.T) {
 				method:     "CreateFile",
 				wantMethod: "PUT",
 				call: func(ctx context.Context, client *Client) error {
-					_, _, err := client.Repositories.CreateFile(ctx, "o", "r", file.path, &RepositoryContentFileOptions{})
+					_, _, err := client.Repositories.CreateFile(ctx, "o", "r", file.path, CreateFileRequest{})
 					return err
 				},
 			},
@@ -980,7 +983,7 @@ func TestRepositoriesService_CreateUpdateDeleteFile_EscapesPath(t *testing.T) {
 				method:     "UpdateFile",
 				wantMethod: "PUT",
 				call: func(ctx context.Context, client *Client) error {
-					_, _, err := client.Repositories.UpdateFile(ctx, "o", "r", file.path, &RepositoryContentFileOptions{})
+					_, _, err := client.Repositories.UpdateFile(ctx, "o", "r", file.path, UpdateFileRequest{})
 					return err
 				},
 			},
@@ -988,7 +991,7 @@ func TestRepositoriesService_CreateUpdateDeleteFile_EscapesPath(t *testing.T) {
 				method:     "DeleteFile",
 				wantMethod: "DELETE",
 				call: func(ctx context.Context, client *Client) error {
-					_, _, err := client.Repositories.DeleteFile(ctx, "o", "r", file.path, &RepositoryContentFileOptions{})
+					_, _, err := client.Repositories.DeleteFile(ctx, "o", "r", file.path, DeleteFileRequest{})
 					return err
 				},
 			},
