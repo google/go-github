@@ -44054,6 +44054,14 @@ func (s *SecretScanningAlertEvent) GetAlert() *SecretScanningAlert {
 	return s.Alert
 }
 
+// GetAssignee returns the Assignee field.
+func (s *SecretScanningAlertEvent) GetAssignee() *User {
+	if s == nil {
+		return nil
+	}
+	return s.Assignee
+}
+
 // GetEnterprise returns the Enterprise field.
 func (s *SecretScanningAlertEvent) GetEnterprise() *Enterprise {
 	if s == nil {
