@@ -43764,6 +43764,14 @@ func TestPullRequestEvent_GetLabel(tt *testing.T) {
 	p.GetLabel()
 }
 
+func TestPullRequestEvent_GetMilestone(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestEvent{}
+	p.GetMilestone()
+	p = nil
+	p.GetMilestone()
+}
+
 func TestPullRequestEvent_GetNumber(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue int
