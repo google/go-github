@@ -117,13 +117,12 @@ func getSecretValue(secretName string) (string, error) {
 //
 // Fourth, the secret is encrypted with box.SealAnonymous using the repo's decoded public key.
 //
-// Fifth, the encrypted secret is encoded as a base64 string to be used in a github.EncryptedSecret type.
+// Fifth, the encrypted secret is encoded as a base64 string to be used in a github.SecretRequest type.
 //
-// Sixth, the other two properties of the github.EncryptedSecret type are determined: the name of the secret to be added
-// (string not base64), and the KeyID of the public key used to encrypt the secret.
-// This can be retrieved via the public key's GetKeyID method.
+// Sixth, the other property of the github.SecretRequest type is determined: the KeyID of the public key used to encrypt
+// the secret. This can be retrieved via the public key's GetKeyID method.
 //
-// Finally, the github.EncryptedSecret is passed into the GitHub client.Codespaces.CreateOrUpdateRepoSecret method to
+// Finally, the github.SecretRequest is passed into the GitHub client.Codespaces.CreateOrUpdateRepoSecret method to
 // populate the secret in the GitHub repo.
 func addRepoSecret(ctx context.Context, client *github.Client, owner, repo, secretName, secretValue string) error {
 	publicKey, _, err := client.Codespaces.GetRepoPublicKey(ctx, owner, repo)
@@ -131,36 +130,34 @@ func addRepoSecret(ctx context.Context, client *github.Client, owner, repo, secr
 		return err
 	}
 
-	encryptedSecret, err := encryptSecretWithPublicKey(publicKey, secretName, secretValue)
+	req, err := encryptSecretWithPublicKey(publicKey, secretValue)
 	if err != nil {
 		return err
 	}
 
-	if _, err := client.Codespaces.CreateOrUpdateRepoSecret(ctx, owner, repo, encryptedSecret); err != nil {
+	if _, err := client.Codespaces.CreateOrUpdateRepoSecret(ctx, owner, repo, secretName, req); err != nil {
 		return fmt.Errorf("client.Codespaces.CreateOrUpdateRepoSecret returned error: %v", err)
 	}
 
 	return nil
 }
 
-func encryptSecretWithPublicKey(publicKey *github.PublicKey, secretName, secretValue string) (*github.EncryptedSecret, error) {
+func encryptSecretWithPublicKey(publicKey *github.PublicKey, secretValue string) (github.SecretRequest, error) {
 	decodedPublicKey, err := base64.StdEncoding.DecodeString(publicKey.GetKey())
 	if err != nil {
-		return nil, fmt.Errorf("unable to decode public key: %v", err)
+		return github.SecretRequest{}, fmt.Errorf("unable to decode public key: %v", err)
 	}
 
 	boxKey := [32]byte(decodedPublicKey)
 	encryptedBytes, err := box.SealAnonymous([]byte{}, []byte(secretValue), &boxKey, crypto_rand.Reader)
 	if err != nil {
-		return nil, fmt.Errorf("box.SealAnonymous failed with error %w", err)
+		return github.SecretRequest{}, fmt.Errorf("box.SealAnonymous failed with error %w", err)
 	}
 
 	encryptedString := base64.StdEncoding.EncodeToString(encryptedBytes)
 	keyID := publicKey.GetKeyID()
-	encryptedSecret := &github.EncryptedSecret{
-		Name:           secretName,
+	return github.SecretRequest{
 		KeyID:          keyID,
 		EncryptedValue: encryptedString,
-	}
-	return encryptedSecret, nil
+	}, nil
 }

@@ -22909,46 +22909,6 @@ func TestEditTopics_GetFrom(tt *testing.T) {
 	e.GetFrom()
 }
 
-func TestEncryptedSecret_GetEncryptedValue(tt *testing.T) {
-	tt.Parallel()
-	e := &EncryptedSecret{}
-	e.GetEncryptedValue()
-	e = nil
-	e.GetEncryptedValue()
-}
-
-func TestEncryptedSecret_GetKeyID(tt *testing.T) {
-	tt.Parallel()
-	e := &EncryptedSecret{}
-	e.GetKeyID()
-	e = nil
-	e.GetKeyID()
-}
-
-func TestEncryptedSecret_GetName(tt *testing.T) {
-	tt.Parallel()
-	e := &EncryptedSecret{}
-	e.GetName()
-	e = nil
-	e.GetName()
-}
-
-func TestEncryptedSecret_GetSelectedRepositoryIDs(tt *testing.T) {
-	tt.Parallel()
-	e := &EncryptedSecret{}
-	e.GetSelectedRepositoryIDs()
-	e = nil
-	e.GetSelectedRepositoryIDs()
-}
-
-func TestEncryptedSecret_GetVisibility(tt *testing.T) {
-	tt.Parallel()
-	e := &EncryptedSecret{}
-	e.GetVisibility()
-	e = nil
-	e.GetVisibility()
-}
-
 func TestEnterprise_GetAvatarURL(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -55892,6 +55852,36 @@ func TestSecretsScan_GetType(tt *testing.T) {
 	s.GetType()
 	s = nil
 	s.GetType()
+}
+
+func TestSecretUserRequest_GetEncryptedValue(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SecretUserRequest{EncryptedValue: &zeroValue}
+	s.GetEncryptedValue()
+	s = &SecretUserRequest{}
+	s.GetEncryptedValue()
+	s = nil
+	s.GetEncryptedValue()
+}
+
+func TestSecretUserRequest_GetKeyID(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretUserRequest{}
+	s.GetKeyID()
+	s = nil
+	s.GetKeyID()
+}
+
+func TestSecretUserRequest_GetSelectedRepositoryIDs(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []int64{}
+	s := &SecretUserRequest{SelectedRepositoryIDs: zeroValue}
+	s.GetSelectedRepositoryIDs()
+	s = &SecretUserRequest{}
+	s.GetSelectedRepositoryIDs()
+	s = nil
+	s.GetSelectedRepositoryIDs()
 }
 
 func TestSecurityAdvisory_GetAuthor(tt *testing.T) {
