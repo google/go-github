@@ -18086,6 +18086,38 @@ func (e *EditChange) GetName() *EditName {
 	return e.Name
 }
 
+// GetNewIssue returns the NewIssue field.
+func (e *EditChange) GetNewIssue() *Issue {
+	if e == nil {
+		return nil
+	}
+	return e.NewIssue
+}
+
+// GetNewRepository returns the NewRepository field.
+func (e *EditChange) GetNewRepository() *Repository {
+	if e == nil {
+		return nil
+	}
+	return e.NewRepository
+}
+
+// GetOldIssue returns the OldIssue field.
+func (e *EditChange) GetOldIssue() *Issue {
+	if e == nil {
+		return nil
+	}
+	return e.OldIssue
+}
+
+// GetOldRepository returns the OldRepository field.
+func (e *EditChange) GetOldRepository() *Repository {
+	if e == nil {
+		return nil
+	}
+	return e.OldRepository
+}
+
 // GetOwner returns the Owner field.
 func (e *EditChange) GetOwner() *EditOwner {
 	if e == nil {
