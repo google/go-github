@@ -106,9 +106,9 @@ func TestRequiredReviewer_UnmarshalJSON(t *testing.T) {
 	}
 }
 
-func TestCreateUpdateEnvironment_MarshalJSON(t *testing.T) {
+func TestCreateUpdateEnvironmentRequest_MarshalJSON(t *testing.T) {
 	t.Parallel()
-	cu := CreateUpdateEnvironment{}
+	cu := CreateUpdateEnvironmentRequest{}
 
 	want := `{"wait_timer":0,"reviewers":null,"can_admins_bypass":true,"deployment_branch_policy":null}`
 	testJSONMarshalOnly(t, cu, want)
@@ -228,13 +228,13 @@ func TestRepositoriesService_CreateEnvironment(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &CreateUpdateEnvironment{
+	input := CreateUpdateEnvironmentRequest{
 		WaitTimer: new(30),
 	}
 
 	mux.HandleFunc("/repos/o/r/environments/e", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
-		want := &CreateUpdateEnvironment{WaitTimer: new(30), CanAdminsBypass: new(true)}
+		want := CreateUpdateEnvironmentRequest{WaitTimer: new(30), CanAdminsBypass: new(true)}
 		testJSONBody(t, r, want)
 		fmt.Fprint(w, `{"id": 1, "name": "staging",	"protection_rules": [{"id": 1, "type": "wait_timer", "wait_timer": 30}]}`)
 	})
@@ -269,7 +269,7 @@ func TestRepositoriesService_CreateEnvironment_noEnterprise(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &CreateUpdateEnvironment{}
+	input := CreateUpdateEnvironmentRequest{}
 	callCount := 0
 
 	mux.HandleFunc("/repos/o/r/environments/e", func(w http.ResponseWriter, r *http.Request) {
@@ -312,7 +312,7 @@ func TestRepositoriesService_CreateEnvironment_noEnterpriseProtectionSettings(t 
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			client, mux, _ := setup(t)
-			input := &CreateUpdateEnvironment{
+			input := CreateUpdateEnvironmentRequest{
 				CanAdminsBypass:   tt.canAdminsBypass,
 				PreventSelfReview: tt.preventSelfReview,
 			}
@@ -346,11 +346,11 @@ func TestRepositoriesService_CreateEnvironment_noEnterpriseUnsupportedProtection
 	t.Parallel()
 	for _, tt := range []struct {
 		name  string
-		input *CreateUpdateEnvironment
+		input CreateUpdateEnvironmentRequest
 	}{
-		{"prevent self review", &CreateUpdateEnvironment{PreventSelfReview: new(true)}},
-		{"wait timer", &CreateUpdateEnvironment{WaitTimer: new(30)}},
-		{"reviewers", &CreateUpdateEnvironment{Reviewers: []*EnvReviewers{{Type: new("User"), ID: new(int64(1))}}}},
+		{"prevent self review", CreateUpdateEnvironmentRequest{PreventSelfReview: new(true)}},
+		{"wait timer", CreateUpdateEnvironmentRequest{WaitTimer: new(30)}},
+		{"reviewers", CreateUpdateEnvironmentRequest{Reviewers: []*EnvReviewers{{Type: new("User"), ID: new(int64(1))}}}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
@@ -376,7 +376,7 @@ func TestRepositoriesService_createNewEnvNoEnterprise(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &CreateUpdateEnvironment{
+	input := CreateUpdateEnvironmentRequest{
 		DeploymentBranchPolicy: &BranchPolicy{
 			ProtectedBranches:    new(true),
 			CustomBranchPolicies: new(false),

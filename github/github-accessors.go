@@ -14927,7 +14927,7 @@ func (c *CreateTeamRequest) GetRepoNames() []string {
 }
 
 // GetCanAdminsBypass returns the CanAdminsBypass field if it's non-nil, zero value otherwise.
-func (c *CreateUpdateEnvironment) GetCanAdminsBypass() bool {
+func (c *CreateUpdateEnvironmentRequest) GetCanAdminsBypass() bool {
 	if c == nil || c.CanAdminsBypass == nil {
 		return false
 	}
@@ -14935,7 +14935,7 @@ func (c *CreateUpdateEnvironment) GetCanAdminsBypass() bool {
 }
 
 // GetDeploymentBranchPolicy returns the DeploymentBranchPolicy field.
-func (c *CreateUpdateEnvironment) GetDeploymentBranchPolicy() *BranchPolicy {
+func (c *CreateUpdateEnvironmentRequest) GetDeploymentBranchPolicy() *BranchPolicy {
 	if c == nil {
 		return nil
 	}
@@ -14943,7 +14943,7 @@ func (c *CreateUpdateEnvironment) GetDeploymentBranchPolicy() *BranchPolicy {
 }
 
 // GetPreventSelfReview returns the PreventSelfReview field if it's non-nil, zero value otherwise.
-func (c *CreateUpdateEnvironment) GetPreventSelfReview() bool {
+func (c *CreateUpdateEnvironmentRequest) GetPreventSelfReview() bool {
 	if c == nil || c.PreventSelfReview == nil {
 		return false
 	}
@@ -14951,7 +14951,7 @@ func (c *CreateUpdateEnvironment) GetPreventSelfReview() bool {
 }
 
 // GetReviewers returns the Reviewers slice if it's non-nil, nil otherwise.
-func (c *CreateUpdateEnvironment) GetReviewers() []*EnvReviewers {
+func (c *CreateUpdateEnvironmentRequest) GetReviewers() []*EnvReviewers {
 	if c == nil || c.Reviewers == nil {
 		return nil
 	}
@@ -14959,7 +14959,7 @@ func (c *CreateUpdateEnvironment) GetReviewers() []*EnvReviewers {
 }
 
 // GetWaitTimer returns the WaitTimer field if it's non-nil, zero value otherwise.
-func (c *CreateUpdateEnvironment) GetWaitTimer() int {
+func (c *CreateUpdateEnvironmentRequest) GetWaitTimer() int {
 	if c == nil || c.WaitTimer == nil {
 		return 0
 	}

@@ -168,8 +168,8 @@ func (s *RepositoriesService) GetEnvironment(ctx context.Context, owner, repo, n
 // MarshalJSON implements the json.Marshaler interface.
 // As the only way to clear a WaitTimer is to set it to 0, a missing WaitTimer object should default to 0, not null.
 // As the default value for CanAdminsBypass is true, a nil value here marshals to true.
-func (c CreateUpdateEnvironment) MarshalJSON() ([]byte, error) {
-	type alias CreateUpdateEnvironment
+func (c CreateUpdateEnvironmentRequest) MarshalJSON() ([]byte, error) {
+	type alias CreateUpdateEnvironmentRequest
 	if c.WaitTimer == nil {
 		c.WaitTimer = new(0)
 	}
@@ -183,11 +183,11 @@ func (c CreateUpdateEnvironment) MarshalJSON() ([]byte, error) {
 	})
 }
 
-// CreateUpdateEnvironment represents the fields required for the create/update operation
+// CreateUpdateEnvironmentRequest represents the fields required for the create/update operation
 // following the Create/Update release example.
 // See https://github.com/google/go-github/issues/992 for more information.
 // Removed omitempty here as the API expects null values for reviewers and deployment_branch_policy to clear them.
-type CreateUpdateEnvironment struct {
+type CreateUpdateEnvironmentRequest struct {
 	WaitTimer              *int            `json:"wait_timer"`
 	Reviewers              []*EnvReviewers `json:"reviewers"`
 	CanAdminsBypass        *bool           `json:"can_admins_bypass"`
@@ -210,7 +210,7 @@ type createUpdateEnvironmentNoEnterprise struct {
 // GitHub API docs: https://docs.github.com/rest/deployments/environments?apiVersion=2022-11-28#create-or-update-an-environment
 //
 //meta:operation PUT /repos/{owner}/{repo}/environments/{environment_name}
-func (s *RepositoriesService) CreateUpdateEnvironment(ctx context.Context, owner, repo, name string, body *CreateUpdateEnvironment) (*Environment, *Response, error) {
+func (s *RepositoriesService) CreateUpdateEnvironment(ctx context.Context, owner, repo, name string, body CreateUpdateEnvironmentRequest) (*Environment, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/environments/%v", owner, repo, url.PathEscape(name))
 	req, err := s.client.NewRequest(ctx, "PUT", u, body)
 	if err != nil {
@@ -226,7 +226,7 @@ func (s *RepositoriesService) CreateUpdateEnvironment(ctx context.Context, owner
 		// For Free plan private repos the returned error code is 404.
 		// We are checking that the user didn't try to send a value for unsupported fields,
 		// and return an error if they did.
-		if resp != nil && resp.StatusCode == http.StatusUnprocessableEntity && body != nil && len(body.Reviewers) == 0 && body.GetWaitTimer() == 0 && !body.GetPreventSelfReview() {
+		if resp != nil && resp.StatusCode == http.StatusUnprocessableEntity && len(body.Reviewers) == 0 && body.GetWaitTimer() == 0 && !body.GetPreventSelfReview() {
 			return s.createNewEnvNoEnterprise(ctx, u, body)
 		}
 		return nil, resp, err
@@ -237,7 +237,7 @@ func (s *RepositoriesService) CreateUpdateEnvironment(ctx context.Context, owner
 
 // createNewEnvNoEnterprise is an internal function for cases where the original call returned 422.
 // The retry omits required reviewers, wait timers, and self-review protection.
-func (s *RepositoriesService) createNewEnvNoEnterprise(ctx context.Context, u string, environment *CreateUpdateEnvironment) (*Environment, *Response, error) {
+func (s *RepositoriesService) createNewEnvNoEnterprise(ctx context.Context, u string, environment CreateUpdateEnvironmentRequest) (*Environment, *Response, error) {
 	req, err := s.client.NewRequest(ctx, "PUT", u, &createUpdateEnvironmentNoEnterprise{
 		DeploymentBranchPolicy: environment.DeploymentBranchPolicy,
 		CanAdminsBypass:        environment.CanAdminsBypass,
