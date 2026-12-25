@@ -27670,6 +27670,14 @@ func (m *MaxFileSizeRuleParameters) GetMaxFileSize() int64 {
 	return m.MaxFileSize
 }
 
+// GetOldPermission returns the OldPermission field.
+func (m *MemberChanges) GetOldPermission() *MemberChangesOldPermission {
+	if m == nil {
+		return nil
+	}
+	return m.OldPermission
+}
+
 // GetPermission returns the Permission field.
 func (m *MemberChanges) GetPermission() *MemberChangesPermission {
 	if m == nil {
@@ -27684,6 +27692,14 @@ func (m *MemberChanges) GetRoleName() *MemberChangesRoleName {
 		return nil
 	}
 	return m.RoleName
+}
+
+// GetFrom returns the From field.
+func (m *MemberChangesOldPermission) GetFrom() string {
+	if m == nil {
+		return ""
+	}
+	return m.From
 }
 
 // GetFrom returns the From field if it's non-nil, zero value otherwise.

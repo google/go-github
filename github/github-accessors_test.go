@@ -34481,6 +34481,14 @@ func TestMaxFileSizeRuleParameters_GetMaxFileSize(tt *testing.T) {
 	m.GetMaxFileSize()
 }
 
+func TestMemberChanges_GetOldPermission(tt *testing.T) {
+	tt.Parallel()
+	m := &MemberChanges{}
+	m.GetOldPermission()
+	m = nil
+	m.GetOldPermission()
+}
+
 func TestMemberChanges_GetPermission(tt *testing.T) {
 	tt.Parallel()
 	m := &MemberChanges{}
@@ -34495,6 +34503,14 @@ func TestMemberChanges_GetRoleName(tt *testing.T) {
 	m.GetRoleName()
 	m = nil
 	m.GetRoleName()
+}
+
+func TestMemberChangesOldPermission_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	m := &MemberChangesOldPermission{}
+	m.GetFrom()
+	m = nil
+	m.GetFrom()
 }
 
 func TestMemberChangesPermission_GetFrom(tt *testing.T) {
