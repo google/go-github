@@ -1771,11 +1771,16 @@ type RepositoryVulnerabilityAlert struct {
 //
 // GitHub API docs: https://docs.github.com/developers/webhooks-and-events/webhooks/webhook-events-and-payloads#secret_scanning_alert
 type SecretScanningAlertEvent struct {
-	// Action is the action that was performed. Possible values are: "created", "resolved", or "reopened".
+	// Action is the action that was performed. Possible values are: "assigned", "created", "metadata_created",
+	// "metadata_removed", "publicly_leaked", "reopened", "resolved", "unassigned", or "validated".
 	Action *string `json:"action,omitempty"`
 
 	// Alert is the secret scanning alert involved in the event.
 	Alert *SecretScanningAlert `json:"alert,omitempty"`
+
+	// Assignee is the user that was assigned or unassigned. It is only
+	// populated by the "assigned" and "unassigned" actions.
+	Assignee *User `json:"assignee,omitempty"`
 
 	// Only populated by the "resolved" and "reopen" actions
 	Sender *User `json:"sender,omitempty"`

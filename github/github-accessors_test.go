@@ -54866,6 +54866,14 @@ func TestSecretScanningAlertEvent_GetAlert(tt *testing.T) {
 	s.GetAlert()
 }
 
+func TestSecretScanningAlertEvent_GetAssignee(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningAlertEvent{}
+	s.GetAssignee()
+	s = nil
+	s.GetAssignee()
+}
+
 func TestSecretScanningAlertEvent_GetEnterprise(tt *testing.T) {
 	tt.Parallel()
 	s := &SecretScanningAlertEvent{}

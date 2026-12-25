@@ -1024,6 +1024,24 @@ func TestParseWebHook_PullRequestMilestone(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_SecretScanningAlertAssignee(t *testing.T) {
+	t.Parallel()
+	payload := `{"action":"unassigned","alert":{"number":1},"assignee":{"login":"octocat"}}`
+
+	got, err := ParseWebHook("secret_scanning_alert", []byte(payload))
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+	want := &SecretScanningAlertEvent{
+		Action:   new("unassigned"),
+		Alert:    &SecretScanningAlert{Number: new(1)},
+		Assignee: &User{Login: new("octocat")},
+	}
+	if !cmp.Equal(got, want) {
+		t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, want))
+	}
+}
+
 func TestParseWebHook_EditedChanges(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
