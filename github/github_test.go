@@ -5134,7 +5134,7 @@ func TestParseBooleanResponse_error(t *testing.T) {
 
 func TestErrorResponse_Error(t *testing.T) {
 	t.Parallel()
-	res := &http.Response{Request: &http.Request{}}
+	res := &http.Response{Request: &http.Request{URL: &url.URL{}}}
 	err := ErrorResponse{Message: "m", Response: res}
 	if err.Error() == "" {
 		t.Error("Expected non-empty ErrorResponse.Error()")
