@@ -19,7 +19,12 @@ func TestActionsService_GetActionsPermissionsInEnterprise(t *testing.T) {
 
 	mux.HandleFunc("/enterprises/e/actions/permissions", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "GET")
-		fmt.Fprint(w, `{"enabled_organizations": "all", "allowed_actions": "all"}`)
+		fmt.Fprint(w, `{
+			"enabled_organizations": "selected",
+			"selected_organizations_url": "https://api.github.com/enterprises/e/actions/permissions/organizations",
+			"allowed_actions": "all",
+			"sha_pinning_required": true
+		}`)
 	})
 
 	ctx := t.Context()
@@ -27,7 +32,12 @@ func TestActionsService_GetActionsPermissionsInEnterprise(t *testing.T) {
 	if err != nil {
 		t.Errorf("Actions.GetActionsPermissionsInEnterprise returned error: %v", err)
 	}
-	want := &ActionsPermissionsEnterprise{EnabledOrganizations: "all", AllowedActions: new("all")}
+	want := &ActionsPermissionsEnterprise{
+		EnabledOrganizations:     "selected",
+		SelectedOrganizationsURL: new("https://api.github.com/enterprises/e/actions/permissions/organizations"),
+		AllowedActions:           new("all"),
+		SHAPinningRequired:       new(true),
+	}
 	if !cmp.Equal(ent, want) {
 		t.Errorf("Actions.GetActionsPermissionsInEnterprise returned %+v, want %+v", ent, want)
 	}
@@ -51,12 +61,12 @@ func TestActionsService_UpdateActionsPermissionsInEnterprise(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &ActionsPermissionsEnterprise{EnabledOrganizations: "all", AllowedActions: new("selected")}
+	input := &ActionsPermissionsEnterprise{EnabledOrganizations: "all", AllowedActions: new("selected"), SHAPinningRequired: new(false)}
 
 	mux.HandleFunc("/enterprises/e/actions/permissions", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
 		testJSONBody(t, r, input)
-		fmt.Fprint(w, `{"enabled_organizations": "all", "allowed_actions": "selected"}`)
+		fmt.Fprint(w, `{"enabled_organizations": "all", "allowed_actions": "selected", "sha_pinning_required": false}`)
 	})
 
 	ctx := t.Context()
@@ -65,7 +75,7 @@ func TestActionsService_UpdateActionsPermissionsInEnterprise(t *testing.T) {
 		t.Errorf("Actions.UpdateActionsPermissionsInEnterprise returned error: %v", err)
 	}
 
-	want := &ActionsPermissionsEnterprise{EnabledOrganizations: "all", AllowedActions: new("selected")}
+	want := &ActionsPermissionsEnterprise{EnabledOrganizations: "all", AllowedActions: new("selected"), SHAPinningRequired: new(false)}
 	if !cmp.Equal(ent, want) {
 		t.Errorf("Actions.UpdateActionsPermissionsInEnterprise returned %+v, want %+v", ent, want)
 	}

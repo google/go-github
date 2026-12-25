@@ -462,6 +462,22 @@ func (a *ActionsPermissionsEnterprise) GetSelectedActionsURL() string {
 	return *a.SelectedActionsURL
 }
 
+// GetSelectedOrganizationsURL returns the SelectedOrganizationsURL field if it's non-nil, zero value otherwise.
+func (a *ActionsPermissionsEnterprise) GetSelectedOrganizationsURL() string {
+	if a == nil || a.SelectedOrganizationsURL == nil {
+		return ""
+	}
+	return *a.SelectedOrganizationsURL
+}
+
+// GetSHAPinningRequired returns the SHAPinningRequired field if it's non-nil, zero value otherwise.
+func (a *ActionsPermissionsEnterprise) GetSHAPinningRequired() bool {
+	if a == nil || a.SHAPinningRequired == nil {
+		return false
+	}
+	return *a.SHAPinningRequired
+}
+
 // GetAllowedActions returns the AllowedActions field if it's non-nil, zero value otherwise.
 func (a *ActionsPermissionsRepository) GetAllowedActions() string {
 	if a == nil || a.AllowedActions == nil {

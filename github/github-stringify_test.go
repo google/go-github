@@ -60,11 +60,13 @@ func TestActionsPermissions_String(t *testing.T) {
 func TestActionsPermissionsEnterprise_String(t *testing.T) {
 	t.Parallel()
 	v := ActionsPermissionsEnterprise{
-		EnabledOrganizations: "",
-		AllowedActions:       new(""),
-		SelectedActionsURL:   new(""),
+		EnabledOrganizations:     "",
+		SelectedOrganizationsURL: new(""),
+		AllowedActions:           new(""),
+		SelectedActionsURL:       new(""),
+		SHAPinningRequired:       new(false),
 	}
-	want := `github.ActionsPermissionsEnterprise{EnabledOrganizations:"", AllowedActions:"", SelectedActionsURL:""}`
+	want := `github.ActionsPermissionsEnterprise{EnabledOrganizations:"", SelectedOrganizationsURL:"", AllowedActions:"", SelectedActionsURL:"", SHAPinningRequired:false}`
 	if got := v.String(); got != want {
 		t.Errorf("ActionsPermissionsEnterprise.String = %v, want %v", got, want)
 	}

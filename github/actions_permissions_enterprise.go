@@ -20,9 +20,11 @@ type ActionsEnabledOnEnterpriseRepos struct {
 //
 // GitHub API docs: https://docs.github.com/enterprise-cloud@latest/rest/actions/permissions?apiVersion=2022-11-28
 type ActionsPermissionsEnterprise struct {
-	EnabledOrganizations string  `json:"enabled_organizations"`
-	AllowedActions       *string `json:"allowed_actions,omitempty"`
-	SelectedActionsURL   *string `json:"selected_actions_url,omitempty"`
+	EnabledOrganizations     string  `json:"enabled_organizations"`
+	SelectedOrganizationsURL *string `json:"selected_organizations_url,omitempty"`
+	AllowedActions           *string `json:"allowed_actions,omitempty"`
+	SelectedActionsURL       *string `json:"selected_actions_url,omitempty"`
+	SHAPinningRequired       *bool   `json:"sha_pinning_required,omitempty"`
 }
 
 func (a ActionsPermissionsEnterprise) String() string {

@@ -571,6 +571,28 @@ func TestActionsPermissionsEnterprise_GetSelectedActionsURL(tt *testing.T) {
 	a.GetSelectedActionsURL()
 }
 
+func TestActionsPermissionsEnterprise_GetSelectedOrganizationsURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	a := &ActionsPermissionsEnterprise{SelectedOrganizationsURL: &zeroValue}
+	a.GetSelectedOrganizationsURL()
+	a = &ActionsPermissionsEnterprise{}
+	a.GetSelectedOrganizationsURL()
+	a = nil
+	a.GetSelectedOrganizationsURL()
+}
+
+func TestActionsPermissionsEnterprise_GetSHAPinningRequired(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	a := &ActionsPermissionsEnterprise{SHAPinningRequired: &zeroValue}
+	a.GetSHAPinningRequired()
+	a = &ActionsPermissionsEnterprise{}
+	a.GetSHAPinningRequired()
+	a = nil
+	a.GetSHAPinningRequired()
+}
+
 func TestActionsPermissionsRepository_GetAllowedActions(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
