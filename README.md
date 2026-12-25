@@ -1,5 +1,14 @@
 # go-github #
 
+> [!IMPORTANT]
+> **This repository is ARCHIVED and is no longer maintained as of December 31, 2026.**
+>
+> The project's new home is being discussed in
+> [#4636](https://github.com/google/go-github/issues/4636). Please check there for
+> updates.
+>
+> Issues and pull requests opened here will be closed automatically.
+
 [![go-github release (latest SemVer)](https://img.shields.io/github/v/release/google/go-github?sort=semver)](https://github.com/google/go-github/releases)
 [![Go Reference](https://img.shields.io/static/v1?label=godoc&message=reference&color=blue)](https://pkg.go.dev/github.com/google/go-github/v94/github)
 [![Test Status](https://github.com/google/go-github/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/google/go-github/actions/workflows/tests.yml)
