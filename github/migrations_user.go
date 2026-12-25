@@ -9,7 +9,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"net/http"
 )
 
 // UserMigration represents a GitHub migration (archival).
@@ -164,24 +163,17 @@ func (s *MigrationService) UserMigrationArchiveURL(ctx context.Context, id int64
 
 	req.Header.Set("Accept", mediaTypeMigrationsPreview)
 
-	var loc string
-	originalRedirect := s.client.client.CheckRedirect
-	s.client.client.CheckRedirect = func(req *http.Request, _ []*http.Request) error {
-		loc = req.URL.String()
-		return http.ErrUseLastResponse
+	loc, resp, err := s.client.bareDoUntilFound(req, 10)
+	if err != nil {
+		return "", err
 	}
-	defer func() {
-		s.client.client.CheckRedirect = originalRedirect
-	}()
+	defer resp.Body.Close()
 
-	var m *UserMigration
-	resp, err := s.client.Do(req, &m)
-	if err == nil {
+	if loc == nil {
 		return "", errors.New("expected redirect, none provided")
 	}
 
-	loc = resp.Header.Get("Location")
-	return loc, nil
+	return loc.String(), nil
 }
 
 // DeleteUserMigration will delete a previous migration archive.
