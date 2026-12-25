@@ -1044,13 +1044,52 @@ func TestParseWebHook_EditedChanges(t *testing.T) {
 	}
 }
 
-func TestParseWebHook_SponsorshipChanges(t *testing.T) {
+func TestParseWebHook_Sponsorship(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
 		name    string
 		payload string
 		want    *SponsorshipEvent
 	}{
+		{
+			name: "created",
+			payload: `{
+				"action": "created",
+				"sponsorship": {
+					"node_id": "MDExOlNwb25zb3JzaGlwMQ==",
+					"created_at": "2019-12-20T19:24:46+00:00",
+					"sponsorable": {"login": "octocat", "id": 5},
+					"maintainer": {"login": "hubot", "id": 3},
+					"sponsor": {"login": "monalisa", "id": 2},
+					"privacy_level": "public",
+					"tier": {
+						"node_id": "MDEyOlNwb25zb3JzVGllcjE=",
+						"monthly_price_in_cents": 500,
+						"name": "$5 a month"
+					}
+				},
+				"enterprise": {"id": 1, "slug": "e"},
+				"sender": {"login": "monalisa", "id": 2}
+			}`,
+			want: &SponsorshipEvent{
+				Action: new("created"),
+				Sponsorship: &Sponsorship{
+					NodeID:       "MDExOlNwb25zb3JzaGlwMQ==",
+					CreatedAt:    Timestamp{time.Date(2019, time.December, 20, 19, 24, 46, 0, time.UTC)},
+					Sponsorable:  &User{Login: new("octocat"), ID: new(int64(5))},
+					Maintainer:   &User{Login: new("hubot"), ID: new(int64(3))},
+					Sponsor:      &User{Login: new("monalisa"), ID: new(int64(2))},
+					PrivacyLevel: "public",
+					Tier: &SponsorshipTier{
+						NodeID:              new("MDEyOlNwb25zb3JzVGllcjE="),
+						MonthlyPriceInCents: new(500),
+						Name:                new("$5 a month"),
+					},
+				},
+				Enterprise: &Enterprise{ID: new(1), Slug: new("e")},
+				Sender:     &User{Login: new("monalisa"), ID: new(int64(2))},
+			},
+		},
 		{
 			name: "pending_tier_change",
 			payload: `{
