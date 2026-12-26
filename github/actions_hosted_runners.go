@@ -393,7 +393,7 @@ func (s *ActionsService) DeleteHostedRunner(ctx context.Context, org string, run
 	}
 
 	var hostedRunner *HostedRunner
-	resp, err := s.client.Do(req, &hostedRunner)
+	resp, err := s.client.doAccepted(req, &hostedRunner)
 	if err != nil {
 		return nil, resp, err
 	}

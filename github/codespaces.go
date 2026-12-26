@@ -542,7 +542,7 @@ func (s *CodespacesService) ExportCodespace(ctx context.Context, codespaceName s
 	}
 
 	var codespace *CodespaceExport
-	resp, err := s.client.Do(req, &codespace)
+	resp, err := s.client.doAccepted(req, &codespace)
 	if err != nil {
 		return nil, resp, err
 	}

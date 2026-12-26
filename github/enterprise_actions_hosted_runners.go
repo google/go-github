@@ -221,7 +221,7 @@ func (s *EnterpriseService) DeleteHostedRunner(ctx context.Context, enterprise s
 	}
 
 	var hostedRunner *HostedRunner
-	resp, err := s.client.Do(req, &hostedRunner)
+	resp, err := s.client.doAccepted(req, &hostedRunner)
 	if err != nil {
 		return nil, resp, err
 	}

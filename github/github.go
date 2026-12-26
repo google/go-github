@@ -1664,6 +1664,21 @@ func (c *Client) Do(req *http.Request, v any) (*Response, error) {
 	return resp, err
 }
 
+// doAccepted is like Do, but treats a 202 Accepted response as a success and
+// decodes its body into v instead of returning an *AcceptedError. Use it for
+// endpoints that document 202 as their successful response.
+func (c *Client) doAccepted(req *http.Request, v any) (*Response, error) {
+	resp, err := c.Do(req, v)
+	aerr, ok := errors.AsType[*AcceptedError](err)
+	if !ok {
+		return resp, err
+	}
+	if len(bytes.TrimSpace(aerr.Raw)) == 0 {
+		return resp, nil
+	}
+	return resp, json.Unmarshal(aerr.Raw, v)
+}
+
 // checkRateLimitBeforeDo does not make any network calls, but uses existing knowledge from
 // current client state in order to quickly check if *RateLimitError can be immediately returned
 // from Client.Do, and if so, returns it so that Client.Do can skip making a network API call unnecessarily.

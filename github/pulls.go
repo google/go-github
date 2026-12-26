@@ -608,7 +608,7 @@ func (s *PullRequestsService) MergeAsync(ctx context.Context, owner, repo string
 	}
 
 	var result *PullRequestMergeAsyncResult
-	resp, err := s.client.Do(req, &result)
+	resp, err := s.client.doAccepted(req, &result)
 	if err != nil {
 		return nil, resp, err
 	}

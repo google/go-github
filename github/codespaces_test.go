@@ -659,6 +659,7 @@ func TestCodespacesService_ExportCodespace(t *testing.T) {
 
 	mux.HandleFunc("/user/codespaces/codespace_1/exports", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
+		w.WriteHeader(http.StatusAccepted)
 		fmt.Fprint(w, `{
 			"state": "succeeded",
 			"completed_at": `+referenceTimeStr+`,
