@@ -10130,6 +10130,14 @@ func TestCommunityHealthMetrics_GetUpdatedAt(tt *testing.T) {
 	c.GetUpdatedAt()
 }
 
+func TestCompareDependenciesOptions_GetName(tt *testing.T) {
+	tt.Parallel()
+	c := &CompareDependenciesOptions{}
+	c.GetName()
+	c = nil
+	c.GetName()
+}
+
 func TestConcurrencyGroup_GetGroupMembers(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []*ConcurrencyGroupMember{}
@@ -20461,6 +20469,130 @@ func TestDependency_GetScope(tt *testing.T) {
 	d.GetScope()
 	d = nil
 	d.GetScope()
+}
+
+func TestDependencyChange_GetChangeType(tt *testing.T) {
+	tt.Parallel()
+	d := &DependencyChange{}
+	d.GetChangeType()
+	d = nil
+	d.GetChangeType()
+}
+
+func TestDependencyChange_GetEcosystem(tt *testing.T) {
+	tt.Parallel()
+	d := &DependencyChange{}
+	d.GetEcosystem()
+	d = nil
+	d.GetEcosystem()
+}
+
+func TestDependencyChange_GetLicense(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DependencyChange{License: &zeroValue}
+	d.GetLicense()
+	d = &DependencyChange{}
+	d.GetLicense()
+	d = nil
+	d.GetLicense()
+}
+
+func TestDependencyChange_GetManifest(tt *testing.T) {
+	tt.Parallel()
+	d := &DependencyChange{}
+	d.GetManifest()
+	d = nil
+	d.GetManifest()
+}
+
+func TestDependencyChange_GetName(tt *testing.T) {
+	tt.Parallel()
+	d := &DependencyChange{}
+	d.GetName()
+	d = nil
+	d.GetName()
+}
+
+func TestDependencyChange_GetPackageURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DependencyChange{PackageURL: &zeroValue}
+	d.GetPackageURL()
+	d = &DependencyChange{}
+	d.GetPackageURL()
+	d = nil
+	d.GetPackageURL()
+}
+
+func TestDependencyChange_GetScope(tt *testing.T) {
+	tt.Parallel()
+	d := &DependencyChange{}
+	d.GetScope()
+	d = nil
+	d.GetScope()
+}
+
+func TestDependencyChange_GetSourceRepositoryURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DependencyChange{SourceRepositoryURL: &zeroValue}
+	d.GetSourceRepositoryURL()
+	d = &DependencyChange{}
+	d.GetSourceRepositoryURL()
+	d = nil
+	d.GetSourceRepositoryURL()
+}
+
+func TestDependencyChange_GetVersion(tt *testing.T) {
+	tt.Parallel()
+	d := &DependencyChange{}
+	d.GetVersion()
+	d = nil
+	d.GetVersion()
+}
+
+func TestDependencyChange_GetVulnerabilities(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*DependencyChangeVulnerability{}
+	d := &DependencyChange{Vulnerabilities: zeroValue}
+	d.GetVulnerabilities()
+	d = &DependencyChange{}
+	d.GetVulnerabilities()
+	d = nil
+	d.GetVulnerabilities()
+}
+
+func TestDependencyChangeVulnerability_GetAdvisoryGHSAID(tt *testing.T) {
+	tt.Parallel()
+	d := &DependencyChangeVulnerability{}
+	d.GetAdvisoryGHSAID()
+	d = nil
+	d.GetAdvisoryGHSAID()
+}
+
+func TestDependencyChangeVulnerability_GetAdvisorySummary(tt *testing.T) {
+	tt.Parallel()
+	d := &DependencyChangeVulnerability{}
+	d.GetAdvisorySummary()
+	d = nil
+	d.GetAdvisorySummary()
+}
+
+func TestDependencyChangeVulnerability_GetAdvisoryURL(tt *testing.T) {
+	tt.Parallel()
+	d := &DependencyChangeVulnerability{}
+	d.GetAdvisoryURL()
+	d = nil
+	d.GetAdvisoryURL()
+}
+
+func TestDependencyChangeVulnerability_GetSeverity(tt *testing.T) {
+	tt.Parallel()
+	d := &DependencyChangeVulnerability{}
+	d.GetSeverity()
+	d = nil
+	d.GetSeverity()
 }
 
 func TestDependencyGraphAutosubmitActionOptions_GetLabeledRunners(tt *testing.T) {
