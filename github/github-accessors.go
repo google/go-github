@@ -46806,6 +46806,14 @@ func (t *TeamChange) GetName() *TeamName {
 	return t.Name
 }
 
+// GetNotificationSetting returns the NotificationSetting field.
+func (t *TeamChange) GetNotificationSetting() *TeamNotificationSetting {
+	if t == nil {
+		return nil
+	}
+	return t.NotificationSetting
+}
+
 // GetPrivacy returns the Privacy field.
 func (t *TeamChange) GetPrivacy() *TeamPrivacy {
 	if t == nil {
@@ -47120,6 +47128,14 @@ func (t *TeamListTeamMembersOptions) GetRole() string {
 
 // GetFrom returns the From field if it's non-nil, zero value otherwise.
 func (t *TeamName) GetFrom() string {
+	if t == nil || t.From == nil {
+		return ""
+	}
+	return *t.From
+}
+
+// GetFrom returns the From field if it's non-nil, zero value otherwise.
+func (t *TeamNotificationSetting) GetFrom() string {
 	if t == nil || t.From == nil {
 		return ""
 	}

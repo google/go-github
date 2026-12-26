@@ -58198,6 +58198,14 @@ func TestTeamChange_GetName(tt *testing.T) {
 	t.GetName()
 }
 
+func TestTeamChange_GetNotificationSetting(tt *testing.T) {
+	tt.Parallel()
+	t := &TeamChange{}
+	t.GetNotificationSetting()
+	t = nil
+	t.GetNotificationSetting()
+}
+
 func TestTeamChange_GetPrivacy(tt *testing.T) {
 	tt.Parallel()
 	t := &TeamChange{}
@@ -58600,6 +58608,17 @@ func TestTeamName_GetFrom(tt *testing.T) {
 	t := &TeamName{From: &zeroValue}
 	t.GetFrom()
 	t = &TeamName{}
+	t.GetFrom()
+	t = nil
+	t.GetFrom()
+}
+
+func TestTeamNotificationSetting_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	t := &TeamNotificationSetting{From: &zeroValue}
+	t.GetFrom()
+	t = &TeamNotificationSetting{}
 	t.GetFrom()
 	t = nil
 	t.GetFrom()
