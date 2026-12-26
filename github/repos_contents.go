@@ -155,6 +155,33 @@ func (s *RepositoriesService) GetReadme(ctx context.Context, owner, repo string,
 	return readme, resp, nil
 }
 
+// GetReadmeForDirectory gets the Readme file for a directory of the repository.
+//
+// GitHub API docs: https://docs.github.com/rest/repos/contents?apiVersion=2022-11-28#get-a-repository-readme-for-a-directory
+//
+//meta:operation GET /repos/{owner}/{repo}/readme/{dir}
+func (s *RepositoriesService) GetReadmeForDirectory(ctx context.Context, owner, repo, dir string, opts *RepositoryContentGetOptions) (*RepositoryContent, *Response, error) {
+	escapedDir := (&url.URL{Path: strings.TrimSuffix(dir, "/")}).EscapedPath()
+	u := fmt.Sprintf("repos/%v/%v/readme/%v", owner, repo, escapedDir)
+	u, err := addOptions(u, opts)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var readme *RepositoryContent
+	resp, err := s.client.Do(req, &readme)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return readme, resp, nil
+}
+
 // DownloadContents returns an io.ReadCloser that reads the contents of the
 // specified file. This function will work with files of any size, as opposed
 // to GetContents which is limited to 1 Mb files. It is the caller's

@@ -130,6 +130,53 @@ func TestRepositoriesService_GetReadme(t *testing.T) {
 	})
 }
 
+func TestRepositoriesService_GetReadmeForDirectory(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	opts := &RepositoryContentGetOptions{Ref: "main"}
+
+	mux.HandleFunc("/repos/o/r/readme/{dir...}", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		if got, want := r.PathValue("dir"), "docs/a b%"; got != want {
+			t.Errorf("dir = %q, want %q", got, want)
+		}
+		testFormValues(t, r, values{"ref": "main"})
+		fmt.Fprint(w, `{"type":"file","encoding":"base64","size":5362,"name":"README.md","path":"docs/a b%/README.md"}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Repositories.GetReadmeForDirectory(ctx, "o", "r", "docs/a b%/", opts)
+	if err != nil {
+		t.Errorf("Repositories.GetReadmeForDirectory returned error: %v", err)
+	}
+
+	want := &RepositoryContent{
+		Type:     new("file"),
+		Encoding: new("base64"),
+		Size:     new(5362),
+		Name:     new("README.md"),
+		Path:     new("docs/a b%/README.md"),
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("Repositories.GetReadmeForDirectory mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "GetReadmeForDirectory"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Repositories.GetReadmeForDirectory(ctx, "\n", "\n", "\n", opts)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Repositories.GetReadmeForDirectory(ctx, "o", "r", "docs/a b%/", opts)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
 func TestRepositoriesService_DownloadContents_SuccessWithContent(t *testing.T) {
 	t.Parallel()
 	client, mux, serverURL := setup(t)
