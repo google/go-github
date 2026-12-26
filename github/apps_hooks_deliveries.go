@@ -58,6 +58,9 @@ func (s *AppsService) GetHookDelivery(ctx context.Context, deliveryID int64) (*H
 
 // RedeliverHookDelivery redelivers a delivery for an App webhook.
 //
+// GitHub redelivers in the background and its response does not describe the new
+// delivery, so the returned HookDelivery is empty or nil.
+//
 // GitHub API docs: https://docs.github.com/rest/apps/webhooks?apiVersion=2022-11-28#redeliver-a-delivery-for-an-app-webhook
 //
 //meta:operation POST /app/hook/deliveries/{delivery_id}/attempts
@@ -69,7 +72,7 @@ func (s *AppsService) RedeliverHookDelivery(ctx context.Context, deliveryID int6
 	}
 
 	var h *HookDelivery
-	resp, err := s.client.Do(req, &h)
+	resp, err := s.client.doAccepted(req, &h)
 	if err != nil {
 		return nil, resp, err
 	}

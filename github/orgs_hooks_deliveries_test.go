@@ -110,7 +110,8 @@ func TestOrganizationsService_RedeliverHookDelivery(t *testing.T) {
 
 	mux.HandleFunc("/orgs/o/hooks/1/deliveries/1/attempts", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
-		fmt.Fprint(w, `{"id":1}`)
+		w.WriteHeader(http.StatusAccepted)
+		fmt.Fprint(w, `{}`)
 	})
 
 	ctx := t.Context()
@@ -119,7 +120,7 @@ func TestOrganizationsService_RedeliverHookDelivery(t *testing.T) {
 		t.Errorf("Organizations.RedeliverHookDelivery returned error: %v", err)
 	}
 
-	want := &HookDelivery{ID: new(int64(1))}
+	want := &HookDelivery{}
 	if !cmp.Equal(hook, want) {
 		t.Errorf("Organizations.RedeliverHookDelivery returned %+v, want %+v", hook, want)
 	}

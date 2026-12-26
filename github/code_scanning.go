@@ -7,8 +7,6 @@ package github
 
 import (
 	"context"
-	"encoding/json"
-	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -410,20 +408,10 @@ func (s *CodeScanningService) UploadSarif(ctx context.Context, owner, repo strin
 		return nil, nil, err
 	}
 
-	// This will always return an error without unmarshaling the data
-	resp, err := s.client.Do(req, nil)
-	// Even though there was an error, we still return the response
-	// in case the caller wants to inspect it further.
-	// However, if the error is AcceptedError, decode it below before
-	// returning from this function and closing the response body.
-	var acceptedError *AcceptedError
-	if !errors.As(err, &acceptedError) {
-		return nil, resp, err
-	}
 	var sarifID *SarifID
-	decErr := json.Unmarshal(acceptedError.Raw, &sarifID)
-	if decErr != nil {
-		return nil, resp, decErr
+	resp, err := s.client.doAccepted(req, &sarifID)
+	if err != nil {
+		return nil, resp, err
 	}
 
 	return sarifID, resp, nil

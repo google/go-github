@@ -142,16 +142,7 @@ func (s *SecurityAdvisoriesService) RequestCVE(ctx context.Context, owner, repo,
 		return nil, err
 	}
 
-	resp, err := s.client.Do(req, nil)
-	if err != nil {
-		if errors.As(err, new(*AcceptedError)) {
-			return resp, nil
-		}
-
-		return resp, err
-	}
-
-	return resp, nil
+	return s.client.doAccepted(req, nil)
 }
 
 // CreateTemporaryPrivateFork creates a temporary private fork to collaborate on fixing a security vulnerability in your repository.
