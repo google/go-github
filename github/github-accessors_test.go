@@ -41784,12 +41784,36 @@ func TestProjectV2ItemChange_GetArchivedAt(tt *testing.T) {
 	p.GetArchivedAt()
 }
 
+func TestProjectV2ItemChange_GetBody(tt *testing.T) {
+	tt.Parallel()
+	p := &ProjectV2ItemChange{}
+	p.GetBody()
+	p = nil
+	p.GetBody()
+}
+
+func TestProjectV2ItemChange_GetContentType(tt *testing.T) {
+	tt.Parallel()
+	p := &ProjectV2ItemChange{}
+	p.GetContentType()
+	p = nil
+	p.GetContentType()
+}
+
 func TestProjectV2ItemChange_GetFieldValue(tt *testing.T) {
 	tt.Parallel()
 	p := &ProjectV2ItemChange{}
 	p.GetFieldValue()
 	p = nil
 	p.GetFieldValue()
+}
+
+func TestProjectV2ItemChange_GetPreviousProjectsV2ItemNodeID(tt *testing.T) {
+	tt.Parallel()
+	p := &ProjectV2ItemChange{}
+	p.GetPreviousProjectsV2ItemNodeID()
+	p = nil
+	p.GetPreviousProjectsV2ItemNodeID()
 }
 
 func TestProjectV2ItemContent_GetDraftIssue(tt *testing.T) {
@@ -41906,6 +41930,28 @@ func TestProjectV2ItemFieldValue_GetValue(tt *testing.T) {
 	p.GetValue()
 	p = nil
 	p.GetValue()
+}
+
+func TestProjectV2ItemValueChange_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &ProjectV2ItemValueChange{From: &zeroValue}
+	p.GetFrom()
+	p = &ProjectV2ItemValueChange{}
+	p.GetFrom()
+	p = nil
+	p.GetFrom()
+}
+
+func TestProjectV2ItemValueChange_GetTo(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &ProjectV2ItemValueChange{To: &zeroValue}
+	p.GetTo()
+	p = &ProjectV2ItemValueChange{}
+	p.GetTo()
+	p = nil
+	p.GetTo()
 }
 
 func TestProjectV2StatusUpdate_GetBody(tt *testing.T) {

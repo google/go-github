@@ -33422,12 +33422,36 @@ func (p *ProjectV2ItemChange) GetArchivedAt() *ArchivedAt {
 	return p.ArchivedAt
 }
 
+// GetBody returns the Body field.
+func (p *ProjectV2ItemChange) GetBody() *ProjectV2ItemValueChange {
+	if p == nil {
+		return nil
+	}
+	return p.Body
+}
+
+// GetContentType returns the ContentType field.
+func (p *ProjectV2ItemChange) GetContentType() *ProjectV2ItemValueChange {
+	if p == nil {
+		return nil
+	}
+	return p.ContentType
+}
+
 // GetFieldValue returns the FieldValue field.
 func (p *ProjectV2ItemChange) GetFieldValue() *FieldValue {
 	if p == nil {
 		return nil
 	}
 	return p.FieldValue
+}
+
+// GetPreviousProjectsV2ItemNodeID returns the PreviousProjectsV2ItemNodeID field.
+func (p *ProjectV2ItemChange) GetPreviousProjectsV2ItemNodeID() *ProjectV2ItemValueChange {
+	if p == nil {
+		return nil
+	}
+	return p.PreviousProjectsV2ItemNodeID
 }
 
 // GetDraftIssue returns the DraftIssue field.
@@ -33532,6 +33556,22 @@ func (p *ProjectV2ItemFieldValue) GetValue() any {
 		return nil
 	}
 	return p.Value
+}
+
+// GetFrom returns the From field if it's non-nil, zero value otherwise.
+func (p *ProjectV2ItemValueChange) GetFrom() string {
+	if p == nil || p.From == nil {
+		return ""
+	}
+	return *p.From
+}
+
+// GetTo returns the To field if it's non-nil, zero value otherwise.
+func (p *ProjectV2ItemValueChange) GetTo() string {
+	if p == nil || p.To == nil {
+		return ""
+	}
+	return *p.To
 }
 
 // GetBody returns the Body field if it's non-nil, zero value otherwise.

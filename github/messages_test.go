@@ -1308,6 +1308,41 @@ func TestParseWebHook_Sponsorship(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_ProjectV2ItemChanges(t *testing.T) {
+	t.Parallel()
+	tests := map[string]struct {
+		changes string
+		want    *ProjectV2ItemChange
+	}{
+		"edited": {
+			changes: `{"body":{"from":"old","to":"new"}}`,
+			want:    &ProjectV2ItemChange{Body: &ProjectV2ItemValueChange{From: new("old"), To: new("new")}},
+		},
+		"converted": {
+			changes: `{"content_type":{"from":"DraftIssue","to":"Issue"}}`,
+			want:    &ProjectV2ItemChange{ContentType: &ProjectV2ItemValueChange{From: new("DraftIssue"), To: new("Issue")}},
+		},
+		"reordered": {
+			changes: `{"previous_projects_v2_item_node_id":{"from":"PVTI_1","to":null}}`,
+			want:    &ProjectV2ItemChange{PreviousProjectsV2ItemNodeID: &ProjectV2ItemValueChange{From: new("PVTI_1")}},
+		},
+	}
+	for action, test := range tests {
+		t.Run(action, func(t *testing.T) {
+			t.Parallel()
+			payload := fmt.Sprintf(`{"action":%q,"changes":%v}`, action, test.changes)
+			got, err := ParseWebHook("projects_v2_item", []byte(payload))
+			if err != nil {
+				t.Fatalf("ParseWebHook returned error: %v", err)
+			}
+			want := &ProjectV2ItemEvent{Action: new(action), Changes: test.want}
+			if diff := cmp.Diff(want, got); diff != "" {
+				t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)
+			}
+		})
+	}
+}
+
 func TestParseWebHook_DeploymentReviewRequestor(t *testing.T) {
 	t.Parallel()
 	payload := []byte(`{"action":"requested","environment":"production","requestor":{"login":"octocat","id":1}}`)

@@ -1233,6 +1233,19 @@ type ProjectV2ItemEvent struct {
 type ProjectV2ItemChange struct {
 	ArchivedAt *ArchivedAt `json:"archived_at,omitempty"`
 	FieldValue *FieldValue `json:"field_value,omitempty"`
+	// Body is set when the body of a draft issue was edited.
+	Body *ProjectV2ItemValueChange `json:"body,omitempty"`
+	// ContentType is set when a draft issue was converted to an issue.
+	ContentType *ProjectV2ItemValueChange `json:"content_type,omitempty"`
+	// PreviousProjectsV2ItemNodeID is set when the item was reordered. It holds
+	// the node ID of the item that comes before this one, if any.
+	PreviousProjectsV2ItemNodeID *ProjectV2ItemValueChange `json:"previous_projects_v2_item_node_id,omitempty"`
+}
+
+// ProjectV2ItemValueChange represents the old and new value of a project v2 item property.
+type ProjectV2ItemValueChange struct {
+	From *string `json:"from,omitempty"`
+	To   *string `json:"to,omitempty"`
 }
 
 // ArchivedAt represents an archiving date change.
