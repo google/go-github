@@ -25246,6 +25246,14 @@ func (i *IssuesEvent) GetSender() *User {
 	return i.Sender
 }
 
+// GetType returns the Type field.
+func (i *IssuesEvent) GetType() *IssueType {
+	if i == nil {
+		return nil
+	}
+	return i.Type
+}
+
 // GetIncompleteResults returns the IncompleteResults field if it's non-nil, zero value otherwise.
 func (i *IssuesSearchResult) GetIncompleteResults() bool {
 	if i == nil || i.IncompleteResults == nil {

@@ -1061,6 +1061,25 @@ func TestParseWebHook_InstallationRepositoriesRequester(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_IssuesType(t *testing.T) {
+	t.Parallel()
+	payload := `{"action":"untyped","issue":{"number":1,"type":null},"type":{"id":2,"name":"Bug"}}`
+
+	got, err := ParseWebHook("issues", []byte(payload))
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+
+	want := &IssuesEvent{
+		Action: new("untyped"),
+		Issue:  &Issue{Number: new(1)},
+		Type:   &IssueType{ID: new(int64(2)), Name: new("Bug")},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)
+	}
+}
+
 func TestParseWebHook_TeamNotificationSetting(t *testing.T) {
 	t.Parallel()
 	payload := `{
