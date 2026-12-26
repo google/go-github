@@ -37662,6 +37662,14 @@ func (r *RegistryPackageEvent) GetSender() *User {
 	return r.Sender
 }
 
+// GetIssueID returns the IssueID field.
+func (r *RelatedIssueRequest) GetIssueID() int64 {
+	if r == nil {
+		return 0
+	}
+	return r.IssueID
+}
+
 // GetBrowserDownloadURL returns the BrowserDownloadURL field if it's non-nil, zero value otherwise.
 func (r *ReleaseAsset) GetBrowserDownloadURL() string {
 	if r == nil || r.BrowserDownloadURL == nil {
