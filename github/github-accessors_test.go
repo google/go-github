@@ -54187,7 +54187,7 @@ func TestSCIMUserAttributes_GetExternalID(tt *testing.T) {
 
 func TestSCIMUserAttributes_GetGroups(tt *testing.T) {
 	tt.Parallel()
-	zeroValue := []string{}
+	zeroValue := []*SCIMUserGroup{}
 	s := &SCIMUserAttributes{Groups: zeroValue}
 	s.GetGroups()
 	s = &SCIMUserAttributes{}
@@ -54311,6 +54311,28 @@ func TestSCIMUserEmail_GetType(tt *testing.T) {
 func TestSCIMUserEmail_GetValue(tt *testing.T) {
 	tt.Parallel()
 	s := &SCIMUserEmail{}
+	s.GetValue()
+	s = nil
+	s.GetValue()
+}
+
+func TestSCIMUserGroup_GetDisplay(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SCIMUserGroup{Display: &zeroValue}
+	s.GetDisplay()
+	s = &SCIMUserGroup{}
+	s.GetDisplay()
+	s = nil
+	s.GetDisplay()
+}
+
+func TestSCIMUserGroup_GetValue(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SCIMUserGroup{Value: &zeroValue}
+	s.GetValue()
+	s = &SCIMUserGroup{}
 	s.GetValue()
 	s = nil
 	s.GetValue()

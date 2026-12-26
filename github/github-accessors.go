@@ -43535,7 +43535,7 @@ func (s *SCIMUserAttributes) GetExternalID() string {
 }
 
 // GetGroups returns the Groups slice if it's non-nil, nil otherwise.
-func (s *SCIMUserAttributes) GetGroups() []string {
+func (s *SCIMUserAttributes) GetGroups() []*SCIMUserGroup {
 	if s == nil || s.Groups == nil {
 		return nil
 	}
@@ -43636,6 +43636,22 @@ func (s *SCIMUserEmail) GetValue() string {
 		return ""
 	}
 	return s.Value
+}
+
+// GetDisplay returns the Display field if it's non-nil, zero value otherwise.
+func (s *SCIMUserGroup) GetDisplay() string {
+	if s == nil || s.Display == nil {
+		return ""
+	}
+	return *s.Display
+}
+
+// GetValue returns the Value field if it's non-nil, zero value otherwise.
+func (s *SCIMUserGroup) GetValue() string {
+	if s == nil || s.Value == nil {
+		return ""
+	}
+	return *s.Value
 }
 
 // GetFamilyName returns the FamilyName field.
