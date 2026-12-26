@@ -666,10 +666,11 @@ type ProjectColumnName struct {
 
 // TeamChange represents the changes when a team has been edited.
 type TeamChange struct {
-	Description *TeamDescription `json:"description,omitempty"`
-	Name        *TeamName        `json:"name,omitempty"`
-	Privacy     *TeamPrivacy     `json:"privacy,omitempty"`
-	Repository  *TeamRepository  `json:"repository,omitempty"`
+	Description         *TeamDescription         `json:"description,omitempty"`
+	Name                *TeamName                `json:"name,omitempty"`
+	Privacy             *TeamPrivacy             `json:"privacy,omitempty"`
+	NotificationSetting *TeamNotificationSetting `json:"notification_setting,omitempty"`
+	Repository          *TeamRepository          `json:"repository,omitempty"`
 }
 
 // TeamDescription represents a team description change.
@@ -684,6 +685,12 @@ type TeamName struct {
 
 // TeamPrivacy represents a team privacy change.
 type TeamPrivacy struct {
+	From *string `json:"from,omitempty"`
+}
+
+// TeamNotificationSetting represents a team notification setting change.
+type TeamNotificationSetting struct {
+	// From can be one of: "notifications_enabled", "notifications_disabled".
 	From *string `json:"from,omitempty"`
 }
 
