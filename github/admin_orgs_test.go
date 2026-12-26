@@ -60,6 +60,7 @@ func TestAdminService_RenameOrg(t *testing.T) {
 		testMethod(t, r, "PATCH")
 		want := &renameOrgRequest{Login: new("the-new-octocats")}
 		testJSONBody(t, r, want)
+		w.WriteHeader(http.StatusAccepted)
 		fmt.Fprint(w, `{"message":"Job queued to rename organization. It may take a few minutes to complete.","url":"https://<hostname>/api/v3/organizations/1"}`)
 	})
 
@@ -101,6 +102,7 @@ func TestAdminService_RenameOrgByName(t *testing.T) {
 		testMethod(t, r, "PATCH")
 		want := &renameOrgRequest{Login: new("the-new-octocats")}
 		testJSONBody(t, r, want)
+		w.WriteHeader(http.StatusAccepted)
 		fmt.Fprint(w, `{"message":"Job queued to rename organization. It may take a few minutes to complete.","url":"https://<hostname>/api/v3/organizations/1"}`)
 	})
 

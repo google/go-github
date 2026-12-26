@@ -772,6 +772,7 @@ func TestEnterpriseService_DeleteHostedRunner(t *testing.T) {
 
 	mux.HandleFunc("/enterprises/o/actions/hosted-runners/23", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "DELETE")
+		w.WriteHeader(http.StatusAccepted)
 		fmt.Fprint(w, `{
 			"id": 5,
 			"name": "My hosted ubuntu runner",

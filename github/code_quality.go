@@ -110,8 +110,8 @@ func (s *CodeQualityService) GetSetup(ctx context.Context, owner, repo string) (
 
 // UpdateSetup updates a code quality setup configuration for a repository.
 //
-// This method might return an AcceptedError and a status code of 202. This is because this is the status that GitHub
-// returns to signify that it has now scheduled the update in a background task.
+// A status code of 202 means that GitHub has scheduled the update in a background task. The response then holds the ID
+// and URL of the workflow run.
 //
 // GitHub API docs: https://docs.github.com/rest/code-quality/code-quality?apiVersion=2022-11-28#update-a-code-quality-setup-configuration
 //
@@ -125,7 +125,7 @@ func (s *CodeQualityService) UpdateSetup(ctx context.Context, owner, repo string
 	}
 
 	var result *CodeQualityUpdateSetupResponse
-	resp, err := s.client.Do(request, &result)
+	resp, err := s.client.doAccepted(request, &result)
 	if err != nil {
 		return nil, resp, err
 	}

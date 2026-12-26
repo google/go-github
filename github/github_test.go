@@ -5758,3 +5758,69 @@ func TestClient_apiPath(t *testing.T) {
 		})
 	}
 }
+
+func TestDoAccepted(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name    string
+		status  int
+		body    string
+		want    string
+		wantErr bool
+	}{
+		{name: "accepted", status: http.StatusAccepted, body: `{"name":"n"}`, want: "n"},
+		{name: "accepted with empty body", status: http.StatusAccepted, body: "\n"},
+		{name: "accepted with invalid body", status: http.StatusAccepted, body: "{", wantErr: true},
+		{name: "ok", status: http.StatusOK, body: `{"name":"n"}`, want: "n"},
+		{name: "not found", status: http.StatusNotFound, body: `{"message":"m"}`, wantErr: true},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+
+			mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
+				w.WriteHeader(tt.status)
+				fmt.Fprint(w, tt.body)
+			})
+
+			req, err := client.NewRequest(t.Context(), "POST", ".", nil)
+			assertNilError(t, err)
+
+			var got struct {
+				Name string `json:"name"`
+			}
+			resp, err := client.doAccepted(req, &got)
+			if (err != nil) != tt.wantErr {
+				t.Errorf("doAccepted returned error %v, wantErr = %v", err, tt.wantErr)
+			}
+			if resp == nil || resp.StatusCode != tt.status {
+				t.Errorf("doAccepted returned response %+v, want status %v", resp, tt.status)
+			}
+			if got.Name != tt.want {
+				t.Errorf("doAccepted decoded name %q, want %q", got.Name, tt.want)
+			}
+		})
+	}
+}
+
+func TestDoAccepted_nilValue(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusAccepted)
+		fmt.Fprint(w, `{"name":"n"}`)
+	})
+
+	req, err := client.NewRequest(t.Context(), "POST", ".", nil)
+	assertNilError(t, err)
+
+	resp, err := client.doAccepted(req, nil)
+	assertNilError(t, err)
+	if resp == nil || resp.StatusCode != http.StatusAccepted {
+		t.Errorf("doAccepted returned response %+v, want status %v", resp, http.StatusAccepted)
+	}
+}

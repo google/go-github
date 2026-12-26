@@ -200,7 +200,7 @@ func TestEnterpriseService_DeleteUserCodespaceInOrg(t *testing.T) {
 
 	mux.HandleFunc("/orgs/o1/members/u1/codespaces/c1", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "DELETE")
-		w.WriteHeader(http.StatusNoContent)
+		w.WriteHeader(http.StatusAccepted)
 	})
 
 	ctx := t.Context()

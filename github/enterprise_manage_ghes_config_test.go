@@ -577,7 +577,7 @@ func TestEnterpriseService_UploadLicense(t *testing.T) {
 	mux.HandleFunc("/manage/v1/config/license", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
 
-		w.WriteHeader(http.StatusNoContent)
+		w.WriteHeader(http.StatusAccepted)
 	})
 
 	ctx := t.Context()
@@ -600,9 +600,10 @@ func TestEnterpriseService_InitialConfig(t *testing.T) {
 		Password: "password",
 	}
 
-	mux.HandleFunc("/manage/v1/config/init", func(_ http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/manage/v1/config/init", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
 		testJSONBody(t, r, input)
+		w.WriteHeader(http.StatusAccepted)
 	})
 
 	ctx := t.Context()

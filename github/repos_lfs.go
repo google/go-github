@@ -23,7 +23,7 @@ func (s *RepositoriesService) EnableLFS(ctx context.Context, owner, repo string)
 		return nil, err
 	}
 
-	resp, err := s.client.Do(req, nil)
+	resp, err := s.client.doAccepted(req, nil)
 	if err != nil {
 		return resp, err
 	}

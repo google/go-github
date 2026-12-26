@@ -156,6 +156,7 @@ func TestCodespacesService_CreateInRepo(t *testing.T) {
 		testMethod(t, r, "POST")
 		testHeader(t, r, "Content-Type", "application/json")
 		testJSONBody(t, r, input)
+		w.WriteHeader(http.StatusAccepted)
 		fmt.Fprint(w, `{"id":1, "repository": {"id": 1296269}}`)
 	})
 
@@ -272,8 +273,9 @@ func TestCodespacesService_Delete(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	mux.HandleFunc("/user/codespaces/codespace_1", func(_ http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/user/codespaces/codespace_1", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "DELETE")
+		w.WriteHeader(http.StatusAccepted)
 	})
 
 	ctx := t.Context()
@@ -459,6 +461,7 @@ func TestCodespacesService_CreateFromPullRequest(t *testing.T) {
 	mux.HandleFunc("/repos/owner/repo/pulls/42/codespaces", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
 		testJSONBody(t, r, input)
+		w.WriteHeader(http.StatusAccepted)
 		fmt.Fprint(w, `{"id":1, "repository": {"id": 1}}`)
 	})
 
@@ -509,6 +512,7 @@ func TestCodespacesService_Create(t *testing.T) {
 	mux.HandleFunc("/user/codespaces", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
 		testJSONBody(t, r, input)
+		w.WriteHeader(http.StatusAccepted)
 		fmt.Fprint(w, `{"id":1,"repository":{"id":111}}`)
 	})
 
@@ -659,6 +663,7 @@ func TestCodespacesService_ExportCodespace(t *testing.T) {
 
 	mux.HandleFunc("/user/codespaces/codespace_1/exports", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
+		w.WriteHeader(http.StatusAccepted)
 		fmt.Fprint(w, `{
 			"state": "succeeded",
 			"completed_at": `+referenceTimeStr+`,

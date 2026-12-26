@@ -1495,6 +1495,7 @@ func TestCodeScanningService_UpdateDefaultSetupConfiguration(t *testing.T) {
 	mux.HandleFunc("/repos/o/r/code-scanning/default-setup", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PATCH")
 		testJSONBody(t, r, body)
+		w.WriteHeader(http.StatusAccepted)
 		_, err := fmt.Fprint(w, `{
 		"run_id": 5301214200,
 		"run_url": "https://api.github.com/repos/o/r/actions/runs/5301214200"
