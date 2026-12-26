@@ -31392,6 +31392,14 @@ func TestIssuesEvent_GetSender(tt *testing.T) {
 	i.GetSender()
 }
 
+func TestIssuesEvent_GetType(tt *testing.T) {
+	tt.Parallel()
+	i := &IssuesEvent{}
+	i.GetType()
+	i = nil
+	i.GetType()
+}
+
 func TestIssuesSearchResult_GetIncompleteResults(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue bool
