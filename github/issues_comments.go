@@ -184,3 +184,39 @@ func (s *IssuesService) DeleteComment(ctx context.Context, owner, repo string, c
 	}
 	return s.client.Do(req, nil)
 }
+
+// PinComment pins an issue comment.
+//
+// GitHub API docs: https://docs.github.com/rest/issues/comments?apiVersion=2022-11-28#pin-an-issue-comment
+//
+//meta:operation PUT /repos/{owner}/{repo}/issues/comments/{comment_id}/pin
+func (s *IssuesService) PinComment(ctx context.Context, owner, repo string, commentID int64) (*IssueComment, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/issues/comments/%v/pin", owner, repo, commentID)
+	req, err := s.client.NewRequest(ctx, "PUT", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var c *IssueComment
+	resp, err := s.client.Do(req, &c)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return c, resp, nil
+}
+
+// UnpinComment unpins an issue comment.
+//
+// GitHub API docs: https://docs.github.com/rest/issues/comments?apiVersion=2022-11-28#unpin-an-issue-comment
+//
+//meta:operation DELETE /repos/{owner}/{repo}/issues/comments/{comment_id}/pin
+func (s *IssuesService) UnpinComment(ctx context.Context, owner, repo string, commentID int64) (*Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/issues/comments/%v/pin", owner, repo, commentID)
+	req, err := s.client.NewRequest(ctx, "DELETE", u, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return s.client.Do(req, nil)
+}

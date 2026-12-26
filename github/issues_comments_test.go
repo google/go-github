@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"net/http"
 	"testing"
+	"time"
 
 	"github.com/google/go-cmp/cmp"
 )
@@ -277,4 +278,71 @@ func TestIssuesService_DeleteComment_invalidOwner(t *testing.T) {
 	ctx := t.Context()
 	_, err := client.Issues.DeleteComment(ctx, "%", "r", 1)
 	testURLParseError(t, err)
+}
+
+func TestIssuesService_PinComment(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/issues/comments/1/pin", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "PUT")
+		fmt.Fprint(w, `{"id":1,"pin":{"pinned_at":"2011-04-14T16:00:49Z","pinned_by":{"id":2}}}`)
+	})
+
+	ctx := t.Context()
+	comment, _, err := client.Issues.PinComment(ctx, "o", "r", 1)
+	if err != nil {
+		t.Errorf("Issues.PinComment returned error: %v", err)
+	}
+
+	want := &IssueComment{
+		ID: new(int64(1)),
+		Pin: &PinnedIssueComment{
+			PinnedAt: &Timestamp{time.Date(2011, time.April, 14, 16, 0, 49, 0, time.UTC)},
+			PinnedBy: &User{ID: new(int64(2))},
+		},
+	}
+	if !cmp.Equal(comment, want) {
+		t.Errorf("Issues.PinComment returned %+v, want %+v", comment, want)
+	}
+
+	const methodName = "PinComment"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Issues.PinComment(ctx, "\n", "\n", -1)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Issues.PinComment(ctx, "o", "r", 1)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestIssuesService_UnpinComment(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/issues/comments/1/pin", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "DELETE")
+		w.WriteHeader(http.StatusNoContent)
+	})
+
+	ctx := t.Context()
+	_, err := client.Issues.UnpinComment(ctx, "o", "r", 1)
+	if err != nil {
+		t.Errorf("Issues.UnpinComment returned error: %v", err)
+	}
+
+	const methodName = "UnpinComment"
+	testBadOptions(t, methodName, func() (err error) {
+		_, err = client.Issues.UnpinComment(ctx, "\n", "\n", -1)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		return client.Issues.UnpinComment(ctx, "o", "r", 1)
+	})
 }
