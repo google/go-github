@@ -50,6 +50,9 @@ type CustomProperty struct {
 	AllowedValues []string `json:"allowed_values,omitempty"`
 	// Who can edit the values of the property. Can be one of: org_actors, org_and_repo_actors, nil (null).
 	ValuesEditableBy *string `json:"values_editable_by,omitempty"`
+	// Regex is a regular expression (RE2 syntax) that values of the property must match.
+	// It is only supported for properties with a ValueType of string.
+	Regex *string `json:"regex,omitempty"`
 }
 
 // DefaultValueString returns the DefaultValue as a string if the ValueType is string or single_select or url.

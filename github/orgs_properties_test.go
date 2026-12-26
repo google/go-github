@@ -53,7 +53,8 @@ func TestOrganizationsService_GetAllCustomProperties(t *testing.T) {
   },
   {
     "property_name": "service",
-    "value_type": "string"
+    "value_type": "string",
+    "regex": "^[a-z0-9-]+$"
   },
   {
     "property_name": "team",
@@ -99,6 +100,7 @@ func TestOrganizationsService_GetAllCustomProperties(t *testing.T) {
 		{
 			PropertyName: new("service"),
 			ValueType:    PropertyValueTypeString,
+			Regex:        new("^[a-z0-9-]+$"),
 		},
 		{
 			PropertyName: new("team"),
@@ -146,6 +148,7 @@ func TestOrganizationsService_CreateOrUpdateCustomProperties(t *testing.T) {
 			{
 				PropertyName: new("service"),
 				ValueType:    PropertyValueTypeString,
+				Regex:        new("^[a-z0-9-]+$"),
 			},
 		},
 	}
@@ -162,7 +165,8 @@ func TestOrganizationsService_CreateOrUpdateCustomProperties(t *testing.T) {
         },
         {
           "property_name": "service",
-          "value_type": "string"
+          "value_type": "string",
+          "regex": "^[a-z0-9-]+$"
         }
         ]`)
 	})
@@ -183,6 +187,7 @@ func TestOrganizationsService_CreateOrUpdateCustomProperties(t *testing.T) {
 		{
 			PropertyName: new("service"),
 			ValueType:    PropertyValueTypeString,
+			Regex:        new("^[a-z0-9-]+$"),
 		},
 	}
 

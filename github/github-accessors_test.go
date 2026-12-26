@@ -19311,6 +19311,17 @@ func TestCustomProperty_GetPropertyName(tt *testing.T) {
 	c.GetPropertyName()
 }
 
+func TestCustomProperty_GetRegex(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CustomProperty{Regex: &zeroValue}
+	c.GetRegex()
+	c = &CustomProperty{}
+	c.GetRegex()
+	c = nil
+	c.GetRegex()
+}
+
 func TestCustomProperty_GetRequired(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue bool
