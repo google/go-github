@@ -3998,6 +3998,14 @@ func (b *BranchProtectionRule) GetCreatedAt() Timestamp {
 	return *b.CreatedAt
 }
 
+// GetCreateProtected returns the CreateProtected field if it's non-nil, zero value otherwise.
+func (b *BranchProtectionRule) GetCreateProtected() bool {
+	if b == nil || b.CreateProtected == nil {
+		return false
+	}
+	return *b.CreateProtected
+}
+
 // GetDismissStaleReviewsOnPush returns the DismissStaleReviewsOnPush field if it's non-nil, zero value otherwise.
 func (b *BranchProtectionRule) GetDismissStaleReviewsOnPush() bool {
 	if b == nil || b.DismissStaleReviewsOnPush == nil {
@@ -4028,6 +4036,22 @@ func (b *BranchProtectionRule) GetLinearHistoryRequirementEnforcementLevel() str
 		return ""
 	}
 	return *b.LinearHistoryRequirementEnforcementLevel
+}
+
+// GetLockAllowsForkSync returns the LockAllowsForkSync field if it's non-nil, zero value otherwise.
+func (b *BranchProtectionRule) GetLockAllowsForkSync() bool {
+	if b == nil || b.LockAllowsForkSync == nil {
+		return false
+	}
+	return *b.LockAllowsForkSync
+}
+
+// GetLockBranchEnforcementLevel returns the LockBranchEnforcementLevel field if it's non-nil, zero value otherwise.
+func (b *BranchProtectionRule) GetLockBranchEnforcementLevel() string {
+	if b == nil || b.LockBranchEnforcementLevel == nil {
+		return ""
+	}
+	return *b.LockBranchEnforcementLevel
 }
 
 // GetMergeQueueEnforcementLevel returns the MergeQueueEnforcementLevel field if it's non-nil, zero value otherwise.
@@ -27270,12 +27294,28 @@ func (l *Location) GetStartLine() int {
 	return *l.StartLine
 }
 
+// GetFrom returns the From field if it's non-nil, zero value otherwise.
+func (l *LockAllowsForkSyncChanges) GetFrom() bool {
+	if l == nil || l.From == nil {
+		return false
+	}
+	return *l.From
+}
+
 // GetEnabled returns the Enabled field if it's non-nil, zero value otherwise.
 func (l *LockBranch) GetEnabled() bool {
 	if l == nil || l.Enabled == nil {
 		return false
 	}
 	return *l.Enabled
+}
+
+// GetFrom returns the From field if it's non-nil, zero value otherwise.
+func (l *LockBranchEnforcementLevelChanges) GetFrom() string {
+	if l == nil || l.From == nil {
+		return ""
+	}
+	return *l.From
 }
 
 // GetLockReason returns the LockReason field if it's non-nil, zero value otherwise.
@@ -33932,6 +33972,22 @@ func (p *ProtectionChanges) GetLinearHistoryRequirementEnforcementLevel() *Linea
 		return nil
 	}
 	return p.LinearHistoryRequirementEnforcementLevel
+}
+
+// GetLockAllowsForkSync returns the LockAllowsForkSync field.
+func (p *ProtectionChanges) GetLockAllowsForkSync() *LockAllowsForkSyncChanges {
+	if p == nil {
+		return nil
+	}
+	return p.LockAllowsForkSync
+}
+
+// GetLockBranchEnforcementLevel returns the LockBranchEnforcementLevel field.
+func (p *ProtectionChanges) GetLockBranchEnforcementLevel() *LockBranchEnforcementLevelChanges {
+	if p == nil {
+		return nil
+	}
+	return p.LockBranchEnforcementLevel
 }
 
 // GetPullRequestReviewsEnforcementLevel returns the PullRequestReviewsEnforcementLevel field.

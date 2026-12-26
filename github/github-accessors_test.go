@@ -5004,6 +5004,17 @@ func TestBranchProtectionRule_GetCreatedAt(tt *testing.T) {
 	b.GetCreatedAt()
 }
 
+func TestBranchProtectionRule_GetCreateProtected(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	b := &BranchProtectionRule{CreateProtected: &zeroValue}
+	b.GetCreateProtected()
+	b = &BranchProtectionRule{}
+	b.GetCreateProtected()
+	b = nil
+	b.GetCreateProtected()
+}
+
 func TestBranchProtectionRule_GetDismissStaleReviewsOnPush(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue bool
@@ -5046,6 +5057,28 @@ func TestBranchProtectionRule_GetLinearHistoryRequirementEnforcementLevel(tt *te
 	b.GetLinearHistoryRequirementEnforcementLevel()
 	b = nil
 	b.GetLinearHistoryRequirementEnforcementLevel()
+}
+
+func TestBranchProtectionRule_GetLockAllowsForkSync(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	b := &BranchProtectionRule{LockAllowsForkSync: &zeroValue}
+	b.GetLockAllowsForkSync()
+	b = &BranchProtectionRule{}
+	b.GetLockAllowsForkSync()
+	b = nil
+	b.GetLockAllowsForkSync()
+}
+
+func TestBranchProtectionRule_GetLockBranchEnforcementLevel(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	b := &BranchProtectionRule{LockBranchEnforcementLevel: &zeroValue}
+	b.GetLockBranchEnforcementLevel()
+	b = &BranchProtectionRule{}
+	b.GetLockBranchEnforcementLevel()
+	b = nil
+	b.GetLockBranchEnforcementLevel()
 }
 
 func TestBranchProtectionRule_GetMergeQueueEnforcementLevel(tt *testing.T) {
@@ -33928,6 +33961,17 @@ func TestLocation_GetStartLine(tt *testing.T) {
 	l.GetStartLine()
 }
 
+func TestLockAllowsForkSyncChanges_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	l := &LockAllowsForkSyncChanges{From: &zeroValue}
+	l.GetFrom()
+	l = &LockAllowsForkSyncChanges{}
+	l.GetFrom()
+	l = nil
+	l.GetFrom()
+}
+
 func TestLockBranch_GetEnabled(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue bool
@@ -33937,6 +33981,17 @@ func TestLockBranch_GetEnabled(tt *testing.T) {
 	l.GetEnabled()
 	l = nil
 	l.GetEnabled()
+}
+
+func TestLockBranchEnforcementLevelChanges_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	l := &LockBranchEnforcementLevelChanges{From: &zeroValue}
+	l.GetFrom()
+	l = &LockBranchEnforcementLevelChanges{}
+	l.GetFrom()
+	l = nil
+	l.GetFrom()
 }
 
 func TestLockIssueRequest_GetLockReason(tt *testing.T) {
@@ -42363,6 +42418,22 @@ func TestProtectionChanges_GetLinearHistoryRequirementEnforcementLevel(tt *testi
 	p.GetLinearHistoryRequirementEnforcementLevel()
 	p = nil
 	p.GetLinearHistoryRequirementEnforcementLevel()
+}
+
+func TestProtectionChanges_GetLockAllowsForkSync(tt *testing.T) {
+	tt.Parallel()
+	p := &ProtectionChanges{}
+	p.GetLockAllowsForkSync()
+	p = nil
+	p.GetLockAllowsForkSync()
+}
+
+func TestProtectionChanges_GetLockBranchEnforcementLevel(tt *testing.T) {
+	tt.Parallel()
+	p := &ProtectionChanges{}
+	p.GetLockBranchEnforcementLevel()
+	p = nil
+	p.GetLockBranchEnforcementLevel()
 }
 
 func TestProtectionChanges_GetPullRequestReviewsEnforcementLevel(tt *testing.T) {

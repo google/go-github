@@ -1125,6 +1125,9 @@ type BranchProtectionRule struct {
 	AuthorizedActorsOnly                     *bool      `json:"authorized_actors_only,omitempty"`
 	AuthorizedActorNames                     []string   `json:"authorized_actor_names,omitempty"`
 	RequireLastPushApproval                  *bool      `json:"require_last_push_approval,omitempty"`
+	CreateProtected                          *bool      `json:"create_protected,omitempty"`
+	LockBranchEnforcementLevel               *string    `json:"lock_branch_enforcement_level,omitempty"`
+	LockAllowsForkSync                       *bool      `json:"lock_allows_fork_sync,omitempty"`
 }
 
 // ProtectionChanges represents the changes to the rule if the BranchProtection was edited.
@@ -1145,6 +1148,8 @@ type ProtectionChanges struct {
 	RequiredStatusChecksEnforcementLevel     *RequiredStatusChecksEnforcementLevelChanges     `json:"required_status_checks_enforcement_level,omitempty"`
 	SignatureRequirementEnforcementLevel     *SignatureRequirementEnforcementLevelChanges     `json:"signature_requirement_enforcement_level,omitempty"`
 	RequireLastPushApproval                  *RequireLastPushApprovalChanges                  `json:"require_last_push_approval,omitempty"`
+	LockBranchEnforcementLevel               *LockBranchEnforcementLevelChanges               `json:"lock_branch_enforcement_level,omitempty"`
+	LockAllowsForkSync                       *LockAllowsForkSyncChanges                       `json:"lock_allows_fork_sync,omitempty"`
 }
 
 // AdminEnforcedChanges represents the changes made to the AdminEnforced policy.
@@ -1224,6 +1229,16 @@ type SignatureRequirementEnforcementLevelChanges struct {
 
 // RequireLastPushApprovalChanges represents the changes made to the RequireLastPushApproval policy.
 type RequireLastPushApprovalChanges struct {
+	From *bool `json:"from,omitempty"`
+}
+
+// LockBranchEnforcementLevelChanges represents the changes made to the LockBranchEnforcementLevel policy.
+type LockBranchEnforcementLevelChanges struct {
+	From *string `json:"from,omitempty"`
+}
+
+// LockAllowsForkSyncChanges represents the changes made to the LockAllowsForkSync policy.
+type LockAllowsForkSyncChanges struct {
 	From *bool `json:"from,omitempty"`
 }
 
