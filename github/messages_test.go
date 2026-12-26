@@ -907,6 +907,45 @@ func TestParseWebHook_MemberEditedOldPermission(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_BranchProtectionRuleLock(t *testing.T) {
+	t.Parallel()
+	payload := []byte(`{
+		"action": "edited",
+		"rule": {
+			"id": 1,
+			"create_protected": false,
+			"lock_branch_enforcement_level": "off",
+			"lock_allows_fork_sync": false
+		},
+		"changes": {
+			"lock_branch_enforcement_level": {"from": "everyone"},
+			"lock_allows_fork_sync": {"from": true}
+		}
+	}`)
+
+	got, err := ParseWebHook("branch_protection_rule", payload)
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+
+	want := &BranchProtectionRuleEvent{
+		Action: new("edited"),
+		Rule: &BranchProtectionRule{
+			ID:                         new(int64(1)),
+			CreateProtected:            new(false),
+			LockBranchEnforcementLevel: new("off"),
+			LockAllowsForkSync:         new(false),
+		},
+		Changes: &ProtectionChanges{
+			LockBranchEnforcementLevel: &LockBranchEnforcementLevelChanges{From: new("everyone")},
+			LockAllowsForkSync:         &LockAllowsForkSyncChanges{From: new(true)},
+		},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)
+	}
+}
+
 func TestParseWebHook_OrganizationActions(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
