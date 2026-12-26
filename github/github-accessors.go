@@ -49102,6 +49102,22 @@ func (u *UpdateOrganizationPrivateRegistry) GetVisibility() *PrivateRegistryVisi
 	return u.Visibility
 }
 
+// GetExpiry returns the Expiry field if it's non-nil, zero value otherwise.
+func (u *UpdateOrgInteractionRestrictionsRequest) GetExpiry() string {
+	if u == nil || u.Expiry == nil {
+		return ""
+	}
+	return *u.Expiry
+}
+
+// GetLimit returns the Limit field.
+func (u *UpdateOrgInteractionRestrictionsRequest) GetLimit() string {
+	if u == nil {
+		return ""
+	}
+	return u.Limit
+}
+
 // GetBuildType returns the BuildType field if it's non-nil, zero value otherwise.
 func (u *UpdatePagesGHESRequest) GetBuildType() string {
 	if u == nil || u.BuildType == nil {
@@ -49452,6 +49468,22 @@ func (u *UpdateReleaseRequest) GetTargetCommitish() string {
 		return ""
 	}
 	return *u.TargetCommitish
+}
+
+// GetExpiry returns the Expiry field if it's non-nil, zero value otherwise.
+func (u *UpdateRepoInteractionRestrictionsRequest) GetExpiry() string {
+	if u == nil || u.Expiry == nil {
+		return ""
+	}
+	return *u.Expiry
+}
+
+// GetLimit returns the Limit field.
+func (u *UpdateRepoInteractionRestrictionsRequest) GetLimit() string {
+	if u == nil {
+		return ""
+	}
+	return u.Limit
 }
 
 // GetAllowAutoMerge returns the AllowAutoMerge field if it's non-nil, zero value otherwise.

@@ -10,6 +10,20 @@ import (
 	"fmt"
 )
 
+// UpdateOrgInteractionRestrictionsRequest represents the request body for
+// setting the interaction restrictions for an organization.
+type UpdateOrgInteractionRestrictionsRequest struct {
+	// Limit specifies the group of GitHub users who can comment, open issues, or create pull requests
+	// in public repositories of the given organization.
+	// Possible values are: "existing_users", "contributors_only", "collaborators_only".
+	Limit string `json:"limit"`
+
+	// Expiry specifies the duration of the interaction restriction.
+	// Possible values are: "one_day", "three_days", "one_week", "one_month", "six_months".
+	// The default is "one_day".
+	Expiry *string `json:"expiry,omitempty"`
+}
+
 // GetRestrictionsForOrg fetches the interaction restrictions for an organization.
 //
 // GitHub API docs: https://docs.github.com/rest/interactions/orgs?apiVersion=2022-11-28#get-interaction-restrictions-for-an-organization
@@ -35,19 +49,13 @@ func (s *InteractionsService) GetRestrictionsForOrg(ctx context.Context, organiz
 
 // UpdateRestrictionsForOrg adds or updates the interaction restrictions for an organization.
 //
-// limit specifies the group of GitHub users who can comment, open issues, or create pull requests
-// in public repositories for the given organization.
-// Possible values are: "existing_users", "contributors_only", "collaborators_only".
-//
 // GitHub API docs: https://docs.github.com/rest/interactions/orgs?apiVersion=2022-11-28#set-interaction-restrictions-for-an-organization
 //
 //meta:operation PUT /orgs/{org}/interaction-limits
-func (s *InteractionsService) UpdateRestrictionsForOrg(ctx context.Context, organization, limit string) (*InteractionRestriction, *Response, error) {
+func (s *InteractionsService) UpdateRestrictionsForOrg(ctx context.Context, organization string, body UpdateOrgInteractionRestrictionsRequest) (*InteractionRestriction, *Response, error) {
 	u := fmt.Sprintf("orgs/%v/interaction-limits", organization)
 
-	interaction := &InteractionRestriction{Limit: &limit}
-
-	req, err := s.client.NewRequest(ctx, "PUT", u, interaction)
+	req, err := s.client.NewRequest(ctx, "PUT", u, body)
 	if err != nil {
 		return nil, nil, err
 	}

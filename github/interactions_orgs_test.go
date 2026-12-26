@@ -53,7 +53,10 @@ func TestInteractionsService_UpdateRestrictionsForOrg(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &InteractionRestriction{Limit: new("existing_users")}
+	input := UpdateOrgInteractionRestrictionsRequest{
+		Limit:  "existing_users",
+		Expiry: new("one_month"),
+	}
 
 	mux.HandleFunc("/orgs/o/interaction-limits", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
@@ -63,7 +66,7 @@ func TestInteractionsService_UpdateRestrictionsForOrg(t *testing.T) {
 	})
 
 	ctx := t.Context()
-	organizationInteractions, _, err := client.Interactions.UpdateRestrictionsForOrg(ctx, "o", input.GetLimit())
+	organizationInteractions, _, err := client.Interactions.UpdateRestrictionsForOrg(ctx, "o", input)
 	if err != nil {
 		t.Errorf("Interactions.UpdateRestrictionsForOrg returned error: %v", err)
 	}
@@ -75,12 +78,12 @@ func TestInteractionsService_UpdateRestrictionsForOrg(t *testing.T) {
 
 	const methodName = "UpdateRestrictionsForOrg"
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, err = client.Interactions.UpdateRestrictionsForOrg(ctx, "\n", input.GetLimit())
+		_, _, err = client.Interactions.UpdateRestrictionsForOrg(ctx, "\n", input)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		got, resp, err := client.Interactions.UpdateRestrictionsForOrg(ctx, "o", input.GetLimit())
+		got, resp, err := client.Interactions.UpdateRestrictionsForOrg(ctx, "o", input)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}
