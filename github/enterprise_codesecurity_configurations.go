@@ -8,7 +8,6 @@ package github
 import (
 	"context"
 	"fmt"
-	"net/http"
 )
 
 // ListEnterpriseCodeSecurityConfigurationOptions specifies optional parameters to get security configurations for enterprises.
@@ -175,11 +174,7 @@ func (s *EnterpriseService) AttachCodeSecurityConfigurationToRepositories(ctx co
 	if err != nil {
 		return nil, err
 	}
-	resp, err := s.client.Do(req, nil)
-	if err != nil && (resp == nil || resp.StatusCode != http.StatusAccepted) { // StatusAccepted(202) is the expected status code as job is queued for processing
-		return resp, err
-	}
-	return resp, nil
+	return s.client.doAccepted(req, nil)
 }
 
 // SetDefaultCodeSecurityConfiguration sets a code security configuration as a default for an enterprise.
