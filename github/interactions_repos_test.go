@@ -53,7 +53,10 @@ func TestInteractionsService_UpdateRestrictionsForRepo(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &InteractionRestriction{Limit: new("existing_users")}
+	input := UpdateRepoInteractionRestrictionsRequest{
+		Limit:  "existing_users",
+		Expiry: new("one_month"),
+	}
 
 	mux.HandleFunc("/repos/o/r/interaction-limits", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
@@ -63,7 +66,7 @@ func TestInteractionsService_UpdateRestrictionsForRepo(t *testing.T) {
 	})
 
 	ctx := t.Context()
-	repoInteractions, _, err := client.Interactions.UpdateRestrictionsForRepo(ctx, "o", "r", input.GetLimit())
+	repoInteractions, _, err := client.Interactions.UpdateRestrictionsForRepo(ctx, "o", "r", input)
 	if err != nil {
 		t.Errorf("Interactions.UpdateRestrictionsForRepo returned error: %v", err)
 	}
@@ -75,12 +78,12 @@ func TestInteractionsService_UpdateRestrictionsForRepo(t *testing.T) {
 
 	const methodName = "UpdateRestrictionsForRepo"
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, err = client.Interactions.UpdateRestrictionsForRepo(ctx, "\n", "\n", input.GetLimit())
+		_, _, err = client.Interactions.UpdateRestrictionsForRepo(ctx, "\n", "\n", input)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		got, resp, err := client.Interactions.UpdateRestrictionsForRepo(ctx, "o", "r", input.GetLimit())
+		got, resp, err := client.Interactions.UpdateRestrictionsForRepo(ctx, "o", "r", input)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}

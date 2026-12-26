@@ -61341,6 +61341,25 @@ func TestUpdateOrganizationPrivateRegistry_GetVisibility(tt *testing.T) {
 	u.GetVisibility()
 }
 
+func TestUpdateOrgInteractionRestrictionsRequest_GetExpiry(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateOrgInteractionRestrictionsRequest{Expiry: &zeroValue}
+	u.GetExpiry()
+	u = &UpdateOrgInteractionRestrictionsRequest{}
+	u.GetExpiry()
+	u = nil
+	u.GetExpiry()
+}
+
+func TestUpdateOrgInteractionRestrictionsRequest_GetLimit(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateOrgInteractionRestrictionsRequest{}
+	u.GetLimit()
+	u = nil
+	u.GetLimit()
+}
+
 func TestUpdatePagesGHESRequest_GetBuildType(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -61793,6 +61812,25 @@ func TestUpdateReleaseRequest_GetTargetCommitish(tt *testing.T) {
 	u.GetTargetCommitish()
 	u = nil
 	u.GetTargetCommitish()
+}
+
+func TestUpdateRepoInteractionRestrictionsRequest_GetExpiry(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepoInteractionRestrictionsRequest{Expiry: &zeroValue}
+	u.GetExpiry()
+	u = &UpdateRepoInteractionRestrictionsRequest{}
+	u.GetExpiry()
+	u = nil
+	u.GetExpiry()
+}
+
+func TestUpdateRepoInteractionRestrictionsRequest_GetLimit(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateRepoInteractionRestrictionsRequest{}
+	u.GetLimit()
+	u = nil
+	u.GetLimit()
 }
 
 func TestUpdateRepositoryRequest_GetAllowAutoMerge(tt *testing.T) {
