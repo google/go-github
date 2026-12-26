@@ -4445,72 +4445,6 @@ func TestAuthorizationApp_GetURL(tt *testing.T) {
 	a.GetURL()
 }
 
-func TestAuthorizationRequest_GetClientID(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	a := &AuthorizationRequest{ClientID: &zeroValue}
-	a.GetClientID()
-	a = &AuthorizationRequest{}
-	a.GetClientID()
-	a = nil
-	a.GetClientID()
-}
-
-func TestAuthorizationRequest_GetClientSecret(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	a := &AuthorizationRequest{ClientSecret: &zeroValue}
-	a.GetClientSecret()
-	a = &AuthorizationRequest{}
-	a.GetClientSecret()
-	a = nil
-	a.GetClientSecret()
-}
-
-func TestAuthorizationRequest_GetFingerprint(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	a := &AuthorizationRequest{Fingerprint: &zeroValue}
-	a.GetFingerprint()
-	a = &AuthorizationRequest{}
-	a.GetFingerprint()
-	a = nil
-	a.GetFingerprint()
-}
-
-func TestAuthorizationRequest_GetNote(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	a := &AuthorizationRequest{Note: &zeroValue}
-	a.GetNote()
-	a = &AuthorizationRequest{}
-	a.GetNote()
-	a = nil
-	a.GetNote()
-}
-
-func TestAuthorizationRequest_GetNoteURL(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	a := &AuthorizationRequest{NoteURL: &zeroValue}
-	a.GetNoteURL()
-	a = &AuthorizationRequest{}
-	a.GetNoteURL()
-	a = nil
-	a.GetNoteURL()
-}
-
-func TestAuthorizationRequest_GetScopes(tt *testing.T) {
-	tt.Parallel()
-	zeroValue := []Scope{}
-	a := &AuthorizationRequest{Scopes: zeroValue}
-	a.GetScopes()
-	a = &AuthorizationRequest{}
-	a.GetScopes()
-	a = nil
-	a.GetScopes()
-}
-
 func TestAuthorizationUpdateRequest_GetAddScopes(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []string{}
@@ -58206,6 +58140,14 @@ func TestTeamChange_GetName(tt *testing.T) {
 	t.GetName()
 }
 
+func TestTeamChange_GetNotificationSetting(tt *testing.T) {
+	tt.Parallel()
+	t := &TeamChange{}
+	t.GetNotificationSetting()
+	t = nil
+	t.GetNotificationSetting()
+}
+
 func TestTeamChange_GetPrivacy(tt *testing.T) {
 	tt.Parallel()
 	t := &TeamChange{}
@@ -58608,6 +58550,17 @@ func TestTeamName_GetFrom(tt *testing.T) {
 	t := &TeamName{From: &zeroValue}
 	t.GetFrom()
 	t = &TeamName{}
+	t.GetFrom()
+	t = nil
+	t.GetFrom()
+}
+
+func TestTeamNotificationSetting_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	t := &TeamNotificationSetting{From: &zeroValue}
+	t.GetFrom()
+	t = &TeamNotificationSetting{}
 	t.GetFrom()
 	t = nil
 	t.GetFrom()

@@ -1080,6 +1080,31 @@ func TestParseWebHook_IssuesType(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_TeamNotificationSetting(t *testing.T) {
+	t.Parallel()
+	payload := `{
+		"action": "edited",
+		"changes": {"notification_setting": {"from": "notifications_enabled"}},
+		"team": {"id": 1, "notification_setting": "notifications_disabled"}
+	}`
+
+	got, err := ParseWebHook("team", []byte(payload))
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+
+	want := &TeamEvent{
+		Action: new("edited"),
+		Changes: &TeamChange{
+			NotificationSetting: &TeamNotificationSetting{From: new("notifications_enabled")},
+		},
+		Team: &Team{ID: new(int64(1)), NotificationSetting: new("notifications_disabled")},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)
+	}
+}
+
 func TestParseWebHook_EditedChanges(t *testing.T) {
 	t.Parallel()
 	tests := []struct {

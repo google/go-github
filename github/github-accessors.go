@@ -3550,54 +3550,6 @@ func (a *AuthorizationApp) GetURL() string {
 	return *a.URL
 }
 
-// GetClientID returns the ClientID field if it's non-nil, zero value otherwise.
-func (a *AuthorizationRequest) GetClientID() string {
-	if a == nil || a.ClientID == nil {
-		return ""
-	}
-	return *a.ClientID
-}
-
-// GetClientSecret returns the ClientSecret field if it's non-nil, zero value otherwise.
-func (a *AuthorizationRequest) GetClientSecret() string {
-	if a == nil || a.ClientSecret == nil {
-		return ""
-	}
-	return *a.ClientSecret
-}
-
-// GetFingerprint returns the Fingerprint field if it's non-nil, zero value otherwise.
-func (a *AuthorizationRequest) GetFingerprint() string {
-	if a == nil || a.Fingerprint == nil {
-		return ""
-	}
-	return *a.Fingerprint
-}
-
-// GetNote returns the Note field if it's non-nil, zero value otherwise.
-func (a *AuthorizationRequest) GetNote() string {
-	if a == nil || a.Note == nil {
-		return ""
-	}
-	return *a.Note
-}
-
-// GetNoteURL returns the NoteURL field if it's non-nil, zero value otherwise.
-func (a *AuthorizationRequest) GetNoteURL() string {
-	if a == nil || a.NoteURL == nil {
-		return ""
-	}
-	return *a.NoteURL
-}
-
-// GetScopes returns the Scopes slice if it's non-nil, nil otherwise.
-func (a *AuthorizationRequest) GetScopes() []Scope {
-	if a == nil || a.Scopes == nil {
-		return nil
-	}
-	return a.Scopes
-}
-
 // GetAddScopes returns the AddScopes slice if it's non-nil, nil otherwise.
 func (a *AuthorizationUpdateRequest) GetAddScopes() []string {
 	if a == nil || a.AddScopes == nil {
@@ -46814,6 +46766,14 @@ func (t *TeamChange) GetName() *TeamName {
 	return t.Name
 }
 
+// GetNotificationSetting returns the NotificationSetting field.
+func (t *TeamChange) GetNotificationSetting() *TeamNotificationSetting {
+	if t == nil {
+		return nil
+	}
+	return t.NotificationSetting
+}
+
 // GetPrivacy returns the Privacy field.
 func (t *TeamChange) GetPrivacy() *TeamPrivacy {
 	if t == nil {
@@ -47128,6 +47088,14 @@ func (t *TeamListTeamMembersOptions) GetRole() string {
 
 // GetFrom returns the From field if it's non-nil, zero value otherwise.
 func (t *TeamName) GetFrom() string {
+	if t == nil || t.From == nil {
+		return ""
+	}
+	return *t.From
+}
+
+// GetFrom returns the From field if it's non-nil, zero value otherwise.
+func (t *TeamNotificationSetting) GetFrom() string {
 	if t == nil || t.From == nil {
 		return ""
 	}
