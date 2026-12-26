@@ -400,7 +400,7 @@ func fetchDescriptions(ctx context.Context, ref string, paths []string, cacheDir
 	if err := os.MkdirAll(dir, 0o750); err != nil {
 		return nil, err
 	}
-	client := &http.Client{Timeout: 5 * time.Minute}
+	client := &http.Client{Timeout: 5 * time.Minute, Transport: &retryTransport{base: http.DefaultTransport}}
 	local := make([]string, 0, len(paths))
 	for _, path := range paths {
 		dest := filepath.Join(dir, strings.ReplaceAll(path, "/", "_"))
