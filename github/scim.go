@@ -28,7 +28,7 @@ type SCIMUserAttributes struct {
 	Emails      []*SCIMUserEmail `json:"emails"`                // User emails. (Required.)
 	Schemas     []string         `json:"schemas,omitempty"`     // (Optional.)
 	ExternalID  *string          `json:"externalId,omitempty"`  // (Optional.)
-	Groups      []string         `json:"groups,omitempty"`      // (Optional.)
+	Groups      []*SCIMUserGroup `json:"groups,omitempty"`      // (Optional.)
 	Roles       []*SCIMUserRole  `json:"roles,omitempty"`       // (Optional, GHES only.)
 	Active      *bool            `json:"active,omitempty"`      // (Optional.)
 	// Only populated as a result of calling ListSCIMProvisionedIdentitiesOptions or GetSCIMProvisioningInfoForUser:
@@ -51,6 +51,12 @@ type SCIMUserEmail struct {
 	Value   string  `json:"value"`             // (Required.)
 	Primary *bool   `json:"primary,omitempty"` // (Optional.)
 	Type    *string `json:"type,omitempty"`    // (Optional.)
+}
+
+// SCIMUserGroup represents a group that a SCIM user is associated with.
+type SCIMUserGroup struct {
+	Value   *string `json:"value,omitempty"`
+	Display *string `json:"display,omitempty"`
 }
 
 // SCIMUserRole is an enterprise-wide role granted to the user. This is only

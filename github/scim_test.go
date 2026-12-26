@@ -124,6 +124,32 @@ func TestSCIMService_ListSCIMProvisionedIdentities(t *testing.T) {
 	})
 }
 
+func TestSCIMService_ListSCIMProvisionedIdentities_groups(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/scim/v2/organizations/o/Users", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{"Resources":[{"id":"1","groups":[{"value":"g1","display":"Engineering"}]},{"id":"2"}]}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.SCIM.ListSCIMProvisionedIdentities(ctx, "o", nil)
+	if err != nil {
+		t.Fatalf("SCIM.ListSCIMProvisionedIdentities returned error: %v", err)
+	}
+
+	want := &SCIMProvisionedIdentities{
+		Resources: []*SCIMUserAttributes{
+			{ID: new("1"), Groups: []*SCIMUserGroup{{Value: new("g1"), Display: new("Engineering")}}},
+			{ID: new("2")},
+		},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("SCIM.ListSCIMProvisionedIdentities mismatch (-want +got):\n%v", diff)
+	}
+}
+
 func TestSCIMService_ProvisionAndInviteSCIMUser(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
