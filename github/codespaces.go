@@ -283,7 +283,7 @@ func (s *CodespacesService) CreateInRepo(ctx context.Context, owner, repo string
 	}
 
 	var codespace *Codespace
-	resp, err := s.client.Do(req, &codespace)
+	resp, err := s.client.doAccepted(req, &codespace)
 	if err != nil {
 		return nil, resp, err
 	}
@@ -454,7 +454,7 @@ func (s *CodespacesService) CreateFromPullRequest(ctx context.Context, owner, re
 	}
 
 	var codespace *Codespace
-	resp, err := s.client.Do(req, &codespace)
+	resp, err := s.client.doAccepted(req, &codespace)
 	if err != nil {
 		return nil, resp, err
 	}
@@ -477,7 +477,7 @@ func (s *CodespacesService) Create(ctx context.Context, body CreateCodespaceForU
 	}
 
 	var codespace *Codespace
-	resp, err := s.client.Do(req, &codespace)
+	resp, err := s.client.doAccepted(req, &codespace)
 	if err != nil {
 		return nil, resp, err
 	}

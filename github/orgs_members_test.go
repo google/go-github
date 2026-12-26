@@ -469,6 +469,7 @@ func TestOrganizationsService_EditOrgMembership_AuthenticatedUser(t *testing.T) 
 	mux.HandleFunc("/user/memberships/orgs/o", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PATCH")
 		testJSONBody(t, r, input)
+		w.WriteHeader(http.StatusAccepted)
 		fmt.Fprint(w, `{"url":"u"}`)
 	})
 

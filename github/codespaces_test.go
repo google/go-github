@@ -156,6 +156,7 @@ func TestCodespacesService_CreateInRepo(t *testing.T) {
 		testMethod(t, r, "POST")
 		testHeader(t, r, "Content-Type", "application/json")
 		testJSONBody(t, r, input)
+		w.WriteHeader(http.StatusAccepted)
 		fmt.Fprint(w, `{"id":1, "repository": {"id": 1296269}}`)
 	})
 
@@ -459,6 +460,7 @@ func TestCodespacesService_CreateFromPullRequest(t *testing.T) {
 	mux.HandleFunc("/repos/owner/repo/pulls/42/codespaces", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
 		testJSONBody(t, r, input)
+		w.WriteHeader(http.StatusAccepted)
 		fmt.Fprint(w, `{"id":1, "repository": {"id": 1}}`)
 	})
 
@@ -509,6 +511,7 @@ func TestCodespacesService_Create(t *testing.T) {
 	mux.HandleFunc("/user/codespaces", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
 		testJSONBody(t, r, input)
+		w.WriteHeader(http.StatusAccepted)
 		fmt.Fprint(w, `{"id":1,"repository":{"id":111}}`)
 	})
 

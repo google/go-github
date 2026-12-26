@@ -5805,3 +5805,22 @@ func TestDoAccepted(t *testing.T) {
 		})
 	}
 }
+
+func TestDoAccepted_nilValue(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusAccepted)
+		fmt.Fprint(w, `{"name":"n"}`)
+	})
+
+	req, err := client.NewRequest(t.Context(), "POST", ".", nil)
+	assertNilError(t, err)
+
+	resp, err := client.doAccepted(req, nil)
+	assertNilError(t, err)
+	if resp == nil || resp.StatusCode != http.StatusAccepted {
+		t.Errorf("doAccepted returned response %+v, want status %v", resp, http.StatusAccepted)
+	}
+}

@@ -291,7 +291,7 @@ func (s *OrganizationsService) EditOrgMembership(ctx context.Context, user, org 
 	}
 
 	var m *Membership
-	resp, err := s.client.Do(req, &m)
+	resp, err := s.client.doAccepted(req, &m)
 	if err != nil {
 		return nil, resp, err
 	}
