@@ -94,7 +94,7 @@ func (s *AdminService) RenameOrgByName(ctx context.Context, org, newName string)
 	}
 
 	var o *RenameOrgResponse
-	resp, err := s.client.Do(req, &o)
+	resp, err := s.client.doAccepted(req, &o)
 	if err != nil {
 		return nil, resp, err
 	}

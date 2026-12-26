@@ -684,8 +684,8 @@ type UpdateDefaultSetupConfigurationResponse struct {
 // endpoint with private repos or the public_repo scope for public repos. GitHub Apps must have the repo write
 // permission to use this endpoint.
 //
-// This method might return an AcceptedError and a status code of 202. This is because this is the status that GitHub
-// returns to signify that it has now scheduled the update of the pull request branch in a background task.
+// A status code of 202 means that GitHub has scheduled the update in a background task. The response then holds the ID
+// and URL of the workflow run.
 //
 // GitHub API docs: https://docs.github.com/rest/code-scanning/code-scanning?apiVersion=2022-11-28#update-a-code-scanning-default-setup-configuration
 //
@@ -699,7 +699,7 @@ func (s *CodeScanningService) UpdateDefaultSetupConfiguration(ctx context.Contex
 	}
 
 	var a *UpdateDefaultSetupConfigurationResponse
-	resp, err := s.client.Do(req, &a)
+	resp, err := s.client.doAccepted(req, &a)
 	if err != nil {
 		return nil, resp, err
 	}

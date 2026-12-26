@@ -104,7 +104,7 @@ func TestActivityService_MarkNotificationsRead(t *testing.T) {
 		}
 		testJSONBody(t, r, want)
 
-		w.WriteHeader(http.StatusResetContent)
+		w.WriteHeader(http.StatusAccepted)
 	})
 
 	ctx := t.Context()
@@ -152,7 +152,7 @@ func TestActivityService_MarkRepositoryNotificationsRead(t *testing.T) {
 			LastReadAt: referenceTimestamp,
 		}
 		testJSONBody(t, r, want)
-		w.WriteHeader(http.StatusResetContent)
+		w.WriteHeader(http.StatusAccepted)
 	})
 
 	ctx := t.Context()

@@ -348,7 +348,7 @@ func (s *EnterpriseService) InitialConfig(ctx context.Context, license, password
 		return nil, err
 	}
 
-	return s.client.Do(req, nil)
+	return s.client.doAccepted(req, nil)
 }
 
 // License gets the current license information for the GitHub Enterprise instance.
@@ -391,7 +391,7 @@ func (s *EnterpriseService) UploadLicense(ctx context.Context, license string) (
 		return nil, err
 	}
 
-	return s.client.Do(req, nil)
+	return s.client.doAccepted(req, nil)
 }
 
 // LicenseStatus gets the current license status for the GitHub Enterprise instance.

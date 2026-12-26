@@ -312,7 +312,7 @@ func (s *OrganizationsService) Delete(ctx context.Context, org string) (*Respons
 		return nil, err
 	}
 
-	return s.client.Do(req, nil)
+	return s.client.doAccepted(req, nil)
 }
 
 // ListInstallations lists installations for an organization.

@@ -150,7 +150,7 @@ func (s *CodespacesService) DeleteUserCodespaceInOrg(ctx context.Context, org, u
 		return nil, err
 	}
 
-	resp, err := s.client.Do(req, nil)
+	resp, err := s.client.doAccepted(req, nil)
 	if err != nil {
 		return resp, err
 	}

@@ -1666,8 +1666,9 @@ func (c *Client) Do(req *http.Request, v any) (*Response, error) {
 
 // doAccepted is like Do, but treats a 202 Accepted response as a success and
 // decodes its body into v instead of returning an *AcceptedError. If v is nil,
-// the body is ignored. Use it for endpoints that document 202 as a successful
-// response.
+// the body is ignored. Unlike Do, it does not support a v that implements
+// io.Writer for a 202 response. Use it for endpoints that document 202 as a
+// successful response.
 func (c *Client) doAccepted(req *http.Request, v any) (*Response, error) {
 	resp, err := c.Do(req, v)
 	aerr, ok := errors.AsType[*AcceptedError](err)

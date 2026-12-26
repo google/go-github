@@ -17,7 +17,7 @@ func TestRepositoriesService_EnableLFS(t *testing.T) {
 	mux.HandleFunc("/repos/o/r/lfs", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
 
-		w.WriteHeader(http.StatusNoContent)
+		w.WriteHeader(http.StatusAccepted)
 	})
 
 	ctx := t.Context()

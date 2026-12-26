@@ -354,7 +354,7 @@ func (s *CodespacesService) Delete(ctx context.Context, codespaceName string) (*
 		return nil, err
 	}
 
-	return s.client.Do(req, nil)
+	return s.client.doAccepted(req, nil)
 }
 
 // ListDevContainerConfigurations lists devcontainer configurations in a repository for the authenticated user.

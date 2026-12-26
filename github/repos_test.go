@@ -717,7 +717,7 @@ func TestRepositoriesService_EnableVulnerabilityAlerts(t *testing.T) {
 		testMethod(t, r, "PUT")
 		testHeader(t, r, "Accept", mediaTypeRequiredVulnerabilityAlertsPreview)
 
-		w.WriteHeader(http.StatusNoContent)
+		w.WriteHeader(http.StatusAccepted)
 	})
 
 	ctx := t.Context()

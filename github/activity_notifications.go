@@ -119,7 +119,7 @@ func (s *ActivityService) MarkNotificationsRead(ctx context.Context, lastRead Ti
 		return nil, err
 	}
 
-	return s.client.Do(req, nil)
+	return s.client.doAccepted(req, nil)
 }
 
 // MarkRepositoryNotificationsRead marks all notifications up to lastRead in
@@ -139,7 +139,7 @@ func (s *ActivityService) MarkRepositoryNotificationsRead(ctx context.Context, o
 		return nil, err
 	}
 
-	return s.client.Do(req, nil)
+	return s.client.doAccepted(req, nil)
 }
 
 // GetThread gets the specified notification thread.

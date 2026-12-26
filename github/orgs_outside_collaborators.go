@@ -83,5 +83,5 @@ func (s *OrganizationsService) ConvertMemberToOutsideCollaborator(ctx context.Co
 		return nil, err
 	}
 
-	return s.client.Do(req, nil)
+	return s.client.doAccepted(req, nil)
 }

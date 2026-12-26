@@ -134,8 +134,9 @@ func TestOrganizationsService_ConvertMemberToOutsideCollaborator(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	handler := func(_ http.ResponseWriter, r *http.Request) {
+	handler := func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
+		w.WriteHeader(http.StatusAccepted)
 	}
 	mux.HandleFunc("/orgs/o/outside_collaborators/u", handler)
 

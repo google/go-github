@@ -73,6 +73,7 @@ func TestCodeQualityService_UpdateSetup(t *testing.T) {
 	mux.HandleFunc("/repos/o/r/code-quality/setup", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PATCH")
 		testJSONBody(t, r, input)
+		w.WriteHeader(http.StatusAccepted)
 		fmt.Fprint(w, `{
 			"run_id": 42,
 			"run_url": "https://api.github.com/repos/octocat/hello-world/actions/runs/42"

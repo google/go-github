@@ -860,7 +860,7 @@ func (s *RepositoriesService) EnableVulnerabilityAlerts(ctx context.Context, own
 
 	req.Header.Set("Accept", mediaTypeRequiredVulnerabilityAlertsPreview)
 
-	return s.client.Do(req, nil)
+	return s.client.doAccepted(req, nil)
 }
 
 // DisableVulnerabilityAlerts disables vulnerability alerts and the dependency graph for a repository.
