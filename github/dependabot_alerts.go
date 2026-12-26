@@ -121,8 +121,8 @@ type DependabotAlertAgentAssignment struct {
 	Model              *string `json:"model,omitempty"`
 }
 
-// ListAlertsOptions specifies the optional parameters to the DependabotService.ListRepoAlerts
-// and DependabotService.ListOrgAlerts methods.
+// ListAlertsOptions specifies the optional parameters to the DependabotService.ListRepoAlerts,
+// DependabotService.ListOrgAlerts and DependabotService.ListEnterpriseAlerts methods.
 type ListAlertsOptions struct {
 	State     *string `url:"state,omitempty"`
 	Severity  *string `url:"severity,omitempty"`
@@ -173,6 +173,19 @@ func (s *DependabotService) ListRepoAlerts(ctx context.Context, owner, repo stri
 //meta:operation GET /orgs/{org}/dependabot/alerts
 func (s *DependabotService) ListOrgAlerts(ctx context.Context, org string, opts *ListAlertsOptions) ([]*DependabotAlert, *Response, error) {
 	url := fmt.Sprintf("orgs/%v/dependabot/alerts", org)
+	return s.listAlerts(ctx, url, opts)
+}
+
+// ListEnterpriseAlerts lists the Dependabot alerts of the repositories that are owned by an enterprise.
+// Alerts are only returned for organizations where the authenticated user is an owner or a security manager.
+//
+// This endpoint only supports cursor-based pagination, so use ListCursorOptions of opts instead of ListOptions.Page.
+//
+// GitHub API docs: https://docs.github.com/rest/dependabot/alerts?apiVersion=2022-11-28#list-dependabot-alerts-for-an-enterprise
+//
+//meta:operation GET /enterprises/{enterprise}/dependabot/alerts
+func (s *DependabotService) ListEnterpriseAlerts(ctx context.Context, enterprise string, opts *ListAlertsOptions) ([]*DependabotAlert, *Response, error) {
+	url := fmt.Sprintf("enterprises/%v/dependabot/alerts", enterprise)
 	return s.listAlerts(ctx, url, opts)
 }
 
