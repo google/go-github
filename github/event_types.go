@@ -1266,6 +1266,38 @@ type FieldValue struct {
 	To            json.RawMessage `json:"to,omitempty"`
 }
 
+// ProjectV2StatusUpdateEvent is triggered when there is activity relating to a status update on an organization-level project.
+// The Webhook event name is "projects_v2_status_update".
+//
+// GitHub API docs: https://docs.github.com/developers/webhooks-and-events/webhooks/webhook-events-and-payloads#projects_v2_status_update
+type ProjectV2StatusUpdateEvent struct {
+	// Action is the action that was performed. Possible values are: "created", "edited", or "deleted".
+	Action *string `json:"action,omitempty"`
+	// Changes is only populated by the "edited" action.
+	Changes                *ProjectV2StatusUpdateChanges `json:"changes,omitempty"`
+	ProjectsV2StatusUpdate *ProjectV2StatusUpdate        `json:"projects_v2_status_update,omitempty"`
+
+	// The following fields are only populated by Webhook events.
+	Installation *Installation `json:"installation,omitempty"`
+	Org          *Organization `json:"organization,omitempty"`
+	Sender       *User         `json:"sender,omitempty"`
+}
+
+// ProjectV2StatusUpdateChanges represents the changes made to a status update of a project.
+type ProjectV2StatusUpdateChanges struct {
+	Body       *ProjectV2StatusUpdateValueChange `json:"body,omitempty"`
+	Status     *ProjectV2StatusUpdateValueChange `json:"status,omitempty"`
+	StartDate  *ProjectV2StatusUpdateValueChange `json:"start_date,omitempty"`
+	TargetDate *ProjectV2StatusUpdateValueChange `json:"target_date,omitempty"`
+}
+
+// ProjectV2StatusUpdateValueChange represents the previous and the new value of
+// a field of a status update. A value that is not set is nil.
+type ProjectV2StatusUpdateValueChange struct {
+	From *string `json:"from,omitempty"`
+	To   *string `json:"to,omitempty"`
+}
+
 // PublicEvent is triggered when a private repository is open sourced.
 // According to GitHub: "Without a doubt: the best GitHub event."
 // The Webhook event name is "public".
