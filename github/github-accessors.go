@@ -24606,6 +24606,94 @@ func (i *IssueCommentRequest) GetBody() string {
 	return i.Body
 }
 
+// GetAction returns the Action field if it's non-nil, zero value otherwise.
+func (i *IssueDependenciesEvent) GetAction() string {
+	if i == nil || i.Action == nil {
+		return ""
+	}
+	return *i.Action
+}
+
+// GetBlockedIssue returns the BlockedIssue field.
+func (i *IssueDependenciesEvent) GetBlockedIssue() *Issue {
+	if i == nil {
+		return nil
+	}
+	return i.BlockedIssue
+}
+
+// GetBlockedIssueID returns the BlockedIssueID field if it's non-nil, zero value otherwise.
+func (i *IssueDependenciesEvent) GetBlockedIssueID() int64 {
+	if i == nil || i.BlockedIssueID == nil {
+		return 0
+	}
+	return *i.BlockedIssueID
+}
+
+// GetBlockedIssueRepo returns the BlockedIssueRepo field.
+func (i *IssueDependenciesEvent) GetBlockedIssueRepo() *Repository {
+	if i == nil {
+		return nil
+	}
+	return i.BlockedIssueRepo
+}
+
+// GetBlockingIssue returns the BlockingIssue field.
+func (i *IssueDependenciesEvent) GetBlockingIssue() *Issue {
+	if i == nil {
+		return nil
+	}
+	return i.BlockingIssue
+}
+
+// GetBlockingIssueID returns the BlockingIssueID field if it's non-nil, zero value otherwise.
+func (i *IssueDependenciesEvent) GetBlockingIssueID() int64 {
+	if i == nil || i.BlockingIssueID == nil {
+		return 0
+	}
+	return *i.BlockingIssueID
+}
+
+// GetBlockingIssueRepo returns the BlockingIssueRepo field.
+func (i *IssueDependenciesEvent) GetBlockingIssueRepo() *Repository {
+	if i == nil {
+		return nil
+	}
+	return i.BlockingIssueRepo
+}
+
+// GetInstallation returns the Installation field.
+func (i *IssueDependenciesEvent) GetInstallation() *Installation {
+	if i == nil {
+		return nil
+	}
+	return i.Installation
+}
+
+// GetOrg returns the Org field.
+func (i *IssueDependenciesEvent) GetOrg() *Organization {
+	if i == nil {
+		return nil
+	}
+	return i.Org
+}
+
+// GetRepo returns the Repo field.
+func (i *IssueDependenciesEvent) GetRepo() *Repository {
+	if i == nil {
+		return nil
+	}
+	return i.Repo
+}
+
+// GetSender returns the Sender field.
+func (i *IssueDependenciesEvent) GetSender() *User {
+	if i == nil {
+		return nil
+	}
+	return i.Sender
+}
+
 // GetBlockedBy returns the BlockedBy field if it's non-nil, zero value otherwise.
 func (i *IssueDependenciesSummary) GetBlockedBy() int {
 	if i == nil || i.BlockedBy == nil {
@@ -46836,6 +46924,94 @@ func (s *SubIssueRequest) GetSubIssueID() int64 {
 		return 0
 	}
 	return s.SubIssueID
+}
+
+// GetAction returns the Action field if it's non-nil, zero value otherwise.
+func (s *SubIssuesEvent) GetAction() string {
+	if s == nil || s.Action == nil {
+		return ""
+	}
+	return *s.Action
+}
+
+// GetInstallation returns the Installation field.
+func (s *SubIssuesEvent) GetInstallation() *Installation {
+	if s == nil {
+		return nil
+	}
+	return s.Installation
+}
+
+// GetOrg returns the Org field.
+func (s *SubIssuesEvent) GetOrg() *Organization {
+	if s == nil {
+		return nil
+	}
+	return s.Org
+}
+
+// GetParentIssue returns the ParentIssue field.
+func (s *SubIssuesEvent) GetParentIssue() *Issue {
+	if s == nil {
+		return nil
+	}
+	return s.ParentIssue
+}
+
+// GetParentIssueID returns the ParentIssueID field if it's non-nil, zero value otherwise.
+func (s *SubIssuesEvent) GetParentIssueID() int64 {
+	if s == nil || s.ParentIssueID == nil {
+		return 0
+	}
+	return *s.ParentIssueID
+}
+
+// GetParentIssueRepo returns the ParentIssueRepo field.
+func (s *SubIssuesEvent) GetParentIssueRepo() *Repository {
+	if s == nil {
+		return nil
+	}
+	return s.ParentIssueRepo
+}
+
+// GetRepo returns the Repo field.
+func (s *SubIssuesEvent) GetRepo() *Repository {
+	if s == nil {
+		return nil
+	}
+	return s.Repo
+}
+
+// GetSender returns the Sender field.
+func (s *SubIssuesEvent) GetSender() *User {
+	if s == nil {
+		return nil
+	}
+	return s.Sender
+}
+
+// GetSubIssue returns the SubIssue field.
+func (s *SubIssuesEvent) GetSubIssue() *Issue {
+	if s == nil {
+		return nil
+	}
+	return s.SubIssue
+}
+
+// GetSubIssueID returns the SubIssueID field if it's non-nil, zero value otherwise.
+func (s *SubIssuesEvent) GetSubIssueID() int64 {
+	if s == nil || s.SubIssueID == nil {
+		return 0
+	}
+	return *s.SubIssueID
+}
+
+// GetSubIssueRepo returns the SubIssueRepo field.
+func (s *SubIssuesEvent) GetSubIssueRepo() *Repository {
+	if s == nil {
+		return nil
+	}
+	return s.SubIssueRepo
 }
 
 // GetCompleted returns the Completed field if it's non-nil, zero value otherwise.

@@ -30736,6 +30736,103 @@ func TestIssueCommentRequest_GetBody(tt *testing.T) {
 	i.GetBody()
 }
 
+func TestIssueDependenciesEvent_GetAction(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssueDependenciesEvent{Action: &zeroValue}
+	i.GetAction()
+	i = &IssueDependenciesEvent{}
+	i.GetAction()
+	i = nil
+	i.GetAction()
+}
+
+func TestIssueDependenciesEvent_GetBlockedIssue(tt *testing.T) {
+	tt.Parallel()
+	i := &IssueDependenciesEvent{}
+	i.GetBlockedIssue()
+	i = nil
+	i.GetBlockedIssue()
+}
+
+func TestIssueDependenciesEvent_GetBlockedIssueID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	i := &IssueDependenciesEvent{BlockedIssueID: &zeroValue}
+	i.GetBlockedIssueID()
+	i = &IssueDependenciesEvent{}
+	i.GetBlockedIssueID()
+	i = nil
+	i.GetBlockedIssueID()
+}
+
+func TestIssueDependenciesEvent_GetBlockedIssueRepo(tt *testing.T) {
+	tt.Parallel()
+	i := &IssueDependenciesEvent{}
+	i.GetBlockedIssueRepo()
+	i = nil
+	i.GetBlockedIssueRepo()
+}
+
+func TestIssueDependenciesEvent_GetBlockingIssue(tt *testing.T) {
+	tt.Parallel()
+	i := &IssueDependenciesEvent{}
+	i.GetBlockingIssue()
+	i = nil
+	i.GetBlockingIssue()
+}
+
+func TestIssueDependenciesEvent_GetBlockingIssueID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	i := &IssueDependenciesEvent{BlockingIssueID: &zeroValue}
+	i.GetBlockingIssueID()
+	i = &IssueDependenciesEvent{}
+	i.GetBlockingIssueID()
+	i = nil
+	i.GetBlockingIssueID()
+}
+
+func TestIssueDependenciesEvent_GetBlockingIssueRepo(tt *testing.T) {
+	tt.Parallel()
+	i := &IssueDependenciesEvent{}
+	i.GetBlockingIssueRepo()
+	i = nil
+	i.GetBlockingIssueRepo()
+}
+
+func TestIssueDependenciesEvent_GetInstallation(tt *testing.T) {
+	tt.Parallel()
+	i := &IssueDependenciesEvent{}
+	i.GetInstallation()
+	i = nil
+	i.GetInstallation()
+}
+
+func TestIssueDependenciesEvent_GetOrg(tt *testing.T) {
+	tt.Parallel()
+	i := &IssueDependenciesEvent{}
+	i.GetOrg()
+	i = nil
+	i.GetOrg()
+}
+
+func TestIssueDependenciesEvent_GetRepo(tt *testing.T) {
+	tt.Parallel()
+	i := &IssueDependenciesEvent{}
+	i.GetRepo()
+	i = nil
+	i.GetRepo()
+}
+
+func TestIssueDependenciesEvent_GetSender(tt *testing.T) {
+	tt.Parallel()
+	i := &IssueDependenciesEvent{}
+	i.GetSender()
+	i = nil
+	i.GetSender()
+}
+
 func TestIssueDependenciesSummary_GetBlockedBy(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue int
@@ -58153,6 +58250,103 @@ func TestSubIssueRequest_GetSubIssueID(tt *testing.T) {
 	s.GetSubIssueID()
 	s = nil
 	s.GetSubIssueID()
+}
+
+func TestSubIssuesEvent_GetAction(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SubIssuesEvent{Action: &zeroValue}
+	s.GetAction()
+	s = &SubIssuesEvent{}
+	s.GetAction()
+	s = nil
+	s.GetAction()
+}
+
+func TestSubIssuesEvent_GetInstallation(tt *testing.T) {
+	tt.Parallel()
+	s := &SubIssuesEvent{}
+	s.GetInstallation()
+	s = nil
+	s.GetInstallation()
+}
+
+func TestSubIssuesEvent_GetOrg(tt *testing.T) {
+	tt.Parallel()
+	s := &SubIssuesEvent{}
+	s.GetOrg()
+	s = nil
+	s.GetOrg()
+}
+
+func TestSubIssuesEvent_GetParentIssue(tt *testing.T) {
+	tt.Parallel()
+	s := &SubIssuesEvent{}
+	s.GetParentIssue()
+	s = nil
+	s.GetParentIssue()
+}
+
+func TestSubIssuesEvent_GetParentIssueID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	s := &SubIssuesEvent{ParentIssueID: &zeroValue}
+	s.GetParentIssueID()
+	s = &SubIssuesEvent{}
+	s.GetParentIssueID()
+	s = nil
+	s.GetParentIssueID()
+}
+
+func TestSubIssuesEvent_GetParentIssueRepo(tt *testing.T) {
+	tt.Parallel()
+	s := &SubIssuesEvent{}
+	s.GetParentIssueRepo()
+	s = nil
+	s.GetParentIssueRepo()
+}
+
+func TestSubIssuesEvent_GetRepo(tt *testing.T) {
+	tt.Parallel()
+	s := &SubIssuesEvent{}
+	s.GetRepo()
+	s = nil
+	s.GetRepo()
+}
+
+func TestSubIssuesEvent_GetSender(tt *testing.T) {
+	tt.Parallel()
+	s := &SubIssuesEvent{}
+	s.GetSender()
+	s = nil
+	s.GetSender()
+}
+
+func TestSubIssuesEvent_GetSubIssue(tt *testing.T) {
+	tt.Parallel()
+	s := &SubIssuesEvent{}
+	s.GetSubIssue()
+	s = nil
+	s.GetSubIssue()
+}
+
+func TestSubIssuesEvent_GetSubIssueID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	s := &SubIssuesEvent{SubIssueID: &zeroValue}
+	s.GetSubIssueID()
+	s = &SubIssuesEvent{}
+	s.GetSubIssueID()
+	s = nil
+	s.GetSubIssueID()
+}
+
+func TestSubIssuesEvent_GetSubIssueRepo(tt *testing.T) {
+	tt.Parallel()
+	s := &SubIssuesEvent{}
+	s.GetSubIssueRepo()
+	s = nil
+	s.GetSubIssueRepo()
 }
 
 func TestSubIssuesSummary_GetCompleted(tt *testing.T) {
