@@ -748,7 +748,7 @@ func TestListGlobalSecurityAdvisories(t *testing.T) {
 
 	mux.HandleFunc("/advisories", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "GET")
-		testFormValues(t, r, values{"cve_id": "CVE-xoxo-1234"})
+		testFormValues(t, r, values{"cve_id": "CVE-xoxo-1234", "cwes": "79,284"})
 
 		fmt.Fprint(w, `[{
 				"id": 1,
@@ -833,7 +833,7 @@ func TestListGlobalSecurityAdvisories(t *testing.T) {
 	})
 
 	ctx := t.Context()
-	opts := &ListGlobalSecurityAdvisoriesOptions{CVEID: new("CVE-xoxo-1234")}
+	opts := &ListGlobalSecurityAdvisoriesOptions{CVEID: new("CVE-xoxo-1234"), CWEs: []string{"79", "284"}}
 
 	advisories, _, err := client.SecurityAdvisories.ListGlobalSecurityAdvisories(ctx, opts)
 	if err != nil {

@@ -79,7 +79,7 @@ type ListGlobalSecurityAdvisoriesOptions struct {
 
 	// If specified, only advisories with these Common Weakness Enumerations (CWEs) will be returned.
 	// Example: cwes=79,284,22 or cwes[]=79&cwes[]=284&cwes[]=22
-	CWEs []string `url:"cwes,omitempty"`
+	CWEs []string `url:"cwes,omitempty,comma"`
 
 	// Whether to only return advisories that have been withdrawn.
 	IsWithdrawn *bool `url:"is_withdrawn,omitempty"`
