@@ -84,6 +84,7 @@ type DependabotAlert struct {
 	AutoDismissedAt       *Timestamp                       `json:"auto_dismissed_at,omitempty"`
 	Assignees             []*User                          `json:"assignees,omitempty"`
 	DismissalRequest      *DependabotAlertDismissalRequest `json:"dismissal_request,omitempty"`
+	Reachability          *DependabotAlertReachability     `json:"reachability,omitempty"`
 	// The repository is always empty for events
 	Repository *Repository `json:"repository,omitempty"`
 }
@@ -95,6 +96,12 @@ type DependabotAlertDismissalRequest struct {
 	Requester *User      `json:"requester,omitempty"`
 	CreatedAt *Timestamp `json:"created_at,omitempty"`
 	URL       *string    `json:"url,omitempty"`
+}
+
+// DependabotAlertReachability represents whether a vulnerable function is reachable from the repository's code.
+type DependabotAlertReachability struct {
+	Verdict string  `json:"verdict"`
+	Reason  *string `json:"reason,omitempty"`
 }
 
 // UpdateDependabotAlertRequest represents a request to update a Dependabot alert.
@@ -124,13 +131,19 @@ type DependabotAlertAgentAssignment struct {
 // ListAlertsOptions specifies the optional parameters to the DependabotService.ListRepoAlerts,
 // DependabotService.ListOrgAlerts and DependabotService.ListEnterpriseAlerts methods.
 type ListAlertsOptions struct {
-	State     *string `url:"state,omitempty"`
-	Severity  *string `url:"severity,omitempty"`
-	Ecosystem *string `url:"ecosystem,omitempty"`
-	Package   *string `url:"package,omitempty"`
-	Scope     *string `url:"scope,omitempty"`
-	Sort      *string `url:"sort,omitempty"`
-	Direction *string `url:"direction,omitempty"`
+	Classification string  `url:"classification,omitempty"`
+	State          *string `url:"state,omitempty"`
+	Severity       *string `url:"severity,omitempty"`
+	Ecosystem      *string `url:"ecosystem,omitempty"`
+	Package        *string `url:"package,omitempty"`
+	EPSSPercentage string  `url:"epss_percentage,omitempty"`
+	// Has supports "patch" and, for organizations, "deployment".
+	Has          []string `url:"has,omitempty"`
+	Assignee     string   `url:"assignee,omitempty"`
+	Scope        *string  `url:"scope,omitempty"`
+	Relationship string   `url:"relationship,omitempty"`
+	Sort         *string  `url:"sort,omitempty"`
+	Direction    *string  `url:"direction,omitempty"`
 
 	ListOptions
 	ListCursorOptions

@@ -15974,6 +15974,14 @@ func (d *DependabotAlert) GetNumber() int {
 	return *d.Number
 }
 
+// GetReachability returns the Reachability field.
+func (d *DependabotAlert) GetReachability() *DependabotAlertReachability {
+	if d == nil {
+		return nil
+	}
+	return d.Reachability
+}
+
 // GetRepository returns the Repository field.
 func (d *DependabotAlert) GetRepository() *Repository {
 	if d == nil {
@@ -16140,6 +16148,22 @@ func (d *DependabotAlertEvent) GetSender() *User {
 		return nil
 	}
 	return d.Sender
+}
+
+// GetReason returns the Reason field if it's non-nil, zero value otherwise.
+func (d *DependabotAlertReachability) GetReason() string {
+	if d == nil || d.Reason == nil {
+		return ""
+	}
+	return *d.Reason
+}
+
+// GetVerdict returns the Verdict field.
+func (d *DependabotAlertReachability) GetVerdict() string {
+	if d == nil {
+		return ""
+	}
+	return d.Verdict
 }
 
 // GetClassification returns the Classification field if it's non-nil, zero value otherwise.
@@ -25974,6 +25998,22 @@ func (l *LinearHistoryRequirementEnforcementLevelChanges) GetFrom() string {
 	return *l.From
 }
 
+// GetAssignee returns the Assignee field.
+func (l *ListAlertsOptions) GetAssignee() string {
+	if l == nil {
+		return ""
+	}
+	return l.Assignee
+}
+
+// GetClassification returns the Classification field.
+func (l *ListAlertsOptions) GetClassification() string {
+	if l == nil {
+		return ""
+	}
+	return l.Classification
+}
+
 // GetDirection returns the Direction field if it's non-nil, zero value otherwise.
 func (l *ListAlertsOptions) GetDirection() string {
 	if l == nil || l.Direction == nil {
@@ -25990,12 +26030,36 @@ func (l *ListAlertsOptions) GetEcosystem() string {
 	return *l.Ecosystem
 }
 
+// GetEPSSPercentage returns the EPSSPercentage field.
+func (l *ListAlertsOptions) GetEPSSPercentage() string {
+	if l == nil {
+		return ""
+	}
+	return l.EPSSPercentage
+}
+
+// GetHas returns the Has slice if it's non-nil, nil otherwise.
+func (l *ListAlertsOptions) GetHas() []string {
+	if l == nil || l.Has == nil {
+		return nil
+	}
+	return l.Has
+}
+
 // GetPackage returns the Package field if it's non-nil, zero value otherwise.
 func (l *ListAlertsOptions) GetPackage() string {
 	if l == nil || l.Package == nil {
 		return ""
 	}
 	return *l.Package
+}
+
+// GetRelationship returns the Relationship field.
+func (l *ListAlertsOptions) GetRelationship() string {
+	if l == nil {
+		return ""
+	}
+	return l.Relationship
 }
 
 // GetScope returns the Scope field if it's non-nil, zero value otherwise.

@@ -20073,6 +20073,14 @@ func TestDependabotAlert_GetNumber(tt *testing.T) {
 	d.GetNumber()
 }
 
+func TestDependabotAlert_GetReachability(tt *testing.T) {
+	tt.Parallel()
+	d := &DependabotAlert{}
+	d.GetReachability()
+	d = nil
+	d.GetReachability()
+}
+
 func TestDependabotAlert_GetRepository(tt *testing.T) {
 	tt.Parallel()
 	d := &DependabotAlert{}
@@ -20272,6 +20280,25 @@ func TestDependabotAlertEvent_GetSender(tt *testing.T) {
 	d.GetSender()
 	d = nil
 	d.GetSender()
+}
+
+func TestDependabotAlertReachability_GetReason(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DependabotAlertReachability{Reason: &zeroValue}
+	d.GetReason()
+	d = &DependabotAlertReachability{}
+	d.GetReason()
+	d = nil
+	d.GetReason()
+}
+
+func TestDependabotAlertReachability_GetVerdict(tt *testing.T) {
+	tt.Parallel()
+	d := &DependabotAlertReachability{}
+	d.GetVerdict()
+	d = nil
+	d.GetVerdict()
 }
 
 func TestDependabotSecurityAdvisory_GetClassification(tt *testing.T) {
@@ -32428,6 +32455,22 @@ func TestLinearHistoryRequirementEnforcementLevelChanges_GetFrom(tt *testing.T) 
 	l.GetFrom()
 }
 
+func TestListAlertsOptions_GetAssignee(tt *testing.T) {
+	tt.Parallel()
+	l := &ListAlertsOptions{}
+	l.GetAssignee()
+	l = nil
+	l.GetAssignee()
+}
+
+func TestListAlertsOptions_GetClassification(tt *testing.T) {
+	tt.Parallel()
+	l := &ListAlertsOptions{}
+	l.GetClassification()
+	l = nil
+	l.GetClassification()
+}
+
 func TestListAlertsOptions_GetDirection(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -32450,6 +32493,25 @@ func TestListAlertsOptions_GetEcosystem(tt *testing.T) {
 	l.GetEcosystem()
 }
 
+func TestListAlertsOptions_GetEPSSPercentage(tt *testing.T) {
+	tt.Parallel()
+	l := &ListAlertsOptions{}
+	l.GetEPSSPercentage()
+	l = nil
+	l.GetEPSSPercentage()
+}
+
+func TestListAlertsOptions_GetHas(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	l := &ListAlertsOptions{Has: zeroValue}
+	l.GetHas()
+	l = &ListAlertsOptions{}
+	l.GetHas()
+	l = nil
+	l.GetHas()
+}
+
 func TestListAlertsOptions_GetPackage(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -32459,6 +32521,14 @@ func TestListAlertsOptions_GetPackage(tt *testing.T) {
 	l.GetPackage()
 	l = nil
 	l.GetPackage()
+}
+
+func TestListAlertsOptions_GetRelationship(tt *testing.T) {
+	tt.Parallel()
+	l := &ListAlertsOptions{}
+	l.GetRelationship()
+	l = nil
+	l.GetRelationship()
 }
 
 func TestListAlertsOptions_GetScope(tt *testing.T) {
