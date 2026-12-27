@@ -21230,6 +21230,14 @@ func (g *GlobalSecurityAdvisory) GetCredits() []*Credit {
 	return g.Credits
 }
 
+// GetEPSS returns the EPSS field.
+func (g *GlobalSecurityAdvisory) GetEPSS() *AdvisoryEPSS {
+	if g == nil {
+		return nil
+	}
+	return g.EPSS
+}
+
 // GetGithubReviewedAt returns the GithubReviewedAt field if it's non-nil, zero value otherwise.
 func (g *GlobalSecurityAdvisory) GetGithubReviewedAt() Timestamp {
 	if g == nil || g.GithubReviewedAt == nil {
@@ -26814,12 +26822,36 @@ func (l *ListGlobalSecurityAdvisoriesOptions) GetCWEs() []string {
 	return l.CWEs
 }
 
+// GetDirection returns the Direction field.
+func (l *ListGlobalSecurityAdvisoriesOptions) GetDirection() string {
+	if l == nil {
+		return ""
+	}
+	return l.Direction
+}
+
 // GetEcosystem returns the Ecosystem field if it's non-nil, zero value otherwise.
 func (l *ListGlobalSecurityAdvisoriesOptions) GetEcosystem() string {
 	if l == nil || l.Ecosystem == nil {
 		return ""
 	}
 	return *l.Ecosystem
+}
+
+// GetEPSSPercentage returns the EPSSPercentage field.
+func (l *ListGlobalSecurityAdvisoriesOptions) GetEPSSPercentage() string {
+	if l == nil {
+		return ""
+	}
+	return l.EPSSPercentage
+}
+
+// GetEPSSPercentile returns the EPSSPercentile field.
+func (l *ListGlobalSecurityAdvisoriesOptions) GetEPSSPercentile() string {
+	if l == nil {
+		return ""
+	}
+	return l.EPSSPercentile
 }
 
 // GetGHSAID returns the GHSAID field if it's non-nil, zero value otherwise.
@@ -26860,6 +26892,14 @@ func (l *ListGlobalSecurityAdvisoriesOptions) GetSeverity() string {
 		return ""
 	}
 	return *l.Severity
+}
+
+// GetSort returns the Sort field.
+func (l *ListGlobalSecurityAdvisoriesOptions) GetSort() string {
+	if l == nil {
+		return ""
+	}
+	return l.Sort
 }
 
 // GetType returns the Type field if it's non-nil, zero value otherwise.
