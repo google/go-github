@@ -475,6 +475,10 @@ func TestParseWebHook(t *testing.T) {
 			messageType: "projects_v2_item",
 		},
 		{
+			payload:     &ProjectV2StatusUpdateEvent{},
+			messageType: "projects_v2_status_update",
+		},
+		{
 			payload:     &PublicEvent{},
 			messageType: "public",
 		},
@@ -1466,5 +1470,59 @@ func TestParseWebHook_HeadCommit(t *testing.T) {
 				t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, tt.want))
 			}
 		})
+	}
+}
+
+func TestParseWebHook_ProjectV2StatusUpdateEvent(t *testing.T) {
+	t.Parallel()
+	payload := []byte(`{
+		"action": "edited",
+		"changes": {
+			"body": {"from": "Going well", "to": "Two weeks late"},
+			"status": {"from": "ON_TRACK", "to": "AT_RISK"},
+			"start_date": {"from": null, "to": "2026-01-05"},
+			"target_date": {"from": "2026-02-02", "to": null}
+		},
+		"projects_v2_status_update": {
+			"id": 1,
+			"node_id": "PVTSU_1",
+			"project_node_id": "PVT_1",
+			"status": "AT_RISK",
+			"start_date": "2026-01-05",
+			"target_date": null,
+			"body": "Two weeks late"
+		},
+		"organization": {"login": "o"},
+		"sender": {"login": "octocat"},
+		"installation": {"id": 2}
+	}`)
+
+	got, err := ParseWebHook("projects_v2_status_update", payload)
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+
+	want := &ProjectV2StatusUpdateEvent{
+		Action: new("edited"),
+		Changes: &ProjectV2StatusUpdateChanges{
+			Body:       &ProjectV2StatusUpdateValueChange{From: new("Going well"), To: new("Two weeks late")},
+			Status:     &ProjectV2StatusUpdateValueChange{From: new("ON_TRACK"), To: new("AT_RISK")},
+			StartDate:  &ProjectV2StatusUpdateValueChange{To: new("2026-01-05")},
+			TargetDate: &ProjectV2StatusUpdateValueChange{From: new("2026-02-02")},
+		},
+		ProjectsV2StatusUpdate: &ProjectV2StatusUpdate{
+			ID:            new(int64(1)),
+			NodeID:        new("PVTSU_1"),
+			ProjectNodeID: new("PVT_1"),
+			Status:        new("AT_RISK"),
+			StartDate:     new("2026-01-05"),
+			Body:          new("Two weeks late"),
+		},
+		Org:          &Organization{Login: new("o")},
+		Sender:       &User{Login: new("octocat")},
+		Installation: &Installation{ID: new(int64(2))},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)
 	}
 }

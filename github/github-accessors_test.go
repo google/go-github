@@ -42124,6 +42124,111 @@ func TestProjectV2StatusUpdate_GetUpdatedAt(tt *testing.T) {
 	p.GetUpdatedAt()
 }
 
+func TestProjectV2StatusUpdateChanges_GetBody(tt *testing.T) {
+	tt.Parallel()
+	p := &ProjectV2StatusUpdateChanges{}
+	p.GetBody()
+	p = nil
+	p.GetBody()
+}
+
+func TestProjectV2StatusUpdateChanges_GetStartDate(tt *testing.T) {
+	tt.Parallel()
+	p := &ProjectV2StatusUpdateChanges{}
+	p.GetStartDate()
+	p = nil
+	p.GetStartDate()
+}
+
+func TestProjectV2StatusUpdateChanges_GetStatus(tt *testing.T) {
+	tt.Parallel()
+	p := &ProjectV2StatusUpdateChanges{}
+	p.GetStatus()
+	p = nil
+	p.GetStatus()
+}
+
+func TestProjectV2StatusUpdateChanges_GetTargetDate(tt *testing.T) {
+	tt.Parallel()
+	p := &ProjectV2StatusUpdateChanges{}
+	p.GetTargetDate()
+	p = nil
+	p.GetTargetDate()
+}
+
+func TestProjectV2StatusUpdateEvent_GetAction(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &ProjectV2StatusUpdateEvent{Action: &zeroValue}
+	p.GetAction()
+	p = &ProjectV2StatusUpdateEvent{}
+	p.GetAction()
+	p = nil
+	p.GetAction()
+}
+
+func TestProjectV2StatusUpdateEvent_GetChanges(tt *testing.T) {
+	tt.Parallel()
+	p := &ProjectV2StatusUpdateEvent{}
+	p.GetChanges()
+	p = nil
+	p.GetChanges()
+}
+
+func TestProjectV2StatusUpdateEvent_GetInstallation(tt *testing.T) {
+	tt.Parallel()
+	p := &ProjectV2StatusUpdateEvent{}
+	p.GetInstallation()
+	p = nil
+	p.GetInstallation()
+}
+
+func TestProjectV2StatusUpdateEvent_GetOrg(tt *testing.T) {
+	tt.Parallel()
+	p := &ProjectV2StatusUpdateEvent{}
+	p.GetOrg()
+	p = nil
+	p.GetOrg()
+}
+
+func TestProjectV2StatusUpdateEvent_GetProjectsV2StatusUpdate(tt *testing.T) {
+	tt.Parallel()
+	p := &ProjectV2StatusUpdateEvent{}
+	p.GetProjectsV2StatusUpdate()
+	p = nil
+	p.GetProjectsV2StatusUpdate()
+}
+
+func TestProjectV2StatusUpdateEvent_GetSender(tt *testing.T) {
+	tt.Parallel()
+	p := &ProjectV2StatusUpdateEvent{}
+	p.GetSender()
+	p = nil
+	p.GetSender()
+}
+
+func TestProjectV2StatusUpdateValueChange_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &ProjectV2StatusUpdateValueChange{From: &zeroValue}
+	p.GetFrom()
+	p = &ProjectV2StatusUpdateValueChange{}
+	p.GetFrom()
+	p = nil
+	p.GetFrom()
+}
+
+func TestProjectV2StatusUpdateValueChange_GetTo(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &ProjectV2StatusUpdateValueChange{To: &zeroValue}
+	p.GetTo()
+	p = &ProjectV2StatusUpdateValueChange{}
+	p.GetTo()
+	p = nil
+	p.GetTo()
+}
+
 func TestProjectV2TextContent_GetHTML(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string

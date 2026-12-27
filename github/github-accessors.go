@@ -33702,6 +33702,102 @@ func (p *ProjectV2StatusUpdate) GetUpdatedAt() Timestamp {
 	return *p.UpdatedAt
 }
 
+// GetBody returns the Body field.
+func (p *ProjectV2StatusUpdateChanges) GetBody() *ProjectV2StatusUpdateValueChange {
+	if p == nil {
+		return nil
+	}
+	return p.Body
+}
+
+// GetStartDate returns the StartDate field.
+func (p *ProjectV2StatusUpdateChanges) GetStartDate() *ProjectV2StatusUpdateValueChange {
+	if p == nil {
+		return nil
+	}
+	return p.StartDate
+}
+
+// GetStatus returns the Status field.
+func (p *ProjectV2StatusUpdateChanges) GetStatus() *ProjectV2StatusUpdateValueChange {
+	if p == nil {
+		return nil
+	}
+	return p.Status
+}
+
+// GetTargetDate returns the TargetDate field.
+func (p *ProjectV2StatusUpdateChanges) GetTargetDate() *ProjectV2StatusUpdateValueChange {
+	if p == nil {
+		return nil
+	}
+	return p.TargetDate
+}
+
+// GetAction returns the Action field if it's non-nil, zero value otherwise.
+func (p *ProjectV2StatusUpdateEvent) GetAction() string {
+	if p == nil || p.Action == nil {
+		return ""
+	}
+	return *p.Action
+}
+
+// GetChanges returns the Changes field.
+func (p *ProjectV2StatusUpdateEvent) GetChanges() *ProjectV2StatusUpdateChanges {
+	if p == nil {
+		return nil
+	}
+	return p.Changes
+}
+
+// GetInstallation returns the Installation field.
+func (p *ProjectV2StatusUpdateEvent) GetInstallation() *Installation {
+	if p == nil {
+		return nil
+	}
+	return p.Installation
+}
+
+// GetOrg returns the Org field.
+func (p *ProjectV2StatusUpdateEvent) GetOrg() *Organization {
+	if p == nil {
+		return nil
+	}
+	return p.Org
+}
+
+// GetProjectsV2StatusUpdate returns the ProjectsV2StatusUpdate field.
+func (p *ProjectV2StatusUpdateEvent) GetProjectsV2StatusUpdate() *ProjectV2StatusUpdate {
+	if p == nil {
+		return nil
+	}
+	return p.ProjectsV2StatusUpdate
+}
+
+// GetSender returns the Sender field.
+func (p *ProjectV2StatusUpdateEvent) GetSender() *User {
+	if p == nil {
+		return nil
+	}
+	return p.Sender
+}
+
+// GetFrom returns the From field if it's non-nil, zero value otherwise.
+func (p *ProjectV2StatusUpdateValueChange) GetFrom() string {
+	if p == nil || p.From == nil {
+		return ""
+	}
+	return *p.From
+}
+
+// GetTo returns the To field if it's non-nil, zero value otherwise.
+func (p *ProjectV2StatusUpdateValueChange) GetTo() string {
+	if p == nil || p.To == nil {
+		return ""
+	}
+	return *p.To
+}
+
 // GetHTML returns the HTML field if it's non-nil, zero value otherwise.
 func (p *ProjectV2TextContent) GetHTML() string {
 	if p == nil || p.HTML == nil {
