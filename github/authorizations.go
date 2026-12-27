@@ -68,8 +68,15 @@ type Authorization struct {
 	CreatedAt      *Timestamp        `json:"created_at,omitempty"`
 	Fingerprint    *string           `json:"fingerprint,omitempty"`
 
-	// User is only populated by the Check and Reset methods.
+	// ExpiresAt is when the token expires. It is nil if the token does not expire.
+	ExpiresAt *Timestamp `json:"expires_at,omitempty"`
+
+	// User is only populated by the Check, Reset and CreateScopedToken methods.
 	User *User `json:"user,omitempty"`
+
+	// Installation is the account, permissions and repositories that a user access token of a GitHub App
+	// is scoped to.
+	Installation *Installation `json:"installation,omitempty"`
 }
 
 func (a Authorization) String() string {
@@ -119,6 +126,26 @@ type AuthorizationUpdateRequest struct {
 
 func (a AuthorizationUpdateRequest) String() string {
 	return Stringify(a)
+}
+
+// CreateScopedTokenRequest represents a request to create a scoped user access token.
+type CreateScopedTokenRequest struct {
+	// AccessToken is the non-scoped user access token to create the scoped token from.
+	AccessToken string `json:"access_token"`
+	// Target is the name of the user or organization to scope the token to.
+	// Either Target or TargetID must be provided.
+	Target *string `json:"target,omitempty"`
+	// TargetID is the ID of the user or organization to scope the token to.
+	// Either Target or TargetID must be provided.
+	TargetID *int64 `json:"target_id,omitempty"`
+	// Repositories is the names of the repositories to scope the token to.
+	// It must not be provided together with RepositoryIDs.
+	Repositories []string `json:"repositories,omitzero"`
+	// RepositoryIDs is the IDs of the repositories to scope the token to.
+	// It must not be provided together with Repositories.
+	RepositoryIDs []int64 `json:"repository_ids,omitzero"`
+	// Permissions is the permissions to grant to the token.
+	Permissions *InstallationPermissions `json:"permissions,omitempty"`
 }
 
 // Check if an OAuth token is valid for a specific app.
@@ -179,6 +206,33 @@ func (s *AuthorizationsService) Reset(ctx context.Context, clientID, accessToken
 		return nil, nil, err
 	}
 	req.Header.Set("Accept", mediaTypeOAuthAppPreview)
+
+	var a *Authorization
+	resp, err := s.client.Do(req, &a)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return a, resp, nil
+}
+
+// CreateScopedToken creates a user access token that is limited to specific repositories and permissions
+// from a non-scoped user access token of a GitHub App.
+//
+// Note that this operation requires the use of BasicAuth, but where the
+// username is the client ID of the GitHub App, and the password is its
+// client secret. Invalid tokens will return a 404 Not Found.
+//
+// GitHub API docs: https://docs.github.com/rest/apps/apps?apiVersion=2022-11-28#create-a-scoped-access-token
+//
+//meta:operation POST /applications/{client_id}/token/scoped
+func (s *AuthorizationsService) CreateScopedToken(ctx context.Context, clientID string, body CreateScopedTokenRequest) (*Authorization, *Response, error) {
+	u := fmt.Sprintf("applications/%v/token/scoped", clientID)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
 
 	var a *Authorization
 	resp, err := s.client.Do(req, &a)

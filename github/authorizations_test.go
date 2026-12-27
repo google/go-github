@@ -95,6 +95,77 @@ func TestAuthorizationsService_Reset(t *testing.T) {
 	})
 }
 
+func TestAuthorizationsService_CreateScopedToken(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	body := CreateScopedTokenRequest{
+		AccessToken:   "a",
+		Target:        new("o"),
+		RepositoryIDs: []int64{1, 2},
+		Permissions:   &InstallationPermissions{Contents: new("read"), Issues: new("write")},
+	}
+
+	mux.HandleFunc("/applications/id/token/scoped", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{"access_token":"a","target":"o","repository_ids":[1,2],"permissions":{"contents":"read","issues":"write"}}`)
+		fmt.Fprint(w, `{
+			"id": 1,
+			"token": "t",
+			"scopes": null,
+			"expires_at": `+referenceTimeStr+`,
+			"user": {"login": "l"},
+			"installation": {
+				"permissions": {"contents": "read", "issues": "write"},
+				"repository_selection": "selected",
+				"single_file_name": null,
+				"has_multiple_single_files": true,
+				"single_file_paths": ["p"],
+				"repositories_url": "u",
+				"account": {"login": "o"}
+			}
+		}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Authorizations.CreateScopedToken(ctx, "id", body)
+	if err != nil {
+		t.Errorf("Authorizations.CreateScopedToken returned error: %v", err)
+	}
+
+	want := &Authorization{
+		ID:        new(int64(1)),
+		Token:     new("t"),
+		ExpiresAt: &referenceTimestamp,
+		User:      &User{Login: new("l")},
+		Installation: &Installation{
+			Permissions:            &InstallationPermissions{Contents: new("read"), Issues: new("write")},
+			RepositorySelection:    new("selected"),
+			HasMultipleSingleFiles: new(true),
+			SingleFilePaths:        []string{"p"},
+			RepositoriesURL:        new("u"),
+			Account:                &User{Login: new("o")},
+		},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("Authorizations.CreateScopedToken mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "CreateScopedToken"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Authorizations.CreateScopedToken(ctx, "\n", body)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Authorizations.CreateScopedToken(ctx, "id", body)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
 func TestAuthorizationsService_Revoke(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
