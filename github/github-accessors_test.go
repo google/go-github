@@ -37260,6 +37260,49 @@ func TestOrganizationChanges_GetLogin(tt *testing.T) {
 	o.GetLogin()
 }
 
+func TestOrganizationCustomPropertyEvent_GetAction(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	o := &OrganizationCustomPropertyEvent{Action: &zeroValue}
+	o.GetAction()
+	o = &OrganizationCustomPropertyEvent{}
+	o.GetAction()
+	o = nil
+	o.GetAction()
+}
+
+func TestOrganizationCustomPropertyEvent_GetDefinition(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationCustomPropertyEvent{}
+	o.GetDefinition()
+	o = nil
+	o.GetDefinition()
+}
+
+func TestOrganizationCustomPropertyEvent_GetEnterprise(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationCustomPropertyEvent{}
+	o.GetEnterprise()
+	o = nil
+	o.GetEnterprise()
+}
+
+func TestOrganizationCustomPropertyEvent_GetInstallation(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationCustomPropertyEvent{}
+	o.GetInstallation()
+	o = nil
+	o.GetInstallation()
+}
+
+func TestOrganizationCustomPropertyEvent_GetSender(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationCustomPropertyEvent{}
+	o.GetSender()
+	o = nil
+	o.GetSender()
+}
+
 func TestOrganizationCustomPropertyValues_GetProperties(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []*CustomPropertyValue{}
@@ -37269,6 +37312,71 @@ func TestOrganizationCustomPropertyValues_GetProperties(tt *testing.T) {
 	o.GetProperties()
 	o = nil
 	o.GetProperties()
+}
+
+func TestOrganizationCustomPropertyValuesEvent_GetAction(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	o := &OrganizationCustomPropertyValuesEvent{Action: &zeroValue}
+	o.GetAction()
+	o = &OrganizationCustomPropertyValuesEvent{}
+	o.GetAction()
+	o = nil
+	o.GetAction()
+}
+
+func TestOrganizationCustomPropertyValuesEvent_GetEnterprise(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationCustomPropertyValuesEvent{}
+	o.GetEnterprise()
+	o = nil
+	o.GetEnterprise()
+}
+
+func TestOrganizationCustomPropertyValuesEvent_GetInstallation(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationCustomPropertyValuesEvent{}
+	o.GetInstallation()
+	o = nil
+	o.GetInstallation()
+}
+
+func TestOrganizationCustomPropertyValuesEvent_GetNewPropertyValues(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*CustomPropertyValue{}
+	o := &OrganizationCustomPropertyValuesEvent{NewPropertyValues: zeroValue}
+	o.GetNewPropertyValues()
+	o = &OrganizationCustomPropertyValuesEvent{}
+	o.GetNewPropertyValues()
+	o = nil
+	o.GetNewPropertyValues()
+}
+
+func TestOrganizationCustomPropertyValuesEvent_GetOldPropertyValues(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*CustomPropertyValue{}
+	o := &OrganizationCustomPropertyValuesEvent{OldPropertyValues: zeroValue}
+	o.GetOldPropertyValues()
+	o = &OrganizationCustomPropertyValuesEvent{}
+	o.GetOldPropertyValues()
+	o = nil
+	o.GetOldPropertyValues()
+}
+
+func TestOrganizationCustomPropertyValuesEvent_GetOrg(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationCustomPropertyValuesEvent{}
+	o.GetOrg()
+	o = nil
+	o.GetOrg()
+}
+
+func TestOrganizationCustomPropertyValuesEvent_GetSender(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationCustomPropertyValuesEvent{}
+	o.GetSender()
+	o = nil
+	o.GetSender()
 }
 
 func TestOrganizationCustomRepoRoles_GetCustomRepoRoles(tt *testing.T) {

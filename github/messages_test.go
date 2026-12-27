@@ -451,6 +451,14 @@ func TestParseWebHook(t *testing.T) {
 			messageType: "organization",
 		},
 		{
+			payload:     &OrganizationCustomPropertyEvent{},
+			messageType: "organization_custom_property",
+		},
+		{
+			payload:     &OrganizationCustomPropertyValuesEvent{},
+			messageType: "organization_custom_property_values",
+		},
+		{
 			payload:     &OrgBlockEvent{},
 			messageType: "org_block",
 		},
@@ -1771,6 +1779,90 @@ func TestParseWebHook_ProjectV2StatusUpdateEvent(t *testing.T) {
 		Org:          &Organization{Login: new("o")},
 		Sender:       &User{Login: new("octocat")},
 		Installation: &Installation{ID: new(int64(2))},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)
+	}
+}
+
+func TestParseWebHook_OrganizationCustomPropertyEvent(t *testing.T) {
+	t.Parallel()
+	payload := []byte(`{
+		"action": "created",
+		"definition": {
+			"property_name": "cost_center",
+			"url": "https://api.github.com/enterprises/e/org-properties/schema/cost_center",
+			"source_type": "enterprise",
+			"value_type": "single_select",
+			"required": true,
+			"default_value": "research",
+			"description": "Who pays",
+			"allowed_values": ["research", "sales"],
+			"values_editable_by": "enterprise_actors"
+		},
+		"enterprise": {"slug": "e"},
+		"sender": {"login": "octocat"},
+		"installation": {"id": 2}
+	}`)
+
+	got, err := ParseWebHook("organization_custom_property", payload)
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+
+	want := &OrganizationCustomPropertyEvent{
+		Action: new("created"),
+		Definition: &CustomProperty{
+			PropertyName:     new("cost_center"),
+			URL:              new("https://api.github.com/enterprises/e/org-properties/schema/cost_center"),
+			SourceType:       new("enterprise"),
+			ValueType:        PropertyValueTypeSingleSelect,
+			Required:         new(true),
+			DefaultValue:     "research",
+			Description:      new("Who pays"),
+			AllowedValues:    []string{"research", "sales"},
+			ValuesEditableBy: new("enterprise_actors"),
+		},
+		Enterprise:   &Enterprise{Slug: new("e")},
+		Sender:       &User{Login: new("octocat")},
+		Installation: &Installation{ID: new(int64(2))},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)
+	}
+}
+
+func TestParseWebHook_OrganizationCustomPropertyValuesEvent(t *testing.T) {
+	t.Parallel()
+	payload := []byte(`{
+		"action": "updated",
+		"new_property_values": [
+			{"property_name": "cost_center", "value": "sales"},
+			{"property_name": "regions", "value": ["emea", "apac"]}
+		],
+		"old_property_values": [{"property_name": "cost_center", "value": null}],
+		"organization": {"login": "o"},
+		"enterprise": {"slug": "e"},
+		"sender": {"login": "octocat"},
+		"installation": {"id": 2}
+	}`)
+
+	got, err := ParseWebHook("organization_custom_property_values", payload)
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+
+	want := &OrganizationCustomPropertyValuesEvent{
+		Action: new("updated"),
+		NewPropertyValues: []*CustomPropertyValue{
+			{PropertyName: "cost_center", Value: "sales"},
+			{PropertyName: "regions", Value: []string{"emea", "apac"}},
+		},
+		OldPropertyValues: []*CustomPropertyValue{{PropertyName: "cost_center"}},
+		Org:               &Organization{Login: new("o")},
+		Enterprise:        &Enterprise{Slug: new("e")},
+		Sender:            &User{Login: new("octocat")},
+		Installation:      &Installation{ID: new(int64(2))},
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)

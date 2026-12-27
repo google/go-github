@@ -1051,6 +1051,42 @@ type OrganizationChanges struct {
 	Login *OrganizationLoginChange `json:"login,omitempty"`
 }
 
+// OrganizationCustomPropertyEvent is triggered when a custom property for the
+// organizations of an enterprise is created, updated or deleted.
+// The Webhook event name is "organization_custom_property".
+//
+// See OrganizationCustomPropertyValuesEvent for changes to the values of an organization,
+// and CustomPropertyEvent for the custom properties of repositories.
+//
+// GitHub API docs: https://docs.github.com/enterprise-cloud@latest/webhooks/webhook-events-and-payloads#organization_custom_property
+type OrganizationCustomPropertyEvent struct {
+	// Action possible values are: "created", "deleted", "updated".
+	Action *string `json:"action,omitempty"`
+	// Definition is the custom property. It only has the name if the action is "deleted".
+	Definition *CustomProperty `json:"definition,omitempty"`
+
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
+	Sender       *User         `json:"sender,omitempty"`
+	Installation *Installation `json:"installation,omitempty"`
+}
+
+// OrganizationCustomPropertyValuesEvent is triggered when the values of the
+// custom properties of an organization are updated.
+// The Webhook event name is "organization_custom_property_values".
+//
+// GitHub API docs: https://docs.github.com/enterprise-cloud@latest/webhooks/webhook-events-and-payloads#organization_custom_property_values
+type OrganizationCustomPropertyValuesEvent struct {
+	// Action possible values are: "updated".
+	Action            *string                `json:"action,omitempty"`
+	NewPropertyValues []*CustomPropertyValue `json:"new_property_values,omitempty"`
+	OldPropertyValues []*CustomPropertyValue `json:"old_property_values,omitempty"`
+
+	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
+	Sender       *User         `json:"sender,omitempty"`
+	Installation *Installation `json:"installation,omitempty"`
+}
+
 // OrganizationEvent is triggered when an organization is deleted and renamed, and when a user is added,
 // removed, or invited to an organization.
 // Events of this type are not visible in timelines. These events are only used to trigger organization hooks.

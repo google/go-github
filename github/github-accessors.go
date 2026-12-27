@@ -29894,12 +29894,108 @@ func (o *OrganizationChanges) GetLogin() *OrganizationLoginChange {
 	return o.Login
 }
 
+// GetAction returns the Action field if it's non-nil, zero value otherwise.
+func (o *OrganizationCustomPropertyEvent) GetAction() string {
+	if o == nil || o.Action == nil {
+		return ""
+	}
+	return *o.Action
+}
+
+// GetDefinition returns the Definition field.
+func (o *OrganizationCustomPropertyEvent) GetDefinition() *CustomProperty {
+	if o == nil {
+		return nil
+	}
+	return o.Definition
+}
+
+// GetEnterprise returns the Enterprise field.
+func (o *OrganizationCustomPropertyEvent) GetEnterprise() *Enterprise {
+	if o == nil {
+		return nil
+	}
+	return o.Enterprise
+}
+
+// GetInstallation returns the Installation field.
+func (o *OrganizationCustomPropertyEvent) GetInstallation() *Installation {
+	if o == nil {
+		return nil
+	}
+	return o.Installation
+}
+
+// GetSender returns the Sender field.
+func (o *OrganizationCustomPropertyEvent) GetSender() *User {
+	if o == nil {
+		return nil
+	}
+	return o.Sender
+}
+
 // GetProperties returns the Properties slice if it's non-nil, nil otherwise.
 func (o *OrganizationCustomPropertyValues) GetProperties() []*CustomPropertyValue {
 	if o == nil || o.Properties == nil {
 		return nil
 	}
 	return o.Properties
+}
+
+// GetAction returns the Action field if it's non-nil, zero value otherwise.
+func (o *OrganizationCustomPropertyValuesEvent) GetAction() string {
+	if o == nil || o.Action == nil {
+		return ""
+	}
+	return *o.Action
+}
+
+// GetEnterprise returns the Enterprise field.
+func (o *OrganizationCustomPropertyValuesEvent) GetEnterprise() *Enterprise {
+	if o == nil {
+		return nil
+	}
+	return o.Enterprise
+}
+
+// GetInstallation returns the Installation field.
+func (o *OrganizationCustomPropertyValuesEvent) GetInstallation() *Installation {
+	if o == nil {
+		return nil
+	}
+	return o.Installation
+}
+
+// GetNewPropertyValues returns the NewPropertyValues slice if it's non-nil, nil otherwise.
+func (o *OrganizationCustomPropertyValuesEvent) GetNewPropertyValues() []*CustomPropertyValue {
+	if o == nil || o.NewPropertyValues == nil {
+		return nil
+	}
+	return o.NewPropertyValues
+}
+
+// GetOldPropertyValues returns the OldPropertyValues slice if it's non-nil, nil otherwise.
+func (o *OrganizationCustomPropertyValuesEvent) GetOldPropertyValues() []*CustomPropertyValue {
+	if o == nil || o.OldPropertyValues == nil {
+		return nil
+	}
+	return o.OldPropertyValues
+}
+
+// GetOrg returns the Org field.
+func (o *OrganizationCustomPropertyValuesEvent) GetOrg() *Organization {
+	if o == nil {
+		return nil
+	}
+	return o.Org
+}
+
+// GetSender returns the Sender field.
+func (o *OrganizationCustomPropertyValuesEvent) GetSender() *User {
+	if o == nil {
+		return nil
+	}
+	return o.Sender
 }
 
 // GetCustomRepoRoles returns the CustomRepoRoles slice if it's non-nil, nil otherwise.
