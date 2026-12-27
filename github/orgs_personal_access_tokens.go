@@ -7,7 +7,6 @@ package github
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"net/url"
 	"strconv"
@@ -223,13 +222,13 @@ func (s *OrganizationsService) ReviewPersonalAccessTokenRequest(ctx context.Cont
 //
 // This function ensures the owner and token_id parameters are formatted correctly in the URL query string.
 func addListFineGrainedPATOptions(s string, opts *ListFineGrainedPATOptions) (string, error) {
+	if opts == nil {
+		return s, nil
+	}
+
 	u, err := addOptions(s, opts)
 	if err != nil {
 		return s, err
-	}
-
-	if opts == nil {
-		return "", errors.New("opts must be provided")
 	}
 
 	if len(opts.Owner) > 0 {

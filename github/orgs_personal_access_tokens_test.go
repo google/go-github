@@ -128,10 +128,6 @@ func TestOrganizationsService_ListFineGrainedPersonalAccessTokens(t *testing.T) 
 
 	const methodName = "ListFineGrainedPersonalAccessTokens"
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, err = client.Organizations.ListFineGrainedPersonalAccessTokens(ctx, "o", nil)
-		return err
-	})
-	testBadOptions(t, methodName, func() (err error) {
 		_, _, err = client.Organizations.ListFineGrainedPersonalAccessTokens(ctx, "\n", opts)
 		return err
 	})
@@ -143,6 +139,28 @@ func TestOrganizationsService_ListFineGrainedPersonalAccessTokens(t *testing.T) 
 		}
 		return resp, err
 	})
+}
+
+func TestOrganizationsService_ListFineGrainedPersonalAccessTokens_nilOptions(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/orgs/o/personal-access-tokens", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		testFormValues(t, r, values{})
+
+		fmt.Fprint(w, `[{"id": 1}]`)
+	})
+
+	got, _, err := client.Organizations.ListFineGrainedPersonalAccessTokens(t.Context(), "o", nil)
+	if err != nil {
+		t.Fatalf("Organizations.ListFineGrainedPersonalAccessTokens returned error: %v", err)
+	}
+
+	want := []*PersonalAccessToken{{ID: new(int64(1))}}
+	if !cmp.Equal(got, want) {
+		t.Errorf("Organizations.ListFineGrainedPersonalAccessTokens returned %+v, want %+v", got, want)
+	}
 }
 
 func TestOrganizationsService_ListFineGrainedPersonalAccessTokens_ownerOnly(t *testing.T) {
