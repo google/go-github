@@ -411,6 +411,10 @@ func TestParseWebHook(t *testing.T) {
 			messageType: "issue_comment",
 		},
 		{
+			payload:     &IssueDependenciesEvent{},
+			messageType: "issue_dependencies",
+		},
+		{
 			payload:     &IssuesEvent{},
 			messageType: "issues",
 		},
@@ -549,6 +553,10 @@ func TestParseWebHook(t *testing.T) {
 		{
 			payload:     &StatusEvent{},
 			messageType: "status",
+		},
+		{
+			payload:     &SubIssuesEvent{},
+			messageType: "sub_issues",
 		},
 		{
 			payload:     &TeamEvent{},
@@ -943,6 +951,122 @@ func TestParseWebHook_BranchProtectionRuleLock(t *testing.T) {
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)
+	}
+}
+
+func TestParseWebHook_IssueRelationships(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name        string
+		messageType string
+		payload     string
+		want        any
+	}{
+		{
+			name:        "sub_issue_added",
+			messageType: "sub_issues",
+			payload: `{
+				"action": "sub_issue_added",
+				"sub_issue_id": 1,
+				"sub_issue": {"id": 1, "number": 10},
+				"sub_issue_repo": {"full_name": "o/sub"},
+				"parent_issue_id": 2,
+				"parent_issue": {"id": 2, "number": 20},
+				"organization": {"login": "o"},
+				"repository": {"full_name": "o/parent"},
+				"sender": {"login": "octocat"},
+				"installation": {"id": 3}
+			}`,
+			want: &SubIssuesEvent{
+				Action:        new("sub_issue_added"),
+				SubIssueID:    new(int64(1)),
+				SubIssue:      &Issue{ID: new(int64(1)), Number: new(10)},
+				SubIssueRepo:  &Repository{FullName: new("o/sub")},
+				ParentIssueID: new(int64(2)),
+				ParentIssue:   &Issue{ID: new(int64(2)), Number: new(20)},
+				Repo:          &Repository{FullName: new("o/parent")},
+				Sender:        &User{Login: new("octocat")},
+				Installation:  &Installation{ID: new(int64(3))},
+				Org:           &Organization{Login: new("o")},
+			},
+		},
+		{
+			name:        "parent_issue_removed",
+			messageType: "sub_issues",
+			payload: `{
+				"action": "parent_issue_removed",
+				"sub_issue_id": 1,
+				"parent_issue_id": 2,
+				"parent_issue_repo": {"full_name": "o/parent"},
+				"repository": {"full_name": "o/sub"}
+			}`,
+			want: &SubIssuesEvent{
+				Action:          new("parent_issue_removed"),
+				SubIssueID:      new(int64(1)),
+				ParentIssueID:   new(int64(2)),
+				ParentIssueRepo: &Repository{FullName: new("o/parent")},
+				Repo:            &Repository{FullName: new("o/sub")},
+			},
+		},
+		{
+			name:        "blocked_by_added",
+			messageType: "issue_dependencies",
+			payload: `{
+				"action": "blocked_by_added",
+				"blocked_issue_id": 1,
+				"blocked_issue": {"id": 1, "number": 10},
+				"blocking_issue_id": 2,
+				"blocking_issue": {"id": 2, "number": 20},
+				"blocking_issue_repo": {"full_name": "o/blocking"},
+				"organization": {"login": "o"},
+				"repository": {"full_name": "o/blocked"},
+				"sender": {"login": "octocat"},
+				"installation": {"id": 3}
+			}`,
+			want: &IssueDependenciesEvent{
+				Action:            new("blocked_by_added"),
+				BlockedIssueID:    new(int64(1)),
+				BlockedIssue:      &Issue{ID: new(int64(1)), Number: new(10)},
+				BlockingIssueID:   new(int64(2)),
+				BlockingIssue:     &Issue{ID: new(int64(2)), Number: new(20)},
+				BlockingIssueRepo: &Repository{FullName: new("o/blocking")},
+				Repo:              &Repository{FullName: new("o/blocked")},
+				Sender:            &User{Login: new("octocat")},
+				Installation:      &Installation{ID: new(int64(3))},
+				Org:               &Organization{Login: new("o")},
+			},
+		},
+		{
+			name:        "blocking_removed",
+			messageType: "issue_dependencies",
+			payload: `{
+				"action": "blocking_removed",
+				"blocked_issue_id": 1,
+				"blocked_issue_repo": {"full_name": "o/blocked"},
+				"blocking_issue_id": 2,
+				"repository": {"full_name": "o/blocking"}
+			}`,
+			want: &IssueDependenciesEvent{
+				Action:           new("blocking_removed"),
+				BlockedIssueID:   new(int64(1)),
+				BlockedIssueRepo: &Repository{FullName: new("o/blocked")},
+				BlockingIssueID:  new(int64(2)),
+				Repo:             &Repository{FullName: new("o/blocking")},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, err := ParseWebHook(tt.messageType, []byte(tt.payload))
+			if err != nil {
+				t.Fatalf("ParseWebHook returned error: %v", err)
+			}
+			if diff := cmp.Diff(tt.want, got); diff != "" {
+				t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)
+			}
+		})
 	}
 }
 

@@ -803,6 +803,33 @@ type IssueCommentEvent struct {
 	Organization *Organization `json:"organization,omitempty"`
 }
 
+// IssueDependenciesEvent is triggered when an issue is marked as blocked by or
+// blocking another issue, or when such a relationship is removed.
+// The Webhook event name is "issue_dependencies".
+//
+// GitHub API docs: https://docs.github.com/developers/webhooks-and-events/webhook-events-and-payloads#issue_dependencies
+type IssueDependenciesEvent struct {
+	// Action is the action that was performed. Possible values are:
+	// "blocked_by_added", "blocked_by_removed", "blocking_added", or "blocking_removed".
+	Action         *string `json:"action,omitempty"`
+	BlockedIssueID *int64  `json:"blocked_issue_id,omitempty"`
+	BlockedIssue   *Issue  `json:"blocked_issue,omitempty"`
+	// BlockedIssueRepo is only populated by the "blocking_added" and "blocking_removed" actions.
+	BlockedIssueRepo *Repository `json:"blocked_issue_repo,omitempty"`
+	BlockingIssueID  *int64      `json:"blocking_issue_id,omitempty"`
+	BlockingIssue    *Issue      `json:"blocking_issue,omitempty"`
+	// BlockingIssueRepo is only populated by the "blocked_by_added" and "blocked_by_removed" actions.
+	BlockingIssueRepo *Repository `json:"blocking_issue_repo,omitempty"`
+
+	Repo         *Repository   `json:"repository,omitempty"`
+	Sender       *User         `json:"sender,omitempty"`
+	Installation *Installation `json:"installation,omitempty"`
+
+	// The following field is only present when the webhook is triggered on
+	// a repository belonging to an organization.
+	Org *Organization `json:"organization,omitempty"`
+}
+
 // IssuesEvent is triggered when an issue is opened, edited, deleted, transferred,
 // pinned, unpinned, closed, reopened, assigned, unassigned, labeled, unlabeled,
 // locked, unlocked, milestoned, or demilestoned.
@@ -1903,6 +1930,33 @@ type StatusEvent struct {
 	Repo         *Repository       `json:"repository,omitempty"`
 	Sender       *User             `json:"sender,omitempty"`
 	Installation *Installation     `json:"installation,omitempty"`
+
+	// The following field is only present when the webhook is triggered on
+	// a repository belonging to an organization.
+	Org *Organization `json:"organization,omitempty"`
+}
+
+// SubIssuesEvent is triggered when a sub-issue is added to or removed from a
+// parent issue.
+// The Webhook event name is "sub_issues".
+//
+// GitHub API docs: https://docs.github.com/developers/webhooks-and-events/webhook-events-and-payloads#sub_issues
+type SubIssuesEvent struct {
+	// Action is the action that was performed. Possible values are:
+	// "sub_issue_added", "sub_issue_removed", "parent_issue_added", or "parent_issue_removed".
+	Action     *string `json:"action,omitempty"`
+	SubIssueID *int64  `json:"sub_issue_id,omitempty"`
+	SubIssue   *Issue  `json:"sub_issue,omitempty"`
+	// SubIssueRepo is only populated by the "sub_issue_added" and "sub_issue_removed" actions.
+	SubIssueRepo  *Repository `json:"sub_issue_repo,omitempty"`
+	ParentIssueID *int64      `json:"parent_issue_id,omitempty"`
+	ParentIssue   *Issue      `json:"parent_issue,omitempty"`
+	// ParentIssueRepo is only populated by the "parent_issue_added" and "parent_issue_removed" actions.
+	ParentIssueRepo *Repository `json:"parent_issue_repo,omitempty"`
+
+	Repo         *Repository   `json:"repository,omitempty"`
+	Sender       *User         `json:"sender,omitempty"`
+	Installation *Installation `json:"installation,omitempty"`
 
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
