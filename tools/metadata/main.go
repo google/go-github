@@ -19,6 +19,7 @@ import (
 
 	"github.com/alecthomas/kong"
 	"github.com/google/go-github/v94/github"
+	"github.com/google/go-github/v94/tools/retry"
 )
 
 var helpVars = kong.Vars{
@@ -90,7 +91,7 @@ func githubClient(apiURL, uploadURL string) (*github.Client, error) {
 	return github.NewClient(
 		github.WithAuthToken(token),
 		github.WithEnterpriseURLs(apiURL, uploadURL),
-		github.WithTransport(&retryTransport{base: http.DefaultTransport}),
+		github.WithTransport(retry.NewTransport(http.DefaultTransport)),
 	)
 }
 
