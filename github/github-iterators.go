@@ -4748,6 +4748,38 @@ func (s *IssuesService) ListMilestonesIter(ctx context.Context, owner string, re
 	}
 }
 
+// ListRelatedIssuesIter returns an iterator that paginates through all results of ListRelatedIssues.
+func (s *IssuesService) ListRelatedIssuesIter(ctx context.Context, owner string, repo string, issueNumber int64, opts *ListOptions) iter.Seq2[*Issue, error] {
+	return func(yield func(*Issue, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListRelatedIssues(ctx, owner, repo, issueNumber, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.Page = resp.NextPage
+		}
+	}
+}
+
 // ListRepositoryEventsIter returns an iterator that paginates through all results of ListRepositoryEvents.
 func (s *IssuesService) ListRepositoryEventsIter(ctx context.Context, owner string, repo string, opts *ListOptions) iter.Seq2[*IssueEvent, error] {
 	return func(yield func(*IssueEvent, error) bool) {
