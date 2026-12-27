@@ -523,7 +523,8 @@ type GollumEvent struct {
 }
 
 // EditChange represents the changes when an issue, pull request, comment,
-// label, milestone, or repository has been edited, or an issue has been transferred.
+// label, milestone, or repository has been edited, or an issue has been transferred
+// or got another status.
 type EditChange struct {
 	Title         *EditTitle         `json:"title,omitempty"`
 	Body          *EditBody          `json:"body,omitempty"`
@@ -544,6 +545,12 @@ type EditChange struct {
 	// that was transferred from another repository.
 	OldIssue      *Issue      `json:"old_issue,omitempty"`
 	OldRepository *Repository `json:"old_repository,omitempty"`
+	// Status is only populated by the "status_changed" action of issues.
+	Status *EditStatus `json:"status,omitempty"`
+	// State and StateReason are only populated by the "status_changed" action of issues,
+	// when the change also closed or reopened the issue.
+	State       *EditState       `json:"state,omitempty"`
+	StateReason *EditStateReason `json:"state_reason,omitempty"`
 }
 
 // EditTitle represents a pull-request title change.
@@ -625,6 +632,22 @@ type EditDueOn struct {
 
 // EditHomepage represents a change of repository homepage.
 type EditHomepage struct {
+	From *string `json:"from,omitempty"`
+}
+
+// EditStatus represents a change of the status of an issue.
+type EditStatus struct {
+	// From is nil if the issue had no status.
+	From *PlanningStatus `json:"from,omitempty"`
+}
+
+// EditState represents a change of the state of an issue.
+type EditState struct {
+	From *string `json:"from,omitempty"`
+}
+
+// EditStateReason represents a change of the reason for the state of an issue.
+type EditStateReason struct {
 	From *string `json:"from,omitempty"`
 }
 
@@ -832,7 +855,7 @@ type IssueDependenciesEvent struct {
 
 // IssuesEvent is triggered when an issue is opened, edited, deleted, transferred,
 // pinned, unpinned, closed, reopened, assigned, unassigned, labeled, unlabeled,
-// locked, unlocked, milestoned, or demilestoned.
+// locked, unlocked, milestoned, or demilestoned, or when its status is changed.
 // The Webhook event name is "issues".
 //
 // GitHub API docs: https://docs.github.com/developers/webhooks-and-events/webhook-events-and-payloads#issues
@@ -840,7 +863,7 @@ type IssuesEvent struct {
 	// Action is the action that was performed. Possible values are: "opened",
 	// "edited", "deleted", "transferred", "pinned", "unpinned", "closed", "reopened",
 	// "assigned", "unassigned", "labeled", "unlabeled", "locked", "unlocked",
-	// "milestoned", "demilestoned", "typed", or "untyped".
+	// "milestoned", "demilestoned", "typed", "untyped", or "status_changed".
 	Action   *string `json:"action,omitempty"`
 	Issue    *Issue  `json:"issue,omitempty"`
 	Assignee *User   `json:"assignee,omitempty"`
@@ -854,6 +877,8 @@ type IssuesEvent struct {
 	Milestone    *Milestone    `json:"milestone,omitempty"`
 	// Type is the type that was added to the issue or removed from it.
 	Type *IssueType `json:"type,omitempty"`
+	// Status is the status the issue changed to if the action is "status_changed".
+	Status *PlanningStatus `json:"status,omitempty"`
 
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.

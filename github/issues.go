@@ -86,6 +86,8 @@ type Issue struct {
 	IssueDependenciesSummary *IssueDependenciesSummary `json:"issue_dependencies_summary,omitempty"`
 	SubIssuesSummary         *SubIssuesSummary         `json:"sub_issues_summary,omitempty"`
 	IssueFieldValues         []*IssueFieldValue        `json:"issue_field_values,omitempty"`
+	// Status is nil if the issue has no status. Issue statuses are in public preview and subject to change.
+	Status *PlanningStatus `json:"status,omitempty"`
 
 	// TextMatches is only populated from search results that request text matches
 	// See: search.go and https://docs.github.com/rest/search/#text-match-metadata
@@ -183,6 +185,18 @@ type IssueType struct {
 	IsEnabled   *bool      `json:"is_enabled,omitempty"`
 	CreatedAt   *Timestamp `json:"created_at,omitempty"`
 	UpdatedAt   *Timestamp `json:"updated_at,omitempty"`
+}
+
+// PlanningStatus represents the status of an issue, such as "In progress".
+//
+// GitHub API docs: https://docs.github.com/rest/issues/issues?apiVersion=2022-11-28#get-an-issue
+type PlanningStatus struct {
+	ID *int64 `json:"id,omitempty"`
+	// Name is the display name, which may change in the future.
+	Name *string `json:"name,omitempty"`
+	// Category is a stable identifier. Possible values include "backlog", "planned",
+	// "started", "completed", "not_planned", and "duplicate".
+	Category *string `json:"category,omitempty"`
 }
 
 // IssueFieldValueSingleSelectOption represents a single-select option for an issue field value.

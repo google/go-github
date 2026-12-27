@@ -1509,6 +1509,71 @@ func TestParseWebHook_TransferredIssue(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_IssueStatusChanged(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name    string
+		payload string
+		want    *IssuesEvent
+	}{
+		{
+			name: "closed by the change",
+			payload: `{
+				"action": "status_changed",
+				"issue": {"number": 1, "state": "closed", "status": {"id": 7, "name": "Not planned", "category": "not_planned"}},
+				"status": {"id": 7, "name": "Not planned", "category": "not_planned"},
+				"changes": {
+					"status": {"from": {"id": 4, "name": "In progress", "category": "started"}},
+					"state": {"from": "open"},
+					"state_reason": {"from": "reopened"}
+				}
+			}`,
+			want: &IssuesEvent{
+				Action: new("status_changed"),
+				Issue: &Issue{
+					Number: new(1),
+					State:  new("closed"),
+					Status: &PlanningStatus{ID: new(int64(7)), Name: new("Not planned"), Category: new("not_planned")},
+				},
+				Status: &PlanningStatus{ID: new(int64(7)), Name: new("Not planned"), Category: new("not_planned")},
+				Changes: &EditChange{
+					Status:      &EditStatus{From: &PlanningStatus{ID: new(int64(4)), Name: new("In progress"), Category: new("started")}},
+					State:       &EditState{From: new("open")},
+					StateReason: &EditStateReason{From: new("reopened")},
+				},
+			},
+		},
+		{
+			name: "without an earlier status",
+			payload: `{
+				"action": "status_changed",
+				"issue": {"number": 1, "status": {"id": 2, "name": "Backlog", "category": "backlog"}},
+				"status": {"id": 2, "name": "Backlog", "category": "backlog"},
+				"changes": {"status": {"from": null}}
+			}`,
+			want: &IssuesEvent{
+				Action:  new("status_changed"),
+				Issue:   &Issue{Number: new(1), Status: &PlanningStatus{ID: new(int64(2)), Name: new("Backlog"), Category: new("backlog")}},
+				Status:  &PlanningStatus{ID: new(int64(2)), Name: new("Backlog"), Category: new("backlog")},
+				Changes: &EditChange{Status: &EditStatus{}},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, err := ParseWebHook("issues", []byte(tt.payload))
+			if err != nil {
+				t.Fatalf("ParseWebHook returned error: %v", err)
+			}
+			if !cmp.Equal(got, any(tt.want)) {
+				t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, any(tt.want)))
+			}
+		})
+	}
+}
+
 func TestParseWebHook_Sponsorship(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
