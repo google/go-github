@@ -433,3 +433,43 @@ func TestRateLimits_bypassRateLimitCheckContext(t *testing.T) {
 		})
 	}
 }
+
+func TestRateLimits_decodeEdgeCases(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name    string
+		body    string
+		wantErr bool
+	}{
+		{name: "empty body", body: ""},
+		{name: "json null", body: "null"},
+		{name: "empty json object", body: `{}`},
+		{name: "explicitly null resources", body: `{"resources":null}`},
+		{name: "malformed json", body: `{`, wantErr: true},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+			wantRate := Rate{Limit: 30, Remaining: 29}
+			client.rateLimits[SearchCategory] = wantRate
+
+			mux.HandleFunc("/rate_limit", func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "GET")
+				fmt.Fprint(w, tt.body)
+			})
+
+			got, _, err := client.RateLimit.Get(t.Context())
+			if (err != nil) != tt.wantErr {
+				t.Fatalf("RateLimit.Get error = %v, wantErr %v", err, tt.wantErr)
+			}
+			if got != nil {
+				t.Errorf("RateLimit.Get = %+v, want nil", got)
+			}
+			if gotRate := client.rateLimits[SearchCategory]; gotRate != wantRate {
+				t.Errorf("client.rateLimits[SearchCategory] = %+v, want %+v", gotRate, wantRate)
+			}
+		})
+	}
+}
