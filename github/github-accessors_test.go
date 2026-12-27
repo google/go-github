@@ -49140,6 +49140,65 @@ func TestRepositoryActor_GetUserViewType(tt *testing.T) {
 	r.GetUserViewType()
 }
 
+func TestRepositoryAdvisoryEvent_GetAction(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RepositoryAdvisoryEvent{Action: &zeroValue}
+	r.GetAction()
+	r = &RepositoryAdvisoryEvent{}
+	r.GetAction()
+	r = nil
+	r.GetAction()
+}
+
+func TestRepositoryAdvisoryEvent_GetEnterprise(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryAdvisoryEvent{}
+	r.GetEnterprise()
+	r = nil
+	r.GetEnterprise()
+}
+
+func TestRepositoryAdvisoryEvent_GetInstallation(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryAdvisoryEvent{}
+	r.GetInstallation()
+	r = nil
+	r.GetInstallation()
+}
+
+func TestRepositoryAdvisoryEvent_GetOrganization(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryAdvisoryEvent{}
+	r.GetOrganization()
+	r = nil
+	r.GetOrganization()
+}
+
+func TestRepositoryAdvisoryEvent_GetRepo(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryAdvisoryEvent{}
+	r.GetRepo()
+	r = nil
+	r.GetRepo()
+}
+
+func TestRepositoryAdvisoryEvent_GetRepositoryAdvisory(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryAdvisoryEvent{}
+	r.GetRepositoryAdvisory()
+	r = nil
+	r.GetRepositoryAdvisory()
+}
+
+func TestRepositoryAdvisoryEvent_GetSender(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryAdvisoryEvent{}
+	r.GetSender()
+	r = nil
+	r.GetSender()
+}
+
 func TestRepositoryAttachment_GetRepository(tt *testing.T) {
 	tt.Parallel()
 	r := &RepositoryAttachment{}
@@ -56022,6 +56081,134 @@ func TestSecretScanningPushProtection_GetStatus(tt *testing.T) {
 	s.GetStatus()
 	s = nil
 	s.GetStatus()
+}
+
+func TestSecretScanningScanEvent_GetAction(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SecretScanningScanEvent{Action: &zeroValue}
+	s.GetAction()
+	s = &SecretScanningScanEvent{}
+	s.GetAction()
+	s = nil
+	s.GetAction()
+}
+
+func TestSecretScanningScanEvent_GetCompletedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	s := &SecretScanningScanEvent{CompletedAt: &zeroValue}
+	s.GetCompletedAt()
+	s = &SecretScanningScanEvent{}
+	s.GetCompletedAt()
+	s = nil
+	s.GetCompletedAt()
+}
+
+func TestSecretScanningScanEvent_GetCustomPatternName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SecretScanningScanEvent{CustomPatternName: &zeroValue}
+	s.GetCustomPatternName()
+	s = &SecretScanningScanEvent{}
+	s.GetCustomPatternName()
+	s = nil
+	s.GetCustomPatternName()
+}
+
+func TestSecretScanningScanEvent_GetCustomPatternScope(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SecretScanningScanEvent{CustomPatternScope: &zeroValue}
+	s.GetCustomPatternScope()
+	s = &SecretScanningScanEvent{}
+	s.GetCustomPatternScope()
+	s = nil
+	s.GetCustomPatternScope()
+}
+
+func TestSecretScanningScanEvent_GetEnterprise(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningScanEvent{}
+	s.GetEnterprise()
+	s = nil
+	s.GetEnterprise()
+}
+
+func TestSecretScanningScanEvent_GetInstallation(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningScanEvent{}
+	s.GetInstallation()
+	s = nil
+	s.GetInstallation()
+}
+
+func TestSecretScanningScanEvent_GetOrganization(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningScanEvent{}
+	s.GetOrganization()
+	s = nil
+	s.GetOrganization()
+}
+
+func TestSecretScanningScanEvent_GetRepo(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningScanEvent{}
+	s.GetRepo()
+	s = nil
+	s.GetRepo()
+}
+
+func TestSecretScanningScanEvent_GetSecretTypes(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	s := &SecretScanningScanEvent{SecretTypes: zeroValue}
+	s.GetSecretTypes()
+	s = &SecretScanningScanEvent{}
+	s.GetSecretTypes()
+	s = nil
+	s.GetSecretTypes()
+}
+
+func TestSecretScanningScanEvent_GetSender(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningScanEvent{}
+	s.GetSender()
+	s = nil
+	s.GetSender()
+}
+
+func TestSecretScanningScanEvent_GetSource(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SecretScanningScanEvent{Source: &zeroValue}
+	s.GetSource()
+	s = &SecretScanningScanEvent{}
+	s.GetSource()
+	s = nil
+	s.GetSource()
+}
+
+func TestSecretScanningScanEvent_GetStartedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	s := &SecretScanningScanEvent{StartedAt: &zeroValue}
+	s.GetStartedAt()
+	s = &SecretScanningScanEvent{}
+	s.GetStartedAt()
+	s = nil
+	s.GetStartedAt()
+}
+
+func TestSecretScanningScanEvent_GetType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SecretScanningScanEvent{Type: &zeroValue}
+	s.GetType()
+	s = &SecretScanningScanEvent{}
+	s.GetType()
+	s = nil
+	s.GetType()
 }
 
 func TestSecretScanningScanHistory_GetBackfillScans(tt *testing.T) {

@@ -511,6 +511,10 @@ func TestParseWebHook(t *testing.T) {
 			messageType: "release",
 		},
 		{
+			payload:     &RepositoryAdvisoryEvent{},
+			messageType: "repository_advisory",
+		},
+		{
 			payload:     &RepositoryEvent{},
 			messageType: "repository",
 		},
@@ -529,6 +533,10 @@ func TestParseWebHook(t *testing.T) {
 		{
 			payload:     &SecretScanningAlertLocationEvent{},
 			messageType: "secret_scanning_alert_location",
+		},
+		{
+			payload:     &SecretScanningScanEvent{},
+			messageType: "secret_scanning_scan",
 		},
 		{
 			payload:     &SecurityAdvisoryEvent{},
@@ -904,6 +912,124 @@ func TestParseWebHook_MemberEditedOldPermission(t *testing.T) {
 	}
 	if !cmp.Equal(got, want) {
 		t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, want))
+	}
+}
+
+func TestParseWebHook_RepositoryAdvisoryEvent(t *testing.T) {
+	t.Parallel()
+	payload := []byte(`{
+		"action": "reported",
+		"repository_advisory": {
+			"ghsa_id": "GHSA-xxxx-xxxx-xxxx",
+			"severity": "high",
+			"state": "triage",
+			"submission": {"accepted": false}
+		},
+		"enterprise": {"slug": "e"},
+		"organization": {"login": "o"},
+		"repository": {"full_name": "o/r"},
+		"sender": {"login": "octocat"},
+		"installation": {"id": 1}
+	}`)
+
+	got, err := ParseWebHook("repository_advisory", payload)
+	if err != nil {
+		t.Fatalf("ParseWebHook returned error: %v", err)
+	}
+
+	want := &RepositoryAdvisoryEvent{
+		Action: new("reported"),
+		RepositoryAdvisory: &SecurityAdvisory{
+			GHSAID:     new("GHSA-xxxx-xxxx-xxxx"),
+			Severity:   new("high"),
+			State:      new("triage"),
+			Submission: &SecurityAdvisorySubmission{Accepted: new(false)},
+		},
+		Enterprise:   &Enterprise{Slug: new("e")},
+		Organization: &Organization{Login: new("o")},
+		Repo:         &Repository{FullName: new("o/r")},
+		Sender:       &User{Login: new("octocat")},
+		Installation: &Installation{ID: new(int64(1))},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)
+	}
+}
+
+func TestParseWebHook_SecretScanningScanEvent(t *testing.T) {
+	t.Parallel()
+	startedAt := &Timestamp{time.Date(2026, time.January, 2, 3, 4, 5, 0, time.UTC)}
+	completedAt := &Timestamp{time.Date(2026, time.January, 2, 3, 5, 5, 0, time.UTC)}
+	tests := []struct {
+		name    string
+		payload string
+		want    *SecretScanningScanEvent
+	}{
+		{
+			name: "pattern version",
+			payload: `{
+				"action": "completed",
+				"type": "pattern-version-backfill",
+				"source": "git",
+				"started_at": "2026-01-02T03:04:05Z",
+				"completed_at": "2026-01-02T03:05:05Z",
+				"secret_types": ["adafruit_io_key"],
+				"custom_pattern_name": null,
+				"custom_pattern_scope": null,
+				"repository": {"full_name": "o/r"}
+			}`,
+			want: &SecretScanningScanEvent{
+				Action:      new("completed"),
+				Type:        new("pattern-version-backfill"),
+				Source:      new("git"),
+				StartedAt:   startedAt,
+				CompletedAt: completedAt,
+				SecretTypes: []string{"adafruit_io_key"},
+				Repo:        &Repository{FullName: new("o/r")},
+			},
+		},
+		{
+			name: "custom pattern",
+			payload: `{
+				"action": "completed",
+				"type": "custom-pattern-backfill",
+				"source": "issues",
+				"started_at": "2026-01-02T03:04:05Z",
+				"completed_at": "2026-01-02T03:05:05Z",
+				"custom_pattern_name": "My token",
+				"custom_pattern_scope": "organization",
+				"enterprise": {"slug": "e"},
+				"organization": {"login": "o"},
+				"sender": {"login": "octocat"},
+				"installation": {"id": 1}
+			}`,
+			want: &SecretScanningScanEvent{
+				Action:             new("completed"),
+				Type:               new("custom-pattern-backfill"),
+				Source:             new("issues"),
+				StartedAt:          startedAt,
+				CompletedAt:        completedAt,
+				CustomPatternName:  new("My token"),
+				CustomPatternScope: new("organization"),
+				Enterprise:         &Enterprise{Slug: new("e")},
+				Organization:       &Organization{Login: new("o")},
+				Sender:             &User{Login: new("octocat")},
+				Installation:       &Installation{ID: new(int64(1))},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, err := ParseWebHook("secret_scanning_scan", []byte(tt.payload))
+			if err != nil {
+				t.Fatalf("ParseWebHook returned error: %v", err)
+			}
+			if diff := cmp.Diff(tt.want, got); diff != "" {
+				t.Errorf("ParseWebHook mismatch (-want +got):\n%v", diff)
+			}
+		})
 	}
 }
 
