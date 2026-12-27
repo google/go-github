@@ -303,6 +303,7 @@ func TestIssuesService_Create(t *testing.T) {
 		Body:     new("b"),
 		Assignee: new("a"),
 		Labels:   []string{"l1", "l2"},
+		Status:   new("In progress"),
 	}
 
 	mux.HandleFunc("/repos/o/r/issues", func(w http.ResponseWriter, r *http.Request) {
@@ -350,7 +351,7 @@ func TestIssuesService_Update(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := UpdateIssueRequest{Title: new("t"), Type: new("bug")}
+	input := UpdateIssueRequest{Title: new("t"), Type: new("bug"), Status: new("In review")}
 
 	mux.HandleFunc("/repos/o/r/issues/1", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PATCH")

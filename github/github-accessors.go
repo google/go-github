@@ -13974,6 +13974,14 @@ func (c *CreateIssueRequest) GetMilestone() int {
 	return *c.Milestone
 }
 
+// GetStatus returns the Status field if it's non-nil, zero value otherwise.
+func (c *CreateIssueRequest) GetStatus() string {
+	if c == nil || c.Status == nil {
+		return ""
+	}
+	return *c.Status
+}
+
 // GetTitle returns the Title field.
 func (c *CreateIssueRequest) GetTitle() string {
 	if c == nil {
@@ -50220,6 +50228,14 @@ func (u *UpdateIssueRequest) GetStateReason() string {
 		return ""
 	}
 	return *u.StateReason
+}
+
+// GetStatus returns the Status field if it's non-nil, zero value otherwise.
+func (u *UpdateIssueRequest) GetStatus() string {
+	if u == nil || u.Status == nil {
+		return ""
+	}
+	return *u.Status
 }
 
 // GetTitle returns the Title field if it's non-nil, zero value otherwise.

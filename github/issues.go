@@ -121,6 +121,10 @@ type CreateIssueRequest struct {
 	Assignees        []string                  `json:"assignees,omitempty"`
 	Type             *string                   `json:"type,omitempty"`
 	IssueFieldValues []*IssueRequestFieldValue `json:"issue_field_values,omitempty"`
+	// Status is the name of the initial status: "Draft", "Backlog", "Todo", "In progress", or
+	// "In review". GitHub uses "Backlog" if it is omitted, and ignores it if issue statuses
+	// aren't available in the repository. Issue statuses are in public preview and subject to change.
+	Status *string `json:"status,omitempty"`
 }
 
 // UpdateIssueRequest represents a request to edit an issue.
@@ -144,6 +148,11 @@ type UpdateIssueRequest struct {
 	Assignees        []string                  `json:"assignees,omitzero"`
 	Type             *string                   `json:"type,omitempty"`
 	IssueFieldValues []*IssueRequestFieldValue `json:"issue_field_values,omitempty"`
+	// Status is the name of a status: "Draft", "Backlog", "Todo", "In progress", "In review",
+	// "Done", "Not planned", or "Duplicate", which needs DuplicateIssueID. GitHub also changes
+	// State and StateReason to match, and ignores Status if issue statuses aren't available in
+	// the repository. Issue statuses are in public preview and subject to change.
+	Status *string `json:"status,omitempty"`
 
 	// RemoveType removes the issue type from the issue when set to true.
 	// Type is ignored in that case.
