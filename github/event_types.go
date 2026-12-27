@@ -1631,6 +1631,24 @@ type ReleaseChangeToBool struct {
 	To bool `json:"to"`
 }
 
+// RepositoryAdvisoryEvent is triggered when a repository security advisory is published,
+// or when a vulnerability is privately reported to a repository.
+// The Webhook event name is "repository_advisory".
+//
+// GitHub API docs: https://docs.github.com/developers/webhooks-and-events/webhooks/webhook-events-and-payloads#repository_advisory
+type RepositoryAdvisoryEvent struct {
+	// Action is the action that was performed. Possible values are: "published" or "reported".
+	Action             *string           `json:"action,omitempty"`
+	RepositoryAdvisory *SecurityAdvisory `json:"repository_advisory,omitempty"`
+
+	// The following fields are only populated by Webhook events.
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
+	Installation *Installation `json:"installation,omitempty"`
+	Organization *Organization `json:"organization,omitempty"`
+	Repo         *Repository   `json:"repository,omitempty"`
+	Sender       *User         `json:"sender,omitempty"`
+}
+
 // RepositoryEvent is triggered when a repository is created, archived, unarchived,
 // renamed, edited, transferred, made public, or made private. Organization hooks are
 // also triggered when a repository is deleted.
@@ -1833,6 +1851,38 @@ type SecretScanningAlertLocationEvent struct {
 	Organization *Organization                `json:"organization,omitempty"`
 	Repo         *Repository                  `json:"repository,omitempty"`
 	Sender       *User                        `json:"sender,omitempty"`
+}
+
+// SecretScanningScanEvent is triggered when a secret scanning scan is completed.
+// The Webhook event name is "secret_scanning_scan".
+//
+// GitHub API docs: https://docs.github.com/developers/webhooks-and-events/webhooks/webhook-events-and-payloads#secret_scanning_scan
+type SecretScanningScanEvent struct {
+	// Action is the action that was performed. The only possible value is "completed".
+	Action *string `json:"action,omitempty"`
+	// Type is the type of the scan. Possible values are: "backfill", "custom-pattern-backfill",
+	// "pattern-version-backfill", or "generic-secrets-backfill".
+	Type *string `json:"type,omitempty"`
+	// Source is the type of content that was scanned. Possible values are: "git", "issues",
+	// "pull-requests", "discussions", "wiki", or "mixed".
+	Source      *string    `json:"source,omitempty"`
+	StartedAt   *Timestamp `json:"started_at,omitempty"`
+	CompletedAt *Timestamp `json:"completed_at,omitempty"`
+	// SecretTypes lists the patterns that were updated. It is empty for normal backfill
+	// scans and custom pattern updates.
+	SecretTypes []string `json:"secret_types,omitempty"`
+	// CustomPatternName and CustomPatternScope are only populated when an update of a
+	// custom pattern triggered the scan. Possible values of the scope are: "repository",
+	// "organization", or "enterprise".
+	CustomPatternName  *string `json:"custom_pattern_name,omitempty"`
+	CustomPatternScope *string `json:"custom_pattern_scope,omitempty"`
+
+	// The following fields are only populated by Webhook events.
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
+	Installation *Installation `json:"installation,omitempty"`
+	Organization *Organization `json:"organization,omitempty"`
+	Repo         *Repository   `json:"repository,omitempty"`
+	Sender       *User         `json:"sender,omitempty"`
 }
 
 // SecurityAndAnalysisEvent is triggered when code security and analysis features

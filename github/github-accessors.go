@@ -39494,6 +39494,62 @@ func (r *RepositoryActor) GetUserViewType() string {
 	return *r.UserViewType
 }
 
+// GetAction returns the Action field if it's non-nil, zero value otherwise.
+func (r *RepositoryAdvisoryEvent) GetAction() string {
+	if r == nil || r.Action == nil {
+		return ""
+	}
+	return *r.Action
+}
+
+// GetEnterprise returns the Enterprise field.
+func (r *RepositoryAdvisoryEvent) GetEnterprise() *Enterprise {
+	if r == nil {
+		return nil
+	}
+	return r.Enterprise
+}
+
+// GetInstallation returns the Installation field.
+func (r *RepositoryAdvisoryEvent) GetInstallation() *Installation {
+	if r == nil {
+		return nil
+	}
+	return r.Installation
+}
+
+// GetOrganization returns the Organization field.
+func (r *RepositoryAdvisoryEvent) GetOrganization() *Organization {
+	if r == nil {
+		return nil
+	}
+	return r.Organization
+}
+
+// GetRepo returns the Repo field.
+func (r *RepositoryAdvisoryEvent) GetRepo() *Repository {
+	if r == nil {
+		return nil
+	}
+	return r.Repo
+}
+
+// GetRepositoryAdvisory returns the RepositoryAdvisory field.
+func (r *RepositoryAdvisoryEvent) GetRepositoryAdvisory() *SecurityAdvisory {
+	if r == nil {
+		return nil
+	}
+	return r.RepositoryAdvisory
+}
+
+// GetSender returns the Sender field.
+func (r *RepositoryAdvisoryEvent) GetSender() *User {
+	if r == nil {
+		return nil
+	}
+	return r.Sender
+}
+
 // GetRepository returns the Repository field.
 func (r *RepositoryAttachment) GetRepository() *Repository {
 	if r == nil {
@@ -45140,6 +45196,110 @@ func (s *SecretScanningPushProtection) GetStatus() string {
 		return ""
 	}
 	return *s.Status
+}
+
+// GetAction returns the Action field if it's non-nil, zero value otherwise.
+func (s *SecretScanningScanEvent) GetAction() string {
+	if s == nil || s.Action == nil {
+		return ""
+	}
+	return *s.Action
+}
+
+// GetCompletedAt returns the CompletedAt field if it's non-nil, zero value otherwise.
+func (s *SecretScanningScanEvent) GetCompletedAt() Timestamp {
+	if s == nil || s.CompletedAt == nil {
+		return Timestamp{}
+	}
+	return *s.CompletedAt
+}
+
+// GetCustomPatternName returns the CustomPatternName field if it's non-nil, zero value otherwise.
+func (s *SecretScanningScanEvent) GetCustomPatternName() string {
+	if s == nil || s.CustomPatternName == nil {
+		return ""
+	}
+	return *s.CustomPatternName
+}
+
+// GetCustomPatternScope returns the CustomPatternScope field if it's non-nil, zero value otherwise.
+func (s *SecretScanningScanEvent) GetCustomPatternScope() string {
+	if s == nil || s.CustomPatternScope == nil {
+		return ""
+	}
+	return *s.CustomPatternScope
+}
+
+// GetEnterprise returns the Enterprise field.
+func (s *SecretScanningScanEvent) GetEnterprise() *Enterprise {
+	if s == nil {
+		return nil
+	}
+	return s.Enterprise
+}
+
+// GetInstallation returns the Installation field.
+func (s *SecretScanningScanEvent) GetInstallation() *Installation {
+	if s == nil {
+		return nil
+	}
+	return s.Installation
+}
+
+// GetOrganization returns the Organization field.
+func (s *SecretScanningScanEvent) GetOrganization() *Organization {
+	if s == nil {
+		return nil
+	}
+	return s.Organization
+}
+
+// GetRepo returns the Repo field.
+func (s *SecretScanningScanEvent) GetRepo() *Repository {
+	if s == nil {
+		return nil
+	}
+	return s.Repo
+}
+
+// GetSecretTypes returns the SecretTypes slice if it's non-nil, nil otherwise.
+func (s *SecretScanningScanEvent) GetSecretTypes() []string {
+	if s == nil || s.SecretTypes == nil {
+		return nil
+	}
+	return s.SecretTypes
+}
+
+// GetSender returns the Sender field.
+func (s *SecretScanningScanEvent) GetSender() *User {
+	if s == nil {
+		return nil
+	}
+	return s.Sender
+}
+
+// GetSource returns the Source field if it's non-nil, zero value otherwise.
+func (s *SecretScanningScanEvent) GetSource() string {
+	if s == nil || s.Source == nil {
+		return ""
+	}
+	return *s.Source
+}
+
+// GetStartedAt returns the StartedAt field if it's non-nil, zero value otherwise.
+func (s *SecretScanningScanEvent) GetStartedAt() Timestamp {
+	if s == nil || s.StartedAt == nil {
+		return Timestamp{}
+	}
+	return *s.StartedAt
+}
+
+// GetType returns the Type field if it's non-nil, zero value otherwise.
+func (s *SecretScanningScanEvent) GetType() string {
+	if s == nil || s.Type == nil {
+		return ""
+	}
+	return *s.Type
 }
 
 // GetBackfillScans returns the BackfillScans slice if it's non-nil, nil otherwise.
