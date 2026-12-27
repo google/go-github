@@ -188,7 +188,6 @@ linters:
         original-url: github.com/google/go-github/v94/tools/extraneousnew
         settings:
           ignored-methods:
-            - RateLimitService.Get
             - RepositoriesService.ReplaceAllTopics
       fmtpercentv:
         type: module
