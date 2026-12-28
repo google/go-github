@@ -202,7 +202,6 @@ linters:
           # TODO: fix and remove these exceptions.
           body-allowed-pointer-types:
             - ConfigApplyOptions
-            - ConfigSettings
             - EnterpriseSecurityAnalysisSettings
             - Hook
             - Organization

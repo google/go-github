@@ -5,10 +5,7 @@
 
 package github
 
-import (
-	"context"
-	"errors"
-)
+import "context"
 
 // ConfigApplyOptions is a struct to hold the options for the ConfigApply API and the response.
 type ConfigApplyOptions struct {
@@ -466,12 +463,8 @@ func (s *EnterpriseService) Settings(ctx context.Context) (*ConfigSettings, *Res
 // GitHub API docs: https://docs.github.com/enterprise-server@3.23/rest/enterprise-admin/manage-ghes#set-settings
 //
 //meta:operation PUT /manage/v1/config/settings
-func (s *EnterpriseService) UpdateSettings(ctx context.Context, body *ConfigSettings) (*Response, error) {
+func (s *EnterpriseService) UpdateSettings(ctx context.Context, body ConfigSettings) (*Response, error) {
 	u := "manage/v1/config/settings"
-
-	if body == nil {
-		return nil, errors.New("opts should not be nil")
-	}
 	req, err := s.client.NewRequest(ctx, "PUT", u, body)
 	if err != nil {
 		return nil, err
