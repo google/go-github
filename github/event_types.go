@@ -582,6 +582,9 @@ type EditChange struct {
 	// when the change also closed or reopened the issue, or changed the reason it was closed.
 	State       *EditState       `json:"state,omitempty"`
 	StateReason *EditStateReason `json:"state_reason,omitempty"`
+	// IssueFieldValue is only populated by the "field_added" action of issues, when the
+	// issue field already had a value.
+	IssueFieldValue *EditIssueFieldValue `json:"issue_field_value,omitempty"`
 }
 
 // EditTitle represents a pull-request title change.
@@ -680,6 +683,11 @@ type EditState struct {
 // EditStateReason represents a change of the reason for the state of an issue.
 type EditStateReason struct {
 	From *string `json:"from,omitempty"`
+}
+
+// EditIssueFieldValue represents a change of the value of an issue field.
+type EditIssueFieldValue struct {
+	From *IssuesEventFieldValue `json:"from,omitempty"`
 }
 
 // ProjectChange represents the changes when a project has been edited.
@@ -906,7 +914,8 @@ type IssuesEvent struct {
 	// Action is the action that was performed. Possible values are: "opened",
 	// "edited", "deleted", "transferred", "pinned", "unpinned", "closed", "reopened",
 	// "assigned", "unassigned", "labeled", "unlabeled", "locked", "unlocked",
-	// "milestoned", "demilestoned", "typed", "untyped", or "status_changed".
+	// "milestoned", "demilestoned", "typed", "untyped", "field_added", "field_removed",
+	// or "status_changed".
 	Action   *string `json:"action,omitempty"`
 	Issue    *Issue  `json:"issue,omitempty"`
 	Assignee *User   `json:"assignee,omitempty"`
@@ -922,6 +931,10 @@ type IssuesEvent struct {
 	Type *IssueType `json:"type,omitempty"`
 	// Status is the status the issue changed to if the action is "status_changed".
 	Status *PlanningStatus `json:"status,omitempty"`
+	// IssueField is the field whose value was set, updated or cleared, and IssueFieldValue is
+	// that value. They are only populated by the actions "field_added" and "field_removed".
+	IssueField      *IssuesEventField      `json:"issue_field,omitempty"`
+	IssueFieldValue *IssuesEventFieldValue `json:"issue_field_value,omitempty"`
 
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
@@ -930,6 +943,36 @@ type IssuesEvent struct {
 	// The following field is only present when the webhook is configured on
 	// an enterprise or on an organization that belongs to an enterprise.
 	Enterprise *Enterprise `json:"enterprise,omitempty"`
+}
+
+// IssuesEventField represents the issue field in an IssuesEvent.
+type IssuesEventField struct {
+	ID   *int64  `json:"id,omitempty"`
+	Name *string `json:"name,omitempty"`
+	// FieldType is the type of the values of the field. Possible values are: "text", "date",
+	// "single_select", "multi_select", "number".
+	FieldType *string `json:"field_type,omitempty"`
+}
+
+// IssuesEventFieldValue represents the value of an issue field in an IssuesEvent.
+type IssuesEventFieldValue struct {
+	ID *int64 `json:"id,omitempty"`
+	// Value is a string for a "text" or "date" field, and a float64 for a "number" field.
+	Value any `json:"value,omitempty"`
+	// ValueID and Option are the selected option of a "single_select" field.
+	ValueID *int64                  `json:"value_id,omitempty"`
+	Option  *IssuesEventFieldOption `json:"option,omitempty"`
+	// ValueIDs and Options are the selected options of a "multi_select" field.
+	ValueIDs []int64                   `json:"value_ids,omitempty"`
+	Options  []*IssuesEventFieldOption `json:"options,omitempty"`
+}
+
+// IssuesEventFieldOption represents a selected option of an issue field in an IssuesEvent.
+type IssuesEventFieldOption struct {
+	ID          *int64  `json:"id,omitempty"`
+	Name        *string `json:"name,omitempty"`
+	Color       *string `json:"color,omitempty"`
+	Description *string `json:"description,omitempty"`
 }
 
 // LabelEvent is triggered when a repository's label is created, edited, or deleted.

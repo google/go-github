@@ -23096,6 +23096,14 @@ func TestEditChange_GetHomepage(tt *testing.T) {
 	e.GetHomepage()
 }
 
+func TestEditChange_GetIssueFieldValue(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetIssueFieldValue()
+	e = nil
+	e.GetIssueFieldValue()
+}
+
 func TestEditChange_GetName(tt *testing.T) {
 	tt.Parallel()
 	e := &EditChange{}
@@ -23242,6 +23250,14 @@ func TestEditHomepage_GetFrom(tt *testing.T) {
 	e := &EditHomepage{From: &zeroValue}
 	e.GetFrom()
 	e = &EditHomepage{}
+	e.GetFrom()
+	e = nil
+	e.GetFrom()
+}
+
+func TestEditIssueFieldValue_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	e := &EditIssueFieldValue{}
 	e.GetFrom()
 	e = nil
 	e.GetFrom()
@@ -31879,6 +31895,22 @@ func TestIssuesEvent_GetIssue(tt *testing.T) {
 	i.GetIssue()
 }
 
+func TestIssuesEvent_GetIssueField(tt *testing.T) {
+	tt.Parallel()
+	i := &IssuesEvent{}
+	i.GetIssueField()
+	i = nil
+	i.GetIssueField()
+}
+
+func TestIssuesEvent_GetIssueFieldValue(tt *testing.T) {
+	tt.Parallel()
+	i := &IssuesEvent{}
+	i.GetIssueFieldValue()
+	i = nil
+	i.GetIssueFieldValue()
+}
+
 func TestIssuesEvent_GetLabel(tt *testing.T) {
 	tt.Parallel()
 	i := &IssuesEvent{}
@@ -31933,6 +31965,143 @@ func TestIssuesEvent_GetType(tt *testing.T) {
 	i.GetType()
 	i = nil
 	i.GetType()
+}
+
+func TestIssuesEventField_GetFieldType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssuesEventField{FieldType: &zeroValue}
+	i.GetFieldType()
+	i = &IssuesEventField{}
+	i.GetFieldType()
+	i = nil
+	i.GetFieldType()
+}
+
+func TestIssuesEventField_GetID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	i := &IssuesEventField{ID: &zeroValue}
+	i.GetID()
+	i = &IssuesEventField{}
+	i.GetID()
+	i = nil
+	i.GetID()
+}
+
+func TestIssuesEventField_GetName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssuesEventField{Name: &zeroValue}
+	i.GetName()
+	i = &IssuesEventField{}
+	i.GetName()
+	i = nil
+	i.GetName()
+}
+
+func TestIssuesEventFieldOption_GetColor(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssuesEventFieldOption{Color: &zeroValue}
+	i.GetColor()
+	i = &IssuesEventFieldOption{}
+	i.GetColor()
+	i = nil
+	i.GetColor()
+}
+
+func TestIssuesEventFieldOption_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssuesEventFieldOption{Description: &zeroValue}
+	i.GetDescription()
+	i = &IssuesEventFieldOption{}
+	i.GetDescription()
+	i = nil
+	i.GetDescription()
+}
+
+func TestIssuesEventFieldOption_GetID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	i := &IssuesEventFieldOption{ID: &zeroValue}
+	i.GetID()
+	i = &IssuesEventFieldOption{}
+	i.GetID()
+	i = nil
+	i.GetID()
+}
+
+func TestIssuesEventFieldOption_GetName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssuesEventFieldOption{Name: &zeroValue}
+	i.GetName()
+	i = &IssuesEventFieldOption{}
+	i.GetName()
+	i = nil
+	i.GetName()
+}
+
+func TestIssuesEventFieldValue_GetID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	i := &IssuesEventFieldValue{ID: &zeroValue}
+	i.GetID()
+	i = &IssuesEventFieldValue{}
+	i.GetID()
+	i = nil
+	i.GetID()
+}
+
+func TestIssuesEventFieldValue_GetOption(tt *testing.T) {
+	tt.Parallel()
+	i := &IssuesEventFieldValue{}
+	i.GetOption()
+	i = nil
+	i.GetOption()
+}
+
+func TestIssuesEventFieldValue_GetOptions(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*IssuesEventFieldOption{}
+	i := &IssuesEventFieldValue{Options: zeroValue}
+	i.GetOptions()
+	i = &IssuesEventFieldValue{}
+	i.GetOptions()
+	i = nil
+	i.GetOptions()
+}
+
+func TestIssuesEventFieldValue_GetValue(tt *testing.T) {
+	tt.Parallel()
+	i := &IssuesEventFieldValue{}
+	i.GetValue()
+	i = nil
+	i.GetValue()
+}
+
+func TestIssuesEventFieldValue_GetValueID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	i := &IssuesEventFieldValue{ValueID: &zeroValue}
+	i.GetValueID()
+	i = &IssuesEventFieldValue{}
+	i.GetValueID()
+	i = nil
+	i.GetValueID()
+}
+
+func TestIssuesEventFieldValue_GetValueIDs(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []int64{}
+	i := &IssuesEventFieldValue{ValueIDs: zeroValue}
+	i.GetValueIDs()
+	i = &IssuesEventFieldValue{}
+	i.GetValueIDs()
+	i = nil
+	i.GetValueIDs()
 }
 
 func TestIssuesSearchResult_GetIncompleteResults(tt *testing.T) {
