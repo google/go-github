@@ -226,9 +226,11 @@ type IssueRequestFieldValue struct {
 }
 
 // IssueFieldValue represents a custom field value attached to an issue.
-// The Value field contains a string for text, single_select, and date fields,
-// or a number for numeric fields. MultiSelectOptions contains the options selected
-// in a multi_select field.
+// The Value field contains a string for text and date fields, a number for number
+// fields, the ID of the option for single_select fields, or a string with the
+// comma-separated names of the options for multi_select fields. It can be nil.
+// SingleSelectOption and MultiSelectOptions contain the options selected in fields
+// of these types.
 //
 // GitHub API docs: https://docs.github.com/rest/issues/issues?apiVersion=2022-11-28#get-an-issue
 type IssueFieldValue struct {
