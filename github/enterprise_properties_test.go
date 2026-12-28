@@ -226,7 +226,7 @@ func TestEnterpriseService_CreateOrUpdateCustomProperty(t *testing.T) {
 	})
 
 	ctx := t.Context()
-	property, _, err := client.Enterprise.CreateOrUpdateCustomProperty(ctx, "e", "name", &CustomProperty{
+	property, _, err := client.Enterprise.CreateOrUpdateCustomProperty(ctx, "e", "name", CustomProperty{
 		ValueType:        PropertyValueTypeSingleSelect,
 		Required:         new(true),
 		DefaultValue:     "production",
@@ -254,7 +254,7 @@ func TestEnterpriseService_CreateOrUpdateCustomProperty(t *testing.T) {
 	const methodName = "CreateOrUpdateCustomProperty"
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		got, resp, err := client.Enterprise.CreateOrUpdateCustomProperty(ctx, "e", "name", nil)
+		got, resp, err := client.Enterprise.CreateOrUpdateCustomProperty(ctx, "e", "name", CustomProperty{})
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}
@@ -317,7 +317,7 @@ func TestEnterpriseService_customPropertyName_isEscaped(t *testing.T) {
 				wantMethod: "PUT",
 				body:       `{}`,
 				call: func(ctx context.Context, client *Client) error {
-					_, _, err := client.Enterprise.CreateOrUpdateCustomProperty(ctx, "e", property.name, &CustomProperty{})
+					_, _, err := client.Enterprise.CreateOrUpdateCustomProperty(ctx, "e", property.name, CustomProperty{})
 					return err
 				},
 			},
