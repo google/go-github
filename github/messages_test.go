@@ -1826,7 +1826,7 @@ func TestParseWebHook_ProjectV2StatusUpdateEvent(t *testing.T) {
 func TestParseWebHook_OrganizationCustomPropertyEvent(t *testing.T) {
 	t.Parallel()
 	payload := []byte(`{
-		"action": "created",
+		"action": "updated",
 		"definition": {
 			"property_name": "cost_center",
 			"url": "https://api.github.com/enterprises/e/org-properties/schema/cost_center",
@@ -1849,7 +1849,7 @@ func TestParseWebHook_OrganizationCustomPropertyEvent(t *testing.T) {
 	}
 
 	want := &OrganizationCustomPropertyEvent{
-		Action: new("created"),
+		Action: new("updated"),
 		Definition: &CustomProperty{
 			PropertyName:     new("cost_center"),
 			URL:              new("https://api.github.com/enterprises/e/org-properties/schema/cost_center"),
