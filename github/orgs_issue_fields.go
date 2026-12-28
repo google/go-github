@@ -58,7 +58,8 @@ type UpdateIssueFieldRequest struct {
 
 	// Options replaces all options of a "single_select" or "multi_select" field.
 	// To keep an existing option, include it with its ID.
-	Options []*IssueFieldOptionRequest `json:"options,omitempty"`
+	// A nil slice leaves the options as they are; an empty one is sent as [].
+	Options []*IssueFieldOptionRequest `json:"options,omitzero"`
 }
 
 // IssueFieldOptionRequest represents an option in a request to create or update an issue field.

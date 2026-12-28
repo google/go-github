@@ -319,3 +319,32 @@ func TestOrganizationsService_DeleteIssueField(t *testing.T) {
 		return client.Organizations.DeleteIssueField(ctx, "o", 512)
 	})
 }
+
+func TestOrganizationsService_UpdateIssueField_Options(t *testing.T) {
+	t.Parallel()
+
+	for _, tt := range []struct {
+		name    string
+		options []*IssueFieldOptionRequest
+		want    string
+	}{
+		{name: "nil", options: nil, want: `{"name":"Priority"}`},
+		{name: "empty", options: []*IssueFieldOptionRequest{}, want: `{"name":"Priority","options":[]}`},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+
+			mux.HandleFunc("/orgs/o/issue-fields/512", func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "PATCH")
+				testJSONBodyRaw(t, r, tt.want)
+				fmt.Fprint(w, `{"id": 512}`)
+			})
+
+			input := UpdateIssueFieldRequest{Name: new("Priority"), Options: tt.options}
+			if _, _, err := client.Organizations.UpdateIssueField(t.Context(), "o", 512, input); err != nil {
+				t.Errorf("Organizations.UpdateIssueField returned error: %v", err)
+			}
+		})
+	}
+}
