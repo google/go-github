@@ -18534,6 +18534,30 @@ func (e *EditChange) GetRepo() *EditRepo {
 	return e.Repo
 }
 
+// GetState returns the State field.
+func (e *EditChange) GetState() *EditState {
+	if e == nil {
+		return nil
+	}
+	return e.State
+}
+
+// GetStateReason returns the StateReason field.
+func (e *EditChange) GetStateReason() *EditStateReason {
+	if e == nil {
+		return nil
+	}
+	return e.StateReason
+}
+
+// GetStatus returns the Status field.
+func (e *EditChange) GetStatus() *EditStatus {
+	if e == nil {
+		return nil
+	}
+	return e.Status
+}
+
 // GetTitle returns the Title field.
 func (e *EditChange) GetTitle() *EditTitle {
 	if e == nil {
@@ -18628,6 +18652,30 @@ func (e *EditSHA) GetFrom() string {
 		return ""
 	}
 	return *e.From
+}
+
+// GetFrom returns the From field if it's non-nil, zero value otherwise.
+func (e *EditState) GetFrom() string {
+	if e == nil || e.From == nil {
+		return ""
+	}
+	return *e.From
+}
+
+// GetFrom returns the From field if it's non-nil, zero value otherwise.
+func (e *EditStateReason) GetFrom() string {
+	if e == nil || e.From == nil {
+		return ""
+	}
+	return *e.From
+}
+
+// GetFrom returns the From field.
+func (e *EditStatus) GetFrom() *PlanningStatus {
+	if e == nil {
+		return nil
+	}
+	return e.From
 }
 
 // GetFrom returns the From field if it's non-nil, zero value otherwise.
@@ -24358,6 +24406,14 @@ func (i *Issue) GetStateReason() string {
 	return *i.StateReason
 }
 
+// GetStatus returns the Status field.
+func (i *Issue) GetStatus() *PlanningStatus {
+	if i == nil {
+		return nil
+	}
+	return i.Status
+}
+
 // GetSubIssuesSummary returns the SubIssuesSummary field.
 func (i *Issue) GetSubIssuesSummary() *SubIssuesSummary {
 	if i == nil {
@@ -25596,6 +25652,14 @@ func (i *IssuesEvent) GetSender() *User {
 		return nil
 	}
 	return i.Sender
+}
+
+// GetStatus returns the Status field.
+func (i *IssuesEvent) GetStatus() *PlanningStatus {
+	if i == nil {
+		return nil
+	}
+	return i.Status
 }
 
 // GetType returns the Type field.
@@ -32756,6 +32820,30 @@ func (p *Plan) GetSpace() int {
 		return 0
 	}
 	return *p.Space
+}
+
+// GetCategory returns the Category field if it's non-nil, zero value otherwise.
+func (p *PlanningStatus) GetCategory() string {
+	if p == nil || p.Category == nil {
+		return ""
+	}
+	return *p.Category
+}
+
+// GetID returns the ID field if it's non-nil, zero value otherwise.
+func (p *PlanningStatus) GetID() int64 {
+	if p == nil || p.ID == nil {
+		return 0
+	}
+	return *p.ID
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (p *PlanningStatus) GetName() string {
+	if p == nil || p.Name == nil {
+		return ""
+	}
+	return *p.Name
 }
 
 // GetAutoTriggerChecks returns the AutoTriggerChecks slice if it's non-nil, nil otherwise.

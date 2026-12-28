@@ -23152,6 +23152,30 @@ func TestEditChange_GetRepo(tt *testing.T) {
 	e.GetRepo()
 }
 
+func TestEditChange_GetState(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetState()
+	e = nil
+	e.GetState()
+}
+
+func TestEditChange_GetStateReason(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetStateReason()
+	e = nil
+	e.GetStateReason()
+}
+
+func TestEditChange_GetStatus(tt *testing.T) {
+	tt.Parallel()
+	e := &EditChange{}
+	e.GetStatus()
+	e = nil
+	e.GetStatus()
+}
+
 func TestEditChange_GetTitle(tt *testing.T) {
 	tt.Parallel()
 	e := &EditChange{}
@@ -23267,6 +23291,36 @@ func TestEditSHA_GetFrom(tt *testing.T) {
 	e := &EditSHA{From: &zeroValue}
 	e.GetFrom()
 	e = &EditSHA{}
+	e.GetFrom()
+	e = nil
+	e.GetFrom()
+}
+
+func TestEditState_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	e := &EditState{From: &zeroValue}
+	e.GetFrom()
+	e = &EditState{}
+	e.GetFrom()
+	e = nil
+	e.GetFrom()
+}
+
+func TestEditStateReason_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	e := &EditStateReason{From: &zeroValue}
+	e.GetFrom()
+	e = &EditStateReason{}
+	e.GetFrom()
+	e = nil
+	e.GetFrom()
+}
+
+func TestEditStatus_GetFrom(tt *testing.T) {
+	tt.Parallel()
+	e := &EditStatus{}
 	e.GetFrom()
 	e = nil
 	e.GetFrom()
@@ -30428,6 +30482,14 @@ func TestIssue_GetStateReason(tt *testing.T) {
 	i.GetStateReason()
 }
 
+func TestIssue_GetStatus(tt *testing.T) {
+	tt.Parallel()
+	i := &Issue{}
+	i.GetStatus()
+	i = nil
+	i.GetStatus()
+}
+
 func TestIssue_GetSubIssuesSummary(tt *testing.T) {
 	tt.Parallel()
 	i := &Issue{}
@@ -31855,6 +31917,14 @@ func TestIssuesEvent_GetSender(tt *testing.T) {
 	i.GetSender()
 	i = nil
 	i.GetSender()
+}
+
+func TestIssuesEvent_GetStatus(tt *testing.T) {
+	tt.Parallel()
+	i := &IssuesEvent{}
+	i.GetStatus()
+	i = nil
+	i.GetStatus()
 }
 
 func TestIssuesEvent_GetType(tt *testing.T) {
@@ -40851,6 +40921,39 @@ func TestPlan_GetSpace(tt *testing.T) {
 	p.GetSpace()
 	p = nil
 	p.GetSpace()
+}
+
+func TestPlanningStatus_GetCategory(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &PlanningStatus{Category: &zeroValue}
+	p.GetCategory()
+	p = &PlanningStatus{}
+	p.GetCategory()
+	p = nil
+	p.GetCategory()
+}
+
+func TestPlanningStatus_GetID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	p := &PlanningStatus{ID: &zeroValue}
+	p.GetID()
+	p = &PlanningStatus{}
+	p.GetID()
+	p = nil
+	p.GetID()
+}
+
+func TestPlanningStatus_GetName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	p := &PlanningStatus{Name: &zeroValue}
+	p.GetName()
+	p = &PlanningStatus{}
+	p.GetName()
+	p = nil
+	p.GetName()
 }
 
 func TestPreferenceList_GetAutoTriggerChecks(tt *testing.T) {
