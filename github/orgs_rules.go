@@ -118,3 +118,53 @@ func (s *OrganizationsService) DeleteRepositoryRuleset(ctx context.Context, org 
 
 	return s.client.Do(req, nil)
 }
+
+// ListRepositoryRulesetVersions lists the versions in the history of a repository ruleset for the specified organization.
+//
+// GitHub API docs: https://docs.github.com/rest/orgs/rules?apiVersion=2022-11-28#get-organization-ruleset-history
+//
+//meta:operation GET /orgs/{org}/rulesets/{ruleset_id}/history
+func (s *OrganizationsService) ListRepositoryRulesetVersions(ctx context.Context, org string, rulesetID int64, opts *ListOptions) ([]*RepositoryRulesetVersion, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/rulesets/%v/history", org, rulesetID)
+
+	u, err := addOptions(u, opts)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var versions []*RepositoryRulesetVersion
+	resp, err := s.client.Do(req, &versions)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return versions, resp, nil
+}
+
+// GetRepositoryRulesetVersion gets a version from the history of a repository ruleset for the specified organization.
+// The State of the version is the ruleset as it was then.
+//
+// GitHub API docs: https://docs.github.com/rest/orgs/rules?apiVersion=2022-11-28#get-organization-ruleset-version
+//
+//meta:operation GET /orgs/{org}/rulesets/{ruleset_id}/history/{version_id}
+func (s *OrganizationsService) GetRepositoryRulesetVersion(ctx context.Context, org string, rulesetID, versionID int64) (*RepositoryRulesetVersion, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/rulesets/%v/history/%v", org, rulesetID, versionID)
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var version *RepositoryRulesetVersion
+	resp, err := s.client.Do(req, &version)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return version, resp, nil
+}

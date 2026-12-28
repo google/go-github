@@ -42718,6 +42718,54 @@ func (r *RepositoryRulesetUpdatedRules) GetRule() *RepositoryRule {
 	return r.Rule
 }
 
+// GetActor returns the Actor field.
+func (r *RepositoryRulesetVersion) GetActor() *RepositoryRulesetVersionActor {
+	if r == nil {
+		return nil
+	}
+	return r.Actor
+}
+
+// GetState returns the State field.
+func (r *RepositoryRulesetVersion) GetState() *RepositoryRuleset {
+	if r == nil {
+		return nil
+	}
+	return r.State
+}
+
+// GetUpdatedAt returns the UpdatedAt field if it's non-nil, zero value otherwise.
+func (r *RepositoryRulesetVersion) GetUpdatedAt() Timestamp {
+	if r == nil || r.UpdatedAt == nil {
+		return Timestamp{}
+	}
+	return *r.UpdatedAt
+}
+
+// GetVersionID returns the VersionID field if it's non-nil, zero value otherwise.
+func (r *RepositoryRulesetVersion) GetVersionID() int64 {
+	if r == nil || r.VersionID == nil {
+		return 0
+	}
+	return *r.VersionID
+}
+
+// GetID returns the ID field if it's non-nil, zero value otherwise.
+func (r *RepositoryRulesetVersionActor) GetID() int64 {
+	if r == nil || r.ID == nil {
+		return 0
+	}
+	return *r.ID
+}
+
+// GetType returns the Type field if it's non-nil, zero value otherwise.
+func (r *RepositoryRulesetVersionActor) GetType() string {
+	if r == nil || r.Type == nil {
+		return ""
+	}
+	return *r.Type
+}
+
 // GetCommit returns the Commit field.
 func (r *RepositoryTag) GetCommit() *Commit {
 	if r == nil {
