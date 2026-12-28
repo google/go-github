@@ -5917,6 +5917,70 @@ func (s *OrganizationsService) ListPendingOrgInvitationsIter(ctx context.Context
 	}
 }
 
+// ListPersonalAccessTokenRepositoriesIter returns an iterator that paginates through all results of ListPersonalAccessTokenRepositories.
+func (s *OrganizationsService) ListPersonalAccessTokenRepositoriesIter(ctx context.Context, org string, patID int64, opts *ListOptions) iter.Seq2[*Repository, error] {
+	return func(yield func(*Repository, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListPersonalAccessTokenRepositories(ctx, org, patID, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.Page = resp.NextPage
+		}
+	}
+}
+
+// ListPersonalAccessTokenRequestRepositoriesIter returns an iterator that paginates through all results of ListPersonalAccessTokenRequestRepositories.
+func (s *OrganizationsService) ListPersonalAccessTokenRequestRepositoriesIter(ctx context.Context, org string, requestID int64, opts *ListOptions) iter.Seq2[*Repository, error] {
+	return func(yield func(*Repository, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListPersonalAccessTokenRequestRepositories(ctx, org, requestID, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.Page = resp.NextPage
+		}
+	}
+}
+
 // ListRuleSuitesIter returns an iterator that paginates through all results of ListRuleSuites.
 func (s *OrganizationsService) ListRuleSuitesIter(ctx context.Context, org string, opts *ListRuleSuitesOptions) iter.Seq2[*RuleSuite, error] {
 	return func(yield func(*RuleSuite, error) bool) {
