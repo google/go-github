@@ -51694,6 +51694,246 @@ func (u *UpdateSecretScanningPatternConfigsRequest) GetProviderPatternSettings()
 	return u.ProviderPatternSettings
 }
 
+// GetAdminPassword returns the AdminPassword field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetAdminPassword() string {
+	if u == nil || u.AdminPassword == nil {
+		return ""
+	}
+	return *u.AdminPassword
+}
+
+// GetAssets returns the Assets field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetAssets() string {
+	if u == nil || u.Assets == nil {
+		return ""
+	}
+	return *u.Assets
+}
+
+// GetAuthMode returns the AuthMode field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetAuthMode() string {
+	if u == nil || u.AuthMode == nil {
+		return ""
+	}
+	return *u.AuthMode
+}
+
+// GetAvatar returns the Avatar field.
+func (u *UpdateSettingsRequest) GetAvatar() *ConfigSettingsAvatar {
+	if u == nil {
+		return nil
+	}
+	return u.Avatar
+}
+
+// GetCAS returns the CAS field.
+func (u *UpdateSettingsRequest) GetCAS() *ConfigSettingsCAS {
+	if u == nil {
+		return nil
+	}
+	return u.CAS
+}
+
+// GetCollectd returns the Collectd field.
+func (u *UpdateSettingsRequest) GetCollectd() *ConfigSettingsCollectd {
+	if u == nil {
+		return nil
+	}
+	return u.Collectd
+}
+
+// GetConfigurationID returns the ConfigurationID field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetConfigurationID() int64 {
+	if u == nil || u.ConfigurationID == nil {
+		return 0
+	}
+	return *u.ConfigurationID
+}
+
+// GetConfigurationRunCount returns the ConfigurationRunCount field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetConfigurationRunCount() int {
+	if u == nil || u.ConfigurationRunCount == nil {
+		return 0
+	}
+	return *u.ConfigurationRunCount
+}
+
+// GetCustomer returns the Customer field.
+func (u *UpdateSettingsRequest) GetCustomer() *ConfigSettingsCustomer {
+	if u == nil {
+		return nil
+	}
+	return u.Customer
+}
+
+// GetExpireSessions returns the ExpireSessions field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetExpireSessions() bool {
+	if u == nil || u.ExpireSessions == nil {
+		return false
+	}
+	return *u.ExpireSessions
+}
+
+// GetGithubHostname returns the GithubHostname field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetGithubHostname() string {
+	if u == nil || u.GithubHostname == nil {
+		return ""
+	}
+	return *u.GithubHostname
+}
+
+// GetGithubOAuth returns the GithubOAuth field.
+func (u *UpdateSettingsRequest) GetGithubOAuth() *ConfigSettingsGithubOAuth {
+	if u == nil {
+		return nil
+	}
+	return u.GithubOAuth
+}
+
+// GetGithubSSL returns the GithubSSL field.
+func (u *UpdateSettingsRequest) GetGithubSSL() *ConfigSettingsGithubSSL {
+	if u == nil {
+		return nil
+	}
+	return u.GithubSSL
+}
+
+// GetHTTPProxy returns the HTTPProxy field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetHTTPProxy() string {
+	if u == nil || u.HTTPProxy == nil {
+		return ""
+	}
+	return *u.HTTPProxy
+}
+
+// GetIdenticonsHost returns the IdenticonsHost field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetIdenticonsHost() string {
+	if u == nil || u.IdenticonsHost == nil {
+		return ""
+	}
+	return *u.IdenticonsHost
+}
+
+// GetLDAP returns the LDAP field.
+func (u *UpdateSettingsRequest) GetLDAP() *ConfigSettingsLDAP {
+	if u == nil {
+		return nil
+	}
+	return u.LDAP
+}
+
+// GetLicense returns the License field.
+func (u *UpdateSettingsRequest) GetLicense() *ConfigSettingsLicenseSettings {
+	if u == nil {
+		return nil
+	}
+	return u.License
+}
+
+// GetLoadBalancer returns the LoadBalancer field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetLoadBalancer() string {
+	if u == nil || u.LoadBalancer == nil {
+		return ""
+	}
+	return *u.LoadBalancer
+}
+
+// GetMapping returns the Mapping field.
+func (u *UpdateSettingsRequest) GetMapping() *ConfigSettingsMapping {
+	if u == nil {
+		return nil
+	}
+	return u.Mapping
+}
+
+// GetNTP returns the NTP field.
+func (u *UpdateSettingsRequest) GetNTP() *ConfigSettingsNTP {
+	if u == nil {
+		return nil
+	}
+	return u.NTP
+}
+
+// GetPages returns the Pages field.
+func (u *UpdateSettingsRequest) GetPages() *ConfigSettingsPagesSettings {
+	if u == nil {
+		return nil
+	}
+	return u.Pages
+}
+
+// GetPrivateMode returns the PrivateMode field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetPrivateMode() bool {
+	if u == nil || u.PrivateMode == nil {
+		return false
+	}
+	return *u.PrivateMode
+}
+
+// GetPublicPages returns the PublicPages field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetPublicPages() bool {
+	if u == nil || u.PublicPages == nil {
+		return false
+	}
+	return *u.PublicPages
+}
+
+// GetSAML returns the SAML field.
+func (u *UpdateSettingsRequest) GetSAML() *ConfigSettingsSAML {
+	if u == nil {
+		return nil
+	}
+	return u.SAML
+}
+
+// GetSignupEnabled returns the SignupEnabled field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetSignupEnabled() bool {
+	if u == nil || u.SignupEnabled == nil {
+		return false
+	}
+	return *u.SignupEnabled
+}
+
+// GetSMTP returns the SMTP field.
+func (u *UpdateSettingsRequest) GetSMTP() *ConfigSettingsSMTP {
+	if u == nil {
+		return nil
+	}
+	return u.SMTP
+}
+
+// GetSNMP returns the SNMP field.
+func (u *UpdateSettingsRequest) GetSNMP() *ConfigSettingsSNMP {
+	if u == nil {
+		return nil
+	}
+	return u.SNMP
+}
+
+// GetSubdomainIsolation returns the SubdomainIsolation field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetSubdomainIsolation() bool {
+	if u == nil || u.SubdomainIsolation == nil {
+		return false
+	}
+	return *u.SubdomainIsolation
+}
+
+// GetSyslog returns the Syslog field.
+func (u *UpdateSettingsRequest) GetSyslog() *ConfigSettingsSyslog {
+	if u == nil {
+		return nil
+	}
+	return u.Syslog
+}
+
+// GetTimezone returns the Timezone field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetTimezone() string {
+	if u == nil || u.Timezone == nil {
+		return ""
+	}
+	return *u.Timezone
+}
+
 // GetLDAPDN returns the LDAPDN field.
 func (u *UpdateTeamLDAPMappingRequest) GetLDAPDN() string {
 	if u == nil {

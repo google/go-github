@@ -544,15 +544,16 @@ func TestEnterpriseService_UpdateSettings(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
+	input := UpdateSettingsRequest{
+		PrivateMode: new(false),
+	}
+
 	mux.HandleFunc("/manage/v1/config/settings", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
+		testJSONBody(t, r, input)
 
 		w.WriteHeader(http.StatusNoContent)
 	})
-
-	input := &ConfigSettings{
-		PrivateMode: new(false),
-	}
 
 	ctx := t.Context()
 	if _, err := client.Enterprise.UpdateSettings(ctx, input); err != nil {
@@ -560,14 +561,48 @@ func TestEnterpriseService_UpdateSettings(t *testing.T) {
 	}
 
 	const methodName = "UpdateSettings"
-	testBadOptions(t, methodName, func() (err error) {
-		_, err = client.Enterprise.UpdateSettings(ctx, nil)
-		return err
-	})
-
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
 		return client.Enterprise.UpdateSettings(ctx, input)
 	})
+}
+
+func TestEnterpriseService_UpdateSettings_requestBody(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name  string
+		input UpdateSettingsRequest
+		want  string
+	}{
+		{
+			name: "explicit false, hostname, and nested settings",
+			input: UpdateSettingsRequest{
+				PrivateMode:    new(false),
+				GithubHostname: new("ghe.local"),
+				Avatar: &ConfigSettingsAvatar{
+					Enabled: new(false),
+				},
+			},
+			want: `{"private_mode":false,"github_hostname":"ghe.local","avatar":{"enabled":false}}`,
+		},
+		{
+			name: "zero value omits optional fields",
+			want: `{}`,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+			mux.HandleFunc("/manage/v1/config/settings", func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "PUT")
+				testJSONBodyRaw(t, r, tt.want)
+				w.WriteHeader(http.StatusNoContent)
+			})
+			if _, err := client.Enterprise.UpdateSettings(t.Context(), tt.input); err != nil {
+				t.Errorf("Enterprise.UpdateSettings returned error: %v", err)
+			}
+		})
+	}
 }
 
 func TestEnterpriseService_UploadLicense(t *testing.T) {
