@@ -18,7 +18,7 @@ func TestIssueImportService_Create(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &IssueImportRequest{
+	input := IssueImportRequest{
 		IssueImport: IssueImport{
 			Assignee:  new("developer"),
 			Body:      "Dummy description",
@@ -70,7 +70,7 @@ func TestIssueImportService_Create_deferred(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &IssueImportRequest{
+	input := IssueImportRequest{
 		IssueImport: IssueImport{
 			Assignee:  new("developer"),
 			Body:      "Dummy description",
@@ -110,7 +110,7 @@ func TestIssueImportService_Create_badResponse(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &IssueImportRequest{
+	input := IssueImportRequest{
 		IssueImport: IssueImport{
 			Assignee:  new("developer"),
 			Body:      "Dummy description",
@@ -146,8 +146,56 @@ func TestIssueImportService_Create_invalidOwner(t *testing.T) {
 	client, _, _ := setup(t)
 
 	ctx := t.Context()
-	_, _, err := client.IssueImport.Create(ctx, "%", "r", nil)
+	_, _, err := client.IssueImport.Create(ctx, "%", "r", IssueImportRequest{})
 	testURLParseError(t, err)
+}
+
+func TestIssueImportService_Create_requestBody(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name  string
+		input IssueImportRequest
+		want  string
+	}{
+		{
+			name: "required fields without optional fields",
+			input: IssueImportRequest{
+				IssueImport: IssueImport{Title: "Issue title", Body: "Issue body"},
+			},
+			want: `{"issue":{"title":"Issue title","body":"Issue body"}}`,
+		},
+		{
+			name: "zero value keeps required fields",
+			want: `{"issue":{"title":"","body":""}}`,
+		},
+		{
+			name: "explicit false and comments",
+			input: IssueImportRequest{
+				IssueImport: IssueImport{Title: "Issue title", Body: "Issue body", Closed: new(false)},
+				Comments:    []*Comment{{Body: "Comment body"}},
+			},
+			want: `{"issue":{"title":"Issue title","body":"Issue body","closed":false},"comments":[{"body":"Comment body"}]}`,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+			mux.HandleFunc("/repos/o/r/import/issues", func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "POST")
+				testHeader(t, r, "Accept", mediaTypeIssueImportAPI)
+				testJSONBodyRaw(t, r, tt.want)
+				assertWrite(t, w, issueImportResponseJSON)
+			})
+			got, _, err := client.IssueImport.Create(t.Context(), "o", "r", tt.input)
+			if err != nil {
+				t.Fatalf("Create returned error: %v", err)
+			}
+			if !cmp.Equal(got, wantIssueImportResponse) {
+				t.Errorf("Create = %+v, want %+v", got, wantIssueImportResponse)
+			}
+		})
+	}
 }
 
 func TestIssueImportService_CheckStatus(t *testing.T) {

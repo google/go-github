@@ -206,7 +206,6 @@ linters:
             - CustomProperty
             - EnterpriseSecurityAnalysisSettings
             - Hook
-            - IssueImportRequest
             - Organization
           # Body type names exempt from the "Options" suffix rule.
           # TODO: fix and remove these exceptions.
