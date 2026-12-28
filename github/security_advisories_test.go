@@ -1161,3 +1161,369 @@ func TestGetGlobalSecurityAdvisories(t *testing.T) {
 		return resp, err
 	})
 }
+
+func TestSecurityAdvisoriesService_CreateRepositorySecurityAdvisory(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := CreateRepositorySecurityAdvisoryRequest{
+		Summary:     "A short summary",
+		Description: "A detailed description",
+		CVEID:       new("CVE-2026-1234"),
+		Vulnerabilities: []*AdvisoryVulnerability{{
+			Package:                &VulnerabilityPackage{Ecosystem: new("npm"), Name: new("a-package")},
+			VulnerableVersionRange: new(">= 1.0.0, < 1.0.1"),
+			PatchedVersions:        new("1.0.1"),
+			VulnerableFunctions:    []string{"important_function"},
+		}},
+		CWEIDs:           []string{"CWE-123"},
+		Credits:          []*RepoAdvisoryCredit{{Login: new("octocat"), Type: new("analyst")}},
+		Severity:         new("high"),
+		StartPrivateFork: new(true),
+	}
+
+	mux.HandleFunc("/repos/o/r/security-advisories", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{
+			"summary": "A short summary",
+			"description": "A detailed description",
+			"cve_id": "CVE-2026-1234",
+			"vulnerabilities": [{
+				"package": {"ecosystem": "npm", "name": "a-package"},
+				"vulnerable_version_range": ">= 1.0.0, < 1.0.1",
+				"patched_versions": "1.0.1",
+				"vulnerable_functions": ["important_function"]
+			}],
+			"cwe_ids": ["CWE-123"],
+			"credits": [{"login": "octocat", "type": "analyst"}],
+			"severity": "high",
+			"start_private_fork": true
+		}`)
+		w.WriteHeader(http.StatusCreated)
+		fmt.Fprint(w, `{
+			"ghsa_id": "GHSA-abcd-1234-efgh",
+			"summary": "A short summary",
+			"description": "A detailed description",
+			"severity": "high",
+			"state": "draft",
+			"vulnerabilities": [{
+				"package": {"ecosystem": "npm", "name": "a-package"},
+				"vulnerable_version_range": ">= 1.0.0, < 1.0.1",
+				"patched_versions": "1.0.1",
+				"vulnerable_functions": ["important_function"]
+			}],
+			"cwe_ids": ["CWE-123"],
+			"credits": [{"login": "octocat", "type": "analyst"}]
+		}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.SecurityAdvisories.CreateRepositorySecurityAdvisory(ctx, "o", "r", input)
+	if err != nil {
+		t.Errorf("SecurityAdvisories.CreateRepositorySecurityAdvisory returned error: %v", err)
+	}
+
+	want := &SecurityAdvisory{
+		GHSAID:      new("GHSA-abcd-1234-efgh"),
+		Summary:     new("A short summary"),
+		Description: new("A detailed description"),
+		Severity:    new("high"),
+		State:       new("draft"),
+		Vulnerabilities: []*AdvisoryVulnerability{{
+			Package:                &VulnerabilityPackage{Ecosystem: new("npm"), Name: new("a-package")},
+			VulnerableVersionRange: new(">= 1.0.0, < 1.0.1"),
+			PatchedVersions:        new("1.0.1"),
+			VulnerableFunctions:    []string{"important_function"},
+		}},
+		CWEIDs:  []string{"CWE-123"},
+		Credits: []*RepoAdvisoryCredit{{Login: new("octocat"), Type: new("analyst")}},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("SecurityAdvisories.CreateRepositorySecurityAdvisory mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "CreateRepositorySecurityAdvisory"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.SecurityAdvisories.CreateRepositorySecurityAdvisory(ctx, "\n", "\n", input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.SecurityAdvisories.CreateRepositorySecurityAdvisory(ctx, "o", "r", input)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestSecurityAdvisoriesService_CreatePrivateVulnerabilityReport(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := CreatePrivateVulnerabilityReportRequest{
+		Summary:     "A short summary",
+		Description: "A detailed description",
+		Vulnerabilities: []*AdvisoryVulnerability{{
+			Package:                &VulnerabilityPackage{Ecosystem: new("npm"), Name: new("a-package")},
+			VulnerableVersionRange: new(">= 1.0.0, < 1.0.1"),
+			PatchedVersions:        new("1.0.1"),
+			VulnerableFunctions:    []string{"important_function"},
+		}},
+		CWEIDs:           []string{"CWE-123"},
+		CVSSVectorString: new("CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:C/C:H/I:H/A:H"),
+		StartPrivateFork: new(false),
+	}
+
+	mux.HandleFunc("/repos/o/r/security-advisories/reports", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{
+			"summary": "A short summary",
+			"description": "A detailed description",
+			"vulnerabilities": [{
+				"package": {"ecosystem": "npm", "name": "a-package"},
+				"vulnerable_version_range": ">= 1.0.0, < 1.0.1",
+				"patched_versions": "1.0.1",
+				"vulnerable_functions": ["important_function"]
+			}],
+			"cwe_ids": ["CWE-123"],
+			"cvss_vector_string": "CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:C/C:H/I:H/A:H",
+			"start_private_fork": false
+		}`)
+		w.WriteHeader(http.StatusCreated)
+		fmt.Fprint(w, `{
+			"ghsa_id": "GHSA-abcd-1234-efgh",
+			"summary": "A short summary",
+			"description": "A detailed description",
+			"severity": "high",
+			"state": "triage",
+			"vulnerabilities": [{
+				"package": {"ecosystem": "npm", "name": "a-package"},
+				"vulnerable_version_range": ">= 1.0.0, < 1.0.1",
+				"patched_versions": "1.0.1",
+				"vulnerable_functions": ["important_function"]
+			}],
+			"cwe_ids": ["CWE-123"],
+			"credits": [{"login": "octocat", "type": "analyst"}]
+		}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.SecurityAdvisories.CreatePrivateVulnerabilityReport(ctx, "o", "r", input)
+	if err != nil {
+		t.Errorf("SecurityAdvisories.CreatePrivateVulnerabilityReport returned error: %v", err)
+	}
+
+	want := &SecurityAdvisory{
+		GHSAID:      new("GHSA-abcd-1234-efgh"),
+		Summary:     new("A short summary"),
+		Description: new("A detailed description"),
+		Severity:    new("high"),
+		State:       new("triage"),
+		Vulnerabilities: []*AdvisoryVulnerability{{
+			Package:                &VulnerabilityPackage{Ecosystem: new("npm"), Name: new("a-package")},
+			VulnerableVersionRange: new(">= 1.0.0, < 1.0.1"),
+			PatchedVersions:        new("1.0.1"),
+			VulnerableFunctions:    []string{"important_function"},
+		}},
+		CWEIDs:  []string{"CWE-123"},
+		Credits: []*RepoAdvisoryCredit{{Login: new("octocat"), Type: new("analyst")}},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("SecurityAdvisories.CreatePrivateVulnerabilityReport mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "CreatePrivateVulnerabilityReport"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.SecurityAdvisories.CreatePrivateVulnerabilityReport(ctx, "\n", "\n", input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.SecurityAdvisories.CreatePrivateVulnerabilityReport(ctx, "o", "r", input)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestSecurityAdvisoriesService_GetRepositorySecurityAdvisory(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/security-advisories/GHSA-abcd-1234-efgh", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{
+			"ghsa_id": "GHSA-abcd-1234-efgh",
+			"summary": "A short summary",
+			"description": "A detailed description",
+			"severity": "high",
+			"state": "draft",
+			"vulnerabilities": [{
+				"package": {"ecosystem": "npm", "name": "a-package"},
+				"vulnerable_version_range": ">= 1.0.0, < 1.0.1",
+				"patched_versions": "1.0.1",
+				"vulnerable_functions": ["important_function"]
+			}],
+			"cwe_ids": ["CWE-123"],
+			"credits": [{"login": "octocat", "type": "analyst"}]
+		}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.SecurityAdvisories.GetRepositorySecurityAdvisory(ctx, "o", "r", "GHSA-abcd-1234-efgh")
+	if err != nil {
+		t.Errorf("SecurityAdvisories.GetRepositorySecurityAdvisory returned error: %v", err)
+	}
+
+	want := &SecurityAdvisory{
+		GHSAID:      new("GHSA-abcd-1234-efgh"),
+		Summary:     new("A short summary"),
+		Description: new("A detailed description"),
+		Severity:    new("high"),
+		State:       new("draft"),
+		Vulnerabilities: []*AdvisoryVulnerability{{
+			Package:                &VulnerabilityPackage{Ecosystem: new("npm"), Name: new("a-package")},
+			VulnerableVersionRange: new(">= 1.0.0, < 1.0.1"),
+			PatchedVersions:        new("1.0.1"),
+			VulnerableFunctions:    []string{"important_function"},
+		}},
+		CWEIDs:  []string{"CWE-123"},
+		Credits: []*RepoAdvisoryCredit{{Login: new("octocat"), Type: new("analyst")}},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("SecurityAdvisories.GetRepositorySecurityAdvisory mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "GetRepositorySecurityAdvisory"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.SecurityAdvisories.GetRepositorySecurityAdvisory(ctx, "\n", "\n", "\n")
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.SecurityAdvisories.GetRepositorySecurityAdvisory(ctx, "o", "r", "GHSA-abcd-1234-efgh")
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestSecurityAdvisoriesService_UpdateRepositorySecurityAdvisory(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := UpdateRepositorySecurityAdvisoryRequest{
+		Summary:     new("A short summary"),
+		Description: new("A detailed description"),
+		CVEID:       new("CVE-2026-1234"),
+		Vulnerabilities: []*AdvisoryVulnerability{{
+			Package:                &VulnerabilityPackage{Ecosystem: new("npm"), Name: new("a-package")},
+			VulnerableVersionRange: new(">= 1.0.0, < 1.0.1"),
+			PatchedVersions:        new("1.0.1"),
+			VulnerableFunctions:    []string{"important_function"},
+		}},
+		CWEIDs:             []string{"CWE-123"},
+		Credits:            []*RepoAdvisoryCredit{{Login: new("octocat"), Type: new("analyst")}},
+		Severity:           new("high"),
+		State:              new("published"),
+		CollaboratingUsers: []string{"octocat"},
+		CollaboratingTeams: []string{"justice-league"},
+	}
+
+	mux.HandleFunc("/repos/o/r/security-advisories/GHSA-abcd-1234-efgh", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "PATCH")
+		testJSONBodyRaw(t, r, `{
+			"summary": "A short summary",
+			"description": "A detailed description",
+			"cve_id": "CVE-2026-1234",
+			"vulnerabilities": [{
+				"package": {"ecosystem": "npm", "name": "a-package"},
+				"vulnerable_version_range": ">= 1.0.0, < 1.0.1",
+				"patched_versions": "1.0.1",
+				"vulnerable_functions": ["important_function"]
+			}],
+			"cwe_ids": ["CWE-123"],
+			"credits": [{"login": "octocat", "type": "analyst"}],
+			"severity": "high",
+			"state": "published",
+			"collaborating_users": ["octocat"],
+			"collaborating_teams": ["justice-league"]
+		}`)
+		fmt.Fprint(w, `{
+			"ghsa_id": "GHSA-abcd-1234-efgh",
+			"summary": "A short summary",
+			"description": "A detailed description",
+			"severity": "high",
+			"state": "published",
+			"vulnerabilities": [{
+				"package": {"ecosystem": "npm", "name": "a-package"},
+				"vulnerable_version_range": ">= 1.0.0, < 1.0.1",
+				"patched_versions": "1.0.1",
+				"vulnerable_functions": ["important_function"]
+			}],
+			"cwe_ids": ["CWE-123"],
+			"credits": [{"login": "octocat", "type": "analyst"}]
+		}`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.SecurityAdvisories.UpdateRepositorySecurityAdvisory(ctx, "o", "r", "GHSA-abcd-1234-efgh", input)
+	if err != nil {
+		t.Errorf("SecurityAdvisories.UpdateRepositorySecurityAdvisory returned error: %v", err)
+	}
+
+	want := &SecurityAdvisory{
+		GHSAID:      new("GHSA-abcd-1234-efgh"),
+		Summary:     new("A short summary"),
+		Description: new("A detailed description"),
+		Severity:    new("high"),
+		State:       new("published"),
+		Vulnerabilities: []*AdvisoryVulnerability{{
+			Package:                &VulnerabilityPackage{Ecosystem: new("npm"), Name: new("a-package")},
+			VulnerableVersionRange: new(">= 1.0.0, < 1.0.1"),
+			PatchedVersions:        new("1.0.1"),
+			VulnerableFunctions:    []string{"important_function"},
+		}},
+		CWEIDs:  []string{"CWE-123"},
+		Credits: []*RepoAdvisoryCredit{{Login: new("octocat"), Type: new("analyst")}},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("SecurityAdvisories.UpdateRepositorySecurityAdvisory mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "UpdateRepositorySecurityAdvisory"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.SecurityAdvisories.UpdateRepositorySecurityAdvisory(ctx, "\n", "\n", "\n", input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.SecurityAdvisories.UpdateRepositorySecurityAdvisory(ctx, "o", "r", "GHSA-abcd-1234-efgh", input)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestUpdateRepositorySecurityAdvisoryRequest_lists(t *testing.T) {
+	t.Parallel()
+
+	testJSONMarshalOnly(t, UpdateRepositorySecurityAdvisoryRequest{Severity: new("low")}, `{"severity": "low"}`)
+	testJSONMarshalOnly(t, UpdateRepositorySecurityAdvisoryRequest{
+		Vulnerabilities:    []*AdvisoryVulnerability{},
+		CWEIDs:             []string{},
+		Credits:            []*RepoAdvisoryCredit{},
+		CollaboratingUsers: []string{},
+		CollaboratingTeams: []string{},
+	}, `{
+		"vulnerabilities": [],
+		"cwe_ids": [],
+		"credits": [],
+		"collaborating_users": [],
+		"collaborating_teams": []
+	}`)
+}
