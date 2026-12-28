@@ -1711,6 +1711,10 @@ func TestOrganizationsService_ListRepositoryRulesetVersions(t *testing.T) {
 		_, _, err = client.Organizations.ListRepositoryRulesetVersions(ctx, "\n", 42, nil)
 		return err
 	})
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Organizations.ListRepositoryRulesetVersions(ctx, "\n", 42, &ListOptions{Page: 1})
+		return err
+	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
 		got, resp, err := client.Organizations.ListRepositoryRulesetVersions(ctx, "o", 42, &ListOptions{Page: 2, PerPage: 35})

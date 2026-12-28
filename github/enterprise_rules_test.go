@@ -1878,6 +1878,10 @@ func TestEnterpriseService_ListRepositoryRulesetVersions(t *testing.T) {
 		_, _, err = client.Enterprise.ListRepositoryRulesetVersions(ctx, "\n", 42, nil)
 		return err
 	})
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Enterprise.ListRepositoryRulesetVersions(ctx, "\n", 42, &ListOptions{Page: 1})
+		return err
+	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
 		got, resp, err := client.Enterprise.ListRepositoryRulesetVersions(ctx, "e", 42, &ListOptions{Page: 2, PerPage: 35})
