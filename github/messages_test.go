@@ -1620,6 +1620,118 @@ func TestParseWebHook_IssueStatusChanged(t *testing.T) {
 	}
 }
 
+func TestParseWebHook_IssueField(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name    string
+		payload string
+		want    *IssuesEvent
+	}{
+		{
+			name: "single select value updated",
+			payload: `{
+				"action": "field_added",
+				"issue": {"number": 1},
+				"issue_field": {"id": 10, "name": "Priority", "field_type": "single_select"},
+				"issue_field_value": {
+					"id": 20,
+					"value_id": 31,
+					"option": {"id": 31, "name": "High", "color": "red", "description": "Do it first"}
+				},
+				"changes": {
+					"issue_field_value": {
+						"from": {
+							"id": 20,
+							"value_id": 32,
+							"option": {"id": 32, "name": "Low", "color": "gray", "description": null}
+						}
+					}
+				}
+			}`,
+			want: &IssuesEvent{
+				Action:     new("field_added"),
+				Issue:      &Issue{Number: new(1)},
+				IssueField: &IssuesEventField{ID: new(int64(10)), Name: new("Priority"), FieldType: new("single_select")},
+				IssueFieldValue: &IssuesEventFieldValue{
+					ID:      new(int64(20)),
+					ValueID: new(int64(31)),
+					Option: &IssuesEventFieldOption{
+						ID: new(int64(31)), Name: new("High"), Color: new("red"), Description: new("Do it first"),
+					},
+				},
+				Changes: &EditChange{IssueFieldValue: &EditIssueFieldValue{From: &IssuesEventFieldValue{
+					ID:      new(int64(20)),
+					ValueID: new(int64(32)),
+					Option:  &IssuesEventFieldOption{ID: new(int64(32)), Name: new("Low"), Color: new("gray")},
+				}}},
+			},
+		},
+		{
+			name: "multi select value set",
+			payload: `{
+				"action": "field_added",
+				"issue_field": {"id": 11, "name": "Platforms", "field_type": "multi_select"},
+				"issue_field_value": {
+					"id": 21,
+					"value_ids": [41, 42],
+					"options": [{"id": 41, "name": "Linux", "color": "blue"}, {"id": 42, "name": "macOS", "color": "green"}]
+				}
+			}`,
+			want: &IssuesEvent{
+				Action:     new("field_added"),
+				IssueField: &IssuesEventField{ID: new(int64(11)), Name: new("Platforms"), FieldType: new("multi_select")},
+				IssueFieldValue: &IssuesEventFieldValue{
+					ID:       new(int64(21)),
+					ValueIDs: []int64{41, 42},
+					Options: []*IssuesEventFieldOption{
+						{ID: new(int64(41)), Name: new("Linux"), Color: new("blue")},
+						{ID: new(int64(42)), Name: new("macOS"), Color: new("green")},
+					},
+				},
+			},
+		},
+		{
+			name: "number cleared",
+			payload: `{
+				"action": "field_removed",
+				"issue_field": {"id": 12, "name": "Estimate", "field_type": "number"},
+				"issue_field_value": {"id": 22, "value": 2.5}
+			}`,
+			want: &IssuesEvent{
+				Action:          new("field_removed"),
+				IssueField:      &IssuesEventField{ID: new(int64(12)), Name: new("Estimate"), FieldType: new("number")},
+				IssueFieldValue: &IssuesEventFieldValue{ID: new(int64(22)), Value: 2.5},
+			},
+		},
+		{
+			name: "date set",
+			payload: `{
+				"action": "field_added",
+				"issue_field": {"id": 13, "name": "Due", "field_type": "date"},
+				"issue_field_value": {"id": 23, "value": "2026-12-31"}
+			}`,
+			want: &IssuesEvent{
+				Action:          new("field_added"),
+				IssueField:      &IssuesEventField{ID: new(int64(13)), Name: new("Due"), FieldType: new("date")},
+				IssueFieldValue: &IssuesEventFieldValue{ID: new(int64(23)), Value: "2026-12-31"},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, err := ParseWebHook("issues", []byte(tt.payload))
+			if err != nil {
+				t.Fatalf("ParseWebHook returned error: %v", err)
+			}
+			if !cmp.Equal(got, any(tt.want)) {
+				t.Errorf("ParseWebHook() diff (-got +want):\n%v", cmp.Diff(got, any(tt.want)))
+			}
+		})
+	}
+}
+
 func TestParseWebHook_Sponsorship(t *testing.T) {
 	t.Parallel()
 	tests := []struct {

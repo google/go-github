@@ -18478,6 +18478,14 @@ func (e *EditChange) GetHomepage() *EditHomepage {
 	return e.Homepage
 }
 
+// GetIssueFieldValue returns the IssueFieldValue field.
+func (e *EditChange) GetIssueFieldValue() *EditIssueFieldValue {
+	if e == nil {
+		return nil
+	}
+	return e.IssueFieldValue
+}
+
 // GetName returns the Name field.
 func (e *EditChange) GetName() *EditName {
 	if e == nil {
@@ -18612,6 +18620,14 @@ func (e *EditHomepage) GetFrom() string {
 		return ""
 	}
 	return *e.From
+}
+
+// GetFrom returns the From field.
+func (e *EditIssueFieldValue) GetFrom() *IssuesEventFieldValue {
+	if e == nil {
+		return nil
+	}
+	return e.From
 }
 
 // GetFrom returns the From field if it's non-nil, zero value otherwise.
@@ -25614,6 +25630,22 @@ func (i *IssuesEvent) GetIssue() *Issue {
 	return i.Issue
 }
 
+// GetIssueField returns the IssueField field.
+func (i *IssuesEvent) GetIssueField() *IssuesEventField {
+	if i == nil {
+		return nil
+	}
+	return i.IssueField
+}
+
+// GetIssueFieldValue returns the IssueFieldValue field.
+func (i *IssuesEvent) GetIssueFieldValue() *IssuesEventFieldValue {
+	if i == nil {
+		return nil
+	}
+	return i.IssueFieldValue
+}
+
 // GetLabel returns the Label field.
 func (i *IssuesEvent) GetLabel() *Label {
 	if i == nil {
@@ -25668,6 +25700,110 @@ func (i *IssuesEvent) GetType() *IssueType {
 		return nil
 	}
 	return i.Type
+}
+
+// GetFieldType returns the FieldType field if it's non-nil, zero value otherwise.
+func (i *IssuesEventField) GetFieldType() string {
+	if i == nil || i.FieldType == nil {
+		return ""
+	}
+	return *i.FieldType
+}
+
+// GetID returns the ID field if it's non-nil, zero value otherwise.
+func (i *IssuesEventField) GetID() int64 {
+	if i == nil || i.ID == nil {
+		return 0
+	}
+	return *i.ID
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (i *IssuesEventField) GetName() string {
+	if i == nil || i.Name == nil {
+		return ""
+	}
+	return *i.Name
+}
+
+// GetColor returns the Color field if it's non-nil, zero value otherwise.
+func (i *IssuesEventFieldOption) GetColor() string {
+	if i == nil || i.Color == nil {
+		return ""
+	}
+	return *i.Color
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (i *IssuesEventFieldOption) GetDescription() string {
+	if i == nil || i.Description == nil {
+		return ""
+	}
+	return *i.Description
+}
+
+// GetID returns the ID field if it's non-nil, zero value otherwise.
+func (i *IssuesEventFieldOption) GetID() int64 {
+	if i == nil || i.ID == nil {
+		return 0
+	}
+	return *i.ID
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (i *IssuesEventFieldOption) GetName() string {
+	if i == nil || i.Name == nil {
+		return ""
+	}
+	return *i.Name
+}
+
+// GetID returns the ID field if it's non-nil, zero value otherwise.
+func (i *IssuesEventFieldValue) GetID() int64 {
+	if i == nil || i.ID == nil {
+		return 0
+	}
+	return *i.ID
+}
+
+// GetOption returns the Option field.
+func (i *IssuesEventFieldValue) GetOption() *IssuesEventFieldOption {
+	if i == nil {
+		return nil
+	}
+	return i.Option
+}
+
+// GetOptions returns the Options slice if it's non-nil, nil otherwise.
+func (i *IssuesEventFieldValue) GetOptions() []*IssuesEventFieldOption {
+	if i == nil || i.Options == nil {
+		return nil
+	}
+	return i.Options
+}
+
+// GetValue returns the Value field.
+func (i *IssuesEventFieldValue) GetValue() any {
+	if i == nil {
+		return nil
+	}
+	return i.Value
+}
+
+// GetValueID returns the ValueID field if it's non-nil, zero value otherwise.
+func (i *IssuesEventFieldValue) GetValueID() int64 {
+	if i == nil || i.ValueID == nil {
+		return 0
+	}
+	return *i.ValueID
+}
+
+// GetValueIDs returns the ValueIDs slice if it's non-nil, nil otherwise.
+func (i *IssuesEventFieldValue) GetValueIDs() []int64 {
+	if i == nil || i.ValueIDs == nil {
+		return nil
+	}
+	return i.ValueIDs
 }
 
 // GetIncompleteResults returns the IncompleteResults field if it's non-nil, zero value otherwise.
