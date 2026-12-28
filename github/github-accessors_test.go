@@ -64199,6 +64199,291 @@ func TestUpdateSecretScanningPatternConfigsRequest_GetProviderPatternSettings(tt
 	u.GetProviderPatternSettings()
 }
 
+func TestUpdateSettingsRequest_GetAdminPassword(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateSettingsRequest{AdminPassword: &zeroValue}
+	u.GetAdminPassword()
+	u = &UpdateSettingsRequest{}
+	u.GetAdminPassword()
+	u = nil
+	u.GetAdminPassword()
+}
+
+func TestUpdateSettingsRequest_GetAssets(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateSettingsRequest{Assets: &zeroValue}
+	u.GetAssets()
+	u = &UpdateSettingsRequest{}
+	u.GetAssets()
+	u = nil
+	u.GetAssets()
+}
+
+func TestUpdateSettingsRequest_GetAuthMode(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateSettingsRequest{AuthMode: &zeroValue}
+	u.GetAuthMode()
+	u = &UpdateSettingsRequest{}
+	u.GetAuthMode()
+	u = nil
+	u.GetAuthMode()
+}
+
+func TestUpdateSettingsRequest_GetAvatar(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateSettingsRequest{}
+	u.GetAvatar()
+	u = nil
+	u.GetAvatar()
+}
+
+func TestUpdateSettingsRequest_GetCAS(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateSettingsRequest{}
+	u.GetCAS()
+	u = nil
+	u.GetCAS()
+}
+
+func TestUpdateSettingsRequest_GetCollectd(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateSettingsRequest{}
+	u.GetCollectd()
+	u = nil
+	u.GetCollectd()
+}
+
+func TestUpdateSettingsRequest_GetConfigurationID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	u := &UpdateSettingsRequest{ConfigurationID: &zeroValue}
+	u.GetConfigurationID()
+	u = &UpdateSettingsRequest{}
+	u.GetConfigurationID()
+	u = nil
+	u.GetConfigurationID()
+}
+
+func TestUpdateSettingsRequest_GetConfigurationRunCount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int
+	u := &UpdateSettingsRequest{ConfigurationRunCount: &zeroValue}
+	u.GetConfigurationRunCount()
+	u = &UpdateSettingsRequest{}
+	u.GetConfigurationRunCount()
+	u = nil
+	u.GetConfigurationRunCount()
+}
+
+func TestUpdateSettingsRequest_GetCustomer(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateSettingsRequest{}
+	u.GetCustomer()
+	u = nil
+	u.GetCustomer()
+}
+
+func TestUpdateSettingsRequest_GetExpireSessions(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateSettingsRequest{ExpireSessions: &zeroValue}
+	u.GetExpireSessions()
+	u = &UpdateSettingsRequest{}
+	u.GetExpireSessions()
+	u = nil
+	u.GetExpireSessions()
+}
+
+func TestUpdateSettingsRequest_GetGithubHostname(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateSettingsRequest{GithubHostname: &zeroValue}
+	u.GetGithubHostname()
+	u = &UpdateSettingsRequest{}
+	u.GetGithubHostname()
+	u = nil
+	u.GetGithubHostname()
+}
+
+func TestUpdateSettingsRequest_GetGithubOAuth(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateSettingsRequest{}
+	u.GetGithubOAuth()
+	u = nil
+	u.GetGithubOAuth()
+}
+
+func TestUpdateSettingsRequest_GetGithubSSL(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateSettingsRequest{}
+	u.GetGithubSSL()
+	u = nil
+	u.GetGithubSSL()
+}
+
+func TestUpdateSettingsRequest_GetHTTPProxy(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateSettingsRequest{HTTPProxy: &zeroValue}
+	u.GetHTTPProxy()
+	u = &UpdateSettingsRequest{}
+	u.GetHTTPProxy()
+	u = nil
+	u.GetHTTPProxy()
+}
+
+func TestUpdateSettingsRequest_GetIdenticonsHost(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateSettingsRequest{IdenticonsHost: &zeroValue}
+	u.GetIdenticonsHost()
+	u = &UpdateSettingsRequest{}
+	u.GetIdenticonsHost()
+	u = nil
+	u.GetIdenticonsHost()
+}
+
+func TestUpdateSettingsRequest_GetLDAP(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateSettingsRequest{}
+	u.GetLDAP()
+	u = nil
+	u.GetLDAP()
+}
+
+func TestUpdateSettingsRequest_GetLicense(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateSettingsRequest{}
+	u.GetLicense()
+	u = nil
+	u.GetLicense()
+}
+
+func TestUpdateSettingsRequest_GetLoadBalancer(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateSettingsRequest{LoadBalancer: &zeroValue}
+	u.GetLoadBalancer()
+	u = &UpdateSettingsRequest{}
+	u.GetLoadBalancer()
+	u = nil
+	u.GetLoadBalancer()
+}
+
+func TestUpdateSettingsRequest_GetMapping(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateSettingsRequest{}
+	u.GetMapping()
+	u = nil
+	u.GetMapping()
+}
+
+func TestUpdateSettingsRequest_GetNTP(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateSettingsRequest{}
+	u.GetNTP()
+	u = nil
+	u.GetNTP()
+}
+
+func TestUpdateSettingsRequest_GetPages(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateSettingsRequest{}
+	u.GetPages()
+	u = nil
+	u.GetPages()
+}
+
+func TestUpdateSettingsRequest_GetPrivateMode(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateSettingsRequest{PrivateMode: &zeroValue}
+	u.GetPrivateMode()
+	u = &UpdateSettingsRequest{}
+	u.GetPrivateMode()
+	u = nil
+	u.GetPrivateMode()
+}
+
+func TestUpdateSettingsRequest_GetPublicPages(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateSettingsRequest{PublicPages: &zeroValue}
+	u.GetPublicPages()
+	u = &UpdateSettingsRequest{}
+	u.GetPublicPages()
+	u = nil
+	u.GetPublicPages()
+}
+
+func TestUpdateSettingsRequest_GetSAML(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateSettingsRequest{}
+	u.GetSAML()
+	u = nil
+	u.GetSAML()
+}
+
+func TestUpdateSettingsRequest_GetSignupEnabled(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateSettingsRequest{SignupEnabled: &zeroValue}
+	u.GetSignupEnabled()
+	u = &UpdateSettingsRequest{}
+	u.GetSignupEnabled()
+	u = nil
+	u.GetSignupEnabled()
+}
+
+func TestUpdateSettingsRequest_GetSMTP(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateSettingsRequest{}
+	u.GetSMTP()
+	u = nil
+	u.GetSMTP()
+}
+
+func TestUpdateSettingsRequest_GetSNMP(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateSettingsRequest{}
+	u.GetSNMP()
+	u = nil
+	u.GetSNMP()
+}
+
+func TestUpdateSettingsRequest_GetSubdomainIsolation(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateSettingsRequest{SubdomainIsolation: &zeroValue}
+	u.GetSubdomainIsolation()
+	u = &UpdateSettingsRequest{}
+	u.GetSubdomainIsolation()
+	u = nil
+	u.GetSubdomainIsolation()
+}
+
+func TestUpdateSettingsRequest_GetSyslog(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateSettingsRequest{}
+	u.GetSyslog()
+	u = nil
+	u.GetSyslog()
+}
+
+func TestUpdateSettingsRequest_GetTimezone(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateSettingsRequest{Timezone: &zeroValue}
+	u.GetTimezone()
+	u = &UpdateSettingsRequest{}
+	u.GetTimezone()
+	u = nil
+	u.GetTimezone()
+}
+
 func TestUpdateTeamLDAPMappingRequest_GetLDAPDN(tt *testing.T) {
 	tt.Parallel()
 	u := &UpdateTeamLDAPMappingRequest{}

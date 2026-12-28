@@ -544,7 +544,7 @@ func TestEnterpriseService_UpdateSettings(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := ConfigSettings{
+	input := UpdateSettingsRequest{
 		PrivateMode: new(false),
 	}
 
@@ -570,16 +570,19 @@ func TestEnterpriseService_UpdateSettings_requestBody(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
 		name  string
-		input ConfigSettings
+		input UpdateSettingsRequest
 		want  string
 	}{
 		{
-			name: "explicit false and hostname",
-			input: ConfigSettings{
+			name: "explicit false, hostname, and nested settings",
+			input: UpdateSettingsRequest{
 				PrivateMode:    new(false),
 				GithubHostname: new("ghe.local"),
+				Avatar: &ConfigSettingsAvatar{
+					Enabled: new(false),
+				},
 			},
-			want: `{"private_mode":false,"github_hostname":"ghe.local"}`,
+			want: `{"private_mode":false,"github_hostname":"ghe.local","avatar":{"enabled":false}}`,
 		},
 		{
 			name: "zero value omits optional fields",
