@@ -260,7 +260,7 @@ func TestOrganizationsService_CreateOrUpdateCustomProperty(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &CustomProperty{
+	input := CustomProperty{
 		ValueType:             PropertyValueTypeSingleSelect,
 		Required:              new(true),
 		RequireExplicitValues: new(false),
@@ -311,7 +311,7 @@ func TestOrganizationsService_CreateOrUpdateCustomProperty(t *testing.T) {
 	const methodName = "CreateOrUpdateCustomProperty"
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		got, resp, err := client.Organizations.CreateOrUpdateCustomProperty(ctx, "o", "name", nil)
+		got, resp, err := client.Organizations.CreateOrUpdateCustomProperty(ctx, "o", "name", CustomProperty{})
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}
@@ -856,7 +856,7 @@ func TestOrganizationsService_customPropertyName_isEscaped(t *testing.T) {
 				wantMethod: "PUT",
 				body:       `{}`,
 				call: func(ctx context.Context, client *Client) error {
-					_, _, err := client.Organizations.CreateOrUpdateCustomProperty(ctx, "o", property.name, &CustomProperty{})
+					_, _, err := client.Organizations.CreateOrUpdateCustomProperty(ctx, "o", property.name, CustomProperty{})
 					return err
 				},
 			},

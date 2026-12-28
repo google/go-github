@@ -203,7 +203,6 @@ linters:
           body-allowed-pointer-types:
             - ConfigApplyOptions
             - ConfigSettings
-            - CustomProperty
             - EnterpriseSecurityAnalysisSettings
             - Hook
             - IssueImportRequest
