@@ -17419,6 +17419,55 @@ func TestCreateIssueArtifactRequest_GetType(tt *testing.T) {
 	c.GetType()
 }
 
+func TestCreateIssueFieldRequest_GetDataType(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateIssueFieldRequest{}
+	c.GetDataType()
+	c = nil
+	c.GetDataType()
+}
+
+func TestCreateIssueFieldRequest_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateIssueFieldRequest{Description: &zeroValue}
+	c.GetDescription()
+	c = &CreateIssueFieldRequest{}
+	c.GetDescription()
+	c = nil
+	c.GetDescription()
+}
+
+func TestCreateIssueFieldRequest_GetName(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateIssueFieldRequest{}
+	c.GetName()
+	c = nil
+	c.GetName()
+}
+
+func TestCreateIssueFieldRequest_GetOptions(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*IssueFieldOptionRequest{}
+	c := &CreateIssueFieldRequest{Options: zeroValue}
+	c.GetOptions()
+	c = &CreateIssueFieldRequest{}
+	c.GetOptions()
+	c = nil
+	c.GetOptions()
+}
+
+func TestCreateIssueFieldRequest_GetVisibility(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateIssueFieldRequest{Visibility: &zeroValue}
+	c.GetVisibility()
+	c = &CreateIssueFieldRequest{}
+	c.GetVisibility()
+	c = nil
+	c.GetVisibility()
+}
+
 func TestCreateIssueLabelRequest_GetColor(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -31321,6 +31370,228 @@ func TestIssueEvent_GetURL(tt *testing.T) {
 	i.GetURL()
 	i = nil
 	i.GetURL()
+}
+
+func TestIssueField_GetCreatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	i := &IssueField{CreatedAt: &zeroValue}
+	i.GetCreatedAt()
+	i = &IssueField{}
+	i.GetCreatedAt()
+	i = nil
+	i.GetCreatedAt()
+}
+
+func TestIssueField_GetDataType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssueField{DataType: &zeroValue}
+	i.GetDataType()
+	i = &IssueField{}
+	i.GetDataType()
+	i = nil
+	i.GetDataType()
+}
+
+func TestIssueField_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssueField{Description: &zeroValue}
+	i.GetDescription()
+	i = &IssueField{}
+	i.GetDescription()
+	i = nil
+	i.GetDescription()
+}
+
+func TestIssueField_GetID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	i := &IssueField{ID: &zeroValue}
+	i.GetID()
+	i = &IssueField{}
+	i.GetID()
+	i = nil
+	i.GetID()
+}
+
+func TestIssueField_GetName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssueField{Name: &zeroValue}
+	i.GetName()
+	i = &IssueField{}
+	i.GetName()
+	i = nil
+	i.GetName()
+}
+
+func TestIssueField_GetNodeID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssueField{NodeID: &zeroValue}
+	i.GetNodeID()
+	i = &IssueField{}
+	i.GetNodeID()
+	i = nil
+	i.GetNodeID()
+}
+
+func TestIssueField_GetOptions(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*IssueFieldOption{}
+	i := &IssueField{Options: zeroValue}
+	i.GetOptions()
+	i = &IssueField{}
+	i.GetOptions()
+	i = nil
+	i.GetOptions()
+}
+
+func TestIssueField_GetUpdatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	i := &IssueField{UpdatedAt: &zeroValue}
+	i.GetUpdatedAt()
+	i = &IssueField{}
+	i.GetUpdatedAt()
+	i = nil
+	i.GetUpdatedAt()
+}
+
+func TestIssueField_GetVisibility(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssueField{Visibility: &zeroValue}
+	i.GetVisibility()
+	i = &IssueField{}
+	i.GetVisibility()
+	i = nil
+	i.GetVisibility()
+}
+
+func TestIssueFieldOption_GetColor(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssueFieldOption{Color: &zeroValue}
+	i.GetColor()
+	i = &IssueFieldOption{}
+	i.GetColor()
+	i = nil
+	i.GetColor()
+}
+
+func TestIssueFieldOption_GetCreatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	i := &IssueFieldOption{CreatedAt: &zeroValue}
+	i.GetCreatedAt()
+	i = &IssueFieldOption{}
+	i.GetCreatedAt()
+	i = nil
+	i.GetCreatedAt()
+}
+
+func TestIssueFieldOption_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssueFieldOption{Description: &zeroValue}
+	i.GetDescription()
+	i = &IssueFieldOption{}
+	i.GetDescription()
+	i = nil
+	i.GetDescription()
+}
+
+func TestIssueFieldOption_GetID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	i := &IssueFieldOption{ID: &zeroValue}
+	i.GetID()
+	i = &IssueFieldOption{}
+	i.GetID()
+	i = nil
+	i.GetID()
+}
+
+func TestIssueFieldOption_GetName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssueFieldOption{Name: &zeroValue}
+	i.GetName()
+	i = &IssueFieldOption{}
+	i.GetName()
+	i = nil
+	i.GetName()
+}
+
+func TestIssueFieldOption_GetPriority(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int
+	i := &IssueFieldOption{Priority: &zeroValue}
+	i.GetPriority()
+	i = &IssueFieldOption{}
+	i.GetPriority()
+	i = nil
+	i.GetPriority()
+}
+
+func TestIssueFieldOption_GetUpdatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	i := &IssueFieldOption{UpdatedAt: &zeroValue}
+	i.GetUpdatedAt()
+	i = &IssueFieldOption{}
+	i.GetUpdatedAt()
+	i = nil
+	i.GetUpdatedAt()
+}
+
+func TestIssueFieldOptionRequest_GetColor(tt *testing.T) {
+	tt.Parallel()
+	i := &IssueFieldOptionRequest{}
+	i.GetColor()
+	i = nil
+	i.GetColor()
+}
+
+func TestIssueFieldOptionRequest_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssueFieldOptionRequest{Description: &zeroValue}
+	i.GetDescription()
+	i = &IssueFieldOptionRequest{}
+	i.GetDescription()
+	i = nil
+	i.GetDescription()
+}
+
+func TestIssueFieldOptionRequest_GetID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	i := &IssueFieldOptionRequest{ID: &zeroValue}
+	i.GetID()
+	i = &IssueFieldOptionRequest{}
+	i.GetID()
+	i = nil
+	i.GetID()
+}
+
+func TestIssueFieldOptionRequest_GetName(tt *testing.T) {
+	tt.Parallel()
+	i := &IssueFieldOptionRequest{}
+	i.GetName()
+	i = nil
+	i.GetName()
+}
+
+func TestIssueFieldOptionRequest_GetPriority(tt *testing.T) {
+	tt.Parallel()
+	i := &IssueFieldOptionRequest{}
+	i.GetPriority()
+	i = nil
+	i.GetPriority()
 }
 
 func TestIssueFieldValue_GetDataType(tt *testing.T) {
@@ -62438,6 +62709,50 @@ func TestUpdateIssueArtifactRequest_GetName(tt *testing.T) {
 	u.GetName()
 	u = nil
 	u.GetName()
+}
+
+func TestUpdateIssueFieldRequest_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateIssueFieldRequest{Description: &zeroValue}
+	u.GetDescription()
+	u = &UpdateIssueFieldRequest{}
+	u.GetDescription()
+	u = nil
+	u.GetDescription()
+}
+
+func TestUpdateIssueFieldRequest_GetName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateIssueFieldRequest{Name: &zeroValue}
+	u.GetName()
+	u = &UpdateIssueFieldRequest{}
+	u.GetName()
+	u = nil
+	u.GetName()
+}
+
+func TestUpdateIssueFieldRequest_GetOptions(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*IssueFieldOptionRequest{}
+	u := &UpdateIssueFieldRequest{Options: zeroValue}
+	u.GetOptions()
+	u = &UpdateIssueFieldRequest{}
+	u.GetOptions()
+	u = nil
+	u.GetOptions()
+}
+
+func TestUpdateIssueFieldRequest_GetVisibility(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateIssueFieldRequest{Visibility: &zeroValue}
+	u.GetVisibility()
+	u = &UpdateIssueFieldRequest{}
+	u.GetVisibility()
+	u = nil
+	u.GetVisibility()
 }
 
 func TestUpdateIssueLabelRequest_GetColor(tt *testing.T) {
