@@ -17515,6 +17515,17 @@ func TestCreateIssueRequest_GetMilestone(tt *testing.T) {
 	c.GetMilestone()
 }
 
+func TestCreateIssueRequest_GetStatus(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateIssueRequest{Status: &zeroValue}
+	c.GetStatus()
+	c = &CreateIssueRequest{}
+	c.GetStatus()
+	c = nil
+	c.GetStatus()
+}
+
 func TestCreateIssueRequest_GetTitle(tt *testing.T) {
 	tt.Parallel()
 	c := &CreateIssueRequest{}
@@ -62567,6 +62578,17 @@ func TestUpdateIssueRequest_GetStateReason(tt *testing.T) {
 	u.GetStateReason()
 	u = nil
 	u.GetStateReason()
+}
+
+func TestUpdateIssueRequest_GetStatus(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateIssueRequest{Status: &zeroValue}
+	u.GetStatus()
+	u = &UpdateIssueRequest{}
+	u.GetStatus()
+	u = nil
+	u.GetStatus()
 }
 
 func TestUpdateIssueRequest_GetTitle(tt *testing.T) {
