@@ -8,6 +8,7 @@ package github
 import (
 	"fmt"
 	"net/http"
+	"net/url"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -97,11 +98,11 @@ func TestDependabotService_ListOrgAlerts(t *testing.T) {
 
 	mux.HandleFunc("/orgs/o/dependabot/alerts", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "GET")
-		testFormValues(t, r, values{"state": "open"})
+		testFormValuesList(t, r, url.Values{"state": {"open"}, "has": {"patch", "deployment"}})
 		fmt.Fprint(w, `[{"number":1,"state":"open"},{"number":42,"state":"fixed"}]`)
 	})
 
-	opts := &ListAlertsOptions{State: new("open")}
+	opts := &ListAlertsOptions{State: new("open"), Has: []string{"patch", "deployment"}}
 	ctx := t.Context()
 	alerts, _, err := client.Dependabot.ListOrgAlerts(ctx, "o", opts)
 	if err != nil {
@@ -124,6 +125,73 @@ func TestDependabotService_ListOrgAlerts(t *testing.T) {
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
 		got, resp, err := client.Dependabot.ListOrgAlerts(ctx, "o", opts)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestDependabotService_ListEnterpriseAlerts(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	opts := &ListAlertsOptions{
+		Classification:    "general,malware",
+		State:             new("open"),
+		EPSSPercentage:    ">=0.5",
+		Has:               []string{"patch"},
+		Assignee:          "octocat,hubot",
+		Relationship:      "direct,transitive",
+		ListCursorOptions: ListCursorOptions{After: "c"},
+	}
+
+	mux.HandleFunc("/enterprises/e/dependabot/alerts", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		testFormValues(t, r, values{
+			"classification":  "general,malware",
+			"state":           "open",
+			"epss_percentage": ">=0.5",
+			"has":             "patch",
+			"assignee":        "octocat,hubot",
+			"relationship":    "direct,transitive",
+			"after":           "c",
+		})
+		fmt.Fprint(w, `[{"number":1,"state":"open","repository":{"id":1},"reachability":{"verdict":"reachable","reason":"reachable_vulnerable_function_called"}},{"number":42,"state":"open","repository":{"id":2},"reachability":{"verdict":"disabled"}}]`)
+	})
+
+	ctx := t.Context()
+	got, _, err := client.Dependabot.ListEnterpriseAlerts(ctx, "e", opts)
+	if err != nil {
+		t.Errorf("Dependabot.ListEnterpriseAlerts returned error: %v", err)
+	}
+
+	want := []*DependabotAlert{
+		{
+			Number:       new(1),
+			State:        new("open"),
+			Repository:   &Repository{ID: new(int64(1))},
+			Reachability: &DependabotAlertReachability{Verdict: "reachable", Reason: new("reachable_vulnerable_function_called")},
+		},
+		{
+			Number:       new(42),
+			State:        new("open"),
+			Repository:   &Repository{ID: new(int64(2))},
+			Reachability: &DependabotAlertReachability{Verdict: "disabled"},
+		},
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("Dependabot.ListEnterpriseAlerts mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "ListEnterpriseAlerts"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Dependabot.ListEnterpriseAlerts(ctx, "\n", opts)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Dependabot.ListEnterpriseAlerts(ctx, "e", opts)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}

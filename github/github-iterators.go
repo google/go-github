@@ -3253,6 +3253,39 @@ func (s *CopilotService) ListUserCopilotSpacesIter(ctx context.Context, user str
 	}
 }
 
+// ListEnterpriseAlertsIter returns an iterator that paginates through all results of ListEnterpriseAlerts.
+func (s *DependabotService) ListEnterpriseAlertsIter(ctx context.Context, enterprise string, opts *ListAlertsOptions) iter.Seq2[*DependabotAlert, error] {
+	return func(yield func(*DependabotAlert, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListAlertsOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListEnterpriseAlerts(ctx, enterprise, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.After == "" && resp.NextPage == 0 {
+				break
+			}
+			opts.ListCursorOptions.After = resp.After
+			opts.ListOptions.Page = resp.NextPage
+		}
+	}
+}
+
 // ListOrgAlertsIter returns an iterator that paginates through all results of ListOrgAlerts.
 func (s *DependabotService) ListOrgAlertsIter(ctx context.Context, org string, opts *ListAlertsOptions) iter.Seq2[*DependabotAlert, error] {
 	return func(yield func(*DependabotAlert, error) bool) {

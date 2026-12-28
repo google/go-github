@@ -25,6 +25,7 @@ type BranchProtectionRuleEvent struct {
 	Changes      *ProtectionChanges    `json:"changes,omitempty"`
 	Repo         *Repository           `json:"repository,omitempty"`
 	Org          *Organization         `json:"organization,omitempty"`
+	Enterprise   *Enterprise           `json:"enterprise,omitempty"`
 	Sender       *User                 `json:"sender,omitempty"`
 	Installation *Installation         `json:"installation,omitempty"`
 }
@@ -54,6 +55,7 @@ type CheckRunEvent struct {
 	// The following fields are only populated by Webhook events.
 	Repo         *Repository   `json:"repository,omitempty"`
 	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
 
@@ -73,6 +75,7 @@ type CheckSuiteEvent struct {
 	// The following fields are only populated by Webhook events.
 	Repo         *Repository   `json:"repository,omitempty"`
 	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
 }
@@ -93,6 +96,10 @@ type CommitCommentEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // ContentReferenceEvent is triggered when the body or comment of an issue or
@@ -128,6 +135,7 @@ type CreateEvent struct {
 	// The following fields are only populated by Webhook events.
 	Repo         *Repository   `json:"repository,omitempty"`
 	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
 }
@@ -190,6 +198,10 @@ type DeleteEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // DependabotAlertEvent is triggered when there is activity relating to Dependabot alerts.
@@ -230,6 +242,10 @@ type DeployKeyEvent struct {
 	// a repository belonging to an organization.
 	Organization *Organization `json:"organization,omitempty"`
 
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
+
 	// The following fields are only populated by Webhook events.
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
@@ -256,6 +272,10 @@ type DeploymentEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // DeploymentProtectionRuleEvent represents a deployment protection rule event.
@@ -343,6 +363,10 @@ type DeploymentStatusEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // DiscussionCommentEvent represents a webhook event for a comment on discussion.
@@ -358,6 +382,7 @@ type DiscussionCommentEvent struct {
 	Changes      *EditChange        `json:"changes,omitempty"`
 	Repo         *Repository        `json:"repository,omitempty"`
 	Org          *Organization      `json:"organization,omitempty"`
+	Enterprise   *Enterprise        `json:"enterprise,omitempty"`
 	Sender       *User              `json:"sender,omitempty"`
 	Installation *Installation      `json:"installation,omitempty"`
 }
@@ -406,6 +431,7 @@ type DiscussionEvent struct {
 	Changes      *DiscussionChange `json:"changes,omitempty"`
 	Repo         *Repository       `json:"repository,omitempty"`
 	Org          *Organization     `json:"organization,omitempty"`
+	Enterprise   *Enterprise       `json:"enterprise,omitempty"`
 	Sender       *User             `json:"sender,omitempty"`
 	Installation *Installation     `json:"installation,omitempty"`
 }
@@ -478,6 +504,7 @@ type ForkEvent struct {
 
 	// The following fields are only populated by Webhook events.
 	Repo         *Repository   `json:"repository,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
 }
@@ -520,6 +547,10 @@ type GollumEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // EditChange represents the changes when an issue, pull request, comment,
@@ -750,6 +781,10 @@ type InstallationEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // InstallationRepositoriesEvent is triggered when a repository is added or
@@ -769,6 +804,10 @@ type InstallationRepositoriesEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // InstallationLoginChange represents a change in login on an installation.
@@ -824,6 +863,10 @@ type IssueCommentEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Organization *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // IssueDependenciesEvent is triggered when an issue is marked as blocked by or
@@ -883,6 +926,10 @@ type IssuesEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // LabelEvent is triggered when a repository's label is created, edited, or deleted.
@@ -899,6 +946,7 @@ type LabelEvent struct {
 	// The following fields are only populated by Webhook events.
 	Repo         *Repository   `json:"repository,omitempty"`
 	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
 }
@@ -923,6 +971,10 @@ type MarketplacePurchaseEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // MemberChangesPermission represents changes to a repository collaborator's permissions.
@@ -969,6 +1021,10 @@ type MemberEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // MembershipEvent is triggered when a user is added or removed from a team.
@@ -988,6 +1044,7 @@ type MembershipEvent struct {
 
 	// The following fields are only populated by Webhook events.
 	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
 }
@@ -1044,6 +1101,7 @@ type MetaEvent struct {
 	// The following fields are only populated by Webhook events.
 	Repo         *Repository   `json:"repository,omitempty"`
 	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
 }
@@ -1063,6 +1121,7 @@ type MilestoneEvent struct {
 	Repo         *Repository   `json:"repository,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
 }
 
@@ -1101,6 +1160,7 @@ type OrganizationEvent struct {
 	Membership *Membership `json:"membership,omitempty"`
 
 	Organization *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
 }
@@ -1115,6 +1175,7 @@ type OrgBlockEvent struct {
 	Action       *string       `json:"action,omitempty"`
 	BlockedUser  *User         `json:"blocked_user,omitempty"`
 	Organization *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 
 	// The following fields are only populated by Webhook events.
@@ -1130,11 +1191,12 @@ type OrgBlockEvent struct {
 type PackageEvent struct {
 	// Action is the action that was performed.
 	// Can be "published" or "updated".
-	Action  *string       `json:"action,omitempty"`
-	Package *Package      `json:"package,omitempty"`
-	Repo    *Repository   `json:"repository,omitempty"`
-	Org     *Organization `json:"organization,omitempty"`
-	Sender  *User         `json:"sender,omitempty"`
+	Action     *string       `json:"action,omitempty"`
+	Package    *Package      `json:"package,omitempty"`
+	Repo       *Repository   `json:"repository,omitempty"`
+	Org        *Organization `json:"organization,omitempty"`
+	Enterprise *Enterprise   `json:"enterprise,omitempty"`
+	Sender     *User         `json:"sender,omitempty"`
 
 	// The following fields are only populated by Webhook events.
 	Installation *Installation `json:"installation,omitempty"`
@@ -1162,6 +1224,10 @@ type PageBuildEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // PersonalAccessTokenRequestEvent occurs when there is activity relating to a
@@ -1176,6 +1242,7 @@ type PersonalAccessTokenRequestEvent struct {
 	Action                     *string                     `json:"action,omitempty"`
 	PersonalAccessTokenRequest *PersonalAccessTokenRequest `json:"personal_access_token_request,omitempty"`
 	Org                        *Organization               `json:"organization,omitempty"`
+	Enterprise                 *Enterprise                 `json:"enterprise,omitempty"`
 	Sender                     *User                       `json:"sender,omitempty"`
 	Installation               *Installation               `json:"installation,omitempty"`
 }
@@ -1364,6 +1431,10 @@ type PublicEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // PullRequestEvent is triggered when a pull request is assigned, unassigned, labeled,
@@ -1405,6 +1476,10 @@ type PullRequestEvent struct {
 	// a repository belonging to an organization.
 	Organization *Organization `json:"organization,omitempty"`
 
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
+
 	// The following fields are only populated when the Action is "synchronize".
 	Before *string `json:"before,omitempty"`
 	After  *string `json:"after,omitempty"`
@@ -1435,6 +1510,10 @@ type PullRequestReviewEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Organization *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // PullRequestReviewCommentEvent is triggered when a comment is created on a
@@ -1458,6 +1537,10 @@ type PullRequestReviewCommentEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // PullRequestReviewThreadEvent is triggered when a comment made as part of a
@@ -1480,6 +1563,10 @@ type PullRequestReviewThreadEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // PullRequestTargetEvent is triggered when a pull request is assigned, unassigned, labeled,
@@ -1572,6 +1659,10 @@ type PushEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Organization *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 func (p PushEvent) String() string {
@@ -1752,6 +1843,7 @@ type RepositoryEvent struct {
 	// The following fields are only populated by Webhook events.
 	Changes      *EditChange   `json:"changes,omitempty"`
 	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
 }
@@ -1768,6 +1860,7 @@ type RepositoryDispatchEvent struct {
 
 	// The following fields are only populated by Webhook events.
 	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
 }
@@ -1777,10 +1870,11 @@ type RepositoryDispatchEvent struct {
 // GitHub API docs: https://docs.github.com/developers/webhooks-and-events/webhooks/webhook-events-and-payloads#repository_import
 type RepositoryImportEvent struct {
 	// Status represents the final state of the import. This can be one of "success", "cancelled", or "failure".
-	Status *string       `json:"status,omitempty"`
-	Repo   *Repository   `json:"repository,omitempty"`
-	Org    *Organization `json:"organization,omitempty"`
-	Sender *User         `json:"sender,omitempty"`
+	Status     *string       `json:"status,omitempty"`
+	Repo       *Repository   `json:"repository,omitempty"`
+	Org        *Organization `json:"organization,omitempty"`
+	Enterprise *Enterprise   `json:"enterprise,omitempty"`
+	Sender     *User         `json:"sender,omitempty"`
 }
 
 // RepositoryRulesetEvent triggers whenever there is a change to the repository's ruleset configuration.
@@ -1880,6 +1974,10 @@ type RepositoryVulnerabilityAlertEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // RepositoryVulnerabilityAlert represents a repository security alert.
@@ -2007,6 +2105,7 @@ type StarEvent struct {
 
 	// The following fields are only populated by Webhook events.
 	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Repo         *Repository   `json:"repository,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
@@ -2041,6 +2140,10 @@ type StatusEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // SubIssuesEvent is triggered when a sub-issue is added to or removed from a
@@ -2085,6 +2188,7 @@ type TeamEvent struct {
 
 	// The following fields are only populated by Webhook events.
 	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
 }
@@ -2102,6 +2206,7 @@ type TeamAddEvent struct {
 
 	// The following fields are only populated by Webhook events.
 	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
 }
@@ -2142,6 +2247,10 @@ type WatchEvent struct {
 	// The following field is only present when the webhook is triggered on
 	// a repository belonging to an organization.
 	Org *Organization `json:"organization,omitempty"`
+
+	// The following field is only present when the webhook is configured on
+	// an enterprise or on an organization that belongs to an enterprise.
+	Enterprise *Enterprise `json:"enterprise,omitempty"`
 }
 
 // WorkflowDispatchEvent is triggered when someone triggers a workflow run on GitHub or
@@ -2156,6 +2265,7 @@ type WorkflowDispatchEvent struct {
 	// The following fields are only populated by Webhook events.
 	Repo         *Repository   `json:"repository,omitempty"`
 	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
 }
@@ -2173,6 +2283,7 @@ type WorkflowJobEvent struct {
 	// Org is not nil when the webhook is configured for an organization or the event
 	// occurs from activity in a repository owned by an organization.
 	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Repo         *Repository   `json:"repository,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
@@ -2189,6 +2300,7 @@ type WorkflowRunEvent struct {
 
 	// The following fields are only populated by Webhook events.
 	Org          *Organization `json:"organization,omitempty"`
+	Enterprise   *Enterprise   `json:"enterprise,omitempty"`
 	Repo         *Repository   `json:"repository,omitempty"`
 	Sender       *User         `json:"sender,omitempty"`
 	Installation *Installation `json:"installation,omitempty"`
@@ -2287,10 +2399,11 @@ type CodeScanningAlertEvent struct {
 	Alert  *Alert  `json:"alert,omitempty"`
 	Ref    *string `json:"ref,omitempty"`
 	// CommitOID is the commit SHA of the code scanning alert
-	CommitOID *string       `json:"commit_oid,omitempty"`
-	Repo      *Repository   `json:"repository,omitempty"`
-	Org       *Organization `json:"organization,omitempty"`
-	Sender    *User         `json:"sender,omitempty"`
+	CommitOID  *string       `json:"commit_oid,omitempty"`
+	Repo       *Repository   `json:"repository,omitempty"`
+	Org        *Organization `json:"organization,omitempty"`
+	Enterprise *Enterprise   `json:"enterprise,omitempty"`
+	Sender     *User         `json:"sender,omitempty"`
 
 	Installation *Installation `json:"installation,omitempty"`
 }

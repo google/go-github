@@ -86,11 +86,11 @@ func (s *RateLimitService) Get(ctx context.Context) (*RateLimits, *Response, err
 		return nil, nil, err
 	}
 
-	response := new(struct {
+	var response struct {
 		Resources *RateLimits `json:"resources"`
-	})
+	}
 
-	resp, err := s.client.Do(req, response)
+	resp, err := s.client.Do(req, &response)
 	if err != nil {
 		return nil, resp, err
 	}
