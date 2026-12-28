@@ -17968,7 +17968,7 @@ func TestCreatePrivateVulnerabilityReportRequest_GetSummary(tt *testing.T) {
 
 func TestCreatePrivateVulnerabilityReportRequest_GetVulnerabilities(tt *testing.T) {
 	tt.Parallel()
-	zeroValue := []*AdvisoryVulnerability{}
+	zeroValue := []*RepoAdvisoryVulnerabilityRequest{}
 	c := &CreatePrivateVulnerabilityReportRequest{Vulnerabilities: zeroValue}
 	c.GetVulnerabilities()
 	c = &CreatePrivateVulnerabilityReportRequest{}
@@ -18677,7 +18677,7 @@ func TestCreateRepositoryRequest_GetVisibility(tt *testing.T) {
 
 func TestCreateRepositorySecurityAdvisoryRequest_GetCredits(tt *testing.T) {
 	tt.Parallel()
-	zeroValue := []*RepoAdvisoryCredit{}
+	zeroValue := []*RepoAdvisoryCreditRequest{}
 	c := &CreateRepositorySecurityAdvisoryRequest{Credits: zeroValue}
 	c.GetCredits()
 	c = &CreateRepositorySecurityAdvisoryRequest{}
@@ -18759,7 +18759,7 @@ func TestCreateRepositorySecurityAdvisoryRequest_GetSummary(tt *testing.T) {
 
 func TestCreateRepositorySecurityAdvisoryRequest_GetVulnerabilities(tt *testing.T) {
 	tt.Parallel()
-	zeroValue := []*AdvisoryVulnerability{}
+	zeroValue := []*RepoAdvisoryVulnerabilityRequest{}
 	c := &CreateRepositorySecurityAdvisoryRequest{Vulnerabilities: zeroValue}
 	c.GetVulnerabilities()
 	c = &CreateRepositorySecurityAdvisoryRequest{}
@@ -48713,6 +48713,82 @@ func TestRepoAdvisoryCreditDetailed_GetUser(tt *testing.T) {
 	r.GetUser()
 }
 
+func TestRepoAdvisoryCreditRequest_GetLogin(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryCreditRequest{}
+	r.GetLogin()
+	r = nil
+	r.GetLogin()
+}
+
+func TestRepoAdvisoryCreditRequest_GetType(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryCreditRequest{}
+	r.GetType()
+	r = nil
+	r.GetType()
+}
+
+func TestRepoAdvisoryPackageRequest_GetEcosystem(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryPackageRequest{}
+	r.GetEcosystem()
+	r = nil
+	r.GetEcosystem()
+}
+
+func TestRepoAdvisoryPackageRequest_GetName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RepoAdvisoryPackageRequest{Name: &zeroValue}
+	r.GetName()
+	r = &RepoAdvisoryPackageRequest{}
+	r.GetName()
+	r = nil
+	r.GetName()
+}
+
+func TestRepoAdvisoryVulnerabilityRequest_GetPackage(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryVulnerabilityRequest{}
+	r.GetPackage()
+	r = nil
+	r.GetPackage()
+}
+
+func TestRepoAdvisoryVulnerabilityRequest_GetPatchedVersions(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RepoAdvisoryVulnerabilityRequest{PatchedVersions: &zeroValue}
+	r.GetPatchedVersions()
+	r = &RepoAdvisoryVulnerabilityRequest{}
+	r.GetPatchedVersions()
+	r = nil
+	r.GetPatchedVersions()
+}
+
+func TestRepoAdvisoryVulnerabilityRequest_GetVulnerableFunctions(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	r := &RepoAdvisoryVulnerabilityRequest{VulnerableFunctions: zeroValue}
+	r.GetVulnerableFunctions()
+	r = &RepoAdvisoryVulnerabilityRequest{}
+	r.GetVulnerableFunctions()
+	r = nil
+	r.GetVulnerableFunctions()
+}
+
+func TestRepoAdvisoryVulnerabilityRequest_GetVulnerableVersionRange(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RepoAdvisoryVulnerabilityRequest{VulnerableVersionRange: &zeroValue}
+	r.GetVulnerableVersionRange()
+	r = &RepoAdvisoryVulnerabilityRequest{}
+	r.GetVulnerableVersionRange()
+	r = nil
+	r.GetVulnerableVersionRange()
+}
+
 func TestRepoCustomPropertyValue_GetProperties(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []*CustomPropertyValue{}
@@ -63872,7 +63948,7 @@ func TestUpdateRepositorySecurityAdvisoryRequest_GetCollaboratingUsers(tt *testi
 
 func TestUpdateRepositorySecurityAdvisoryRequest_GetCredits(tt *testing.T) {
 	tt.Parallel()
-	zeroValue := []*RepoAdvisoryCredit{}
+	zeroValue := []*RepoAdvisoryCreditRequest{}
 	u := &UpdateRepositorySecurityAdvisoryRequest{Credits: zeroValue}
 	u.GetCredits()
 	u = &UpdateRepositorySecurityAdvisoryRequest{}
@@ -63960,7 +64036,7 @@ func TestUpdateRepositorySecurityAdvisoryRequest_GetSummary(tt *testing.T) {
 
 func TestUpdateRepositorySecurityAdvisoryRequest_GetVulnerabilities(tt *testing.T) {
 	tt.Parallel()
-	zeroValue := []*AdvisoryVulnerability{}
+	zeroValue := []*RepoAdvisoryVulnerabilityRequest{}
 	u := &UpdateRepositorySecurityAdvisoryRequest{Vulnerabilities: zeroValue}
 	u.GetVulnerabilities()
 	u = &UpdateRepositorySecurityAdvisoryRequest{}

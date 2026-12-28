@@ -244,6 +244,38 @@ func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisories(ctx context
 	return advisories, resp, nil
 }
 
+// RepoAdvisoryPackageRequest specifies the package of a RepoAdvisoryVulnerabilityRequest.
+type RepoAdvisoryPackageRequest struct {
+	// Ecosystem of the package. Possible values are: "rubygems", "npm", "pip", "maven", "nuget",
+	// "composer", "go", "rust", "erlang", "actions", "pub", "other", "swift".
+	Ecosystem string `json:"ecosystem"`
+	// Name is the unique package name within its ecosystem.
+	Name *string `json:"name,omitempty"`
+}
+
+// RepoAdvisoryVulnerabilityRequest specifies a product, and its versions, that a repository
+// security advisory affects.
+type RepoAdvisoryVulnerabilityRequest struct {
+	// Package is the affected package.
+	Package RepoAdvisoryPackageRequest `json:"package"`
+	// VulnerableVersionRange is the range of the package versions affected by the vulnerability.
+	VulnerableVersionRange *string `json:"vulnerable_version_range,omitempty"`
+	// PatchedVersions are the package versions that resolve the vulnerability.
+	PatchedVersions *string `json:"patched_versions,omitempty"`
+	// VulnerableFunctions are the functions in the package that are affected.
+	VulnerableFunctions []string `json:"vulnerable_functions,omitempty"`
+}
+
+// RepoAdvisoryCreditRequest specifies a user who receives credit for a repository security advisory.
+type RepoAdvisoryCreditRequest struct {
+	// Login is the username of the user credited.
+	Login string `json:"login"`
+	// Type of credit the user is receiving. Possible values are: "analyst", "finder", "reporter",
+	// "coordinator", "remediation_developer", "remediation_reviewer", "remediation_verifier",
+	// "tool", "sponsor", "other".
+	Type string `json:"type"`
+}
+
 // CreateRepositorySecurityAdvisoryRequest specifies the parameters to the
 // CreateRepositorySecurityAdvisory method.
 type CreateRepositorySecurityAdvisoryRequest struct {
@@ -253,13 +285,12 @@ type CreateRepositorySecurityAdvisoryRequest struct {
 	Description string `json:"description"`
 	// CVEID is the Common Vulnerabilities and Exposures (CVE) identifier.
 	CVEID *string `json:"cve_id,omitempty"`
-	// Vulnerabilities are the products that the advisory affects. The API takes their Package,
-	// VulnerableVersionRange, PatchedVersions and VulnerableFunctions.
-	Vulnerabilities []*AdvisoryVulnerability `json:"vulnerabilities"`
+	// Vulnerabilities are the products that the advisory affects.
+	Vulnerabilities []*RepoAdvisoryVulnerabilityRequest `json:"vulnerabilities"`
 	// CWEIDs are the Common Weakness Enumeration (CWE) identifiers.
 	CWEIDs []string `json:"cwe_ids,omitempty"`
 	// Credits are the users who receive credit for their part in the advisory.
-	Credits []*RepoAdvisoryCredit `json:"credits,omitempty"`
+	Credits []*RepoAdvisoryCreditRequest `json:"credits,omitempty"`
 	// Severity of the advisory. Possible values are: "critical", "high", "medium", "low".
 	// Set either Severity or CVSSVectorString, not both.
 	Severity *string `json:"severity,omitempty"`
@@ -298,9 +329,8 @@ type CreatePrivateVulnerabilityReportRequest struct {
 	Summary string `json:"summary"`
 	// Description is a detailed description of what the vulnerability impacts.
 	Description string `json:"description"`
-	// Vulnerabilities are the products that the vulnerability affects. The API takes their Package,
-	// VulnerableVersionRange, PatchedVersions and VulnerableFunctions.
-	Vulnerabilities []*AdvisoryVulnerability `json:"vulnerabilities,omitempty"`
+	// Vulnerabilities are the products that the vulnerability affects.
+	Vulnerabilities []*RepoAdvisoryVulnerabilityRequest `json:"vulnerabilities,omitempty"`
 	// CWEIDs are the Common Weakness Enumeration (CWE) identifiers.
 	CWEIDs []string `json:"cwe_ids,omitempty"`
 	// Severity of the vulnerability. Possible values are: "critical", "high", "medium", "low".
@@ -368,13 +398,12 @@ type UpdateRepositorySecurityAdvisoryRequest struct {
 	Description *string `json:"description,omitempty"`
 	// CVEID is the Common Vulnerabilities and Exposures (CVE) identifier.
 	CVEID *string `json:"cve_id,omitempty"`
-	// Vulnerabilities are the products that the advisory affects. The API takes their Package,
-	// VulnerableVersionRange, PatchedVersions and VulnerableFunctions.
-	Vulnerabilities []*AdvisoryVulnerability `json:"vulnerabilities,omitzero"`
+	// Vulnerabilities are the products that the advisory affects.
+	Vulnerabilities []*RepoAdvisoryVulnerabilityRequest `json:"vulnerabilities,omitzero"`
 	// CWEIDs are the Common Weakness Enumeration (CWE) identifiers.
 	CWEIDs []string `json:"cwe_ids,omitzero"`
 	// Credits are the users who receive credit for their part in the advisory.
-	Credits []*RepoAdvisoryCredit `json:"credits,omitzero"`
+	Credits []*RepoAdvisoryCreditRequest `json:"credits,omitzero"`
 	// Severity of the advisory. Possible values are: "critical", "high", "medium", "low".
 	// Set either Severity or CVSSVectorString, not both.
 	Severity *string `json:"severity,omitempty"`

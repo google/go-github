@@ -1170,14 +1170,14 @@ func TestSecurityAdvisoriesService_CreateRepositorySecurityAdvisory(t *testing.T
 		Summary:     "A short summary",
 		Description: "A detailed description",
 		CVEID:       new("CVE-2026-1234"),
-		Vulnerabilities: []*AdvisoryVulnerability{{
-			Package:                &VulnerabilityPackage{Ecosystem: new("npm"), Name: new("a-package")},
+		Vulnerabilities: []*RepoAdvisoryVulnerabilityRequest{{
+			Package:                RepoAdvisoryPackageRequest{Ecosystem: "npm", Name: new("a-package")},
 			VulnerableVersionRange: new(">= 1.0.0, < 1.0.1"),
 			PatchedVersions:        new("1.0.1"),
 			VulnerableFunctions:    []string{"important_function"},
 		}},
 		CWEIDs:           []string{"CWE-123"},
-		Credits:          []*RepoAdvisoryCredit{{Login: new("octocat"), Type: new("analyst")}},
+		Credits:          []*RepoAdvisoryCreditRequest{{Login: "octocat", Type: "analyst"}},
 		Severity:         new("high"),
 		StartPrivateFork: new(true),
 	}
@@ -1264,8 +1264,8 @@ func TestSecurityAdvisoriesService_CreatePrivateVulnerabilityReport(t *testing.T
 	input := CreatePrivateVulnerabilityReportRequest{
 		Summary:     "A short summary",
 		Description: "A detailed description",
-		Vulnerabilities: []*AdvisoryVulnerability{{
-			Package:                &VulnerabilityPackage{Ecosystem: new("npm"), Name: new("a-package")},
+		Vulnerabilities: []*RepoAdvisoryVulnerabilityRequest{{
+			Package:                RepoAdvisoryPackageRequest{Ecosystem: "npm", Name: new("a-package")},
 			VulnerableVersionRange: new(">= 1.0.0, < 1.0.1"),
 			PatchedVersions:        new("1.0.1"),
 			VulnerableFunctions:    []string{"important_function"},
@@ -1419,14 +1419,14 @@ func TestSecurityAdvisoriesService_UpdateRepositorySecurityAdvisory(t *testing.T
 		Summary:     new("A short summary"),
 		Description: new("A detailed description"),
 		CVEID:       new("CVE-2026-1234"),
-		Vulnerabilities: []*AdvisoryVulnerability{{
-			Package:                &VulnerabilityPackage{Ecosystem: new("npm"), Name: new("a-package")},
+		Vulnerabilities: []*RepoAdvisoryVulnerabilityRequest{{
+			Package:                RepoAdvisoryPackageRequest{Ecosystem: "npm", Name: new("a-package")},
 			VulnerableVersionRange: new(">= 1.0.0, < 1.0.1"),
 			PatchedVersions:        new("1.0.1"),
 			VulnerableFunctions:    []string{"important_function"},
 		}},
 		CWEIDs:             []string{"CWE-123"},
-		Credits:            []*RepoAdvisoryCredit{{Login: new("octocat"), Type: new("analyst")}},
+		Credits:            []*RepoAdvisoryCreditRequest{{Login: "octocat", Type: "analyst"}},
 		Severity:           new("high"),
 		State:              new("published"),
 		CollaboratingUsers: []string{"octocat"},
@@ -1509,14 +1509,28 @@ func TestSecurityAdvisoriesService_UpdateRepositorySecurityAdvisory(t *testing.T
 	})
 }
 
+func TestCreateRepositorySecurityAdvisoryRequest_requiredFields(t *testing.T) {
+	t.Parallel()
+
+	testJSONMarshalOnly(t, CreateRepositorySecurityAdvisoryRequest{
+		Vulnerabilities: []*RepoAdvisoryVulnerabilityRequest{{}},
+		Credits:         []*RepoAdvisoryCreditRequest{{}},
+	}, `{
+		"summary": "",
+		"description": "",
+		"vulnerabilities": [{"package": {"ecosystem": ""}}],
+		"credits": [{"login": "", "type": ""}]
+	}`)
+}
+
 func TestUpdateRepositorySecurityAdvisoryRequest_lists(t *testing.T) {
 	t.Parallel()
 
 	testJSONMarshalOnly(t, UpdateRepositorySecurityAdvisoryRequest{Severity: new("low")}, `{"severity": "low"}`)
 	testJSONMarshalOnly(t, UpdateRepositorySecurityAdvisoryRequest{
-		Vulnerabilities:    []*AdvisoryVulnerability{},
+		Vulnerabilities:    []*RepoAdvisoryVulnerabilityRequest{},
 		CWEIDs:             []string{},
-		Credits:            []*RepoAdvisoryCredit{},
+		Credits:            []*RepoAdvisoryCreditRequest{},
 		CollaboratingUsers: []string{},
 		CollaboratingTeams: []string{},
 	}, `{

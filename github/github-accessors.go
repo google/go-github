@@ -14327,7 +14327,7 @@ func (c *CreatePrivateVulnerabilityReportRequest) GetSummary() string {
 }
 
 // GetVulnerabilities returns the Vulnerabilities slice if it's non-nil, nil otherwise.
-func (c *CreatePrivateVulnerabilityReportRequest) GetVulnerabilities() []*AdvisoryVulnerability {
+func (c *CreatePrivateVulnerabilityReportRequest) GetVulnerabilities() []*RepoAdvisoryVulnerabilityRequest {
 	if c == nil || c.Vulnerabilities == nil {
 		return nil
 	}
@@ -14871,7 +14871,7 @@ func (c *CreateRepositoryRequest) GetVisibility() string {
 }
 
 // GetCredits returns the Credits slice if it's non-nil, nil otherwise.
-func (c *CreateRepositorySecurityAdvisoryRequest) GetCredits() []*RepoAdvisoryCredit {
+func (c *CreateRepositorySecurityAdvisoryRequest) GetCredits() []*RepoAdvisoryCreditRequest {
 	if c == nil || c.Credits == nil {
 		return nil
 	}
@@ -14935,7 +14935,7 @@ func (c *CreateRepositorySecurityAdvisoryRequest) GetSummary() string {
 }
 
 // GetVulnerabilities returns the Vulnerabilities slice if it's non-nil, nil otherwise.
-func (c *CreateRepositorySecurityAdvisoryRequest) GetVulnerabilities() []*AdvisoryVulnerability {
+func (c *CreateRepositorySecurityAdvisoryRequest) GetVulnerabilities() []*RepoAdvisoryVulnerabilityRequest {
 	if c == nil || c.Vulnerabilities == nil {
 		return nil
 	}
@@ -39262,6 +39262,70 @@ func (r *RepoAdvisoryCreditDetailed) GetUser() *User {
 	return r.User
 }
 
+// GetLogin returns the Login field.
+func (r *RepoAdvisoryCreditRequest) GetLogin() string {
+	if r == nil {
+		return ""
+	}
+	return r.Login
+}
+
+// GetType returns the Type field.
+func (r *RepoAdvisoryCreditRequest) GetType() string {
+	if r == nil {
+		return ""
+	}
+	return r.Type
+}
+
+// GetEcosystem returns the Ecosystem field.
+func (r *RepoAdvisoryPackageRequest) GetEcosystem() string {
+	if r == nil {
+		return ""
+	}
+	return r.Ecosystem
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (r *RepoAdvisoryPackageRequest) GetName() string {
+	if r == nil || r.Name == nil {
+		return ""
+	}
+	return *r.Name
+}
+
+// GetPackage returns the Package field.
+func (r *RepoAdvisoryVulnerabilityRequest) GetPackage() RepoAdvisoryPackageRequest {
+	if r == nil {
+		return RepoAdvisoryPackageRequest{}
+	}
+	return r.Package
+}
+
+// GetPatchedVersions returns the PatchedVersions field if it's non-nil, zero value otherwise.
+func (r *RepoAdvisoryVulnerabilityRequest) GetPatchedVersions() string {
+	if r == nil || r.PatchedVersions == nil {
+		return ""
+	}
+	return *r.PatchedVersions
+}
+
+// GetVulnerableFunctions returns the VulnerableFunctions slice if it's non-nil, nil otherwise.
+func (r *RepoAdvisoryVulnerabilityRequest) GetVulnerableFunctions() []string {
+	if r == nil || r.VulnerableFunctions == nil {
+		return nil
+	}
+	return r.VulnerableFunctions
+}
+
+// GetVulnerableVersionRange returns the VulnerableVersionRange field if it's non-nil, zero value otherwise.
+func (r *RepoAdvisoryVulnerabilityRequest) GetVulnerableVersionRange() string {
+	if r == nil || r.VulnerableVersionRange == nil {
+		return ""
+	}
+	return *r.VulnerableVersionRange
+}
+
 // GetProperties returns the Properties slice if it's non-nil, nil otherwise.
 func (r *RepoCustomPropertyValue) GetProperties() []*CustomPropertyValue {
 	if r == nil || r.Properties == nil {
@@ -51399,7 +51463,7 @@ func (u *UpdateRepositorySecurityAdvisoryRequest) GetCollaboratingUsers() []stri
 }
 
 // GetCredits returns the Credits slice if it's non-nil, nil otherwise.
-func (u *UpdateRepositorySecurityAdvisoryRequest) GetCredits() []*RepoAdvisoryCredit {
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetCredits() []*RepoAdvisoryCreditRequest {
 	if u == nil || u.Credits == nil {
 		return nil
 	}
@@ -51463,7 +51527,7 @@ func (u *UpdateRepositorySecurityAdvisoryRequest) GetSummary() string {
 }
 
 // GetVulnerabilities returns the Vulnerabilities slice if it's non-nil, nil otherwise.
-func (u *UpdateRepositorySecurityAdvisoryRequest) GetVulnerabilities() []*AdvisoryVulnerability {
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetVulnerabilities() []*RepoAdvisoryVulnerabilityRequest {
 	if u == nil || u.Vulnerabilities == nil {
 		return nil
 	}
