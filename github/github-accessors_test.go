@@ -31328,6 +31328,28 @@ func TestIssueFieldValue_GetIssueFieldID(tt *testing.T) {
 	i.GetIssueFieldID()
 }
 
+func TestIssueFieldValue_GetIssueFieldName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	i := &IssueFieldValue{IssueFieldName: &zeroValue}
+	i.GetIssueFieldName()
+	i = &IssueFieldValue{}
+	i.GetIssueFieldName()
+	i = nil
+	i.GetIssueFieldName()
+}
+
+func TestIssueFieldValue_GetMultiSelectOptions(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*IssueFieldValueMultiSelectOption{}
+	i := &IssueFieldValue{MultiSelectOptions: zeroValue}
+	i.GetMultiSelectOptions()
+	i = &IssueFieldValue{}
+	i.GetMultiSelectOptions()
+	i = nil
+	i.GetMultiSelectOptions()
+}
+
 func TestIssueFieldValue_GetNodeID(tt *testing.T) {
 	tt.Parallel()
 	i := &IssueFieldValue{}
@@ -31352,6 +31374,30 @@ func TestIssueFieldValue_GetValue(tt *testing.T) {
 	i.GetValue()
 }
 
+func TestIssueFieldValueMultiSelectOption_GetColor(tt *testing.T) {
+	tt.Parallel()
+	i := &IssueFieldValueMultiSelectOption{}
+	i.GetColor()
+	i = nil
+	i.GetColor()
+}
+
+func TestIssueFieldValueMultiSelectOption_GetID(tt *testing.T) {
+	tt.Parallel()
+	i := &IssueFieldValueMultiSelectOption{}
+	i.GetID()
+	i = nil
+	i.GetID()
+}
+
+func TestIssueFieldValueMultiSelectOption_GetName(tt *testing.T) {
+	tt.Parallel()
+	i := &IssueFieldValueMultiSelectOption{}
+	i.GetName()
+	i = nil
+	i.GetName()
+}
+
 func TestIssueFieldValueSingleSelectOption_GetColor(tt *testing.T) {
 	tt.Parallel()
 	i := &IssueFieldValueSingleSelectOption{}
@@ -31374,6 +31420,17 @@ func TestIssueFieldValueSingleSelectOption_GetName(tt *testing.T) {
 	i.GetName()
 	i = nil
 	i.GetName()
+}
+
+func TestIssueFieldValuesRequest_GetIssueFieldValues(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*IssueRequestFieldValue{}
+	i := &IssueFieldValuesRequest{IssueFieldValues: zeroValue}
+	i.GetIssueFieldValues()
+	i = &IssueFieldValuesRequest{}
+	i.GetIssueFieldValues()
+	i = nil
+	i.GetIssueFieldValues()
 }
 
 func TestIssueImport_GetAssignee(tt *testing.T) {

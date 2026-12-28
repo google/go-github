@@ -25150,6 +25150,22 @@ func (i *IssueFieldValue) GetIssueFieldID() int64 {
 	return i.IssueFieldID
 }
 
+// GetIssueFieldName returns the IssueFieldName field if it's non-nil, zero value otherwise.
+func (i *IssueFieldValue) GetIssueFieldName() string {
+	if i == nil || i.IssueFieldName == nil {
+		return ""
+	}
+	return *i.IssueFieldName
+}
+
+// GetMultiSelectOptions returns the MultiSelectOptions slice if it's non-nil, nil otherwise.
+func (i *IssueFieldValue) GetMultiSelectOptions() []*IssueFieldValueMultiSelectOption {
+	if i == nil || i.MultiSelectOptions == nil {
+		return nil
+	}
+	return i.MultiSelectOptions
+}
+
 // GetNodeID returns the NodeID field.
 func (i *IssueFieldValue) GetNodeID() string {
 	if i == nil {
@@ -25175,6 +25191,30 @@ func (i *IssueFieldValue) GetValue() any {
 }
 
 // GetColor returns the Color field.
+func (i *IssueFieldValueMultiSelectOption) GetColor() string {
+	if i == nil {
+		return ""
+	}
+	return i.Color
+}
+
+// GetID returns the ID field.
+func (i *IssueFieldValueMultiSelectOption) GetID() int64 {
+	if i == nil {
+		return 0
+	}
+	return i.ID
+}
+
+// GetName returns the Name field.
+func (i *IssueFieldValueMultiSelectOption) GetName() string {
+	if i == nil {
+		return ""
+	}
+	return i.Name
+}
+
+// GetColor returns the Color field.
 func (i *IssueFieldValueSingleSelectOption) GetColor() string {
 	if i == nil {
 		return ""
@@ -25196,6 +25236,14 @@ func (i *IssueFieldValueSingleSelectOption) GetName() string {
 		return ""
 	}
 	return i.Name
+}
+
+// GetIssueFieldValues returns the IssueFieldValues slice if it's non-nil, nil otherwise.
+func (i *IssueFieldValuesRequest) GetIssueFieldValues() []*IssueRequestFieldValue {
+	if i == nil || i.IssueFieldValues == nil {
+		return nil
+	}
+	return i.IssueFieldValues
 }
 
 // GetAssignee returns the Assignee field if it's non-nil, zero value otherwise.

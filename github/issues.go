@@ -208,6 +208,15 @@ type IssueFieldValueSingleSelectOption struct {
 	Color string `json:"color"`
 }
 
+// IssueFieldValueMultiSelectOption represents a multi-select option for an issue field value.
+//
+// GitHub API docs: https://docs.github.com/rest/issues/issues?apiVersion=2022-11-28#get-an-issue
+type IssueFieldValueMultiSelectOption struct {
+	ID    int64  `json:"id"`
+	Name  string `json:"name"`
+	Color string `json:"color"`
+}
+
 // IssueRequestFieldValue represents a custom field value to set on an issue.
 //
 // GitHub API docs: https://docs.github.com/rest/issues/issues?apiVersion=2022-11-28#update-an-issue
@@ -217,16 +226,21 @@ type IssueRequestFieldValue struct {
 }
 
 // IssueFieldValue represents a custom field value attached to an issue.
-// The Value field contains a string for text, single_select, and date fields,
-// or a number for numeric fields.
+// The Value field contains a string for text and date fields, a number for number
+// fields, the ID of the option for single_select fields, or a string with the
+// comma-separated names of the options for multi_select fields. It can be nil.
+// SingleSelectOption and MultiSelectOptions contain the options selected in fields
+// of these types.
 //
 // GitHub API docs: https://docs.github.com/rest/issues/issues?apiVersion=2022-11-28#get-an-issue
 type IssueFieldValue struct {
-	IssueFieldID       int64                              `json:"issue_field_id"`
-	NodeID             string                             `json:"node_id"`
-	DataType           string                             `json:"data_type"`
-	Value              any                                `json:"value"`
-	SingleSelectOption *IssueFieldValueSingleSelectOption `json:"single_select_option,omitempty"`
+	IssueFieldID       int64                               `json:"issue_field_id"`
+	IssueFieldName     *string                             `json:"issue_field_name,omitempty"`
+	NodeID             string                              `json:"node_id"`
+	DataType           string                              `json:"data_type"`
+	Value              any                                 `json:"value"`
+	SingleSelectOption *IssueFieldValueSingleSelectOption  `json:"single_select_option,omitempty"`
+	MultiSelectOptions []*IssueFieldValueMultiSelectOption `json:"multi_select_options,omitempty"`
 }
 
 // ListAllIssuesOptions specifies the optional parameters to the
