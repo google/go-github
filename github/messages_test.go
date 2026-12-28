@@ -13,6 +13,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -639,6 +640,43 @@ func TestAllMessageTypesMapped(t *testing.T) {
 	for _, mt := range MessageTypes() {
 		if obj := EventForType(mt); obj == nil {
 			t.Errorf("messageMap missing message type %q", mt)
+		}
+	}
+}
+
+func TestParseWebHook_enterprise(t *testing.T) {
+	t.Parallel()
+	// GitHub doesn't document an enterprise for these.
+	without := []string{
+		"content_reference",
+		"deployment_protection_rule",
+		"github_app_authorization",
+		"issue_dependencies",
+		"merge_group",
+		"ping",
+		"projects_v2",
+		"projects_v2_item",
+		"projects_v2_status_update",
+		"pull_request_target",
+		"secret_scanning_alert_location",
+		"sub_issues",
+	}
+	for _, mt := range MessageTypes() {
+		if slices.Contains(without, mt) {
+			continue
+		}
+		event, err := ParseWebHook(mt, []byte(`{"enterprise":{"slug":"e"}}`))
+		if err != nil {
+			t.Errorf("ParseWebHook(%q): %v", mt, err)
+			continue
+		}
+		e, ok := event.(interface{ GetEnterprise() *Enterprise })
+		if !ok {
+			t.Errorf("%T has no Enterprise field", event)
+			continue
+		}
+		if got, want := e.GetEnterprise().GetSlug(), "e"; got != want {
+			t.Errorf("%T.Enterprise.Slug = %q, want %q", event, got, want)
 		}
 	}
 }

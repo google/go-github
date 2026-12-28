@@ -748,7 +748,14 @@ func TestListGlobalSecurityAdvisories(t *testing.T) {
 
 	mux.HandleFunc("/advisories", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "GET")
-		testFormValues(t, r, values{"cve_id": "CVE-xoxo-1234", "cwes": "79,284"})
+		testFormValues(t, r, values{
+			"cve_id":          "CVE-xoxo-1234",
+			"cwes":            "79,284",
+			"epss_percentage": "0.00774",
+			"epss_percentile": "0.51",
+			"sort":            "epss_percentage",
+			"direction":       "asc",
+		})
 
 		fmt.Fprint(w, `[{
 				"id": 1,
@@ -827,13 +834,21 @@ func TestListGlobalSecurityAdvisories(t *testing.T) {
 						},
 						"type": "analyst"
 					}
-				]
+				],
+				"epss": {"percentage": 0.00774, "percentile": 0.51}
 			}
 		]`)
 	})
 
 	ctx := t.Context()
-	opts := &ListGlobalSecurityAdvisoriesOptions{CVEID: new("CVE-xoxo-1234"), CWEs: []string{"79", "284"}}
+	opts := &ListGlobalSecurityAdvisoriesOptions{
+		CVEID:          new("CVE-xoxo-1234"),
+		CWEs:           []string{"79", "284"},
+		EPSSPercentage: "0.00774",
+		EPSSPercentile: "0.51",
+		Sort:           "epss_percentage",
+		Direction:      "asc",
+	}
 
 	advisories, _, err := client.SecurityAdvisories.ListGlobalSecurityAdvisories(ctx, opts)
 	if err != nil {
@@ -927,6 +942,7 @@ func TestListGlobalSecurityAdvisories(t *testing.T) {
 					Type: new("analyst"),
 				},
 			},
+			EPSS: &AdvisoryEPSS{Percentage: 0.00774, Percentile: 0.51},
 		},
 	}
 
@@ -1025,7 +1041,8 @@ func TestGetGlobalSecurityAdvisories(t *testing.T) {
 					},
 					"type": "analyst"
 				}
-			]
+			],
+			"epss": {"percentage": 0.00774, "percentile": 0.51}
 		}`)
 	})
 
@@ -1122,6 +1139,7 @@ func TestGetGlobalSecurityAdvisories(t *testing.T) {
 				Type: new("analyst"),
 			},
 		},
+		EPSS: &AdvisoryEPSS{Percentage: 0.00774, Percentile: 0.51},
 	}
 
 	if !cmp.Equal(advisory, want) {

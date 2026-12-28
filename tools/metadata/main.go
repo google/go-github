@@ -12,12 +12,14 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/http"
 	"os"
 	"path/filepath"
 	"slices"
 
 	"github.com/alecthomas/kong"
 	"github.com/google/go-github/v94/github"
+	"github.com/google/go-github/v94/tools/retry"
 )
 
 var helpVars = kong.Vars{
@@ -86,7 +88,11 @@ func githubClient(apiURL, uploadURL string) (*github.Client, error) {
 	if token == "" {
 		return nil, errors.New("GITHUB_TOKEN environment variable must be set to a GitHub personal access token with the public_repo scope")
 	}
-	return github.NewClient(github.WithAuthToken(token), github.WithEnterpriseURLs(apiURL, uploadURL))
+	return github.NewClient(
+		github.WithAuthToken(token),
+		github.WithEnterpriseURLs(apiURL, uploadURL),
+		github.WithTransport(retry.NewTransport(http.DefaultTransport)),
+	)
 }
 
 type updateOpenAPICmd struct {
