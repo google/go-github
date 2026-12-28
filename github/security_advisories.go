@@ -98,6 +98,22 @@ type ListGlobalSecurityAdvisoriesOptions struct {
 
 	// If specified, only show advisories that were updated or published on a date or date range.
 	Modified *string `url:"modified,omitempty"`
+
+	// If specified, only advisories with exactly this EPSS (Exploit Prediction Scoring System)
+	// percentage will be returned. Example: 0.00774
+	EPSSPercentage string `url:"epss_percentage,omitempty"`
+
+	// If specified, only advisories with exactly this EPSS percentile will be returned.
+	// Example: 0.99999
+	EPSSPercentile string `url:"epss_percentile,omitempty"`
+
+	// Direction in which to sort advisories. Possible values are: asc, desc.
+	// Default is "desc".
+	Direction string `url:"direction,omitempty"`
+
+	// Sort specifies how to sort advisories. Possible values are: updated, published,
+	// epss_percentage, and epss_percentile. Default value is "published".
+	Sort string `url:"sort,omitempty"`
 }
 
 // GlobalSecurityAdvisory represents the global security advisory object response.
@@ -112,6 +128,7 @@ type GlobalSecurityAdvisory struct {
 	GithubReviewedAt      *Timestamp                     `json:"github_reviewed_at,omitempty"`
 	NVDPublishedAt        *Timestamp                     `json:"nvd_published_at,omitempty"`
 	Credits               []*Credit                      `json:"credits,omitempty"`
+	EPSS                  *AdvisoryEPSS                  `json:"epss,omitempty"`
 }
 
 // GlobalSecurityVulnerability represents a vulnerability for a global security advisory.

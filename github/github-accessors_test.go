@@ -26576,6 +26576,14 @@ func TestGlobalSecurityAdvisory_GetCredits(tt *testing.T) {
 	g.GetCredits()
 }
 
+func TestGlobalSecurityAdvisory_GetEPSS(tt *testing.T) {
+	tt.Parallel()
+	g := &GlobalSecurityAdvisory{}
+	g.GetEPSS()
+	g = nil
+	g.GetEPSS()
+}
+
 func TestGlobalSecurityAdvisory_GetGithubReviewedAt(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue Timestamp
@@ -33558,6 +33566,14 @@ func TestListGlobalSecurityAdvisoriesOptions_GetCWEs(tt *testing.T) {
 	l.GetCWEs()
 }
 
+func TestListGlobalSecurityAdvisoriesOptions_GetDirection(tt *testing.T) {
+	tt.Parallel()
+	l := &ListGlobalSecurityAdvisoriesOptions{}
+	l.GetDirection()
+	l = nil
+	l.GetDirection()
+}
+
 func TestListGlobalSecurityAdvisoriesOptions_GetEcosystem(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -33567,6 +33583,22 @@ func TestListGlobalSecurityAdvisoriesOptions_GetEcosystem(tt *testing.T) {
 	l.GetEcosystem()
 	l = nil
 	l.GetEcosystem()
+}
+
+func TestListGlobalSecurityAdvisoriesOptions_GetEPSSPercentage(tt *testing.T) {
+	tt.Parallel()
+	l := &ListGlobalSecurityAdvisoriesOptions{}
+	l.GetEPSSPercentage()
+	l = nil
+	l.GetEPSSPercentage()
+}
+
+func TestListGlobalSecurityAdvisoriesOptions_GetEPSSPercentile(tt *testing.T) {
+	tt.Parallel()
+	l := &ListGlobalSecurityAdvisoriesOptions{}
+	l.GetEPSSPercentile()
+	l = nil
+	l.GetEPSSPercentile()
 }
 
 func TestListGlobalSecurityAdvisoriesOptions_GetGHSAID(tt *testing.T) {
@@ -33622,6 +33654,14 @@ func TestListGlobalSecurityAdvisoriesOptions_GetSeverity(tt *testing.T) {
 	l.GetSeverity()
 	l = nil
 	l.GetSeverity()
+}
+
+func TestListGlobalSecurityAdvisoriesOptions_GetSort(tt *testing.T) {
+	tt.Parallel()
+	l := &ListGlobalSecurityAdvisoriesOptions{}
+	l.GetSort()
+	l = nil
+	l.GetSort()
 }
 
 func TestListGlobalSecurityAdvisoriesOptions_GetType(tt *testing.T) {
