@@ -579,7 +579,7 @@ type EditChange struct {
 	// Status is only populated by the "status_changed" action of issues.
 	Status *EditStatus `json:"status,omitempty"`
 	// State and StateReason are only populated by the "status_changed" action of issues,
-	// when the change also closed or reopened the issue.
+	// when the change also closed or reopened the issue, or changed the reason it was closed.
 	State       *EditState       `json:"state,omitempty"`
 	StateReason *EditStateReason `json:"state_reason,omitempty"`
 }
