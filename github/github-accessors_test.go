@@ -52663,6 +52663,66 @@ func TestRepositoryRulesetUpdatedRules_GetRule(tt *testing.T) {
 	r.GetRule()
 }
 
+func TestRepositoryRulesetVersion_GetActor(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryRulesetVersion{}
+	r.GetActor()
+	r = nil
+	r.GetActor()
+}
+
+func TestRepositoryRulesetVersion_GetState(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryRulesetVersion{}
+	r.GetState()
+	r = nil
+	r.GetState()
+}
+
+func TestRepositoryRulesetVersion_GetUpdatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	r := &RepositoryRulesetVersion{UpdatedAt: &zeroValue}
+	r.GetUpdatedAt()
+	r = &RepositoryRulesetVersion{}
+	r.GetUpdatedAt()
+	r = nil
+	r.GetUpdatedAt()
+}
+
+func TestRepositoryRulesetVersion_GetVersionID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	r := &RepositoryRulesetVersion{VersionID: &zeroValue}
+	r.GetVersionID()
+	r = &RepositoryRulesetVersion{}
+	r.GetVersionID()
+	r = nil
+	r.GetVersionID()
+}
+
+func TestRepositoryRulesetVersionActor_GetID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	r := &RepositoryRulesetVersionActor{ID: &zeroValue}
+	r.GetID()
+	r = &RepositoryRulesetVersionActor{}
+	r.GetID()
+	r = nil
+	r.GetID()
+}
+
+func TestRepositoryRulesetVersionActor_GetType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RepositoryRulesetVersionActor{Type: &zeroValue}
+	r.GetType()
+	r = &RepositoryRulesetVersionActor{}
+	r.GetType()
+	r = nil
+	r.GetType()
+}
+
 func TestRepositoryTag_GetCommit(tt *testing.T) {
 	tt.Parallel()
 	r := &RepositoryTag{}

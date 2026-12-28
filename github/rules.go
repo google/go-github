@@ -228,6 +228,22 @@ type RepositoryRuleset struct {
 	CreatedAt            *Timestamp                   `json:"created_at,omitempty"`
 }
 
+// RepositoryRulesetVersion represents a version in the history of a repository ruleset.
+type RepositoryRulesetVersion struct {
+	VersionID *int64 `json:"version_id,omitempty"`
+	// Actor is who updated the ruleset.
+	Actor     *RepositoryRulesetVersionActor `json:"actor,omitempty"`
+	UpdatedAt *Timestamp                     `json:"updated_at,omitempty"`
+	// State is the ruleset as it was in this version. It is not populated when listing versions.
+	State *RepositoryRuleset `json:"state,omitempty"`
+}
+
+// RepositoryRulesetVersionActor represents who updated a repository ruleset, such as a user.
+type RepositoryRulesetVersionActor struct {
+	ID   *int64  `json:"id,omitempty"`
+	Type *string `json:"type,omitempty"`
+}
+
 // BypassActor represents the bypass actors from a ruleset.
 type BypassActor struct {
 	ActorID    *int64           `json:"actor_id,omitempty"`

@@ -740,3 +740,115 @@ func TestRepositoriesService_ListRulesForBranchIter_NewRuleTypesEarlyStop(t *tes
 		}
 	}
 }
+
+func TestRepositoriesService_ListRulesetVersions(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/repo/rulesets/42/history", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		testFormValues(t, r, values{"page": "2", "per_page": "35"})
+		fmt.Fprint(w, `[
+		{"version_id": 3, "actor": {"id": 1, "type": "User"}, "updated_at": `+referenceTimeStr+`},
+		{"version_id": 2, "actor": {"id": 2, "type": "User"}, "updated_at": `+referenceTimeStr+`}
+	]`)
+	})
+
+	ctx := t.Context()
+	versions, _, err := client.Repositories.ListRulesetVersions(ctx, "o", "repo", 42, &ListOptions{Page: 2, PerPage: 35})
+	if err != nil {
+		t.Errorf("Repositories.ListRulesetVersions returned error: %v", err)
+	}
+
+	want := []*RepositoryRulesetVersion{
+		{VersionID: new(int64(3)), Actor: &RepositoryRulesetVersionActor{ID: new(int64(1)), Type: new("User")}, UpdatedAt: &Timestamp{referenceTime}},
+		{VersionID: new(int64(2)), Actor: &RepositoryRulesetVersionActor{ID: new(int64(2)), Type: new("User")}, UpdatedAt: &Timestamp{referenceTime}},
+	}
+	if diff := cmp.Diff(want, versions); diff != "" {
+		t.Errorf("Repositories.ListRulesetVersions mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "ListRulesetVersions"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Repositories.ListRulesetVersions(ctx, "\n", "\n", 42, nil)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Repositories.ListRulesetVersions(ctx, "o", "repo", 42, &ListOptions{Page: 2, PerPage: 35})
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestRepositoriesService_GetRulesetVersion(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/repo/rulesets/42/history/3", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{
+		"version_id": 3,
+		"actor": {"id": 1, "type": "User"},
+		"updated_at": `+referenceTimeStr+`,
+		"state": {
+			"id": 42,
+			"name": "ruleset",
+			"target": "branch",
+			"source_type": "Repository",
+			"source": "o/repo",
+			"enforcement": "active",
+			"bypass_actors": [{"actor_id": 234, "actor_type": "Team", "bypass_mode": "always"}],
+			"conditions": {"ref_name": {"include": ["refs/heads/main"], "exclude": ["refs/heads/dev*"]}},
+			"rules": [{"type": "creation"}]
+		}
+	}`)
+	})
+
+	ctx := t.Context()
+	version, _, err := client.Repositories.GetRulesetVersion(ctx, "o", "repo", 42, 3)
+	if err != nil {
+		t.Errorf("Repositories.GetRulesetVersion returned error: %v", err)
+	}
+
+	want := &RepositoryRulesetVersion{
+		VersionID: new(int64(3)),
+		Actor:     &RepositoryRulesetVersionActor{ID: new(int64(1)), Type: new("User")},
+		UpdatedAt: &Timestamp{referenceTime},
+		State: &RepositoryRuleset{
+			ID:           new(int64(42)),
+			Name:         "ruleset",
+			Target:       new(RulesetTargetBranch),
+			SourceType:   new(RulesetSourceTypeRepository),
+			Source:       "o/repo",
+			Enforcement:  RulesetEnforcementActive,
+			BypassActors: []*BypassActor{{ActorID: new(int64(234)), ActorType: new(BypassActorTypeTeam), BypassMode: new(BypassModeAlways)}},
+			Conditions: &RepositoryRulesetConditions{
+				RefName: &RepositoryRulesetRefConditionParameters{
+					Include: []string{"refs/heads/main"},
+					Exclude: []string{"refs/heads/dev*"},
+				},
+			},
+			Rules: &RepositoryRulesetRules{Creation: &EmptyRuleParameters{}},
+		},
+	}
+	if diff := cmp.Diff(want, version); diff != "" {
+		t.Errorf("Repositories.GetRulesetVersion mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "GetRulesetVersion"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Repositories.GetRulesetVersion(ctx, "\n", "\n", 42, 3)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Repositories.GetRulesetVersion(ctx, "o", "repo", 42, 3)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}

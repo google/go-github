@@ -3932,6 +3932,38 @@ func (s *EnterpriseService) ListRepositoriesForOrgAppInstallationIter(ctx contex
 	}
 }
 
+// ListRepositoryRulesetVersionsIter returns an iterator that paginates through all results of ListRepositoryRulesetVersions.
+func (s *EnterpriseService) ListRepositoryRulesetVersionsIter(ctx context.Context, enterprise string, rulesetID int64, opts *ListOptions) iter.Seq2[*RepositoryRulesetVersion, error] {
+	return func(yield func(*RepositoryRulesetVersion, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListRepositoryRulesetVersions(ctx, enterprise, rulesetID, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.Page = resp.NextPage
+		}
+	}
+}
+
 // ListRunnerGroupRunnersIter returns an iterator that paginates through all results of ListRunnerGroupRunners.
 func (s *EnterpriseService) ListRunnerGroupRunnersIter(ctx context.Context, enterprise string, groupID int64, opts *ListOptions) iter.Seq2[*Runner, error] {
 	return func(yield func(*Runner, error) bool) {
@@ -5917,6 +5949,38 @@ func (s *OrganizationsService) ListPendingOrgInvitationsIter(ctx context.Context
 	}
 }
 
+// ListRepositoryRulesetVersionsIter returns an iterator that paginates through all results of ListRepositoryRulesetVersions.
+func (s *OrganizationsService) ListRepositoryRulesetVersionsIter(ctx context.Context, org string, rulesetID int64, opts *ListOptions) iter.Seq2[*RepositoryRulesetVersion, error] {
+	return func(yield func(*RepositoryRulesetVersion, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListRepositoryRulesetVersions(ctx, org, rulesetID, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.Page = resp.NextPage
+		}
+	}
+}
+
 // ListRuleSuitesIter returns an iterator that paginates through all results of ListRuleSuites.
 func (s *OrganizationsService) ListRuleSuitesIter(ctx context.Context, org string, opts *ListRuleSuitesOptions) iter.Seq2[*RuleSuite, error] {
 	return func(yield func(*RuleSuite, error) bool) {
@@ -7833,6 +7897,38 @@ func (s *RepositoriesService) ListRuleSuitesIter(ctx context.Context, owner stri
 				break
 			}
 			opts.ListOptions.Page = resp.NextPage
+		}
+	}
+}
+
+// ListRulesetVersionsIter returns an iterator that paginates through all results of ListRulesetVersions.
+func (s *RepositoriesService) ListRulesetVersionsIter(ctx context.Context, owner string, repo string, rulesetID int64, opts *ListOptions) iter.Seq2[*RepositoryRulesetVersion, error] {
+	return func(yield func(*RepositoryRulesetVersion, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListRulesetVersions(ctx, owner, repo, rulesetID, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.Page = resp.NextPage
 		}
 	}
 }
