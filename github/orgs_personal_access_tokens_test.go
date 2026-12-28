@@ -448,6 +448,10 @@ func TestOrganizationsService_ListPersonalAccessTokenRequestRepositories(t *test
 		_, _, err = client.Organizations.ListPersonalAccessTokenRequestRepositories(ctx, "\n", 42, nil)
 		return err
 	})
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Organizations.ListPersonalAccessTokenRequestRepositories(ctx, "\n", 42, &ListOptions{Page: 1})
+		return err
+	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
 		got, resp, err := client.Organizations.ListPersonalAccessTokenRequestRepositories(ctx, "o", 42, &ListOptions{Page: 2, PerPage: 35})
@@ -541,6 +545,10 @@ func TestOrganizationsService_ListPersonalAccessTokenRepositories(t *testing.T) 
 	const methodName = "ListPersonalAccessTokenRepositories"
 	testBadOptions(t, methodName, func() (err error) {
 		_, _, err = client.Organizations.ListPersonalAccessTokenRepositories(ctx, "\n", 42, nil)
+		return err
+	})
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Organizations.ListPersonalAccessTokenRepositories(ctx, "\n", 42, &ListOptions{Page: 1})
 		return err
 	})
 
