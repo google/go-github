@@ -16358,6 +16358,22 @@ func (d *DependabotAlertReachability) GetVerdict() string {
 	return d.Verdict
 }
 
+// GetAccessibleRepositories returns the AccessibleRepositories slice if it's non-nil, nil otherwise.
+func (d *DependabotRepositoryAccess) GetAccessibleRepositories() []*Repository {
+	if d == nil || d.AccessibleRepositories == nil {
+		return nil
+	}
+	return d.AccessibleRepositories
+}
+
+// GetDefaultLevel returns the DefaultLevel field if it's non-nil, zero value otherwise.
+func (d *DependabotRepositoryAccess) GetDefaultLevel() string {
+	if d == nil || d.DefaultLevel == nil {
+		return ""
+	}
+	return *d.DefaultLevel
+}
+
 // GetClassification returns the Classification field if it's non-nil, zero value otherwise.
 func (d *DependabotSecurityAdvisory) GetClassification() string {
 	if d == nil || d.Classification == nil {
@@ -47158,6 +47174,14 @@ func (s *SetCopilotCustomAgentsSourceRequest) GetOrganizationID() int64 {
 	return s.OrganizationID
 }
 
+// GetDefaultLevel returns the DefaultLevel field.
+func (s *SetDependabotRepositoryAccessDefaultLevelRequest) GetDefaultLevel() string {
+	if s == nil {
+		return ""
+	}
+	return s.DefaultLevel
+}
+
 // GetEnabled returns the Enabled field.
 func (s *SetMaintenanceStatusRequest) GetEnabled() bool {
 	if s == nil {
@@ -50340,6 +50364,22 @@ func (u *UpdateDependabotAlertRequest) GetState() string {
 		return ""
 	}
 	return *u.State
+}
+
+// GetRepositoryIDsToAdd returns the RepositoryIDsToAdd slice if it's non-nil, nil otherwise.
+func (u *UpdateDependabotRepositoryAccessRequest) GetRepositoryIDsToAdd() []int64 {
+	if u == nil || u.RepositoryIDsToAdd == nil {
+		return nil
+	}
+	return u.RepositoryIDsToAdd
+}
+
+// GetRepositoryIDsToRemove returns the RepositoryIDsToRemove slice if it's non-nil, nil otherwise.
+func (u *UpdateDependabotRepositoryAccessRequest) GetRepositoryIDsToRemove() []int64 {
+	if u == nil || u.RepositoryIDsToRemove == nil {
+		return nil
+	}
+	return u.RepositoryIDsToRemove
 }
 
 // GetName returns the Name field.

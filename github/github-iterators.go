@@ -3286,6 +3286,42 @@ func (s *DependabotService) ListEnterpriseAlertsIter(ctx context.Context, enterp
 	}
 }
 
+// ListEnterpriseRepositoryAccessIter returns an iterator that paginates through all results of ListEnterpriseRepositoryAccess.
+func (s *DependabotService) ListEnterpriseRepositoryAccessIter(ctx context.Context, enterprise string, opts *ListOptions) iter.Seq2[*Repository, error] {
+	return func(yield func(*Repository, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListEnterpriseRepositoryAccess(ctx, enterprise, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			var iterItems []*Repository
+			if results != nil {
+				iterItems = results.AccessibleRepositories
+			}
+			for _, item := range iterItems {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.Page = resp.NextPage
+		}
+	}
+}
+
 // ListOrgAlertsIter returns an iterator that paginates through all results of ListOrgAlerts.
 func (s *DependabotService) ListOrgAlertsIter(ctx context.Context, org string, opts *ListAlertsOptions) iter.Seq2[*DependabotAlert, error] {
 	return func(yield func(*DependabotAlert, error) bool) {
@@ -3315,6 +3351,42 @@ func (s *DependabotService) ListOrgAlertsIter(ctx context.Context, org string, o
 			}
 			opts.ListCursorOptions.After = resp.After
 			opts.ListOptions.Page = resp.NextPage
+		}
+	}
+}
+
+// ListOrgRepositoryAccessIter returns an iterator that paginates through all results of ListOrgRepositoryAccess.
+func (s *DependabotService) ListOrgRepositoryAccessIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*Repository, error] {
+	return func(yield func(*Repository, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListOrgRepositoryAccess(ctx, org, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			var iterItems []*Repository
+			if results != nil {
+				iterItems = results.AccessibleRepositories
+			}
+			for _, item := range iterItems {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.Page = resp.NextPage
 		}
 	}
 }
