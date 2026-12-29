@@ -3015,11 +3015,11 @@ func TestRepositoriesService_AddRequiredStatusChecksContexts(t *testing.T) {
 
 			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
 				testMethod(t, r, "POST")
-				testJSONBodyRaw(t, r, `["y","z"]`)
+				testJSONBodyRaw(t, r, `{"contexts":["y","z"]}`)
 				fmt.Fprint(w, `["x","y","z"]`)
 			})
 
-			input := []string{"y", "z"}
+			input := RequiredStatusChecksContextsRequest{Contexts: []string{"y", "z"}}
 			ctx := t.Context()
 			got, _, err := client.Repositories.AddRequiredStatusChecksContexts(ctx, "o", "r", test.branch, input)
 			if err != nil {
@@ -3065,11 +3065,11 @@ func TestRepositoriesService_ReplaceRequiredStatusChecksContexts(t *testing.T) {
 
 			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
 				testMethod(t, r, "PUT")
-				testJSONBodyRaw(t, r, `["y","z"]`)
+				testJSONBodyRaw(t, r, `{"contexts":["y","z"]}`)
 				fmt.Fprint(w, `["y","z"]`)
 			})
 
-			input := []string{"y", "z"}
+			input := RequiredStatusChecksContextsRequest{Contexts: []string{"y", "z"}}
 			ctx := t.Context()
 			got, _, err := client.Repositories.ReplaceRequiredStatusChecksContexts(ctx, "o", "r", test.branch, input)
 			if err != nil {
@@ -3115,11 +3115,11 @@ func TestRepositoriesService_RemoveRequiredStatusChecksContexts(t *testing.T) {
 
 			mux.HandleFunc(test.urlPath, func(w http.ResponseWriter, r *http.Request) {
 				testMethod(t, r, "DELETE")
-				testJSONBodyRaw(t, r, `["y","z"]`)
+				testJSONBodyRaw(t, r, `{"contexts":["y","z"]}`)
 				fmt.Fprint(w, `["x"]`)
 			})
 
-			input := []string{"y", "z"}
+			input := RequiredStatusChecksContextsRequest{Contexts: []string{"y", "z"}}
 			ctx := t.Context()
 			got, _, err := client.Repositories.RemoveRequiredStatusChecksContexts(ctx, "o", "r", test.branch, input)
 			if err != nil {

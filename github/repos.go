@@ -1678,6 +1678,13 @@ func (s *RepositoriesService) ListRequiredStatusChecksContexts(ctx context.Conte
 	return contexts, resp, nil
 }
 
+// RequiredStatusChecksContextsRequest represents a request to add, replace or remove
+// the required status checks contexts of a protected branch.
+type RequiredStatusChecksContextsRequest struct {
+	// Contexts is the list of status check names.
+	Contexts []string `json:"contexts"`
+}
+
 // AddRequiredStatusChecksContexts adds the required status checks contexts for a given protected branch.
 // It returns all contexts that are required after the change.
 //
@@ -1686,7 +1693,7 @@ func (s *RepositoriesService) ListRequiredStatusChecksContexts(ctx context.Conte
 // GitHub API docs: https://docs.github.com/rest/branches/branch-protection?apiVersion=2022-11-28#add-status-check-contexts
 //
 //meta:operation POST /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts
-func (s *RepositoriesService) AddRequiredStatusChecksContexts(ctx context.Context, owner, repo, branch string, body []string) ([]string, *Response, error) {
+func (s *RepositoriesService) AddRequiredStatusChecksContexts(ctx context.Context, owner, repo, branch string, body RequiredStatusChecksContextsRequest) ([]string, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/branches/%v/protection/required_status_checks/contexts", owner, repo, url.PathEscape(branch))
 	req, err := s.client.NewRequest(ctx, "POST", u, body)
 	if err != nil {
@@ -1709,7 +1716,7 @@ func (s *RepositoriesService) AddRequiredStatusChecksContexts(ctx context.Contex
 // GitHub API docs: https://docs.github.com/rest/branches/branch-protection?apiVersion=2022-11-28#set-status-check-contexts
 //
 //meta:operation PUT /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts
-func (s *RepositoriesService) ReplaceRequiredStatusChecksContexts(ctx context.Context, owner, repo, branch string, body []string) ([]string, *Response, error) {
+func (s *RepositoriesService) ReplaceRequiredStatusChecksContexts(ctx context.Context, owner, repo, branch string, body RequiredStatusChecksContextsRequest) ([]string, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/branches/%v/protection/required_status_checks/contexts", owner, repo, url.PathEscape(branch))
 	req, err := s.client.NewRequest(ctx, "PUT", u, body)
 	if err != nil {
@@ -1733,9 +1740,9 @@ func (s *RepositoriesService) ReplaceRequiredStatusChecksContexts(ctx context.Co
 // GitHub API docs: https://docs.github.com/rest/branches/branch-protection?apiVersion=2022-11-28#remove-status-check-contexts
 //
 //meta:operation DELETE /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts
-func (s *RepositoriesService) RemoveRequiredStatusChecksContexts(ctx context.Context, owner, repo, branch string, contexts []string) ([]string, *Response, error) {
+func (s *RepositoriesService) RemoveRequiredStatusChecksContexts(ctx context.Context, owner, repo, branch string, body RequiredStatusChecksContextsRequest) ([]string, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/branches/%v/protection/required_status_checks/contexts", owner, repo, url.PathEscape(branch))
-	req, err := s.client.NewRequest(ctx, "DELETE", u, contexts)
+	req, err := s.client.NewRequest(ctx, "DELETE", u, body)
 	if err != nil {
 		return nil, nil, err
 	}
