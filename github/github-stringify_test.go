@@ -780,13 +780,14 @@ func TestGistFork_String(t *testing.T) {
 	t.Parallel()
 	v := GistFork{
 		URL:       new(""),
+		Owner:     &User{},
 		User:      &User{},
 		ID:        new(""),
 		CreatedAt: &Timestamp{},
 		UpdatedAt: &Timestamp{},
 		NodeID:    new(""),
 	}
-	want := `github.GistFork{URL:"", User:github.User{}, ID:"", CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, UpdatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, NodeID:""}`
+	want := `github.GistFork{URL:"", Owner:github.User{}, User:github.User{}, ID:"", CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, UpdatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, NodeID:""}`
 	if got := v.String(); got != want {
 		t.Errorf("GistFork.String = %v, want %v", got, want)
 	}

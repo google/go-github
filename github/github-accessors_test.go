@@ -26728,6 +26728,14 @@ func TestGistFork_GetNodeID(tt *testing.T) {
 	g.GetNodeID()
 }
 
+func TestGistFork_GetOwner(tt *testing.T) {
+	tt.Parallel()
+	g := &GistFork{}
+	g.GetOwner()
+	g = nil
+	g.GetOwner()
+}
+
 func TestGistFork_GetUpdatedAt(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue Timestamp

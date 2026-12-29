@@ -103,7 +103,10 @@ func (gc GistCommit) String() string {
 
 // GistFork represents a fork of a gist.
 type GistFork struct {
-	URL       *string    `json:"url,omitempty"`
+	URL *string `json:"url,omitempty"`
+	// Owner is the user who forked the gist.
+	Owner *User `json:"owner,omitempty"`
+	// User is null in the responses of ListForks; use Owner instead.
 	User      *User      `json:"user,omitempty"`
 	ID        *string    `json:"id,omitempty"`
 	CreatedAt *Timestamp `json:"created_at,omitempty"`

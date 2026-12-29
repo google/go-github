@@ -21462,6 +21462,14 @@ func (g *GistFork) GetNodeID() string {
 	return *g.NodeID
 }
 
+// GetOwner returns the Owner field.
+func (g *GistFork) GetOwner() *User {
+	if g == nil {
+		return nil
+	}
+	return g.Owner
+}
+
 // GetUpdatedAt returns the UpdatedAt field if it's non-nil, zero value otherwise.
 func (g *GistFork) GetUpdatedAt() Timestamp {
 	if g == nil || g.UpdatedAt == nil {

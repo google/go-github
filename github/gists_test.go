@@ -714,7 +714,8 @@ func TestGistsService_ListForks(t *testing.T) {
 		fmt.Fprint(w, `
 		  [
 		    {"url": "https://api.github.com/gists/1",
-		     "user": {"id": 1},
+		     "owner": {"id": 1},
+		     "user": null,
 		     "id": "1",
 		     "created_at": `+refTimeStr(1136178000)+`,
 		     "updated_at": `+refTimeStr(1136178001)+`
@@ -732,7 +733,7 @@ func TestGistsService_ListForks(t *testing.T) {
 	want := []*GistFork{{
 		URL:       new("https://api.github.com/gists/1"),
 		ID:        new("1"),
-		User:      &User{ID: new(int64(1))},
+		Owner:     &User{ID: new(int64(1))},
 		CreatedAt: refTimestamp(1136178000),
 		UpdatedAt: refTimestamp(1136178001),
 	}}
