@@ -7,6 +7,7 @@ package github
 
 import (
 	"fmt"
+	"io"
 	"net/http"
 	"testing"
 
@@ -605,18 +606,39 @@ func TestEnterpriseService_UpdateSettings_requestBody(t *testing.T) {
 	}
 }
 
+// testLicenseFile checks that the request sends the license as a multipart/form-data file.
+func testLicenseFile(t *testing.T, r *http.Request, want string) {
+	t.Helper()
+	file, _, err := r.FormFile("license")
+	if err != nil {
+		t.Errorf("Request has no license file: %v", err)
+		return
+	}
+	defer file.Close()
+	got, err := io.ReadAll(file)
+	if err != nil {
+		t.Errorf("Reading license file: %v", err)
+	}
+	if string(got) != want {
+		t.Errorf("license = %q, want %q", got, want)
+	}
+}
+
 func TestEnterpriseService_UploadLicense(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
+	// Include bytes that are not valid UTF-8, since a license file is not plain text.
+	license := "abc\xff\x00"
+
 	mux.HandleFunc("/manage/v1/config/license", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
-
+		testLicenseFile(t, r, license)
 		w.WriteHeader(http.StatusAccepted)
 	})
 
 	ctx := t.Context()
-	if _, err := client.Enterprise.UploadLicense(ctx, "abc"); err != nil {
+	if _, err := client.Enterprise.UploadLicense(ctx, license); err != nil {
 		t.Errorf("Enterprise.UploadLicense returned error: %v", err)
 	}
 
@@ -630,14 +652,12 @@ func TestEnterpriseService_InitialConfig(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := &InitialConfigOptions{
-		License:  "1234-1234",
-		Password: "password",
-	}
-
 	mux.HandleFunc("/manage/v1/config/init", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
-		testJSONBody(t, r, input)
+		testLicenseFile(t, r, "1234-1234")
+		if got, want := r.PostFormValue("password"), "password"; got != want {
+			t.Errorf("password = %q, want %q", got, want)
+		}
 		w.WriteHeader(http.StatusAccepted)
 	})
 

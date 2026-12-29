@@ -28546,22 +28546,6 @@ func TestImmutableReleaseSettings_GetSelectedRepositoriesURL(tt *testing.T) {
 	i.GetSelectedRepositoriesURL()
 }
 
-func TestInitialConfigOptions_GetLicense(tt *testing.T) {
-	tt.Parallel()
-	i := &InitialConfigOptions{}
-	i.GetLicense()
-	i = nil
-	i.GetLicense()
-}
-
-func TestInitialConfigOptions_GetPassword(tt *testing.T) {
-	tt.Parallel()
-	i := &InitialConfigOptions{}
-	i.GetPassword()
-	i = nil
-	i.GetPassword()
-}
-
 func TestInstallableOrganization_GetAccessibleRepositoriesURL(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -65132,14 +65116,6 @@ func TestUpdateUserLDAPMappingRequest_GetLDAPDN(tt *testing.T) {
 	u.GetLDAPDN()
 	u = nil
 	u.GetLDAPDN()
-}
-
-func TestUploadLicenseOptions_GetLicense(tt *testing.T) {
-	tt.Parallel()
-	u := &UploadLicenseOptions{}
-	u.GetLicense()
-	u = nil
-	u.GetLicense()
 }
 
 func TestUploadOptions_GetLabel(tt *testing.T) {

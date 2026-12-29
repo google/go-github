@@ -5,7 +5,13 @@
 
 package github
 
-import "context"
+import (
+	"bytes"
+	"context"
+	"io"
+	"mime/multipart"
+	"net/http"
+)
 
 // ConfigApplyOptions is a struct to hold the options for the ConfigApply API and the response.
 type ConfigApplyOptions struct {
@@ -60,12 +66,6 @@ type ConfigApplyEventsNodeEvent struct {
 	SpanDepth    *int       `json:"span_depth,omitempty"`
 }
 
-// InitialConfigOptions represents the payload for initializing instance configuration.
-type InitialConfigOptions struct {
-	License  string `json:"license"`
-	Password string `json:"password"`
-}
-
 // LicenseStatus is a struct to hold the response from the License API.
 type LicenseStatus struct {
 	AdvancedSecurityEnabled      *bool      `json:"advancedSecurityEnabled,omitempty"`
@@ -88,11 +88,6 @@ type LicenseStatus struct {
 	// TODO: Remove this note once GitHub corrects the schema documentation.
 	SupportKey       *bool `json:"supportKey,omitempty"`
 	UnlimitedSeating *bool `json:"unlimitedSeating,omitempty"`
-}
-
-// UploadLicenseOptions is a struct to hold the options for the UploadLicense API.
-type UploadLicenseOptions struct {
-	License string `url:"license"`
 }
 
 // LicenseCheck is a struct to hold the response from the LicenseStatus API.
@@ -360,6 +355,40 @@ func (s *EnterpriseService) ConfigApplyEvents(ctx context.Context, opts *ConfigA
 	return configApplyEvents, resp, nil
 }
 
+// newLicenseRequest creates a request that sends the content of a license file, and any
+// additional fields, as multipart/form-data, which the license endpoints require.
+func (s *EnterpriseService) newLicenseRequest(ctx context.Context, method, u, license string, fields map[string]string) (*http.Request, error) {
+	var body bytes.Buffer
+	w := multipart.NewWriter(&body)
+	part, err := w.CreateFormFile("license", "license.ghl")
+	if err != nil {
+		return nil, err
+	}
+	if _, err := io.WriteString(part, license); err != nil {
+		return nil, err
+	}
+	for name, value := range fields {
+		if err := w.WriteField(name, value); err != nil {
+			return nil, err
+		}
+	}
+	if err := w.Close(); err != nil {
+		return nil, err
+	}
+
+	req, err := s.client.NewRequest(ctx, method, u, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("Content-Type", w.FormDataContentType())
+	req.ContentLength = int64(body.Len())
+	req.GetBody = func() (io.ReadCloser, error) {
+		return io.NopCloser(bytes.NewReader(body.Bytes())), nil
+	}
+	req.Body, err = req.GetBody()
+	return req, err
+}
+
 // InitialConfig initializes the GitHub Enterprise instance with a license and password.
 // After initializing the instance, you need to run an apply to apply the configuration.
 //
@@ -369,12 +398,7 @@ func (s *EnterpriseService) ConfigApplyEvents(ctx context.Context, opts *ConfigA
 func (s *EnterpriseService) InitialConfig(ctx context.Context, license, password string) (*Response, error) {
 	u := "manage/v1/config/init"
 
-	payload := &InitialConfigOptions{
-		License:  license,
-		Password: password,
-	}
-
-	req, err := s.client.NewRequest(ctx, "POST", u, payload)
+	req, err := s.newLicenseRequest(ctx, "POST", u, license, map[string]string{"password": password})
 	if err != nil {
 		return nil, err
 	}
@@ -414,10 +438,7 @@ func (s *EnterpriseService) License(ctx context.Context) (*LicenseStatus, *Respo
 //meta:operation PUT /manage/v1/config/license
 func (s *EnterpriseService) UploadLicense(ctx context.Context, license string) (*Response, error) {
 	u := "manage/v1/config/license"
-	opts := &UploadLicenseOptions{
-		License: license,
-	}
-	req, err := s.client.NewRequest(ctx, "PUT", u, opts)
+	req, err := s.newLicenseRequest(ctx, "PUT", u, license, nil)
 	if err != nil {
 		return nil, err
 	}

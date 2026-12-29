@@ -22926,22 +22926,6 @@ func (i *ImmutableReleaseSettings) GetSelectedRepositoriesURL() string {
 	return *i.SelectedRepositoriesURL
 }
 
-// GetLicense returns the License field.
-func (i *InitialConfigOptions) GetLicense() string {
-	if i == nil {
-		return ""
-	}
-	return i.License
-}
-
-// GetPassword returns the Password field.
-func (i *InitialConfigOptions) GetPassword() string {
-	if i == nil {
-		return ""
-	}
-	return i.Password
-}
-
 // GetAccessibleRepositoriesURL returns the AccessibleRepositoriesURL field if it's non-nil, zero value otherwise.
 func (i *InstallableOrganization) GetAccessibleRepositoriesURL() string {
 	if i == nil || i.AccessibleRepositoriesURL == nil {
@@ -52396,14 +52380,6 @@ func (u *UpdateUserLDAPMappingRequest) GetLDAPDN() string {
 		return ""
 	}
 	return u.LDAPDN
-}
-
-// GetLicense returns the License field.
-func (u *UploadLicenseOptions) GetLicense() string {
-	if u == nil {
-		return ""
-	}
-	return u.License
 }
 
 // GetLabel returns the Label field.
