@@ -17711,6 +17711,102 @@ func TestCreateMilestoneRequest_GetTitle(tt *testing.T) {
 	c.GetTitle()
 }
 
+func TestCreateOrganizationBudgetRequest_GetBudgetAlerting(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateOrganizationBudgetRequest{}
+	c.GetBudgetAlerting()
+	c = nil
+	c.GetBudgetAlerting()
+}
+
+func TestCreateOrganizationBudgetRequest_GetBudgetAmount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int
+	c := &CreateOrganizationBudgetRequest{BudgetAmount: &zeroValue}
+	c.GetBudgetAmount()
+	c = &CreateOrganizationBudgetRequest{}
+	c.GetBudgetAmount()
+	c = nil
+	c.GetBudgetAmount()
+}
+
+func TestCreateOrganizationBudgetRequest_GetBudgetEntityName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateOrganizationBudgetRequest{BudgetEntityName: &zeroValue}
+	c.GetBudgetEntityName()
+	c = &CreateOrganizationBudgetRequest{}
+	c.GetBudgetEntityName()
+	c = nil
+	c.GetBudgetEntityName()
+}
+
+func TestCreateOrganizationBudgetRequest_GetBudgetProductSKU(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateOrganizationBudgetRequest{BudgetProductSKU: &zeroValue}
+	c.GetBudgetProductSKU()
+	c = &CreateOrganizationBudgetRequest{}
+	c.GetBudgetProductSKU()
+	c = nil
+	c.GetBudgetProductSKU()
+}
+
+func TestCreateOrganizationBudgetRequest_GetBudgetScope(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateOrganizationBudgetRequest{BudgetScope: &zeroValue}
+	c.GetBudgetScope()
+	c = &CreateOrganizationBudgetRequest{}
+	c.GetBudgetScope()
+	c = nil
+	c.GetBudgetScope()
+}
+
+func TestCreateOrganizationBudgetRequest_GetBudgetType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateOrganizationBudgetRequest{BudgetType: &zeroValue}
+	c.GetBudgetType()
+	c = &CreateOrganizationBudgetRequest{}
+	c.GetBudgetType()
+	c = nil
+	c.GetBudgetType()
+}
+
+func TestCreateOrganizationBudgetRequest_GetExpiresAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateOrganizationBudgetRequest{ExpiresAt: &zeroValue}
+	c.GetExpiresAt()
+	c = &CreateOrganizationBudgetRequest{}
+	c.GetExpiresAt()
+	c = nil
+	c.GetExpiresAt()
+}
+
+func TestCreateOrganizationBudgetRequest_GetPreventFurtherUsage(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	c := &CreateOrganizationBudgetRequest{PreventFurtherUsage: &zeroValue}
+	c.GetPreventFurtherUsage()
+	c = &CreateOrganizationBudgetRequest{}
+	c.GetPreventFurtherUsage()
+	c = nil
+	c.GetPreventFurtherUsage()
+}
+
+func TestCreateOrganizationBudgetRequest_GetUser(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateOrganizationBudgetRequest{User: &zeroValue}
+	c.GetUser()
+	c = &CreateOrganizationBudgetRequest{}
+	c.GetUser()
+	c = nil
+	c.GetUser()
+}
+
 func TestCreateOrganizationPrivateRegistry_GetAccountID(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -34517,6 +34613,22 @@ func TestListOptions_GetPerPage(tt *testing.T) {
 	l.GetPerPage()
 }
 
+func TestListOrganizationBudgetsOptions_GetScope(tt *testing.T) {
+	tt.Parallel()
+	l := &ListOrganizationBudgetsOptions{}
+	l.GetScope()
+	l = nil
+	l.GetScope()
+}
+
+func TestListOrganizationBudgetsOptions_GetUser(tt *testing.T) {
+	tt.Parallel()
+	l := &ListOrganizationBudgetsOptions{}
+	l.GetUser()
+	l = nil
+	l.GetUser()
+}
+
 func TestListOrganizationCopilotCodingAgentRepositoriesResponse_GetRepositories(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []*Repository{}
@@ -38318,6 +38430,320 @@ func TestOrganization_GetWebCommitSignoffRequired(tt *testing.T) {
 	o.GetWebCommitSignoffRequired()
 }
 
+func TestOrganizationBudget_GetBudgetAlerting(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudget{}
+	o.GetBudgetAlerting()
+	o = nil
+	o.GetBudgetAlerting()
+}
+
+func TestOrganizationBudget_GetBudgetAmount(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudget{}
+	o.GetBudgetAmount()
+	o = nil
+	o.GetBudgetAmount()
+}
+
+func TestOrganizationBudget_GetBudgetEntityName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	o := &OrganizationBudget{BudgetEntityName: &zeroValue}
+	o.GetBudgetEntityName()
+	o = &OrganizationBudget{}
+	o.GetBudgetEntityName()
+	o = nil
+	o.GetBudgetEntityName()
+}
+
+func TestOrganizationBudget_GetBudgetProductSKU(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudget{}
+	o.GetBudgetProductSKU()
+	o = nil
+	o.GetBudgetProductSKU()
+}
+
+func TestOrganizationBudget_GetBudgetScope(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudget{}
+	o.GetBudgetScope()
+	o = nil
+	o.GetBudgetScope()
+}
+
+func TestOrganizationBudget_GetBudgetType(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudget{}
+	o.GetBudgetType()
+	o = nil
+	o.GetBudgetType()
+}
+
+func TestOrganizationBudget_GetConsumedAmount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue float64
+	o := &OrganizationBudget{ConsumedAmount: &zeroValue}
+	o.GetConsumedAmount()
+	o = &OrganizationBudget{}
+	o.GetConsumedAmount()
+	o = nil
+	o.GetConsumedAmount()
+}
+
+func TestOrganizationBudget_GetExpiresAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	o := &OrganizationBudget{ExpiresAt: &zeroValue}
+	o.GetExpiresAt()
+	o = &OrganizationBudget{}
+	o.GetExpiresAt()
+	o = nil
+	o.GetExpiresAt()
+}
+
+func TestOrganizationBudget_GetID(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudget{}
+	o.GetID()
+	o = nil
+	o.GetID()
+}
+
+func TestOrganizationBudget_GetPreventFurtherUsage(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudget{}
+	o.GetPreventFurtherUsage()
+	o = nil
+	o.GetPreventFurtherUsage()
+}
+
+func TestOrganizationBudget_GetUser(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	o := &OrganizationBudget{User: &zeroValue}
+	o.GetUser()
+	o = &OrganizationBudget{}
+	o.GetUser()
+	o = nil
+	o.GetUser()
+}
+
+func TestOrganizationBudgetAlerting_GetAlertRecipients(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	o := &OrganizationBudgetAlerting{AlertRecipients: zeroValue}
+	o.GetAlertRecipients()
+	o = &OrganizationBudgetAlerting{}
+	o.GetAlertRecipients()
+	o = nil
+	o.GetAlertRecipients()
+}
+
+func TestOrganizationBudgetAlerting_GetWillAlert(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudgetAlerting{}
+	o.GetWillAlert()
+	o = nil
+	o.GetWillAlert()
+}
+
+func TestOrganizationBudgetAlertingRequest_GetAlertRecipients(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	o := &OrganizationBudgetAlertingRequest{AlertRecipients: zeroValue}
+	o.GetAlertRecipients()
+	o = &OrganizationBudgetAlertingRequest{}
+	o.GetAlertRecipients()
+	o = nil
+	o.GetAlertRecipients()
+}
+
+func TestOrganizationBudgetAlertingRequest_GetWillAlert(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	o := &OrganizationBudgetAlertingRequest{WillAlert: &zeroValue}
+	o.GetWillAlert()
+	o = &OrganizationBudgetAlertingRequest{}
+	o.GetWillAlert()
+	o = nil
+	o.GetWillAlert()
+}
+
+func TestOrganizationBudgetDetails_GetBudgetAlerting(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudgetDetails{}
+	o.GetBudgetAlerting()
+	o = nil
+	o.GetBudgetAlerting()
+}
+
+func TestOrganizationBudgetDetails_GetBudgetAmount(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudgetDetails{}
+	o.GetBudgetAmount()
+	o = nil
+	o.GetBudgetAmount()
+}
+
+func TestOrganizationBudgetDetails_GetBudgetEntityName(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudgetDetails{}
+	o.GetBudgetEntityName()
+	o = nil
+	o.GetBudgetEntityName()
+}
+
+func TestOrganizationBudgetDetails_GetBudgetProductSKU(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudgetDetails{}
+	o.GetBudgetProductSKU()
+	o = nil
+	o.GetBudgetProductSKU()
+}
+
+func TestOrganizationBudgetDetails_GetBudgetScope(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudgetDetails{}
+	o.GetBudgetScope()
+	o = nil
+	o.GetBudgetScope()
+}
+
+func TestOrganizationBudgetDetails_GetBudgetType(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudgetDetails{}
+	o.GetBudgetType()
+	o = nil
+	o.GetBudgetType()
+}
+
+func TestOrganizationBudgetDetails_GetConsumedAmount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue float64
+	o := &OrganizationBudgetDetails{ConsumedAmount: &zeroValue}
+	o.GetConsumedAmount()
+	o = &OrganizationBudgetDetails{}
+	o.GetConsumedAmount()
+	o = nil
+	o.GetConsumedAmount()
+}
+
+func TestOrganizationBudgetDetails_GetHasNextPage(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	o := &OrganizationBudgetDetails{HasNextPage: &zeroValue}
+	o.GetHasNextPage()
+	o = &OrganizationBudgetDetails{}
+	o.GetHasNextPage()
+	o = nil
+	o.GetHasNextPage()
+}
+
+func TestOrganizationBudgetDetails_GetID(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudgetDetails{}
+	o.GetID()
+	o = nil
+	o.GetID()
+}
+
+func TestOrganizationBudgetDetails_GetPreventFurtherUsage(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudgetDetails{}
+	o.GetPreventFurtherUsage()
+	o = nil
+	o.GetPreventFurtherUsage()
+}
+
+func TestOrganizationBudgetDetails_GetUser(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	o := &OrganizationBudgetDetails{User: &zeroValue}
+	o.GetUser()
+	o = &OrganizationBudgetDetails{}
+	o.GetUser()
+	o = nil
+	o.GetUser()
+}
+
+func TestOrganizationBudgetList_GetBudgets(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*OrganizationBudget{}
+	o := &OrganizationBudgetList{Budgets: zeroValue}
+	o.GetBudgets()
+	o = &OrganizationBudgetList{}
+	o.GetBudgets()
+	o = nil
+	o.GetBudgets()
+}
+
+func TestOrganizationBudgetList_GetEffectiveBudget(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudgetList{}
+	o.GetEffectiveBudget()
+	o = nil
+	o.GetEffectiveBudget()
+}
+
+func TestOrganizationBudgetList_GetHasNextPage(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	o := &OrganizationBudgetList{HasNextPage: &zeroValue}
+	o.GetHasNextPage()
+	o = &OrganizationBudgetList{}
+	o.GetHasNextPage()
+	o = nil
+	o.GetHasNextPage()
+}
+
+func TestOrganizationBudgetList_GetTotalCount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int
+	o := &OrganizationBudgetList{TotalCount: &zeroValue}
+	o.GetTotalCount()
+	o = &OrganizationBudgetList{}
+	o.GetTotalCount()
+	o = nil
+	o.GetTotalCount()
+}
+
+func TestOrganizationBudgetList_GetUser(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	o := &OrganizationBudgetList{User: &zeroValue}
+	o.GetUser()
+	o = &OrganizationBudgetList{}
+	o.GetUser()
+	o = nil
+	o.GetUser()
+}
+
+func TestOrganizationBudgetResponse_GetBudget(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudgetResponse{}
+	o.GetBudget()
+	o = nil
+	o.GetBudget()
+}
+
+func TestOrganizationBudgetResponse_GetMessage(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudgetResponse{}
+	o.GetMessage()
+	o = nil
+	o.GetMessage()
+}
+
+func TestOrganizationBudgetThreshold_GetUserCount(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationBudgetThreshold{}
+	o.GetUserCount()
+	o = nil
+	o.GetUserCount()
+}
+
 func TestOrganizationChanges_GetLogin(tt *testing.T) {
 	tt.Parallel()
 	o := &OrganizationChanges{}
@@ -38487,6 +38913,46 @@ func TestOrganizationCustomRoles_GetTotalCount(tt *testing.T) {
 	o.GetTotalCount()
 	o = nil
 	o.GetTotalCount()
+}
+
+func TestOrganizationDeleteBudgetResponse_GetID(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationDeleteBudgetResponse{}
+	o.GetID()
+	o = nil
+	o.GetID()
+}
+
+func TestOrganizationDeleteBudgetResponse_GetMessage(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationDeleteBudgetResponse{}
+	o.GetMessage()
+	o = nil
+	o.GetMessage()
+}
+
+func TestOrganizationEffectiveBudget_GetBudgetAmount(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationEffectiveBudget{}
+	o.GetBudgetAmount()
+	o = nil
+	o.GetBudgetAmount()
+}
+
+func TestOrganizationEffectiveBudget_GetConsumedAmount(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationEffectiveBudget{}
+	o.GetConsumedAmount()
+	o = nil
+	o.GetConsumedAmount()
+}
+
+func TestOrganizationEffectiveBudget_GetID(tt *testing.T) {
+	tt.Parallel()
+	o := &OrganizationEffectiveBudget{}
+	o.GetID()
+	o = nil
+	o.GetID()
 }
 
 func TestOrganizationEvent_GetAction(tt *testing.T) {
@@ -63477,6 +63943,47 @@ func TestUpdateMilestoneRequest_GetTitle(tt *testing.T) {
 	u.GetTitle()
 	u = nil
 	u.GetTitle()
+}
+
+func TestUpdateOrganizationBudgetRequest_GetBudgetAlerting(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateOrganizationBudgetRequest{}
+	u.GetBudgetAlerting()
+	u = nil
+	u.GetBudgetAlerting()
+}
+
+func TestUpdateOrganizationBudgetRequest_GetBudgetAmount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int
+	u := &UpdateOrganizationBudgetRequest{BudgetAmount: &zeroValue}
+	u.GetBudgetAmount()
+	u = &UpdateOrganizationBudgetRequest{}
+	u.GetBudgetAmount()
+	u = nil
+	u.GetBudgetAmount()
+}
+
+func TestUpdateOrganizationBudgetRequest_GetExpiresAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateOrganizationBudgetRequest{ExpiresAt: &zeroValue}
+	u.GetExpiresAt()
+	u = &UpdateOrganizationBudgetRequest{}
+	u.GetExpiresAt()
+	u = nil
+	u.GetExpiresAt()
+}
+
+func TestUpdateOrganizationBudgetRequest_GetPreventFurtherUsage(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateOrganizationBudgetRequest{PreventFurtherUsage: &zeroValue}
+	u.GetPreventFurtherUsage()
+	u = &UpdateOrganizationBudgetRequest{}
+	u.GetPreventFurtherUsage()
+	u = nil
+	u.GetPreventFurtherUsage()
 }
 
 func TestUpdateOrganizationPrivateRegistry_GetAccountID(tt *testing.T) {

@@ -14134,6 +14134,78 @@ func (c *CreateMilestoneRequest) GetTitle() string {
 	return c.Title
 }
 
+// GetBudgetAlerting returns the BudgetAlerting field.
+func (c *CreateOrganizationBudgetRequest) GetBudgetAlerting() *OrganizationBudgetAlertingRequest {
+	if c == nil {
+		return nil
+	}
+	return c.BudgetAlerting
+}
+
+// GetBudgetAmount returns the BudgetAmount field if it's non-nil, zero value otherwise.
+func (c *CreateOrganizationBudgetRequest) GetBudgetAmount() int {
+	if c == nil || c.BudgetAmount == nil {
+		return 0
+	}
+	return *c.BudgetAmount
+}
+
+// GetBudgetEntityName returns the BudgetEntityName field if it's non-nil, zero value otherwise.
+func (c *CreateOrganizationBudgetRequest) GetBudgetEntityName() string {
+	if c == nil || c.BudgetEntityName == nil {
+		return ""
+	}
+	return *c.BudgetEntityName
+}
+
+// GetBudgetProductSKU returns the BudgetProductSKU field if it's non-nil, zero value otherwise.
+func (c *CreateOrganizationBudgetRequest) GetBudgetProductSKU() string {
+	if c == nil || c.BudgetProductSKU == nil {
+		return ""
+	}
+	return *c.BudgetProductSKU
+}
+
+// GetBudgetScope returns the BudgetScope field if it's non-nil, zero value otherwise.
+func (c *CreateOrganizationBudgetRequest) GetBudgetScope() string {
+	if c == nil || c.BudgetScope == nil {
+		return ""
+	}
+	return *c.BudgetScope
+}
+
+// GetBudgetType returns the BudgetType field if it's non-nil, zero value otherwise.
+func (c *CreateOrganizationBudgetRequest) GetBudgetType() string {
+	if c == nil || c.BudgetType == nil {
+		return ""
+	}
+	return *c.BudgetType
+}
+
+// GetExpiresAt returns the ExpiresAt field if it's non-nil, zero value otherwise.
+func (c *CreateOrganizationBudgetRequest) GetExpiresAt() string {
+	if c == nil || c.ExpiresAt == nil {
+		return ""
+	}
+	return *c.ExpiresAt
+}
+
+// GetPreventFurtherUsage returns the PreventFurtherUsage field if it's non-nil, zero value otherwise.
+func (c *CreateOrganizationBudgetRequest) GetPreventFurtherUsage() bool {
+	if c == nil || c.PreventFurtherUsage == nil {
+		return false
+	}
+	return *c.PreventFurtherUsage
+}
+
+// GetUser returns the User field if it's non-nil, zero value otherwise.
+func (c *CreateOrganizationBudgetRequest) GetUser() string {
+	if c == nil || c.User == nil {
+		return ""
+	}
+	return *c.User
+}
+
 // GetAccountID returns the AccountID field if it's non-nil, zero value otherwise.
 func (c *CreateOrganizationPrivateRegistry) GetAccountID() string {
 	if c == nil || c.AccountID == nil {
@@ -27742,6 +27814,22 @@ func (l *ListOptions) GetPerPage() int {
 	return l.PerPage
 }
 
+// GetScope returns the Scope field.
+func (l *ListOrganizationBudgetsOptions) GetScope() string {
+	if l == nil {
+		return ""
+	}
+	return l.Scope
+}
+
+// GetUser returns the User field.
+func (l *ListOrganizationBudgetsOptions) GetUser() string {
+	if l == nil {
+		return ""
+	}
+	return l.User
+}
+
 // GetRepositories returns the Repositories slice if it's non-nil, nil otherwise.
 func (l *ListOrganizationCopilotCodingAgentRepositoriesResponse) GetRepositories() []*Repository {
 	if l == nil || l.Repositories == nil {
@@ -30790,6 +30878,278 @@ func (o *Organization) GetWebCommitSignoffRequired() bool {
 	return *o.WebCommitSignoffRequired
 }
 
+// GetBudgetAlerting returns the BudgetAlerting field.
+func (o *OrganizationBudget) GetBudgetAlerting() *OrganizationBudgetAlerting {
+	if o == nil {
+		return nil
+	}
+	return o.BudgetAlerting
+}
+
+// GetBudgetAmount returns the BudgetAmount field.
+func (o *OrganizationBudget) GetBudgetAmount() int {
+	if o == nil {
+		return 0
+	}
+	return o.BudgetAmount
+}
+
+// GetBudgetEntityName returns the BudgetEntityName field if it's non-nil, zero value otherwise.
+func (o *OrganizationBudget) GetBudgetEntityName() string {
+	if o == nil || o.BudgetEntityName == nil {
+		return ""
+	}
+	return *o.BudgetEntityName
+}
+
+// GetBudgetProductSKU returns the BudgetProductSKU field.
+func (o *OrganizationBudget) GetBudgetProductSKU() string {
+	if o == nil {
+		return ""
+	}
+	return o.BudgetProductSKU
+}
+
+// GetBudgetScope returns the BudgetScope field.
+func (o *OrganizationBudget) GetBudgetScope() string {
+	if o == nil {
+		return ""
+	}
+	return o.BudgetScope
+}
+
+// GetBudgetType returns the BudgetType field.
+func (o *OrganizationBudget) GetBudgetType() string {
+	if o == nil {
+		return ""
+	}
+	return o.BudgetType
+}
+
+// GetConsumedAmount returns the ConsumedAmount field if it's non-nil, zero value otherwise.
+func (o *OrganizationBudget) GetConsumedAmount() float64 {
+	if o == nil || o.ConsumedAmount == nil {
+		return 0
+	}
+	return *o.ConsumedAmount
+}
+
+// GetExpiresAt returns the ExpiresAt field if it's non-nil, zero value otherwise.
+func (o *OrganizationBudget) GetExpiresAt() string {
+	if o == nil || o.ExpiresAt == nil {
+		return ""
+	}
+	return *o.ExpiresAt
+}
+
+// GetID returns the ID field.
+func (o *OrganizationBudget) GetID() string {
+	if o == nil {
+		return ""
+	}
+	return o.ID
+}
+
+// GetPreventFurtherUsage returns the PreventFurtherUsage field.
+func (o *OrganizationBudget) GetPreventFurtherUsage() bool {
+	if o == nil {
+		return false
+	}
+	return o.PreventFurtherUsage
+}
+
+// GetUser returns the User field if it's non-nil, zero value otherwise.
+func (o *OrganizationBudget) GetUser() string {
+	if o == nil || o.User == nil {
+		return ""
+	}
+	return *o.User
+}
+
+// GetAlertRecipients returns the AlertRecipients slice if it's non-nil, nil otherwise.
+func (o *OrganizationBudgetAlerting) GetAlertRecipients() []string {
+	if o == nil || o.AlertRecipients == nil {
+		return nil
+	}
+	return o.AlertRecipients
+}
+
+// GetWillAlert returns the WillAlert field.
+func (o *OrganizationBudgetAlerting) GetWillAlert() bool {
+	if o == nil {
+		return false
+	}
+	return o.WillAlert
+}
+
+// GetAlertRecipients returns the AlertRecipients slice if it's non-nil, nil otherwise.
+func (o *OrganizationBudgetAlertingRequest) GetAlertRecipients() []string {
+	if o == nil || o.AlertRecipients == nil {
+		return nil
+	}
+	return o.AlertRecipients
+}
+
+// GetWillAlert returns the WillAlert field if it's non-nil, zero value otherwise.
+func (o *OrganizationBudgetAlertingRequest) GetWillAlert() bool {
+	if o == nil || o.WillAlert == nil {
+		return false
+	}
+	return *o.WillAlert
+}
+
+// GetBudgetAlerting returns the BudgetAlerting field.
+func (o *OrganizationBudgetDetails) GetBudgetAlerting() *OrganizationBudgetAlerting {
+	if o == nil {
+		return nil
+	}
+	return o.BudgetAlerting
+}
+
+// GetBudgetAmount returns the BudgetAmount field.
+func (o *OrganizationBudgetDetails) GetBudgetAmount() int {
+	if o == nil {
+		return 0
+	}
+	return o.BudgetAmount
+}
+
+// GetBudgetEntityName returns the BudgetEntityName field.
+func (o *OrganizationBudgetDetails) GetBudgetEntityName() string {
+	if o == nil {
+		return ""
+	}
+	return o.BudgetEntityName
+}
+
+// GetBudgetProductSKU returns the BudgetProductSKU field.
+func (o *OrganizationBudgetDetails) GetBudgetProductSKU() string {
+	if o == nil {
+		return ""
+	}
+	return o.BudgetProductSKU
+}
+
+// GetBudgetScope returns the BudgetScope field.
+func (o *OrganizationBudgetDetails) GetBudgetScope() string {
+	if o == nil {
+		return ""
+	}
+	return o.BudgetScope
+}
+
+// GetBudgetType returns the BudgetType field.
+func (o *OrganizationBudgetDetails) GetBudgetType() string {
+	if o == nil {
+		return ""
+	}
+	return o.BudgetType
+}
+
+// GetConsumedAmount returns the ConsumedAmount field if it's non-nil, zero value otherwise.
+func (o *OrganizationBudgetDetails) GetConsumedAmount() float64 {
+	if o == nil || o.ConsumedAmount == nil {
+		return 0
+	}
+	return *o.ConsumedAmount
+}
+
+// GetHasNextPage returns the HasNextPage field if it's non-nil, zero value otherwise.
+func (o *OrganizationBudgetDetails) GetHasNextPage() bool {
+	if o == nil || o.HasNextPage == nil {
+		return false
+	}
+	return *o.HasNextPage
+}
+
+// GetID returns the ID field.
+func (o *OrganizationBudgetDetails) GetID() string {
+	if o == nil {
+		return ""
+	}
+	return o.ID
+}
+
+// GetPreventFurtherUsage returns the PreventFurtherUsage field.
+func (o *OrganizationBudgetDetails) GetPreventFurtherUsage() bool {
+	if o == nil {
+		return false
+	}
+	return o.PreventFurtherUsage
+}
+
+// GetUser returns the User field if it's non-nil, zero value otherwise.
+func (o *OrganizationBudgetDetails) GetUser() string {
+	if o == nil || o.User == nil {
+		return ""
+	}
+	return *o.User
+}
+
+// GetBudgets returns the Budgets slice if it's non-nil, nil otherwise.
+func (o *OrganizationBudgetList) GetBudgets() []*OrganizationBudget {
+	if o == nil || o.Budgets == nil {
+		return nil
+	}
+	return o.Budgets
+}
+
+// GetEffectiveBudget returns the EffectiveBudget field.
+func (o *OrganizationBudgetList) GetEffectiveBudget() *OrganizationEffectiveBudget {
+	if o == nil {
+		return nil
+	}
+	return o.EffectiveBudget
+}
+
+// GetHasNextPage returns the HasNextPage field if it's non-nil, zero value otherwise.
+func (o *OrganizationBudgetList) GetHasNextPage() bool {
+	if o == nil || o.HasNextPage == nil {
+		return false
+	}
+	return *o.HasNextPage
+}
+
+// GetTotalCount returns the TotalCount field if it's non-nil, zero value otherwise.
+func (o *OrganizationBudgetList) GetTotalCount() int {
+	if o == nil || o.TotalCount == nil {
+		return 0
+	}
+	return *o.TotalCount
+}
+
+// GetUser returns the User field if it's non-nil, zero value otherwise.
+func (o *OrganizationBudgetList) GetUser() string {
+	if o == nil || o.User == nil {
+		return ""
+	}
+	return *o.User
+}
+
+// GetBudget returns the Budget field.
+func (o *OrganizationBudgetResponse) GetBudget() *OrganizationBudget {
+	if o == nil {
+		return nil
+	}
+	return o.Budget
+}
+
+// GetMessage returns the Message field.
+func (o *OrganizationBudgetResponse) GetMessage() string {
+	if o == nil {
+		return ""
+	}
+	return o.Message
+}
+
+// GetUserCount returns the UserCount field.
+func (o *OrganizationBudgetThreshold) GetUserCount() int {
+	if o == nil {
+		return 0
+	}
+	return o.UserCount
+}
+
 // GetLogin returns the Login field.
 func (o *OrganizationChanges) GetLogin() *OrganizationLoginChange {
 	if o == nil {
@@ -30932,6 +31292,46 @@ func (o *OrganizationCustomRoles) GetTotalCount() int {
 		return 0
 	}
 	return *o.TotalCount
+}
+
+// GetID returns the ID field.
+func (o *OrganizationDeleteBudgetResponse) GetID() string {
+	if o == nil {
+		return ""
+	}
+	return o.ID
+}
+
+// GetMessage returns the Message field.
+func (o *OrganizationDeleteBudgetResponse) GetMessage() string {
+	if o == nil {
+		return ""
+	}
+	return o.Message
+}
+
+// GetBudgetAmount returns the BudgetAmount field.
+func (o *OrganizationEffectiveBudget) GetBudgetAmount() int {
+	if o == nil {
+		return 0
+	}
+	return o.BudgetAmount
+}
+
+// GetConsumedAmount returns the ConsumedAmount field.
+func (o *OrganizationEffectiveBudget) GetConsumedAmount() float64 {
+	if o == nil {
+		return 0
+	}
+	return o.ConsumedAmount
+}
+
+// GetID returns the ID field.
+func (o *OrganizationEffectiveBudget) GetID() string {
+	if o == nil {
+		return ""
+	}
+	return o.ID
 }
 
 // GetAction returns the Action field if it's non-nil, zero value otherwise.
@@ -51116,6 +51516,38 @@ func (u *UpdateMilestoneRequest) GetTitle() string {
 		return ""
 	}
 	return *u.Title
+}
+
+// GetBudgetAlerting returns the BudgetAlerting field.
+func (u *UpdateOrganizationBudgetRequest) GetBudgetAlerting() *OrganizationBudgetAlertingRequest {
+	if u == nil {
+		return nil
+	}
+	return u.BudgetAlerting
+}
+
+// GetBudgetAmount returns the BudgetAmount field if it's non-nil, zero value otherwise.
+func (u *UpdateOrganizationBudgetRequest) GetBudgetAmount() int {
+	if u == nil || u.BudgetAmount == nil {
+		return 0
+	}
+	return *u.BudgetAmount
+}
+
+// GetExpiresAt returns the ExpiresAt field if it's non-nil, zero value otherwise.
+func (u *UpdateOrganizationBudgetRequest) GetExpiresAt() string {
+	if u == nil || u.ExpiresAt == nil {
+		return ""
+	}
+	return *u.ExpiresAt
+}
+
+// GetPreventFurtherUsage returns the PreventFurtherUsage field if it's non-nil, zero value otherwise.
+func (u *UpdateOrganizationBudgetRequest) GetPreventFurtherUsage() bool {
+	if u == nil || u.PreventFurtherUsage == nil {
+		return false
+	}
+	return *u.PreventFurtherUsage
 }
 
 // GetAccountID returns the AccountID field if it's non-nil, zero value otherwise.
