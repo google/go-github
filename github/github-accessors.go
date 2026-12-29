@@ -14318,6 +14318,62 @@ func (c *CreateOrgInvitationRequest) GetTeamIDs() []int64 {
 	return c.TeamIDs
 }
 
+// GetCVSSVectorString returns the CVSSVectorString field if it's non-nil, zero value otherwise.
+func (c *CreatePrivateVulnerabilityReportRequest) GetCVSSVectorString() string {
+	if c == nil || c.CVSSVectorString == nil {
+		return ""
+	}
+	return *c.CVSSVectorString
+}
+
+// GetCWEIDs returns the CWEIDs slice if it's non-nil, nil otherwise.
+func (c *CreatePrivateVulnerabilityReportRequest) GetCWEIDs() []string {
+	if c == nil || c.CWEIDs == nil {
+		return nil
+	}
+	return c.CWEIDs
+}
+
+// GetDescription returns the Description field.
+func (c *CreatePrivateVulnerabilityReportRequest) GetDescription() string {
+	if c == nil {
+		return ""
+	}
+	return c.Description
+}
+
+// GetSeverity returns the Severity field if it's non-nil, zero value otherwise.
+func (c *CreatePrivateVulnerabilityReportRequest) GetSeverity() string {
+	if c == nil || c.Severity == nil {
+		return ""
+	}
+	return *c.Severity
+}
+
+// GetStartPrivateFork returns the StartPrivateFork field if it's non-nil, zero value otherwise.
+func (c *CreatePrivateVulnerabilityReportRequest) GetStartPrivateFork() bool {
+	if c == nil || c.StartPrivateFork == nil {
+		return false
+	}
+	return *c.StartPrivateFork
+}
+
+// GetSummary returns the Summary field.
+func (c *CreatePrivateVulnerabilityReportRequest) GetSummary() string {
+	if c == nil {
+		return ""
+	}
+	return c.Summary
+}
+
+// GetVulnerabilities returns the Vulnerabilities slice if it's non-nil, nil otherwise.
+func (c *CreatePrivateVulnerabilityReportRequest) GetVulnerabilities() []*RepoAdvisoryVulnerabilityRequest {
+	if c == nil || c.Vulnerabilities == nil {
+		return nil
+	}
+	return c.Vulnerabilities
+}
+
 // GetBody returns the Body field if it's non-nil, zero value otherwise.
 func (c *CreateProjectV2DraftItemRequest) GetBody() string {
 	if c == nil || c.Body == nil {
@@ -14852,6 +14908,78 @@ func (c *CreateRepositoryRequest) GetVisibility() string {
 		return ""
 	}
 	return *c.Visibility
+}
+
+// GetCredits returns the Credits slice if it's non-nil, nil otherwise.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetCredits() []*RepoAdvisoryCreditRequest {
+	if c == nil || c.Credits == nil {
+		return nil
+	}
+	return c.Credits
+}
+
+// GetCVEID returns the CVEID field if it's non-nil, zero value otherwise.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetCVEID() string {
+	if c == nil || c.CVEID == nil {
+		return ""
+	}
+	return *c.CVEID
+}
+
+// GetCVSSVectorString returns the CVSSVectorString field if it's non-nil, zero value otherwise.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetCVSSVectorString() string {
+	if c == nil || c.CVSSVectorString == nil {
+		return ""
+	}
+	return *c.CVSSVectorString
+}
+
+// GetCWEIDs returns the CWEIDs slice if it's non-nil, nil otherwise.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetCWEIDs() []string {
+	if c == nil || c.CWEIDs == nil {
+		return nil
+	}
+	return c.CWEIDs
+}
+
+// GetDescription returns the Description field.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetDescription() string {
+	if c == nil {
+		return ""
+	}
+	return c.Description
+}
+
+// GetSeverity returns the Severity field if it's non-nil, zero value otherwise.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetSeverity() string {
+	if c == nil || c.Severity == nil {
+		return ""
+	}
+	return *c.Severity
+}
+
+// GetStartPrivateFork returns the StartPrivateFork field if it's non-nil, zero value otherwise.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetStartPrivateFork() bool {
+	if c == nil || c.StartPrivateFork == nil {
+		return false
+	}
+	return *c.StartPrivateFork
+}
+
+// GetSummary returns the Summary field.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetSummary() string {
+	if c == nil {
+		return ""
+	}
+	return c.Summary
+}
+
+// GetVulnerabilities returns the Vulnerabilities slice if it's non-nil, nil otherwise.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetVulnerabilities() []*RepoAdvisoryVulnerabilityRequest {
+	if c == nil || c.Vulnerabilities == nil {
+		return nil
+	}
+	return c.Vulnerabilities
 }
 
 // GetAllowsPublicRepositories returns the AllowsPublicRepositories field if it's non-nil, zero value otherwise.
@@ -39358,6 +39486,70 @@ func (r *RepoAdvisoryCreditDetailed) GetUser() *User {
 	return r.User
 }
 
+// GetLogin returns the Login field.
+func (r *RepoAdvisoryCreditRequest) GetLogin() string {
+	if r == nil {
+		return ""
+	}
+	return r.Login
+}
+
+// GetType returns the Type field.
+func (r *RepoAdvisoryCreditRequest) GetType() string {
+	if r == nil {
+		return ""
+	}
+	return r.Type
+}
+
+// GetEcosystem returns the Ecosystem field.
+func (r *RepoAdvisoryPackageRequest) GetEcosystem() string {
+	if r == nil {
+		return ""
+	}
+	return r.Ecosystem
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (r *RepoAdvisoryPackageRequest) GetName() string {
+	if r == nil || r.Name == nil {
+		return ""
+	}
+	return *r.Name
+}
+
+// GetPackage returns the Package field.
+func (r *RepoAdvisoryVulnerabilityRequest) GetPackage() RepoAdvisoryPackageRequest {
+	if r == nil {
+		return RepoAdvisoryPackageRequest{}
+	}
+	return r.Package
+}
+
+// GetPatchedVersions returns the PatchedVersions field if it's non-nil, zero value otherwise.
+func (r *RepoAdvisoryVulnerabilityRequest) GetPatchedVersions() string {
+	if r == nil || r.PatchedVersions == nil {
+		return ""
+	}
+	return *r.PatchedVersions
+}
+
+// GetVulnerableFunctions returns the VulnerableFunctions slice if it's non-nil, nil otherwise.
+func (r *RepoAdvisoryVulnerabilityRequest) GetVulnerableFunctions() []string {
+	if r == nil || r.VulnerableFunctions == nil {
+		return nil
+	}
+	return r.VulnerableFunctions
+}
+
+// GetVulnerableVersionRange returns the VulnerableVersionRange field if it's non-nil, zero value otherwise.
+func (r *RepoAdvisoryVulnerabilityRequest) GetVulnerableVersionRange() string {
+	if r == nil || r.VulnerableVersionRange == nil {
+		return ""
+	}
+	return *r.VulnerableVersionRange
+}
+
 // GetProperties returns the Properties slice if it's non-nil, nil otherwise.
 func (r *RepoCustomPropertyValue) GetProperties() []*CustomPropertyValue {
 	if r == nil || r.Properties == nil {
@@ -51580,6 +51772,94 @@ func (u *UpdateRepositoryRequest) GetWebCommitSignoffRequired() bool {
 		return false
 	}
 	return *u.WebCommitSignoffRequired
+}
+
+// GetCollaboratingTeams returns the CollaboratingTeams slice if it's non-nil, nil otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetCollaboratingTeams() []string {
+	if u == nil || u.CollaboratingTeams == nil {
+		return nil
+	}
+	return u.CollaboratingTeams
+}
+
+// GetCollaboratingUsers returns the CollaboratingUsers slice if it's non-nil, nil otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetCollaboratingUsers() []string {
+	if u == nil || u.CollaboratingUsers == nil {
+		return nil
+	}
+	return u.CollaboratingUsers
+}
+
+// GetCredits returns the Credits slice if it's non-nil, nil otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetCredits() []*RepoAdvisoryCreditRequest {
+	if u == nil || u.Credits == nil {
+		return nil
+	}
+	return u.Credits
+}
+
+// GetCVEID returns the CVEID field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetCVEID() string {
+	if u == nil || u.CVEID == nil {
+		return ""
+	}
+	return *u.CVEID
+}
+
+// GetCVSSVectorString returns the CVSSVectorString field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetCVSSVectorString() string {
+	if u == nil || u.CVSSVectorString == nil {
+		return ""
+	}
+	return *u.CVSSVectorString
+}
+
+// GetCWEIDs returns the CWEIDs slice if it's non-nil, nil otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetCWEIDs() []string {
+	if u == nil || u.CWEIDs == nil {
+		return nil
+	}
+	return u.CWEIDs
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetDescription() string {
+	if u == nil || u.Description == nil {
+		return ""
+	}
+	return *u.Description
+}
+
+// GetSeverity returns the Severity field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetSeverity() string {
+	if u == nil || u.Severity == nil {
+		return ""
+	}
+	return *u.Severity
+}
+
+// GetState returns the State field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetState() string {
+	if u == nil || u.State == nil {
+		return ""
+	}
+	return *u.State
+}
+
+// GetSummary returns the Summary field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetSummary() string {
+	if u == nil || u.Summary == nil {
+		return ""
+	}
+	return *u.Summary
+}
+
+// GetVulnerabilities returns the Vulnerabilities slice if it's non-nil, nil otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetVulnerabilities() []*RepoAdvisoryVulnerabilityRequest {
+	if u == nil || u.Vulnerabilities == nil {
+		return nil
+	}
+	return u.Vulnerabilities
 }
 
 // GetChecks returns the Checks slice if it's non-nil, nil otherwise.

@@ -2437,9 +2437,8 @@ type AdvisoryVulnerability struct {
 	VulnerableVersionRange *string               `json:"vulnerable_version_range,omitempty"`
 	FirstPatchedVersion    *FirstPatchedVersion  `json:"first_patched_version,omitempty"`
 
-	// PatchedVersions and VulnerableFunctions are used in the following APIs:
-	// - https://docs.github.com/rest/security-advisories/repository-advisories?apiVersion=2022-11-28#list-repository-security-advisories-for-an-organization
-	// - https://docs.github.com/rest/security-advisories/repository-advisories?apiVersion=2022-11-28#list-repository-security-advisories
+	// PatchedVersions and VulnerableFunctions are used in the repository security advisory APIs:
+	// https://docs.github.com/rest/security-advisories/repository-advisories?apiVersion=2022-11-28
 	PatchedVersions     *string  `json:"patched_versions,omitempty"`
 	VulnerableFunctions []string `json:"vulnerable_functions,omitempty"`
 }
