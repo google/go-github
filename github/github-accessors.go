@@ -44462,6 +44462,22 @@ func (r *RunnerGroups) GetTotalCount() int {
 	return r.TotalCount
 }
 
+// GetLabels returns the Labels slice if it's non-nil, nil otherwise.
+func (r *RunnerLabelList) GetLabels() []*RunnerLabels {
+	if r == nil || r.Labels == nil {
+		return nil
+	}
+	return r.Labels
+}
+
+// GetTotalCount returns the TotalCount field.
+func (r *RunnerLabelList) GetTotalCount() int {
+	if r == nil {
+		return 0
+	}
+	return r.TotalCount
+}
+
 // GetID returns the ID field if it's non-nil, zero value otherwise.
 func (r *RunnerLabels) GetID() int64 {
 	if r == nil || r.ID == nil {
@@ -44484,6 +44500,14 @@ func (r *RunnerLabels) GetType() string {
 		return ""
 	}
 	return *r.Type
+}
+
+// GetLabels returns the Labels slice if it's non-nil, nil otherwise.
+func (r *RunnerLabelsRequest) GetLabels() []string {
+	if r == nil || r.Labels == nil {
+		return nil
+	}
+	return r.Labels
 }
 
 // GetRunners returns the Runners slice if it's non-nil, nil otherwise.

@@ -8,6 +8,7 @@ package github
 import (
 	"context"
 	"fmt"
+	"net/url"
 )
 
 // RunnerApplicationDownload represents a binary for the self-hosted runner application that can be downloaded.
@@ -146,6 +147,17 @@ type RunnerLabels struct {
 	ID   *int64  `json:"id,omitempty"`
 	Name *string `json:"name,omitempty"`
 	Type *string `json:"type,omitempty"`
+}
+
+// RunnerLabelList represents the labels of a self-hosted runner.
+type RunnerLabelList struct {
+	TotalCount int             `json:"total_count"`
+	Labels     []*RunnerLabels `json:"labels"`
+}
+
+// RunnerLabelsRequest represents a request to add or set the custom labels of a self-hosted runner.
+type RunnerLabelsRequest struct {
+	Labels []string `json:"labels"`
 }
 
 // Runners represents a collection of self-hosted runners for a repository.
@@ -377,4 +389,234 @@ func (s *ActionsService) RemoveOrganizationRunner(ctx context.Context, org strin
 	}
 
 	return s.client.Do(req, nil)
+}
+
+// ListRunnerLabels lists all labels for a self-hosted runner in a repository.
+//
+// GitHub API docs: https://docs.github.com/rest/actions/self-hosted-runners?apiVersion=2022-11-28#list-labels-for-a-self-hosted-runner-for-a-repository
+//
+//meta:operation GET /repos/{owner}/{repo}/actions/runners/{runner_id}/labels
+func (s *ActionsService) ListRunnerLabels(ctx context.Context, owner, repo string, runnerID int64) (*RunnerLabelList, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/actions/runners/%v/labels", owner, repo, runnerID)
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var labels *RunnerLabelList
+	resp, err := s.client.Do(req, &labels)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return labels, resp, nil
+}
+
+// AddRunnerLabels adds custom labels to a self-hosted runner in a repository.
+//
+// GitHub API docs: https://docs.github.com/rest/actions/self-hosted-runners?apiVersion=2022-11-28#add-custom-labels-to-a-self-hosted-runner-for-a-repository
+//
+//meta:operation POST /repos/{owner}/{repo}/actions/runners/{runner_id}/labels
+func (s *ActionsService) AddRunnerLabels(ctx context.Context, owner, repo string, runnerID int64, body RunnerLabelsRequest) (*RunnerLabelList, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/actions/runners/%v/labels", owner, repo, runnerID)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var labels *RunnerLabelList
+	resp, err := s.client.Do(req, &labels)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return labels, resp, nil
+}
+
+// SetRunnerLabels replaces all custom labels of a self-hosted runner in a repository.
+// An empty, non-nil slice of labels removes all custom labels.
+//
+// GitHub API docs: https://docs.github.com/rest/actions/self-hosted-runners?apiVersion=2022-11-28#set-custom-labels-for-a-self-hosted-runner-for-a-repository
+//
+//meta:operation PUT /repos/{owner}/{repo}/actions/runners/{runner_id}/labels
+func (s *ActionsService) SetRunnerLabels(ctx context.Context, owner, repo string, runnerID int64, body RunnerLabelsRequest) (*RunnerLabelList, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/actions/runners/%v/labels", owner, repo, runnerID)
+
+	req, err := s.client.NewRequest(ctx, "PUT", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var labels *RunnerLabelList
+	resp, err := s.client.Do(req, &labels)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return labels, resp, nil
+}
+
+// RemoveAllRunnerLabels removes all custom labels from a self-hosted runner in a repository.
+// It returns the remaining read-only labels.
+//
+// GitHub API docs: https://docs.github.com/rest/actions/self-hosted-runners?apiVersion=2022-11-28#remove-all-custom-labels-from-a-self-hosted-runner-for-a-repository
+//
+//meta:operation DELETE /repos/{owner}/{repo}/actions/runners/{runner_id}/labels
+func (s *ActionsService) RemoveAllRunnerLabels(ctx context.Context, owner, repo string, runnerID int64) (*RunnerLabelList, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/actions/runners/%v/labels", owner, repo, runnerID)
+
+	req, err := s.client.NewRequest(ctx, "DELETE", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var labels *RunnerLabelList
+	resp, err := s.client.Do(req, &labels)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return labels, resp, nil
+}
+
+// RemoveRunnerLabel removes a custom label from a self-hosted runner in a repository.
+// It returns the remaining labels.
+//
+// Note: the label name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
+// GitHub API docs: https://docs.github.com/rest/actions/self-hosted-runners?apiVersion=2022-11-28#remove-a-custom-label-from-a-self-hosted-runner-for-a-repository
+//
+//meta:operation DELETE /repos/{owner}/{repo}/actions/runners/{runner_id}/labels/{name}
+func (s *ActionsService) RemoveRunnerLabel(ctx context.Context, owner, repo string, runnerID int64, name string) (*RunnerLabelList, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/actions/runners/%v/labels/%v", owner, repo, runnerID, url.PathEscape(name))
+
+	req, err := s.client.NewRequest(ctx, "DELETE", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var labels *RunnerLabelList
+	resp, err := s.client.Do(req, &labels)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return labels, resp, nil
+}
+
+// ListOrganizationRunnerLabels lists all labels for a self-hosted runner in an organization.
+//
+// GitHub API docs: https://docs.github.com/rest/actions/self-hosted-runners?apiVersion=2022-11-28#list-labels-for-a-self-hosted-runner-for-an-organization
+//
+//meta:operation GET /orgs/{org}/actions/runners/{runner_id}/labels
+func (s *ActionsService) ListOrganizationRunnerLabels(ctx context.Context, org string, runnerID int64) (*RunnerLabelList, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/actions/runners/%v/labels", org, runnerID)
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var labels *RunnerLabelList
+	resp, err := s.client.Do(req, &labels)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return labels, resp, nil
+}
+
+// AddOrganizationRunnerLabels adds custom labels to a self-hosted runner in an organization.
+//
+// GitHub API docs: https://docs.github.com/rest/actions/self-hosted-runners?apiVersion=2022-11-28#add-custom-labels-to-a-self-hosted-runner-for-an-organization
+//
+//meta:operation POST /orgs/{org}/actions/runners/{runner_id}/labels
+func (s *ActionsService) AddOrganizationRunnerLabels(ctx context.Context, org string, runnerID int64, body RunnerLabelsRequest) (*RunnerLabelList, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/actions/runners/%v/labels", org, runnerID)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var labels *RunnerLabelList
+	resp, err := s.client.Do(req, &labels)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return labels, resp, nil
+}
+
+// SetOrganizationRunnerLabels replaces all custom labels of a self-hosted runner in an organization.
+// An empty, non-nil slice of labels removes all custom labels.
+//
+// GitHub API docs: https://docs.github.com/rest/actions/self-hosted-runners?apiVersion=2022-11-28#set-custom-labels-for-a-self-hosted-runner-for-an-organization
+//
+//meta:operation PUT /orgs/{org}/actions/runners/{runner_id}/labels
+func (s *ActionsService) SetOrganizationRunnerLabels(ctx context.Context, org string, runnerID int64, body RunnerLabelsRequest) (*RunnerLabelList, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/actions/runners/%v/labels", org, runnerID)
+
+	req, err := s.client.NewRequest(ctx, "PUT", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var labels *RunnerLabelList
+	resp, err := s.client.Do(req, &labels)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return labels, resp, nil
+}
+
+// RemoveAllOrganizationRunnerLabels removes all custom labels from a self-hosted runner in an organization.
+// It returns the remaining read-only labels.
+//
+// GitHub API docs: https://docs.github.com/rest/actions/self-hosted-runners?apiVersion=2022-11-28#remove-all-custom-labels-from-a-self-hosted-runner-for-an-organization
+//
+//meta:operation DELETE /orgs/{org}/actions/runners/{runner_id}/labels
+func (s *ActionsService) RemoveAllOrganizationRunnerLabels(ctx context.Context, org string, runnerID int64) (*RunnerLabelList, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/actions/runners/%v/labels", org, runnerID)
+
+	req, err := s.client.NewRequest(ctx, "DELETE", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var labels *RunnerLabelList
+	resp, err := s.client.Do(req, &labels)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return labels, resp, nil
+}
+
+// RemoveOrganizationRunnerLabel removes a custom label from a self-hosted runner in an organization.
+// It returns the remaining labels.
+//
+// Note: the label name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
+// GitHub API docs: https://docs.github.com/rest/actions/self-hosted-runners?apiVersion=2022-11-28#remove-a-custom-label-from-a-self-hosted-runner-for-an-organization
+//
+//meta:operation DELETE /orgs/{org}/actions/runners/{runner_id}/labels/{name}
+func (s *ActionsService) RemoveOrganizationRunnerLabel(ctx context.Context, org string, runnerID int64, name string) (*RunnerLabelList, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/actions/runners/%v/labels/%v", org, runnerID, url.PathEscape(name))
+
+	req, err := s.client.NewRequest(ctx, "DELETE", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var labels *RunnerLabelList
+	resp, err := s.client.Do(req, &labels)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return labels, resp, nil
 }
