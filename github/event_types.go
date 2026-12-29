@@ -1532,6 +1532,9 @@ type PullRequestEvent struct {
 	// don't include pull request events with the "synchronize" action.
 	Action      *string      `json:"action,omitempty"`
 	Assignee    *User        `json:"assignee,omitempty"`
+	Assignees   []*User      `json:"assignees,omitempty"`
+	Label       *Label       `json:"label,omitempty"`
+	Labels      []*Label     `json:"labels,omitempty"`
 	Number      *int         `json:"number,omitempty"`
 	PullRequest *PullRequest `json:"pull_request,omitempty"`
 
@@ -1547,7 +1550,6 @@ type PullRequestEvent struct {
 	Repo          *Repository   `json:"repository,omitempty"`
 	Sender        *User         `json:"sender,omitempty"`
 	Installation  *Installation `json:"installation,omitempty"`
-	Label         *Label        `json:"label,omitempty"`     // Populated in "labeled" event deliveries.
 	Milestone     *Milestone    `json:"milestone,omitempty"` // Populated in "milestoned" and "demilestoned" event deliveries.
 	Reason        *string       `json:"reason,omitempty"`    // Populated in "dequeued" event deliveries.
 

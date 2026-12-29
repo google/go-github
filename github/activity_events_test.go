@@ -473,3 +473,38 @@ func TestActivityService_EventParsePayload_installation(t *testing.T) {
 		t.Errorf("Event.ParsePayload returned %+v, want %+v", got, want)
 	}
 }
+
+func TestActivityService_EventParsePayload_pullRequestLists(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		payload string
+		want    *PullRequestEvent
+	}{
+		{
+			payload: `{"action":"unlabeled","label":{"name":"done"},"labels":[{"name":"bug"},{"name":"help wanted"}]}`,
+			want: &PullRequestEvent{
+				Action: new("unlabeled"),
+				Label:  &Label{Name: "done"},
+				Labels: []*Label{{Name: "bug"}, {Name: "help wanted"}},
+			},
+		},
+		{
+			payload: `{"action":"assigned","assignee":{"login":"octocat"},"assignees":[{"login":"hubot"},{"login":"octocat"}]}`,
+			want: &PullRequestEvent{
+				Action:    new("assigned"),
+				Assignee:  &User{Login: new("octocat")},
+				Assignees: []*User{{Login: new("hubot")}, {Login: new("octocat")}},
+			},
+		},
+	}
+	for _, tt := range tests {
+		event := &Event{Type: new("PullRequestEvent"), RawPayload: new(json.RawMessage(tt.payload))}
+		got, err := event.ParsePayload()
+		if err != nil {
+			t.Fatalf("ParsePayload returned unexpected error: %v", err)
+		}
+		if diff := cmp.Diff(tt.want, got); diff != "" {
+			t.Errorf("ParsePayload(%v) mismatch (-want +got):\n%v", tt.payload, diff)
+		}
+	}
+}
