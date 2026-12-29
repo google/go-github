@@ -417,6 +417,54 @@ func TestOrganizationsService_UpdateOrgsNetworkConfiguration(t *testing.T) {
 	})
 }
 
+func TestOrganizationsService_UpdateNetworkConfiguration_partial(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name     string
+		request  NetworkConfigurationRequest
+		wantBody string
+	}{
+		{
+			name:     "name",
+			request:  NetworkConfigurationRequest{Name: new("renamed")},
+			wantBody: `{"name":"renamed"}`,
+		},
+		{
+			name:     "compute service",
+			request:  NetworkConfigurationRequest{ComputeService: new(ComputeServiceNone)},
+			wantBody: `{"compute_service":"none"}`,
+		},
+		{
+			name:     "network settings ids",
+			request:  NetworkConfigurationRequest{NetworkSettingsIDs: []string{"56789ABDCEF1234"}},
+			wantBody: `{"network_settings_ids":["56789ABDCEF1234"]}`,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+
+			mux.HandleFunc("/orgs/o/settings/network-configurations/123456789ABCDEF", func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "PATCH")
+				testJSONBodyRaw(t, r, tc.wantBody)
+				fmt.Fprint(w, `{"id":"123456789ABCDEF"}`)
+			})
+
+			got, _, err := client.Organizations.UpdateNetworkConfiguration(t.Context(), "o", "123456789ABCDEF", tc.request)
+			if err != nil {
+				t.Fatalf("Organizations.UpdateNetworkConfiguration returned error: %v", err)
+			}
+
+			want := &NetworkConfiguration{ID: new("123456789ABCDEF")}
+			if !cmp.Equal(want, got) {
+				t.Errorf("Organizations.UpdateNetworkConfiguration mismatch (-want +got):\n%v", cmp.Diff(want, got))
+			}
+		})
+	}
+}
+
 func TestOrganizationsService_DeleteOrgsNetworkConfiguration(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)

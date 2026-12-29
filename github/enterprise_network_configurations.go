@@ -88,7 +88,7 @@ func (s *EnterpriseService) GetEnterpriseNetworkConfiguration(ctx context.Contex
 //
 //meta:operation PATCH /enterprises/{enterprise}/network-configurations/{network_configuration_id}
 func (s *EnterpriseService) UpdateEnterpriseNetworkConfiguration(ctx context.Context, enterprise, networkID string, body NetworkConfigurationRequest) (*NetworkConfiguration, *Response, error) {
-	if err := validateNetworkConfigurationRequest(body); err != nil {
+	if err := validateUpdateNetworkConfigurationRequest(body); err != nil {
 		return nil, nil, fmt.Errorf("validation failed: %w", err)
 	}
 

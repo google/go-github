@@ -297,7 +297,8 @@ func TestEnterpriseService_UpdateEnterpriseNetworkConfiguration(t *testing.T) {
 		{
 			name: "invalid network settings id",
 			request: NetworkConfigurationRequest{
-				Name: new("updated-configuration-one"),
+				Name:               new("updated-configuration-one"),
+				NetworkSettingsIDs: []string{"56789ABDCEF1234", "456789ABDCEF123"},
 			},
 			want: "validation failed: exactly one network settings id must be specified",
 		},
@@ -334,6 +335,54 @@ func TestEnterpriseService_UpdateEnterpriseNetworkConfiguration(t *testing.T) {
 		}
 		return resp, err
 	})
+}
+
+func TestEnterpriseService_UpdateEnterpriseNetworkConfiguration_partial(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name     string
+		request  NetworkConfigurationRequest
+		wantBody string
+	}{
+		{
+			name:     "name",
+			request:  NetworkConfigurationRequest{Name: new("renamed")},
+			wantBody: `{"name":"renamed"}`,
+		},
+		{
+			name:     "compute service",
+			request:  NetworkConfigurationRequest{ComputeService: new(ComputeServiceNone)},
+			wantBody: `{"compute_service":"none"}`,
+		},
+		{
+			name:     "network settings ids",
+			request:  NetworkConfigurationRequest{NetworkSettingsIDs: []string{"56789ABDCEF1234"}},
+			wantBody: `{"network_settings_ids":["56789ABDCEF1234"]}`,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			client, mux, _ := setup(t)
+
+			mux.HandleFunc("/enterprises/e/network-configurations/123456789ABCDEF", func(w http.ResponseWriter, r *http.Request) {
+				testMethod(t, r, "PATCH")
+				testJSONBodyRaw(t, r, tc.wantBody)
+				fmt.Fprint(w, `{"id":"123456789ABCDEF"}`)
+			})
+
+			got, _, err := client.Enterprise.UpdateEnterpriseNetworkConfiguration(t.Context(), "e", "123456789ABCDEF", tc.request)
+			if err != nil {
+				t.Fatalf("Enterprise.UpdateEnterpriseNetworkConfiguration returned error: %v", err)
+			}
+
+			want := &NetworkConfiguration{ID: new("123456789ABCDEF")}
+			if !cmp.Equal(want, got) {
+				t.Errorf("Enterprise.UpdateEnterpriseNetworkConfiguration mismatch (-want +got):\n%v", cmp.Diff(want, got))
+			}
+		})
+	}
 }
 
 func TestEnterpriseService_DeleteEnterpriseNetworkConfiguration(t *testing.T) {
