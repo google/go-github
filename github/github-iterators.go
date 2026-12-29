@@ -4409,8 +4409,8 @@ func (s *GistsService) ListCommitsIter(ctx context.Context, id string, opts *Lis
 }
 
 // ListForksIter returns an iterator that paginates through all results of ListForks.
-func (s *GistsService) ListForksIter(ctx context.Context, id string, opts *ListOptions) iter.Seq2[*GistFork, error] {
-	return func(yield func(*GistFork, error) bool) {
+func (s *GistsService) ListForksIter(ctx context.Context, id string, opts *ListOptions) iter.Seq2[*Gist, error] {
+	return func(yield func(*Gist, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
 		opts := opts
 		if opts == nil {
