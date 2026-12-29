@@ -1678,6 +1678,84 @@ func (s *RepositoriesService) ListRequiredStatusChecksContexts(ctx context.Conte
 	return contexts, resp, nil
 }
 
+// RequiredStatusChecksContextsRequest represents a request to add, replace or remove
+// the required status checks contexts of a protected branch.
+type RequiredStatusChecksContextsRequest struct {
+	// Contexts is the list of status check names.
+	Contexts []string `json:"contexts"`
+}
+
+// AddRequiredStatusChecksContexts adds the required status checks contexts for a given protected branch.
+// It returns all contexts that are required after the change.
+//
+// Note: the branch name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
+// GitHub API docs: https://docs.github.com/rest/branches/branch-protection?apiVersion=2022-11-28#add-status-check-contexts
+//
+//meta:operation POST /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts
+func (s *RepositoriesService) AddRequiredStatusChecksContexts(ctx context.Context, owner, repo, branch string, body RequiredStatusChecksContextsRequest) ([]string, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/branches/%v/protection/required_status_checks/contexts", owner, repo, url.PathEscape(branch))
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var newContexts []string
+	resp, err := s.client.Do(req, &newContexts)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return newContexts, resp, nil
+}
+
+// ReplaceRequiredStatusChecksContexts replaces the required status checks contexts for a given protected branch.
+//
+// Note: the branch name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
+// GitHub API docs: https://docs.github.com/rest/branches/branch-protection?apiVersion=2022-11-28#set-status-check-contexts
+//
+//meta:operation PUT /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts
+func (s *RepositoriesService) ReplaceRequiredStatusChecksContexts(ctx context.Context, owner, repo, branch string, body RequiredStatusChecksContextsRequest) ([]string, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/branches/%v/protection/required_status_checks/contexts", owner, repo, url.PathEscape(branch))
+	req, err := s.client.NewRequest(ctx, "PUT", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var newContexts []string
+	resp, err := s.client.Do(req, &newContexts)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return newContexts, resp, nil
+}
+
+// RemoveRequiredStatusChecksContexts removes the required status checks contexts for a given protected branch.
+// It returns the contexts that are still required after the change.
+//
+// Note: the branch name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
+// GitHub API docs: https://docs.github.com/rest/branches/branch-protection?apiVersion=2022-11-28#remove-status-check-contexts
+//
+//meta:operation DELETE /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts
+func (s *RepositoriesService) RemoveRequiredStatusChecksContexts(ctx context.Context, owner, repo, branch string, body RequiredStatusChecksContextsRequest) ([]string, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/branches/%v/protection/required_status_checks/contexts", owner, repo, url.PathEscape(branch))
+	req, err := s.client.NewRequest(ctx, "DELETE", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var newContexts []string
+	resp, err := s.client.Do(req, &newContexts)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return newContexts, resp, nil
+}
+
 // UpdateBranchProtection updates the protection of a given branch.
 //
 // Note: the branch name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
@@ -2077,6 +2155,48 @@ func (s *RepositoriesService) ReplaceAllTopics(ctx context.Context, owner, repo 
 	}
 
 	return t.Names, resp, nil
+}
+
+// GetBranchRestrictions gets the users, teams, and apps that have push access to a given protected branch.
+//
+// Note: Restrictions are only available for organization-owned repositories.
+//
+// Note: the branch name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
+// GitHub API docs: https://docs.github.com/rest/branches/branch-protection?apiVersion=2022-11-28#get-access-restrictions
+//
+//meta:operation GET /repos/{owner}/{repo}/branches/{branch}/protection/restrictions
+func (s *RepositoriesService) GetBranchRestrictions(ctx context.Context, owner, repo, branch string) (*BranchRestrictions, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/branches/%v/protection/restrictions", owner, repo, url.PathEscape(branch))
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var restrictions *BranchRestrictions
+	resp, err := s.client.Do(req, &restrictions)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return restrictions, resp, nil
+}
+
+// RemoveBranchRestrictions disables the restriction of who can push to a given protected branch.
+//
+// Note: the branch name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
+// GitHub API docs: https://docs.github.com/rest/branches/branch-protection?apiVersion=2022-11-28#delete-access-restrictions
+//
+//meta:operation DELETE /repos/{owner}/{repo}/branches/{branch}/protection/restrictions
+func (s *RepositoriesService) RemoveBranchRestrictions(ctx context.Context, owner, repo, branch string) (*Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/branches/%v/protection/restrictions", owner, repo, url.PathEscape(branch))
+	req, err := s.client.NewRequest(ctx, "DELETE", u, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return s.client.Do(req, nil)
 }
 
 // ListApps lists the GitHub apps that have push access to a given protected branch.

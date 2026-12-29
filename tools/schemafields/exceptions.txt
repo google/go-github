@@ -20,6 +20,9 @@
 # preserve fields previously available through the Repository request body,
 # although they are absent from the pinned repository creation request schemas.
 #
+# RequiredStatusChecksContextsRequest.Contexts is required in the object form of the body.
+# The schema also accepts a bare array, which has no properties, so the check sees it as optional.
+#
 # UpdateFileRequest.SHA is optional in the schema because the operation also creates files,
 # but it is required to update one.
 #
@@ -36,6 +39,7 @@ CreateUpdateEnvironmentRequest.Reviewers
 CreateUpdateEnvironmentRequest.WaitTimer
 IDPGroupList.Groups
 OIDCSubjectClaimCustomTemplate.UseDefault
+RequiredStatusChecksContextsRequest.Contexts
 ReviewCustomDeploymentProtectionRuleRequest.Comment
 ReviewCustomDeploymentProtectionRuleRequest.State
 UpdateFileRequest.SHA

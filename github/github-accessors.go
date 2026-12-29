@@ -43918,6 +43918,14 @@ func (r *RequiredStatusChecksChanges) GetFrom() []string {
 	return r.From
 }
 
+// GetContexts returns the Contexts slice if it's non-nil, nil otherwise.
+func (r *RequiredStatusChecksContextsRequest) GetContexts() []string {
+	if r == nil || r.Contexts == nil {
+		return nil
+	}
+	return r.Contexts
+}
+
 // GetFrom returns the From field if it's non-nil, zero value otherwise.
 func (r *RequiredStatusChecksEnforcementLevelChanges) GetFrom() string {
 	if r == nil || r.From == nil {

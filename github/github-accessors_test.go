@@ -54404,6 +54404,17 @@ func TestRequiredStatusChecksChanges_GetFrom(tt *testing.T) {
 	r.GetFrom()
 }
 
+func TestRequiredStatusChecksContextsRequest_GetContexts(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	r := &RequiredStatusChecksContextsRequest{Contexts: zeroValue}
+	r.GetContexts()
+	r = &RequiredStatusChecksContextsRequest{}
+	r.GetContexts()
+	r = nil
+	r.GetContexts()
+}
+
 func TestRequiredStatusChecksEnforcementLevelChanges_GetFrom(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
