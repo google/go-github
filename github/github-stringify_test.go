@@ -2103,6 +2103,26 @@ func TestRepository_String(t *testing.T) {
 	}
 }
 
+func TestRepositoryAdvisoryComment_String(t *testing.T) {
+	t.Parallel()
+	v := RepositoryAdvisoryComment{
+		ID:                new(int64(0)),
+		NodeID:            new(""),
+		URL:               new(""),
+		HTMLURL:           new(""),
+		Body:              new(""),
+		User:              &User{},
+		CreatedAt:         &Timestamp{},
+		UpdatedAt:         &Timestamp{},
+		AdvisoryURL:       new(""),
+		AuthorAssociation: new(""),
+	}
+	want := `github.RepositoryAdvisoryComment{ID:0, NodeID:"", URL:"", HTMLURL:"", Body:"", User:github.User{}, CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, UpdatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, AdvisoryURL:"", AuthorAssociation:""}`
+	if got := v.String(); got != want {
+		t.Errorf("RepositoryAdvisoryComment.String = %v, want %v", got, want)
+	}
+}
+
 func TestRepositoryComment_String(t *testing.T) {
 	t.Parallel()
 	v := RepositoryComment{

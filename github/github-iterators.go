@@ -8527,6 +8527,38 @@ func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoriesForOrgIter(c
 	}
 }
 
+// ListRepositorySecurityAdvisoryCommentsIter returns an iterator that paginates through all results of ListRepositorySecurityAdvisoryComments.
+func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoryCommentsIter(ctx context.Context, owner string, repo string, ghsaID string, opts *ListRepositorySecurityAdvisoryCommentsOptions) iter.Seq2[*RepositoryAdvisoryComment, error] {
+	return func(yield func(*RepositoryAdvisoryComment, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListRepositorySecurityAdvisoryCommentsOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListRepositorySecurityAdvisoryComments(ctx, owner, repo, ghsaID, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.ListOptions.Page = resp.NextPage
+		}
+	}
+}
+
 // ListByIssueIter returns an iterator that paginates through all results of ListByIssue.
 func (s *SubIssueService) ListByIssueIter(ctx context.Context, owner string, repo string, issueNumber int64, opts *ListOptions) iter.Seq2[*SubIssue, error] {
 	return func(yield func(*SubIssue, error) bool) {

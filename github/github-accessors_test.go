@@ -35008,6 +35008,17 @@ func TestListRepositorySecurityAdvisoriesOptions_GetState(tt *testing.T) {
 	l.GetState()
 }
 
+func TestListRepositorySecurityAdvisoryCommentsOptions_GetSince(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue time.Time
+	l := &ListRepositorySecurityAdvisoryCommentsOptions{Since: &zeroValue}
+	l.GetSince()
+	l = &ListRepositorySecurityAdvisoryCommentsOptions{}
+	l.GetSince()
+	l = nil
+	l.GetSince()
+}
+
 func TestListRuleSuitesOptions_GetActorName(tt *testing.T) {
 	tt.Parallel()
 	l := &ListRuleSuitesOptions{}
@@ -51324,6 +51335,121 @@ func TestRepositoryActor_GetUserViewType(tt *testing.T) {
 	r.GetUserViewType()
 	r = nil
 	r.GetUserViewType()
+}
+
+func TestRepositoryAdvisoryComment_GetAdvisoryURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RepositoryAdvisoryComment{AdvisoryURL: &zeroValue}
+	r.GetAdvisoryURL()
+	r = &RepositoryAdvisoryComment{}
+	r.GetAdvisoryURL()
+	r = nil
+	r.GetAdvisoryURL()
+}
+
+func TestRepositoryAdvisoryComment_GetAuthorAssociation(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RepositoryAdvisoryComment{AuthorAssociation: &zeroValue}
+	r.GetAuthorAssociation()
+	r = &RepositoryAdvisoryComment{}
+	r.GetAuthorAssociation()
+	r = nil
+	r.GetAuthorAssociation()
+}
+
+func TestRepositoryAdvisoryComment_GetBody(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RepositoryAdvisoryComment{Body: &zeroValue}
+	r.GetBody()
+	r = &RepositoryAdvisoryComment{}
+	r.GetBody()
+	r = nil
+	r.GetBody()
+}
+
+func TestRepositoryAdvisoryComment_GetCreatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	r := &RepositoryAdvisoryComment{CreatedAt: &zeroValue}
+	r.GetCreatedAt()
+	r = &RepositoryAdvisoryComment{}
+	r.GetCreatedAt()
+	r = nil
+	r.GetCreatedAt()
+}
+
+func TestRepositoryAdvisoryComment_GetHTMLURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RepositoryAdvisoryComment{HTMLURL: &zeroValue}
+	r.GetHTMLURL()
+	r = &RepositoryAdvisoryComment{}
+	r.GetHTMLURL()
+	r = nil
+	r.GetHTMLURL()
+}
+
+func TestRepositoryAdvisoryComment_GetID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	r := &RepositoryAdvisoryComment{ID: &zeroValue}
+	r.GetID()
+	r = &RepositoryAdvisoryComment{}
+	r.GetID()
+	r = nil
+	r.GetID()
+}
+
+func TestRepositoryAdvisoryComment_GetNodeID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RepositoryAdvisoryComment{NodeID: &zeroValue}
+	r.GetNodeID()
+	r = &RepositoryAdvisoryComment{}
+	r.GetNodeID()
+	r = nil
+	r.GetNodeID()
+}
+
+func TestRepositoryAdvisoryComment_GetUpdatedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	r := &RepositoryAdvisoryComment{UpdatedAt: &zeroValue}
+	r.GetUpdatedAt()
+	r = &RepositoryAdvisoryComment{}
+	r.GetUpdatedAt()
+	r = nil
+	r.GetUpdatedAt()
+}
+
+func TestRepositoryAdvisoryComment_GetURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RepositoryAdvisoryComment{URL: &zeroValue}
+	r.GetURL()
+	r = &RepositoryAdvisoryComment{}
+	r.GetURL()
+	r = nil
+	r.GetURL()
+}
+
+func TestRepositoryAdvisoryComment_GetUser(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryAdvisoryComment{}
+	r.GetUser()
+	r = nil
+	r.GetUser()
+}
+
+func TestRepositoryAdvisoryCommentRequest_GetBody(tt *testing.T) {
+	tt.Parallel()
+	r := &RepositoryAdvisoryCommentRequest{}
+	r.GetBody()
+	r = nil
+	r.GetBody()
 }
 
 func TestRepositoryAdvisoryEvent_GetAction(tt *testing.T) {
