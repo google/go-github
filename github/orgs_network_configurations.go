@@ -115,7 +115,7 @@ func validateUpdateNetworkConfigurationRequest(req NetworkConfigurationRequest) 
 type NetworkConfigurationRequest struct {
 	Name               *string         `json:"name,omitempty"`
 	ComputeService     *ComputeService `json:"compute_service,omitempty"`
-	NetworkSettingsIDs []string        `json:"network_settings_ids,omitempty"`
+	NetworkSettingsIDs []string        `json:"network_settings_ids,omitempty"` // Specify exactly one ID. On update, nil keeps the current value.
 }
 
 // ListNetworkConfigurations lists all hosted compute network configurations configured in an organization.
