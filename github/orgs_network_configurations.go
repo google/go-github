@@ -92,6 +92,25 @@ func validateNetworkConfigurationRequest(req NetworkConfigurationRequest) error 
 	return validateNetworkSettingsID(networkIDs)
 }
 
+// validateUpdateNetworkConfigurationRequest validates only the fields that are set,
+// because an update accepts any subset of them.
+func validateUpdateNetworkConfigurationRequest(req NetworkConfigurationRequest) error {
+	if req.Name != nil {
+		if err := validateNetworkName(*req.Name); err != nil {
+			return err
+		}
+	}
+
+	if err := validateComputeService(req.ComputeService); err != nil {
+		return err
+	}
+
+	if req.NetworkSettingsIDs != nil {
+		return validateNetworkSettingsID(req.NetworkSettingsIDs)
+	}
+	return nil
+}
+
 // NetworkConfigurationRequest represents a request to create or update a network configuration for an organization.
 type NetworkConfigurationRequest struct {
 	Name               *string         `json:"name,omitempty"`
@@ -177,7 +196,7 @@ func (s *OrganizationsService) GetNetworkConfiguration(ctx context.Context, org,
 //
 //meta:operation PATCH /orgs/{org}/settings/network-configurations/{network_configuration_id}
 func (s *OrganizationsService) UpdateNetworkConfiguration(ctx context.Context, org, networkID string, body NetworkConfigurationRequest) (*NetworkConfiguration, *Response, error) {
-	if err := validateNetworkConfigurationRequest(body); err != nil {
+	if err := validateUpdateNetworkConfigurationRequest(body); err != nil {
 		return nil, nil, fmt.Errorf("validation failed: %w", err)
 	}
 
