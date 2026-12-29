@@ -36646,6 +36646,14 @@ func (p *PullRequestEvent) GetAssignee() *User {
 	return p.Assignee
 }
 
+// GetAssignees returns the Assignees slice if it's non-nil, nil otherwise.
+func (p *PullRequestEvent) GetAssignees() []*User {
+	if p == nil || p.Assignees == nil {
+		return nil
+	}
+	return p.Assignees
+}
+
 // GetBefore returns the Before field if it's non-nil, zero value otherwise.
 func (p *PullRequestEvent) GetBefore() string {
 	if p == nil || p.Before == nil {
@@ -36684,6 +36692,14 @@ func (p *PullRequestEvent) GetLabel() *Label {
 		return nil
 	}
 	return p.Label
+}
+
+// GetLabels returns the Labels slice if it's non-nil, nil otherwise.
+func (p *PullRequestEvent) GetLabels() []*Label {
+	if p == nil || p.Labels == nil {
+		return nil
+	}
+	return p.Labels
 }
 
 // GetMilestone returns the Milestone field.

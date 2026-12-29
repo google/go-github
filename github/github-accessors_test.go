@@ -45635,6 +45635,17 @@ func TestPullRequestEvent_GetAssignee(tt *testing.T) {
 	p.GetAssignee()
 }
 
+func TestPullRequestEvent_GetAssignees(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*User{}
+	p := &PullRequestEvent{Assignees: zeroValue}
+	p.GetAssignees()
+	p = &PullRequestEvent{}
+	p.GetAssignees()
+	p = nil
+	p.GetAssignees()
+}
+
 func TestPullRequestEvent_GetBefore(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -45676,6 +45687,17 @@ func TestPullRequestEvent_GetLabel(tt *testing.T) {
 	p.GetLabel()
 	p = nil
 	p.GetLabel()
+}
+
+func TestPullRequestEvent_GetLabels(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*Label{}
+	p := &PullRequestEvent{Labels: zeroValue}
+	p.GetLabels()
+	p = &PullRequestEvent{}
+	p.GetLabels()
+	p = nil
+	p.GetLabels()
 }
 
 func TestPullRequestEvent_GetMilestone(tt *testing.T) {
