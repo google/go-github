@@ -711,19 +711,25 @@ func TestGPGKey_String(t *testing.T) {
 func TestGist_String(t *testing.T) {
 	t.Parallel()
 	v := Gist{
-		ID:          new(""),
-		Description: new(""),
-		Public:      new(false),
-		Owner:       &User{},
-		Comments:    new(0),
-		HTMLURL:     new(""),
-		GitPullURL:  new(""),
-		GitPushURL:  new(""),
-		CreatedAt:   &Timestamp{},
-		UpdatedAt:   &Timestamp{},
-		NodeID:      new(""),
+		ID:              new(""),
+		URL:             new(""),
+		ForksURL:        new(""),
+		CommitsURL:      new(""),
+		Description:     new(""),
+		Public:          new(false),
+		Owner:           &User{},
+		Truncated:       new(false),
+		Comments:        new(0),
+		CommentsEnabled: new(false),
+		CommentsURL:     new(""),
+		HTMLURL:         new(""),
+		GitPullURL:      new(""),
+		GitPushURL:      new(""),
+		CreatedAt:       &Timestamp{},
+		UpdatedAt:       &Timestamp{},
+		NodeID:          new(""),
 	}
-	want := `github.Gist{ID:"", Description:"", Public:false, Owner:github.User{}, Comments:0, HTMLURL:"", GitPullURL:"", GitPushURL:"", CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, UpdatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, NodeID:""}`
+	want := `github.Gist{ID:"", URL:"", ForksURL:"", CommitsURL:"", Description:"", Public:false, Owner:github.User{}, Truncated:false, Comments:0, CommentsEnabled:false, CommentsURL:"", HTMLURL:"", GitPullURL:"", GitPushURL:"", CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, UpdatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, NodeID:""}`
 	if got := v.String(); got != want {
 		t.Errorf("Gist.String = %v, want %v", got, want)
 	}
@@ -773,23 +779,6 @@ func TestGistFile_String(t *testing.T) {
 	want := `github.GistFile{Size:0, Filename:"", Language:"", Type:"", RawURL:"", Content:""}`
 	if got := v.String(); got != want {
 		t.Errorf("GistFile.String = %v, want %v", got, want)
-	}
-}
-
-func TestGistFork_String(t *testing.T) {
-	t.Parallel()
-	v := GistFork{
-		URL:       new(""),
-		Owner:     &User{},
-		User:      &User{},
-		ID:        new(""),
-		CreatedAt: &Timestamp{},
-		UpdatedAt: &Timestamp{},
-		NodeID:    new(""),
-	}
-	want := `github.GistFork{URL:"", Owner:github.User{}, User:github.User{}, ID:"", CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, UpdatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, NodeID:""}`
-	if got := v.String(); got != want {
-		t.Errorf("GistFork.String = %v, want %v", got, want)
 	}
 }
 

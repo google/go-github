@@ -19,18 +19,24 @@ type GistsService service
 
 // Gist represents a GitHub's gist.
 type Gist struct {
-	ID          *string                   `json:"id,omitempty"`
-	Description *string                   `json:"description,omitempty"`
-	Public      *bool                     `json:"public,omitempty"`
-	Owner       *User                     `json:"owner,omitempty"`
-	Files       map[GistFilename]GistFile `json:"files,omitempty"`
-	Comments    *int                      `json:"comments,omitempty"`
-	HTMLURL     *string                   `json:"html_url,omitempty"`
-	GitPullURL  *string                   `json:"git_pull_url,omitempty"`
-	GitPushURL  *string                   `json:"git_push_url,omitempty"`
-	CreatedAt   *Timestamp                `json:"created_at,omitempty"`
-	UpdatedAt   *Timestamp                `json:"updated_at,omitempty"`
-	NodeID      *string                   `json:"node_id,omitempty"`
+	ID              *string                   `json:"id,omitempty"`
+	URL             *string                   `json:"url,omitempty"`
+	ForksURL        *string                   `json:"forks_url,omitempty"`
+	CommitsURL      *string                   `json:"commits_url,omitempty"`
+	Description     *string                   `json:"description,omitempty"`
+	Public          *bool                     `json:"public,omitempty"`
+	Owner           *User                     `json:"owner,omitempty"`
+	Files           map[GistFilename]GistFile `json:"files,omitempty"`
+	Truncated       *bool                     `json:"truncated,omitempty"`
+	Comments        *int                      `json:"comments,omitempty"`
+	CommentsEnabled *bool                     `json:"comments_enabled,omitempty"`
+	CommentsURL     *string                   `json:"comments_url,omitempty"`
+	HTMLURL         *string                   `json:"html_url,omitempty"`
+	GitPullURL      *string                   `json:"git_pull_url,omitempty"`
+	GitPushURL      *string                   `json:"git_push_url,omitempty"`
+	CreatedAt       *Timestamp                `json:"created_at,omitempty"`
+	UpdatedAt       *Timestamp                `json:"updated_at,omitempty"`
+	NodeID          *string                   `json:"node_id,omitempty"`
 }
 
 func (g Gist) String() string {
@@ -99,23 +105,6 @@ type GistCommit struct {
 
 func (gc GistCommit) String() string {
 	return Stringify(gc)
-}
-
-// GistFork represents a fork of a gist.
-type GistFork struct {
-	URL *string `json:"url,omitempty"`
-	// Owner is the user who forked the gist.
-	Owner *User `json:"owner,omitempty"`
-	// User is null in the responses of ListForks; use Owner instead.
-	User      *User      `json:"user,omitempty"`
-	ID        *string    `json:"id,omitempty"`
-	CreatedAt *Timestamp `json:"created_at,omitempty"`
-	UpdatedAt *Timestamp `json:"updated_at,omitempty"`
-	NodeID    *string    `json:"node_id,omitempty"`
-}
-
-func (gf GistFork) String() string {
-	return Stringify(gf)
 }
 
 // GistListOptions specifies the optional parameters to the
@@ -412,7 +401,7 @@ func (s *GistsService) Fork(ctx context.Context, id string) (*Gist, *Response, e
 // GitHub API docs: https://docs.github.com/rest/gists/gists?apiVersion=2022-11-28#list-gist-forks
 //
 //meta:operation GET /gists/{gist_id}/forks
-func (s *GistsService) ListForks(ctx context.Context, id string, opts *ListOptions) ([]*GistFork, *Response, error) {
+func (s *GistsService) ListForks(ctx context.Context, id string, opts *ListOptions) ([]*Gist, *Response, error) {
 	u := fmt.Sprintf("gists/%v/forks", id)
 	u, err := addOptions(u, opts)
 	if err != nil {
@@ -424,7 +413,7 @@ func (s *GistsService) ListForks(ctx context.Context, id string, opts *ListOptio
 		return nil, nil, err
 	}
 
-	var gistForks []*GistFork
+	var gistForks []*Gist
 	resp, err := s.client.Do(req, &gistForks)
 	if err != nil {
 		return nil, resp, err

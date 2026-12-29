@@ -26399,6 +26399,39 @@ func TestGist_GetComments(tt *testing.T) {
 	g.GetComments()
 }
 
+func TestGist_GetCommentsEnabled(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	g := &Gist{CommentsEnabled: &zeroValue}
+	g.GetCommentsEnabled()
+	g = &Gist{}
+	g.GetCommentsEnabled()
+	g = nil
+	g.GetCommentsEnabled()
+}
+
+func TestGist_GetCommentsURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	g := &Gist{CommentsURL: &zeroValue}
+	g.GetCommentsURL()
+	g = &Gist{}
+	g.GetCommentsURL()
+	g = nil
+	g.GetCommentsURL()
+}
+
+func TestGist_GetCommitsURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	g := &Gist{CommitsURL: &zeroValue}
+	g.GetCommitsURL()
+	g = &Gist{}
+	g.GetCommitsURL()
+	g = nil
+	g.GetCommitsURL()
+}
+
 func TestGist_GetCreatedAt(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue Timestamp
@@ -26430,6 +26463,17 @@ func TestGist_GetFiles(tt *testing.T) {
 	g.GetFiles()
 	g = nil
 	g.GetFiles()
+}
+
+func TestGist_GetForksURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	g := &Gist{ForksURL: &zeroValue}
+	g.GetForksURL()
+	g = &Gist{}
+	g.GetForksURL()
+	g = nil
+	g.GetForksURL()
 }
 
 func TestGist_GetGitPullURL(tt *testing.T) {
@@ -26506,6 +26550,17 @@ func TestGist_GetPublic(tt *testing.T) {
 	g.GetPublic()
 }
 
+func TestGist_GetTruncated(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	g := &Gist{Truncated: &zeroValue}
+	g.GetTruncated()
+	g = &Gist{}
+	g.GetTruncated()
+	g = nil
+	g.GetTruncated()
+}
+
 func TestGist_GetUpdatedAt(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue Timestamp
@@ -26515,6 +26570,17 @@ func TestGist_GetUpdatedAt(tt *testing.T) {
 	g.GetUpdatedAt()
 	g = nil
 	g.GetUpdatedAt()
+}
+
+func TestGist_GetURL(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	g := &Gist{URL: &zeroValue}
+	g.GetURL()
+	g = &Gist{}
+	g.GetURL()
+	g = nil
+	g.GetURL()
 }
 
 func TestGistComment_GetBody(tt *testing.T) {
@@ -26693,77 +26759,6 @@ func TestGistFile_GetType(tt *testing.T) {
 	g.GetType()
 	g = nil
 	g.GetType()
-}
-
-func TestGistFork_GetCreatedAt(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue Timestamp
-	g := &GistFork{CreatedAt: &zeroValue}
-	g.GetCreatedAt()
-	g = &GistFork{}
-	g.GetCreatedAt()
-	g = nil
-	g.GetCreatedAt()
-}
-
-func TestGistFork_GetID(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	g := &GistFork{ID: &zeroValue}
-	g.GetID()
-	g = &GistFork{}
-	g.GetID()
-	g = nil
-	g.GetID()
-}
-
-func TestGistFork_GetNodeID(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	g := &GistFork{NodeID: &zeroValue}
-	g.GetNodeID()
-	g = &GistFork{}
-	g.GetNodeID()
-	g = nil
-	g.GetNodeID()
-}
-
-func TestGistFork_GetOwner(tt *testing.T) {
-	tt.Parallel()
-	g := &GistFork{}
-	g.GetOwner()
-	g = nil
-	g.GetOwner()
-}
-
-func TestGistFork_GetUpdatedAt(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue Timestamp
-	g := &GistFork{UpdatedAt: &zeroValue}
-	g.GetUpdatedAt()
-	g = &GistFork{}
-	g.GetUpdatedAt()
-	g = nil
-	g.GetUpdatedAt()
-}
-
-func TestGistFork_GetURL(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	g := &GistFork{URL: &zeroValue}
-	g.GetURL()
-	g = &GistFork{}
-	g.GetURL()
-	g = nil
-	g.GetURL()
-}
-
-func TestGistFork_GetUser(tt *testing.T) {
-	tt.Parallel()
-	g := &GistFork{}
-	g.GetUser()
-	g = nil
-	g.GetUser()
 }
 
 func TestGistListOptions_GetSince(tt *testing.T) {

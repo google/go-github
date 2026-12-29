@@ -9147,7 +9147,7 @@ func TestGistsService_ListForksIter(t *testing.T) {
 
 	iter = client.Gists.ListForksIter(t.Context(), "", nil)
 	gotItems = 0
-	iter(func(item *GistFork, err error) bool {
+	iter(func(item *Gist, err error) bool {
 		gotItems++
 		if err != nil {
 			t.Errorf("Unexpected error: %v", err)

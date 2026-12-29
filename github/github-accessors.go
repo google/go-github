@@ -21214,6 +21214,30 @@ func (g *Gist) GetComments() int {
 	return *g.Comments
 }
 
+// GetCommentsEnabled returns the CommentsEnabled field if it's non-nil, zero value otherwise.
+func (g *Gist) GetCommentsEnabled() bool {
+	if g == nil || g.CommentsEnabled == nil {
+		return false
+	}
+	return *g.CommentsEnabled
+}
+
+// GetCommentsURL returns the CommentsURL field if it's non-nil, zero value otherwise.
+func (g *Gist) GetCommentsURL() string {
+	if g == nil || g.CommentsURL == nil {
+		return ""
+	}
+	return *g.CommentsURL
+}
+
+// GetCommitsURL returns the CommitsURL field if it's non-nil, zero value otherwise.
+func (g *Gist) GetCommitsURL() string {
+	if g == nil || g.CommitsURL == nil {
+		return ""
+	}
+	return *g.CommitsURL
+}
+
 // GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
 func (g *Gist) GetCreatedAt() Timestamp {
 	if g == nil || g.CreatedAt == nil {
@@ -21236,6 +21260,14 @@ func (g *Gist) GetFiles() map[GistFilename]GistFile {
 		return map[GistFilename]GistFile{}
 	}
 	return g.Files
+}
+
+// GetForksURL returns the ForksURL field if it's non-nil, zero value otherwise.
+func (g *Gist) GetForksURL() string {
+	if g == nil || g.ForksURL == nil {
+		return ""
+	}
+	return *g.ForksURL
 }
 
 // GetGitPullURL returns the GitPullURL field if it's non-nil, zero value otherwise.
@@ -21294,12 +21326,28 @@ func (g *Gist) GetPublic() bool {
 	return *g.Public
 }
 
+// GetTruncated returns the Truncated field if it's non-nil, zero value otherwise.
+func (g *Gist) GetTruncated() bool {
+	if g == nil || g.Truncated == nil {
+		return false
+	}
+	return *g.Truncated
+}
+
 // GetUpdatedAt returns the UpdatedAt field if it's non-nil, zero value otherwise.
 func (g *Gist) GetUpdatedAt() Timestamp {
 	if g == nil || g.UpdatedAt == nil {
 		return Timestamp{}
 	}
 	return *g.UpdatedAt
+}
+
+// GetURL returns the URL field if it's non-nil, zero value otherwise.
+func (g *Gist) GetURL() string {
+	if g == nil || g.URL == nil {
+		return ""
+	}
+	return *g.URL
 }
 
 // GetBody returns the Body field if it's non-nil, zero value otherwise.
@@ -21436,62 +21484,6 @@ func (g *GistFile) GetType() string {
 		return ""
 	}
 	return *g.Type
-}
-
-// GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
-func (g *GistFork) GetCreatedAt() Timestamp {
-	if g == nil || g.CreatedAt == nil {
-		return Timestamp{}
-	}
-	return *g.CreatedAt
-}
-
-// GetID returns the ID field if it's non-nil, zero value otherwise.
-func (g *GistFork) GetID() string {
-	if g == nil || g.ID == nil {
-		return ""
-	}
-	return *g.ID
-}
-
-// GetNodeID returns the NodeID field if it's non-nil, zero value otherwise.
-func (g *GistFork) GetNodeID() string {
-	if g == nil || g.NodeID == nil {
-		return ""
-	}
-	return *g.NodeID
-}
-
-// GetOwner returns the Owner field.
-func (g *GistFork) GetOwner() *User {
-	if g == nil {
-		return nil
-	}
-	return g.Owner
-}
-
-// GetUpdatedAt returns the UpdatedAt field if it's non-nil, zero value otherwise.
-func (g *GistFork) GetUpdatedAt() Timestamp {
-	if g == nil || g.UpdatedAt == nil {
-		return Timestamp{}
-	}
-	return *g.UpdatedAt
-}
-
-// GetURL returns the URL field if it's non-nil, zero value otherwise.
-func (g *GistFork) GetURL() string {
-	if g == nil || g.URL == nil {
-		return ""
-	}
-	return *g.URL
-}
-
-// GetUser returns the User field.
-func (g *GistFork) GetUser() *User {
-	if g == nil {
-		return nil
-	}
-	return g.User
 }
 
 // GetSince returns the Since field.

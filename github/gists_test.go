@@ -713,12 +713,26 @@ func TestGistsService_ListForks(t *testing.T) {
 		testFormValues(t, r, nil)
 		fmt.Fprint(w, `
 		  [
-		    {"url": "https://api.github.com/gists/1",
-		     "owner": {"id": 1},
-		     "user": null,
-		     "id": "1",
-		     "created_at": `+refTimeStr(1136178000)+`,
-		     "updated_at": `+refTimeStr(1136178001)+`
+		    {
+		      "url": "https://api.github.com/gists/2",
+		      "forks_url": "https://api.github.com/gists/2/forks",
+		      "commits_url": "https://api.github.com/gists/2/commits",
+		      "id": "2",
+		      "node_id": "n2",
+		      "git_pull_url": "https://gist.github.com/2.git",
+		      "git_push_url": "https://gist.github.com/2.git",
+		      "html_url": "https://gist.github.com/2",
+		      "files": {"a.txt": {"filename": "a.txt", "size": 1}},
+		      "public": true,
+		      "created_at": `+refTimeStr(1136178000)+`,
+		      "updated_at": `+refTimeStr(1136178001)+`,
+		      "description": "d",
+		      "comments": 3,
+		      "user": null,
+		      "comments_enabled": true,
+		      "comments_url": "https://api.github.com/gists/2/comments",
+		      "owner": {"id": 1},
+		      "truncated": false
 		    }
 		  ]
 		`)
@@ -730,12 +744,25 @@ func TestGistsService_ListForks(t *testing.T) {
 		t.Errorf("Gists.ListForks returned error: %v", err)
 	}
 
-	want := []*GistFork{{
-		URL:       new("https://api.github.com/gists/1"),
-		ID:        new("1"),
-		Owner:     &User{ID: new(int64(1))},
-		CreatedAt: refTimestamp(1136178000),
-		UpdatedAt: refTimestamp(1136178001),
+	want := []*Gist{{
+		ID:              new("2"),
+		URL:             new("https://api.github.com/gists/2"),
+		ForksURL:        new("https://api.github.com/gists/2/forks"),
+		CommitsURL:      new("https://api.github.com/gists/2/commits"),
+		Description:     new("d"),
+		Public:          new(true),
+		Owner:           &User{ID: new(int64(1))},
+		Files:           map[GistFilename]GistFile{"a.txt": {Filename: new("a.txt"), Size: new(1)}},
+		Truncated:       new(false),
+		Comments:        new(3),
+		CommentsEnabled: new(true),
+		CommentsURL:     new("https://api.github.com/gists/2/comments"),
+		HTMLURL:         new("https://gist.github.com/2"),
+		GitPullURL:      new("https://gist.github.com/2.git"),
+		GitPushURL:      new("https://gist.github.com/2.git"),
+		CreatedAt:       refTimestamp(1136178000),
+		UpdatedAt:       refTimestamp(1136178001),
+		NodeID:          new("n2"),
 	}}
 
 	if !cmp.Equal(gistForks, want) {
@@ -775,7 +802,7 @@ func TestGistsService_ListForks_withOptions(t *testing.T) {
 		t.Errorf("Gists.ListForks returned error: %v", err)
 	}
 
-	want := []*GistFork{}
+	want := []*Gist{}
 	if !cmp.Equal(gistForks, want) {
 		t.Errorf("Gists.ListForks returned %+v, want %+v", gistForks, want)
 	}
