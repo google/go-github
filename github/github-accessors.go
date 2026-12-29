@@ -36606,6 +36606,38 @@ func (p *PullRequestCreateStackRequest) GetPullRequests() []int {
 	return p.PullRequests
 }
 
+// GetEnabled returns the Enabled field.
+func (p *PullRequestCreationCap) GetEnabled() bool {
+	if p == nil {
+		return false
+	}
+	return p.Enabled
+}
+
+// GetIncludeDrafts returns the IncludeDrafts field.
+func (p *PullRequestCreationCap) GetIncludeDrafts() bool {
+	if p == nil {
+		return false
+	}
+	return p.IncludeDrafts
+}
+
+// GetMaxOpenPullRequests returns the MaxOpenPullRequests field.
+func (p *PullRequestCreationCap) GetMaxOpenPullRequests() int {
+	if p == nil {
+		return 0
+	}
+	return p.MaxOpenPullRequests
+}
+
+// GetUsers returns the Users slice if it's non-nil, nil otherwise.
+func (p *PullRequestCreationCapBypassUsersRequest) GetUsers() []string {
+	if p == nil || p.Users == nil {
+		return nil
+	}
+	return p.Users
+}
+
 // GetEvent returns the Event field if it's non-nil, zero value otherwise.
 func (p *PullRequestDismissReviewRequest) GetEvent() string {
 	if p == nil || p.Event == nil {
@@ -51476,6 +51508,30 @@ func (u *UpdatePullRequestCommentRequest) GetBody() string {
 		return ""
 	}
 	return u.Body
+}
+
+// GetEnabled returns the Enabled field.
+func (u *UpdatePullRequestCreationCapRequest) GetEnabled() bool {
+	if u == nil {
+		return false
+	}
+	return u.Enabled
+}
+
+// GetIncludeDrafts returns the IncludeDrafts field if it's non-nil, zero value otherwise.
+func (u *UpdatePullRequestCreationCapRequest) GetIncludeDrafts() bool {
+	if u == nil || u.IncludeDrafts == nil {
+		return false
+	}
+	return *u.IncludeDrafts
+}
+
+// GetMaxOpenPullRequests returns the MaxOpenPullRequests field if it's non-nil, zero value otherwise.
+func (u *UpdatePullRequestCreationCapRequest) GetMaxOpenPullRequests() int {
+	if u == nil || u.MaxOpenPullRequests == nil {
+		return 0
+	}
+	return *u.MaxOpenPullRequests
 }
 
 // GetBypassPullRequestAllowances returns the BypassPullRequestAllowances field.

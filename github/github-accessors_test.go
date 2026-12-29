@@ -45586,6 +45586,41 @@ func TestPullRequestCreateStackRequest_GetPullRequests(tt *testing.T) {
 	p.GetPullRequests()
 }
 
+func TestPullRequestCreationCap_GetEnabled(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestCreationCap{}
+	p.GetEnabled()
+	p = nil
+	p.GetEnabled()
+}
+
+func TestPullRequestCreationCap_GetIncludeDrafts(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestCreationCap{}
+	p.GetIncludeDrafts()
+	p = nil
+	p.GetIncludeDrafts()
+}
+
+func TestPullRequestCreationCap_GetMaxOpenPullRequests(tt *testing.T) {
+	tt.Parallel()
+	p := &PullRequestCreationCap{}
+	p.GetMaxOpenPullRequests()
+	p = nil
+	p.GetMaxOpenPullRequests()
+}
+
+func TestPullRequestCreationCapBypassUsersRequest_GetUsers(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	p := &PullRequestCreationCapBypassUsersRequest{Users: zeroValue}
+	p.GetUsers()
+	p = &PullRequestCreationCapBypassUsersRequest{}
+	p.GetUsers()
+	p = nil
+	p.GetUsers()
+}
+
 func TestPullRequestDismissReviewRequest_GetEvent(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -63945,6 +63980,36 @@ func TestUpdatePullRequestCommentRequest_GetBody(tt *testing.T) {
 	u.GetBody()
 	u = nil
 	u.GetBody()
+}
+
+func TestUpdatePullRequestCreationCapRequest_GetEnabled(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdatePullRequestCreationCapRequest{}
+	u.GetEnabled()
+	u = nil
+	u.GetEnabled()
+}
+
+func TestUpdatePullRequestCreationCapRequest_GetIncludeDrafts(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdatePullRequestCreationCapRequest{IncludeDrafts: &zeroValue}
+	u.GetIncludeDrafts()
+	u = &UpdatePullRequestCreationCapRequest{}
+	u.GetIncludeDrafts()
+	u = nil
+	u.GetIncludeDrafts()
+}
+
+func TestUpdatePullRequestCreationCapRequest_GetMaxOpenPullRequests(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int
+	u := &UpdatePullRequestCreationCapRequest{MaxOpenPullRequests: &zeroValue}
+	u.GetMaxOpenPullRequests()
+	u = &UpdatePullRequestCreationCapRequest{}
+	u.GetMaxOpenPullRequests()
+	u = nil
+	u.GetMaxOpenPullRequests()
 }
 
 func TestUpdatePullRequestReviewEnforcementRequest_GetBypassPullRequestAllowances(tt *testing.T) {
