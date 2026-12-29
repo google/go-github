@@ -13902,6 +13902,46 @@ func (c *CreateIssueArtifactRequest) GetType() string {
 	return *c.Type
 }
 
+// GetDataType returns the DataType field.
+func (c *CreateIssueFieldRequest) GetDataType() string {
+	if c == nil {
+		return ""
+	}
+	return c.DataType
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (c *CreateIssueFieldRequest) GetDescription() string {
+	if c == nil || c.Description == nil {
+		return ""
+	}
+	return *c.Description
+}
+
+// GetName returns the Name field.
+func (c *CreateIssueFieldRequest) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+// GetOptions returns the Options slice if it's non-nil, nil otherwise.
+func (c *CreateIssueFieldRequest) GetOptions() []*IssueFieldOptionRequest {
+	if c == nil || c.Options == nil {
+		return nil
+	}
+	return c.Options
+}
+
+// GetVisibility returns the Visibility field if it's non-nil, zero value otherwise.
+func (c *CreateIssueFieldRequest) GetVisibility() string {
+	if c == nil || c.Visibility == nil {
+		return ""
+	}
+	return *c.Visibility
+}
+
 // GetColor returns the Color field if it's non-nil, zero value otherwise.
 func (c *CreateIssueLabelRequest) GetColor() string {
 	if c == nil || c.Color == nil {
@@ -14276,6 +14316,62 @@ func (c *CreateOrgInvitationRequest) GetTeamIDs() []int64 {
 		return nil
 	}
 	return c.TeamIDs
+}
+
+// GetCVSSVectorString returns the CVSSVectorString field if it's non-nil, zero value otherwise.
+func (c *CreatePrivateVulnerabilityReportRequest) GetCVSSVectorString() string {
+	if c == nil || c.CVSSVectorString == nil {
+		return ""
+	}
+	return *c.CVSSVectorString
+}
+
+// GetCWEIDs returns the CWEIDs slice if it's non-nil, nil otherwise.
+func (c *CreatePrivateVulnerabilityReportRequest) GetCWEIDs() []string {
+	if c == nil || c.CWEIDs == nil {
+		return nil
+	}
+	return c.CWEIDs
+}
+
+// GetDescription returns the Description field.
+func (c *CreatePrivateVulnerabilityReportRequest) GetDescription() string {
+	if c == nil {
+		return ""
+	}
+	return c.Description
+}
+
+// GetSeverity returns the Severity field if it's non-nil, zero value otherwise.
+func (c *CreatePrivateVulnerabilityReportRequest) GetSeverity() string {
+	if c == nil || c.Severity == nil {
+		return ""
+	}
+	return *c.Severity
+}
+
+// GetStartPrivateFork returns the StartPrivateFork field if it's non-nil, zero value otherwise.
+func (c *CreatePrivateVulnerabilityReportRequest) GetStartPrivateFork() bool {
+	if c == nil || c.StartPrivateFork == nil {
+		return false
+	}
+	return *c.StartPrivateFork
+}
+
+// GetSummary returns the Summary field.
+func (c *CreatePrivateVulnerabilityReportRequest) GetSummary() string {
+	if c == nil {
+		return ""
+	}
+	return c.Summary
+}
+
+// GetVulnerabilities returns the Vulnerabilities slice if it's non-nil, nil otherwise.
+func (c *CreatePrivateVulnerabilityReportRequest) GetVulnerabilities() []*RepoAdvisoryVulnerabilityRequest {
+	if c == nil || c.Vulnerabilities == nil {
+		return nil
+	}
+	return c.Vulnerabilities
 }
 
 // GetBody returns the Body field if it's non-nil, zero value otherwise.
@@ -14812,6 +14908,78 @@ func (c *CreateRepositoryRequest) GetVisibility() string {
 		return ""
 	}
 	return *c.Visibility
+}
+
+// GetCredits returns the Credits slice if it's non-nil, nil otherwise.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetCredits() []*RepoAdvisoryCreditRequest {
+	if c == nil || c.Credits == nil {
+		return nil
+	}
+	return c.Credits
+}
+
+// GetCVEID returns the CVEID field if it's non-nil, zero value otherwise.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetCVEID() string {
+	if c == nil || c.CVEID == nil {
+		return ""
+	}
+	return *c.CVEID
+}
+
+// GetCVSSVectorString returns the CVSSVectorString field if it's non-nil, zero value otherwise.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetCVSSVectorString() string {
+	if c == nil || c.CVSSVectorString == nil {
+		return ""
+	}
+	return *c.CVSSVectorString
+}
+
+// GetCWEIDs returns the CWEIDs slice if it's non-nil, nil otherwise.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetCWEIDs() []string {
+	if c == nil || c.CWEIDs == nil {
+		return nil
+	}
+	return c.CWEIDs
+}
+
+// GetDescription returns the Description field.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetDescription() string {
+	if c == nil {
+		return ""
+	}
+	return c.Description
+}
+
+// GetSeverity returns the Severity field if it's non-nil, zero value otherwise.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetSeverity() string {
+	if c == nil || c.Severity == nil {
+		return ""
+	}
+	return *c.Severity
+}
+
+// GetStartPrivateFork returns the StartPrivateFork field if it's non-nil, zero value otherwise.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetStartPrivateFork() bool {
+	if c == nil || c.StartPrivateFork == nil {
+		return false
+	}
+	return *c.StartPrivateFork
+}
+
+// GetSummary returns the Summary field.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetSummary() string {
+	if c == nil {
+		return ""
+	}
+	return c.Summary
+}
+
+// GetVulnerabilities returns the Vulnerabilities slice if it's non-nil, nil otherwise.
+func (c *CreateRepositorySecurityAdvisoryRequest) GetVulnerabilities() []*RepoAdvisoryVulnerabilityRequest {
+	if c == nil || c.Vulnerabilities == nil {
+		return nil
+	}
+	return c.Vulnerabilities
 }
 
 // GetAllowsPublicRepositories returns the AllowsPublicRepositories field if it's non-nil, zero value otherwise.
@@ -16316,6 +16484,22 @@ func (d *DependabotAlertReachability) GetVerdict() string {
 		return ""
 	}
 	return d.Verdict
+}
+
+// GetAccessibleRepositories returns the AccessibleRepositories slice if it's non-nil, nil otherwise.
+func (d *DependabotRepositoryAccess) GetAccessibleRepositories() []*Repository {
+	if d == nil || d.AccessibleRepositories == nil {
+		return nil
+	}
+	return d.AccessibleRepositories
+}
+
+// GetDefaultLevel returns the DefaultLevel field if it's non-nil, zero value otherwise.
+func (d *DependabotRepositoryAccess) GetDefaultLevel() string {
+	if d == nil || d.DefaultLevel == nil {
+		return ""
+	}
+	return *d.DefaultLevel
 }
 
 // GetClassification returns the Classification field if it's non-nil, zero value otherwise.
@@ -25140,6 +25324,174 @@ func (i *IssueEvent) GetURL() string {
 		return ""
 	}
 	return *i.URL
+}
+
+// GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
+func (i *IssueField) GetCreatedAt() Timestamp {
+	if i == nil || i.CreatedAt == nil {
+		return Timestamp{}
+	}
+	return *i.CreatedAt
+}
+
+// GetDataType returns the DataType field if it's non-nil, zero value otherwise.
+func (i *IssueField) GetDataType() string {
+	if i == nil || i.DataType == nil {
+		return ""
+	}
+	return *i.DataType
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (i *IssueField) GetDescription() string {
+	if i == nil || i.Description == nil {
+		return ""
+	}
+	return *i.Description
+}
+
+// GetID returns the ID field if it's non-nil, zero value otherwise.
+func (i *IssueField) GetID() int64 {
+	if i == nil || i.ID == nil {
+		return 0
+	}
+	return *i.ID
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (i *IssueField) GetName() string {
+	if i == nil || i.Name == nil {
+		return ""
+	}
+	return *i.Name
+}
+
+// GetNodeID returns the NodeID field if it's non-nil, zero value otherwise.
+func (i *IssueField) GetNodeID() string {
+	if i == nil || i.NodeID == nil {
+		return ""
+	}
+	return *i.NodeID
+}
+
+// GetOptions returns the Options slice if it's non-nil, nil otherwise.
+func (i *IssueField) GetOptions() []*IssueFieldOption {
+	if i == nil || i.Options == nil {
+		return nil
+	}
+	return i.Options
+}
+
+// GetUpdatedAt returns the UpdatedAt field if it's non-nil, zero value otherwise.
+func (i *IssueField) GetUpdatedAt() Timestamp {
+	if i == nil || i.UpdatedAt == nil {
+		return Timestamp{}
+	}
+	return *i.UpdatedAt
+}
+
+// GetVisibility returns the Visibility field if it's non-nil, zero value otherwise.
+func (i *IssueField) GetVisibility() string {
+	if i == nil || i.Visibility == nil {
+		return ""
+	}
+	return *i.Visibility
+}
+
+// GetColor returns the Color field if it's non-nil, zero value otherwise.
+func (i *IssueFieldOption) GetColor() string {
+	if i == nil || i.Color == nil {
+		return ""
+	}
+	return *i.Color
+}
+
+// GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
+func (i *IssueFieldOption) GetCreatedAt() Timestamp {
+	if i == nil || i.CreatedAt == nil {
+		return Timestamp{}
+	}
+	return *i.CreatedAt
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (i *IssueFieldOption) GetDescription() string {
+	if i == nil || i.Description == nil {
+		return ""
+	}
+	return *i.Description
+}
+
+// GetID returns the ID field if it's non-nil, zero value otherwise.
+func (i *IssueFieldOption) GetID() int64 {
+	if i == nil || i.ID == nil {
+		return 0
+	}
+	return *i.ID
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (i *IssueFieldOption) GetName() string {
+	if i == nil || i.Name == nil {
+		return ""
+	}
+	return *i.Name
+}
+
+// GetPriority returns the Priority field if it's non-nil, zero value otherwise.
+func (i *IssueFieldOption) GetPriority() int {
+	if i == nil || i.Priority == nil {
+		return 0
+	}
+	return *i.Priority
+}
+
+// GetUpdatedAt returns the UpdatedAt field if it's non-nil, zero value otherwise.
+func (i *IssueFieldOption) GetUpdatedAt() Timestamp {
+	if i == nil || i.UpdatedAt == nil {
+		return Timestamp{}
+	}
+	return *i.UpdatedAt
+}
+
+// GetColor returns the Color field.
+func (i *IssueFieldOptionRequest) GetColor() string {
+	if i == nil {
+		return ""
+	}
+	return i.Color
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (i *IssueFieldOptionRequest) GetDescription() string {
+	if i == nil || i.Description == nil {
+		return ""
+	}
+	return *i.Description
+}
+
+// GetID returns the ID field if it's non-nil, zero value otherwise.
+func (i *IssueFieldOptionRequest) GetID() int64 {
+	if i == nil || i.ID == nil {
+		return 0
+	}
+	return *i.ID
+}
+
+// GetName returns the Name field.
+func (i *IssueFieldOptionRequest) GetName() string {
+	if i == nil {
+		return ""
+	}
+	return i.Name
+}
+
+// GetPriority returns the Priority field.
+func (i *IssueFieldOptionRequest) GetPriority() int {
+	if i == nil {
+		return 0
+	}
+	return i.Priority
 }
 
 // GetDataType returns the DataType field.
@@ -39134,6 +39486,70 @@ func (r *RepoAdvisoryCreditDetailed) GetUser() *User {
 	return r.User
 }
 
+// GetLogin returns the Login field.
+func (r *RepoAdvisoryCreditRequest) GetLogin() string {
+	if r == nil {
+		return ""
+	}
+	return r.Login
+}
+
+// GetType returns the Type field.
+func (r *RepoAdvisoryCreditRequest) GetType() string {
+	if r == nil {
+		return ""
+	}
+	return r.Type
+}
+
+// GetEcosystem returns the Ecosystem field.
+func (r *RepoAdvisoryPackageRequest) GetEcosystem() string {
+	if r == nil {
+		return ""
+	}
+	return r.Ecosystem
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (r *RepoAdvisoryPackageRequest) GetName() string {
+	if r == nil || r.Name == nil {
+		return ""
+	}
+	return *r.Name
+}
+
+// GetPackage returns the Package field.
+func (r *RepoAdvisoryVulnerabilityRequest) GetPackage() RepoAdvisoryPackageRequest {
+	if r == nil {
+		return RepoAdvisoryPackageRequest{}
+	}
+	return r.Package
+}
+
+// GetPatchedVersions returns the PatchedVersions field if it's non-nil, zero value otherwise.
+func (r *RepoAdvisoryVulnerabilityRequest) GetPatchedVersions() string {
+	if r == nil || r.PatchedVersions == nil {
+		return ""
+	}
+	return *r.PatchedVersions
+}
+
+// GetVulnerableFunctions returns the VulnerableFunctions slice if it's non-nil, nil otherwise.
+func (r *RepoAdvisoryVulnerabilityRequest) GetVulnerableFunctions() []string {
+	if r == nil || r.VulnerableFunctions == nil {
+		return nil
+	}
+	return r.VulnerableFunctions
+}
+
+// GetVulnerableVersionRange returns the VulnerableVersionRange field if it's non-nil, zero value otherwise.
+func (r *RepoAdvisoryVulnerabilityRequest) GetVulnerableVersionRange() string {
+	if r == nil || r.VulnerableVersionRange == nil {
+		return ""
+	}
+	return *r.VulnerableVersionRange
+}
+
 // GetProperties returns the Properties slice if it's non-nil, nil otherwise.
 func (r *RepoCustomPropertyValue) GetProperties() []*CustomPropertyValue {
 	if r == nil || r.Properties == nil {
@@ -42508,6 +42924,54 @@ func (r *RepositoryRulesetUpdatedRules) GetRule() *RepositoryRule {
 		return nil
 	}
 	return r.Rule
+}
+
+// GetActor returns the Actor field.
+func (r *RepositoryRulesetVersion) GetActor() *RepositoryRulesetVersionActor {
+	if r == nil {
+		return nil
+	}
+	return r.Actor
+}
+
+// GetState returns the State field.
+func (r *RepositoryRulesetVersion) GetState() *RepositoryRuleset {
+	if r == nil {
+		return nil
+	}
+	return r.State
+}
+
+// GetUpdatedAt returns the UpdatedAt field if it's non-nil, zero value otherwise.
+func (r *RepositoryRulesetVersion) GetUpdatedAt() Timestamp {
+	if r == nil || r.UpdatedAt == nil {
+		return Timestamp{}
+	}
+	return *r.UpdatedAt
+}
+
+// GetVersionID returns the VersionID field if it's non-nil, zero value otherwise.
+func (r *RepositoryRulesetVersion) GetVersionID() int64 {
+	if r == nil || r.VersionID == nil {
+		return 0
+	}
+	return *r.VersionID
+}
+
+// GetID returns the ID field if it's non-nil, zero value otherwise.
+func (r *RepositoryRulesetVersionActor) GetID() int64 {
+	if r == nil || r.ID == nil {
+		return 0
+	}
+	return *r.ID
+}
+
+// GetType returns the Type field if it's non-nil, zero value otherwise.
+func (r *RepositoryRulesetVersionActor) GetType() string {
+	if r == nil || r.Type == nil {
+		return ""
+	}
+	return *r.Type
 }
 
 // GetCommit returns the Commit field.
@@ -46926,6 +47390,14 @@ func (s *SetCopilotCustomAgentsSourceRequest) GetOrganizationID() int64 {
 	return s.OrganizationID
 }
 
+// GetDefaultLevel returns the DefaultLevel field.
+func (s *SetDependabotRepositoryAccessDefaultLevelRequest) GetDefaultLevel() string {
+	if s == nil {
+		return ""
+	}
+	return s.DefaultLevel
+}
+
 // GetEnabled returns the Enabled field.
 func (s *SetMaintenanceStatusRequest) GetEnabled() bool {
 	if s == nil {
@@ -50110,6 +50582,22 @@ func (u *UpdateDependabotAlertRequest) GetState() string {
 	return *u.State
 }
 
+// GetRepositoryIDsToAdd returns the RepositoryIDsToAdd slice if it's non-nil, nil otherwise.
+func (u *UpdateDependabotRepositoryAccessRequest) GetRepositoryIDsToAdd() []int64 {
+	if u == nil || u.RepositoryIDsToAdd == nil {
+		return nil
+	}
+	return u.RepositoryIDsToAdd
+}
+
+// GetRepositoryIDsToRemove returns the RepositoryIDsToRemove slice if it's non-nil, nil otherwise.
+func (u *UpdateDependabotRepositoryAccessRequest) GetRepositoryIDsToRemove() []int64 {
+	if u == nil || u.RepositoryIDsToRemove == nil {
+		return nil
+	}
+	return u.RepositoryIDsToRemove
+}
+
 // GetName returns the Name field.
 func (u *UpdateDeploymentBranchPolicyRequest) GetName() string {
 	if u == nil {
@@ -50332,6 +50820,38 @@ func (u *UpdateIssueArtifactRequest) GetName() string {
 		return ""
 	}
 	return *u.Name
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (u *UpdateIssueFieldRequest) GetDescription() string {
+	if u == nil || u.Description == nil {
+		return ""
+	}
+	return *u.Description
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (u *UpdateIssueFieldRequest) GetName() string {
+	if u == nil || u.Name == nil {
+		return ""
+	}
+	return *u.Name
+}
+
+// GetOptions returns the Options slice if it's non-nil, nil otherwise.
+func (u *UpdateIssueFieldRequest) GetOptions() []*IssueFieldOptionRequest {
+	if u == nil || u.Options == nil {
+		return nil
+	}
+	return u.Options
+}
+
+// GetVisibility returns the Visibility field if it's non-nil, zero value otherwise.
+func (u *UpdateIssueFieldRequest) GetVisibility() string {
+	if u == nil || u.Visibility == nil {
+		return ""
+	}
+	return *u.Visibility
 }
 
 // GetColor returns the Color field if it's non-nil, zero value otherwise.
@@ -51302,6 +51822,94 @@ func (u *UpdateRepositoryRequest) GetWebCommitSignoffRequired() bool {
 	return *u.WebCommitSignoffRequired
 }
 
+// GetCollaboratingTeams returns the CollaboratingTeams slice if it's non-nil, nil otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetCollaboratingTeams() []string {
+	if u == nil || u.CollaboratingTeams == nil {
+		return nil
+	}
+	return u.CollaboratingTeams
+}
+
+// GetCollaboratingUsers returns the CollaboratingUsers slice if it's non-nil, nil otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetCollaboratingUsers() []string {
+	if u == nil || u.CollaboratingUsers == nil {
+		return nil
+	}
+	return u.CollaboratingUsers
+}
+
+// GetCredits returns the Credits slice if it's non-nil, nil otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetCredits() []*RepoAdvisoryCreditRequest {
+	if u == nil || u.Credits == nil {
+		return nil
+	}
+	return u.Credits
+}
+
+// GetCVEID returns the CVEID field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetCVEID() string {
+	if u == nil || u.CVEID == nil {
+		return ""
+	}
+	return *u.CVEID
+}
+
+// GetCVSSVectorString returns the CVSSVectorString field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetCVSSVectorString() string {
+	if u == nil || u.CVSSVectorString == nil {
+		return ""
+	}
+	return *u.CVSSVectorString
+}
+
+// GetCWEIDs returns the CWEIDs slice if it's non-nil, nil otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetCWEIDs() []string {
+	if u == nil || u.CWEIDs == nil {
+		return nil
+	}
+	return u.CWEIDs
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetDescription() string {
+	if u == nil || u.Description == nil {
+		return ""
+	}
+	return *u.Description
+}
+
+// GetSeverity returns the Severity field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetSeverity() string {
+	if u == nil || u.Severity == nil {
+		return ""
+	}
+	return *u.Severity
+}
+
+// GetState returns the State field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetState() string {
+	if u == nil || u.State == nil {
+		return ""
+	}
+	return *u.State
+}
+
+// GetSummary returns the Summary field if it's non-nil, zero value otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetSummary() string {
+	if u == nil || u.Summary == nil {
+		return ""
+	}
+	return *u.Summary
+}
+
+// GetVulnerabilities returns the Vulnerabilities slice if it's non-nil, nil otherwise.
+func (u *UpdateRepositorySecurityAdvisoryRequest) GetVulnerabilities() []*RepoAdvisoryVulnerabilityRequest {
+	if u == nil || u.Vulnerabilities == nil {
+		return nil
+	}
+	return u.Vulnerabilities
+}
+
 // GetChecks returns the Checks slice if it's non-nil, nil otherwise.
 func (u *UpdateRequiredStatusChecksRequest) GetChecks() []*RequiredStatusCheck {
 	if u == nil || u.Checks == nil {
@@ -51452,6 +52060,246 @@ func (u *UpdateSecretScanningPatternConfigsRequest) GetProviderPatternSettings()
 		return nil
 	}
 	return u.ProviderPatternSettings
+}
+
+// GetAdminPassword returns the AdminPassword field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetAdminPassword() string {
+	if u == nil || u.AdminPassword == nil {
+		return ""
+	}
+	return *u.AdminPassword
+}
+
+// GetAssets returns the Assets field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetAssets() string {
+	if u == nil || u.Assets == nil {
+		return ""
+	}
+	return *u.Assets
+}
+
+// GetAuthMode returns the AuthMode field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetAuthMode() string {
+	if u == nil || u.AuthMode == nil {
+		return ""
+	}
+	return *u.AuthMode
+}
+
+// GetAvatar returns the Avatar field.
+func (u *UpdateSettingsRequest) GetAvatar() *ConfigSettingsAvatar {
+	if u == nil {
+		return nil
+	}
+	return u.Avatar
+}
+
+// GetCAS returns the CAS field.
+func (u *UpdateSettingsRequest) GetCAS() *ConfigSettingsCAS {
+	if u == nil {
+		return nil
+	}
+	return u.CAS
+}
+
+// GetCollectd returns the Collectd field.
+func (u *UpdateSettingsRequest) GetCollectd() *ConfigSettingsCollectd {
+	if u == nil {
+		return nil
+	}
+	return u.Collectd
+}
+
+// GetConfigurationID returns the ConfigurationID field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetConfigurationID() int64 {
+	if u == nil || u.ConfigurationID == nil {
+		return 0
+	}
+	return *u.ConfigurationID
+}
+
+// GetConfigurationRunCount returns the ConfigurationRunCount field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetConfigurationRunCount() int {
+	if u == nil || u.ConfigurationRunCount == nil {
+		return 0
+	}
+	return *u.ConfigurationRunCount
+}
+
+// GetCustomer returns the Customer field.
+func (u *UpdateSettingsRequest) GetCustomer() *ConfigSettingsCustomer {
+	if u == nil {
+		return nil
+	}
+	return u.Customer
+}
+
+// GetExpireSessions returns the ExpireSessions field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetExpireSessions() bool {
+	if u == nil || u.ExpireSessions == nil {
+		return false
+	}
+	return *u.ExpireSessions
+}
+
+// GetGithubHostname returns the GithubHostname field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetGithubHostname() string {
+	if u == nil || u.GithubHostname == nil {
+		return ""
+	}
+	return *u.GithubHostname
+}
+
+// GetGithubOAuth returns the GithubOAuth field.
+func (u *UpdateSettingsRequest) GetGithubOAuth() *ConfigSettingsGithubOAuth {
+	if u == nil {
+		return nil
+	}
+	return u.GithubOAuth
+}
+
+// GetGithubSSL returns the GithubSSL field.
+func (u *UpdateSettingsRequest) GetGithubSSL() *ConfigSettingsGithubSSL {
+	if u == nil {
+		return nil
+	}
+	return u.GithubSSL
+}
+
+// GetHTTPProxy returns the HTTPProxy field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetHTTPProxy() string {
+	if u == nil || u.HTTPProxy == nil {
+		return ""
+	}
+	return *u.HTTPProxy
+}
+
+// GetIdenticonsHost returns the IdenticonsHost field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetIdenticonsHost() string {
+	if u == nil || u.IdenticonsHost == nil {
+		return ""
+	}
+	return *u.IdenticonsHost
+}
+
+// GetLDAP returns the LDAP field.
+func (u *UpdateSettingsRequest) GetLDAP() *ConfigSettingsLDAP {
+	if u == nil {
+		return nil
+	}
+	return u.LDAP
+}
+
+// GetLicense returns the License field.
+func (u *UpdateSettingsRequest) GetLicense() *ConfigSettingsLicenseSettings {
+	if u == nil {
+		return nil
+	}
+	return u.License
+}
+
+// GetLoadBalancer returns the LoadBalancer field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetLoadBalancer() string {
+	if u == nil || u.LoadBalancer == nil {
+		return ""
+	}
+	return *u.LoadBalancer
+}
+
+// GetMapping returns the Mapping field.
+func (u *UpdateSettingsRequest) GetMapping() *ConfigSettingsMapping {
+	if u == nil {
+		return nil
+	}
+	return u.Mapping
+}
+
+// GetNTP returns the NTP field.
+func (u *UpdateSettingsRequest) GetNTP() *ConfigSettingsNTP {
+	if u == nil {
+		return nil
+	}
+	return u.NTP
+}
+
+// GetPages returns the Pages field.
+func (u *UpdateSettingsRequest) GetPages() *ConfigSettingsPagesSettings {
+	if u == nil {
+		return nil
+	}
+	return u.Pages
+}
+
+// GetPrivateMode returns the PrivateMode field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetPrivateMode() bool {
+	if u == nil || u.PrivateMode == nil {
+		return false
+	}
+	return *u.PrivateMode
+}
+
+// GetPublicPages returns the PublicPages field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetPublicPages() bool {
+	if u == nil || u.PublicPages == nil {
+		return false
+	}
+	return *u.PublicPages
+}
+
+// GetSAML returns the SAML field.
+func (u *UpdateSettingsRequest) GetSAML() *ConfigSettingsSAML {
+	if u == nil {
+		return nil
+	}
+	return u.SAML
+}
+
+// GetSignupEnabled returns the SignupEnabled field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetSignupEnabled() bool {
+	if u == nil || u.SignupEnabled == nil {
+		return false
+	}
+	return *u.SignupEnabled
+}
+
+// GetSMTP returns the SMTP field.
+func (u *UpdateSettingsRequest) GetSMTP() *ConfigSettingsSMTP {
+	if u == nil {
+		return nil
+	}
+	return u.SMTP
+}
+
+// GetSNMP returns the SNMP field.
+func (u *UpdateSettingsRequest) GetSNMP() *ConfigSettingsSNMP {
+	if u == nil {
+		return nil
+	}
+	return u.SNMP
+}
+
+// GetSubdomainIsolation returns the SubdomainIsolation field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetSubdomainIsolation() bool {
+	if u == nil || u.SubdomainIsolation == nil {
+		return false
+	}
+	return *u.SubdomainIsolation
+}
+
+// GetSyslog returns the Syslog field.
+func (u *UpdateSettingsRequest) GetSyslog() *ConfigSettingsSyslog {
+	if u == nil {
+		return nil
+	}
+	return u.Syslog
+}
+
+// GetTimezone returns the Timezone field if it's non-nil, zero value otherwise.
+func (u *UpdateSettingsRequest) GetTimezone() string {
+	if u == nil || u.Timezone == nil {
+		return ""
+	}
+	return *u.Timezone
 }
 
 // GetLDAPDN returns the LDAPDN field.
