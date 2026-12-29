@@ -54119,6 +54119,36 @@ func TestReviewPersonalAccessTokenRequestOptions_GetReason(tt *testing.T) {
 	r.GetReason()
 }
 
+func TestReviewPersonalAccessTokenRequestsInBulkRequest_GetAction(tt *testing.T) {
+	tt.Parallel()
+	r := &ReviewPersonalAccessTokenRequestsInBulkRequest{}
+	r.GetAction()
+	r = nil
+	r.GetAction()
+}
+
+func TestReviewPersonalAccessTokenRequestsInBulkRequest_GetPatRequestIDs(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []int64{}
+	r := &ReviewPersonalAccessTokenRequestsInBulkRequest{PatRequestIDs: zeroValue}
+	r.GetPatRequestIDs()
+	r = &ReviewPersonalAccessTokenRequestsInBulkRequest{}
+	r.GetPatRequestIDs()
+	r = nil
+	r.GetPatRequestIDs()
+}
+
+func TestReviewPersonalAccessTokenRequestsInBulkRequest_GetReason(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &ReviewPersonalAccessTokenRequestsInBulkRequest{Reason: &zeroValue}
+	r.GetReason()
+	r = &ReviewPersonalAccessTokenRequestsInBulkRequest{}
+	r.GetReason()
+	r = nil
+	r.GetReason()
+}
+
 func TestRule_GetDescription(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -63675,6 +63705,33 @@ func TestUpdatePagesRequest_GetSource(tt *testing.T) {
 	u.GetSource()
 	u = nil
 	u.GetSource()
+}
+
+func TestUpdatePersonalAccessTokenRequest_GetAction(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdatePersonalAccessTokenRequest{}
+	u.GetAction()
+	u = nil
+	u.GetAction()
+}
+
+func TestUpdatePersonalAccessTokensRequest_GetAction(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdatePersonalAccessTokensRequest{}
+	u.GetAction()
+	u = nil
+	u.GetAction()
+}
+
+func TestUpdatePersonalAccessTokensRequest_GetPatIDs(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []int64{}
+	u := &UpdatePersonalAccessTokensRequest{PatIDs: zeroValue}
+	u.GetPatIDs()
+	u = &UpdatePersonalAccessTokensRequest{}
+	u.GetPatIDs()
+	u = nil
+	u.GetPatIDs()
 }
 
 func TestUpdatePreReceiveHookRequest_GetEnforcement(tt *testing.T) {

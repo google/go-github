@@ -387,3 +387,176 @@ func TestOrganizationsService_ReviewPersonalAccessTokenRequest(t *testing.T) {
 		return client.Organizations.ReviewPersonalAccessTokenRequest(ctx, "o", 1, input)
 	})
 }
+
+func TestOrganizationsService_ReviewPersonalAccessTokenRequestsInBulk(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := ReviewPersonalAccessTokenRequestsInBulkRequest{
+		PatRequestIDs: []int64{42, 73},
+		Action:        "deny",
+		Reason:        new("Too broad"),
+	}
+
+	mux.HandleFunc("/orgs/o/personal-access-token-requests", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{"pat_request_ids": [42, 73], "action": "deny", "reason": "Too broad"}`)
+		w.WriteHeader(http.StatusAccepted)
+		fmt.Fprint(w, `{}`)
+	})
+
+	ctx := t.Context()
+	_, err := client.Organizations.ReviewPersonalAccessTokenRequestsInBulk(ctx, "o", input)
+	if err != nil {
+		t.Errorf("Organizations.ReviewPersonalAccessTokenRequestsInBulk returned error: %v", err)
+	}
+
+	const methodName = "ReviewPersonalAccessTokenRequestsInBulk"
+	testBadOptions(t, methodName, func() (err error) {
+		_, err = client.Organizations.ReviewPersonalAccessTokenRequestsInBulk(ctx, "\n", input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		return client.Organizations.ReviewPersonalAccessTokenRequestsInBulk(ctx, "o", input)
+	})
+}
+
+func TestOrganizationsService_ListPersonalAccessTokenRequestRepositories(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/orgs/o/personal-access-token-requests/42/repositories", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		testFormValues(t, r, values{"page": "2", "per_page": "35"})
+		fmt.Fprint(w, `[{"id": 1296269, "name": "Hello-World", "private": true}]`)
+	})
+
+	ctx := t.Context()
+	repos, _, err := client.Organizations.ListPersonalAccessTokenRequestRepositories(ctx, "o", 42, &ListOptions{Page: 2, PerPage: 35})
+	if err != nil {
+		t.Errorf("Organizations.ListPersonalAccessTokenRequestRepositories returned error: %v", err)
+	}
+
+	want := []*Repository{{ID: new(int64(1296269)), Name: new("Hello-World"), Private: new(true)}}
+	if diff := cmp.Diff(want, repos); diff != "" {
+		t.Errorf("Organizations.ListPersonalAccessTokenRequestRepositories mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "ListPersonalAccessTokenRequestRepositories"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Organizations.ListPersonalAccessTokenRequestRepositories(ctx, "\n", 42, nil)
+		return err
+	})
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Organizations.ListPersonalAccessTokenRequestRepositories(ctx, "\n", 42, &ListOptions{Page: 1})
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Organizations.ListPersonalAccessTokenRequestRepositories(ctx, "o", 42, &ListOptions{Page: 2, PerPage: 35})
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestOrganizationsService_UpdatePersonalAccessTokens(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := UpdatePersonalAccessTokensRequest{Action: "revoke", PatIDs: []int64{1296269, 1296280}}
+
+	mux.HandleFunc("/orgs/o/personal-access-tokens", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{"action": "revoke", "pat_ids": [1296269, 1296280]}`)
+		w.WriteHeader(http.StatusAccepted)
+		fmt.Fprint(w, `{}`)
+	})
+
+	ctx := t.Context()
+	_, err := client.Organizations.UpdatePersonalAccessTokens(ctx, "o", input)
+	if err != nil {
+		t.Errorf("Organizations.UpdatePersonalAccessTokens returned error: %v", err)
+	}
+
+	const methodName = "UpdatePersonalAccessTokens"
+	testBadOptions(t, methodName, func() (err error) {
+		_, err = client.Organizations.UpdatePersonalAccessTokens(ctx, "\n", input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		return client.Organizations.UpdatePersonalAccessTokens(ctx, "o", input)
+	})
+}
+
+func TestOrganizationsService_UpdatePersonalAccessToken(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := UpdatePersonalAccessTokenRequest{Action: "revoke"}
+
+	mux.HandleFunc("/orgs/o/personal-access-tokens/42", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{"action": "revoke"}`)
+		w.WriteHeader(http.StatusNoContent)
+	})
+
+	ctx := t.Context()
+	_, err := client.Organizations.UpdatePersonalAccessToken(ctx, "o", 42, input)
+	if err != nil {
+		t.Errorf("Organizations.UpdatePersonalAccessToken returned error: %v", err)
+	}
+
+	const methodName = "UpdatePersonalAccessToken"
+	testBadOptions(t, methodName, func() (err error) {
+		_, err = client.Organizations.UpdatePersonalAccessToken(ctx, "\n", 42, input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		return client.Organizations.UpdatePersonalAccessToken(ctx, "o", 42, input)
+	})
+}
+
+func TestOrganizationsService_ListPersonalAccessTokenRepositories(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/orgs/o/personal-access-tokens/42/repositories", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		testFormValues(t, r, values{"page": "2", "per_page": "35"})
+		fmt.Fprint(w, `[{"id": 1296269, "name": "Hello-World", "private": true}]`)
+	})
+
+	ctx := t.Context()
+	repos, _, err := client.Organizations.ListPersonalAccessTokenRepositories(ctx, "o", 42, &ListOptions{Page: 2, PerPage: 35})
+	if err != nil {
+		t.Errorf("Organizations.ListPersonalAccessTokenRepositories returned error: %v", err)
+	}
+
+	want := []*Repository{{ID: new(int64(1296269)), Name: new("Hello-World"), Private: new(true)}}
+	if diff := cmp.Diff(want, repos); diff != "" {
+		t.Errorf("Organizations.ListPersonalAccessTokenRepositories mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "ListPersonalAccessTokenRepositories"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Organizations.ListPersonalAccessTokenRepositories(ctx, "\n", 42, nil)
+		return err
+	})
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Organizations.ListPersonalAccessTokenRepositories(ctx, "\n", 42, &ListOptions{Page: 1})
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Organizations.ListPersonalAccessTokenRepositories(ctx, "o", 42, &ListOptions{Page: 2, PerPage: 35})
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
