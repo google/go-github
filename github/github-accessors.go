@@ -16558,6 +16558,22 @@ func (d *DependabotAlertReachability) GetVerdict() string {
 	return d.Verdict
 }
 
+// GetJobs returns the Jobs slice if it's non-nil, nil otherwise.
+func (d *DependabotMultiEcosystemGroupUpdate) GetJobs() []*DependabotUpdateJob {
+	if d == nil || d.Jobs == nil {
+		return nil
+	}
+	return d.Jobs
+}
+
+// GetMultiEcosystemGroup returns the MultiEcosystemGroup field if it's non-nil, zero value otherwise.
+func (d *DependabotMultiEcosystemGroupUpdate) GetMultiEcosystemGroup() string {
+	if d == nil || d.MultiEcosystemGroup == nil {
+		return ""
+	}
+	return *d.MultiEcosystemGroup
+}
+
 // GetAccessibleRepositories returns the AccessibleRepositories slice if it's non-nil, nil otherwise.
 func (d *DependabotRepositoryAccess) GetAccessibleRepositories() []*Repository {
 	if d == nil || d.AccessibleRepositories == nil {
@@ -16708,6 +16724,118 @@ func (d *DependabotSecurityUpdates) GetStatus() string {
 		return ""
 	}
 	return *d.Status
+}
+
+// GetDirectories returns the Directories slice if it's non-nil, nil otherwise.
+func (d *DependabotUpdateJob) GetDirectories() []string {
+	if d == nil || d.Directories == nil {
+		return nil
+	}
+	return d.Directories
+}
+
+// GetErrors returns the Errors slice if it's non-nil, nil otherwise.
+func (d *DependabotUpdateJob) GetErrors() []*DependabotUpdateJobError {
+	if d == nil || d.Errors == nil {
+		return nil
+	}
+	return d.Errors
+}
+
+// GetFinishedAt returns the FinishedAt field if it's non-nil, zero value otherwise.
+func (d *DependabotUpdateJob) GetFinishedAt() Timestamp {
+	if d == nil || d.FinishedAt == nil {
+		return Timestamp{}
+	}
+	return *d.FinishedAt
+}
+
+// GetHTMLURL returns the HTMLURL field if it's non-nil, zero value otherwise.
+func (d *DependabotUpdateJob) GetHTMLURL() string {
+	if d == nil || d.HTMLURL == nil {
+		return ""
+	}
+	return *d.HTMLURL
+}
+
+// GetJobID returns the JobID field if it's non-nil, zero value otherwise.
+func (d *DependabotUpdateJob) GetJobID() int64 {
+	if d == nil || d.JobID == nil {
+		return 0
+	}
+	return *d.JobID
+}
+
+// GetMultiEcosystemGroup returns the MultiEcosystemGroup field if it's non-nil, zero value otherwise.
+func (d *DependabotUpdateJob) GetMultiEcosystemGroup() string {
+	if d == nil || d.MultiEcosystemGroup == nil {
+		return ""
+	}
+	return *d.MultiEcosystemGroup
+}
+
+// GetPackageEcosystem returns the PackageEcosystem field if it's non-nil, zero value otherwise.
+func (d *DependabotUpdateJob) GetPackageEcosystem() string {
+	if d == nil || d.PackageEcosystem == nil {
+		return ""
+	}
+	return *d.PackageEcosystem
+}
+
+// GetPullRequests returns the PullRequests slice if it's non-nil, nil otherwise.
+func (d *DependabotUpdateJob) GetPullRequests() []int {
+	if d == nil || d.PullRequests == nil {
+		return nil
+	}
+	return d.PullRequests
+}
+
+// GetStatus returns the Status field if it's non-nil, zero value otherwise.
+func (d *DependabotUpdateJob) GetStatus() string {
+	if d == nil || d.Status == nil {
+		return ""
+	}
+	return *d.Status
+}
+
+// GetTargetBranch returns the TargetBranch field if it's non-nil, zero value otherwise.
+func (d *DependabotUpdateJob) GetTargetBranch() string {
+	if d == nil || d.TargetBranch == nil {
+		return ""
+	}
+	return *d.TargetBranch
+}
+
+// GetTrigger returns the Trigger field if it's non-nil, zero value otherwise.
+func (d *DependabotUpdateJob) GetTrigger() string {
+	if d == nil || d.Trigger == nil {
+		return ""
+	}
+	return *d.Trigger
+}
+
+// GetUpdateConfigID returns the UpdateConfigID field if it's non-nil, zero value otherwise.
+func (d *DependabotUpdateJob) GetUpdateConfigID() int64 {
+	if d == nil || d.UpdateConfigID == nil {
+		return 0
+	}
+	return *d.UpdateConfigID
+}
+
+// GetMessage returns the Message field if it's non-nil, zero value otherwise.
+func (d *DependabotUpdateJobError) GetMessage() string {
+	if d == nil || d.Message == nil {
+		return ""
+	}
+	return *d.Message
+}
+
+// GetType returns the Type field if it's non-nil, zero value otherwise.
+func (d *DependabotUpdateJobError) GetType() string {
+	if d == nil || d.Type == nil {
+		return ""
+	}
+	return *d.Type
 }
 
 // GetManifestPath returns the ManifestPath field if it's non-nil, zero value otherwise.
@@ -50372,6 +50500,30 @@ func (t *TreeEntry) GetURL() string {
 		return ""
 	}
 	return *t.URL
+}
+
+// GetDirectory returns the Directory field.
+func (t *TriggerDependabotVersionUpdateRequest) GetDirectory() string {
+	if t == nil {
+		return ""
+	}
+	return t.Directory
+}
+
+// GetPackageEcosystem returns the PackageEcosystem field.
+func (t *TriggerDependabotVersionUpdateRequest) GetPackageEcosystem() string {
+	if t == nil {
+		return ""
+	}
+	return t.PackageEcosystem
+}
+
+// GetTargetBranch returns the TargetBranch field if it's non-nil, zero value otherwise.
+func (t *TriggerDependabotVersionUpdateRequest) GetTargetBranch() string {
+	if t == nil || t.TargetBranch == nil {
+		return ""
+	}
+	return *t.TargetBranch
 }
 
 // GetReason returns the Reason field if it's non-nil, zero value otherwise.
