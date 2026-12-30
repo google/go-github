@@ -14390,6 +14390,46 @@ func (c *CreateOrgInvitationRequest) GetTeamIDs() []int64 {
 	return c.TeamIDs
 }
 
+// GetArtifactID returns the ArtifactID field if it's non-nil, zero value otherwise.
+func (c *CreatePagesDeploymentRequest) GetArtifactID() int64 {
+	if c == nil || c.ArtifactID == nil {
+		return 0
+	}
+	return *c.ArtifactID
+}
+
+// GetArtifactURL returns the ArtifactURL field if it's non-nil, zero value otherwise.
+func (c *CreatePagesDeploymentRequest) GetArtifactURL() string {
+	if c == nil || c.ArtifactURL == nil {
+		return ""
+	}
+	return *c.ArtifactURL
+}
+
+// GetEnvironment returns the Environment field if it's non-nil, zero value otherwise.
+func (c *CreatePagesDeploymentRequest) GetEnvironment() string {
+	if c == nil || c.Environment == nil {
+		return ""
+	}
+	return *c.Environment
+}
+
+// GetOIDCToken returns the OIDCToken field.
+func (c *CreatePagesDeploymentRequest) GetOIDCToken() string {
+	if c == nil {
+		return ""
+	}
+	return c.OIDCToken
+}
+
+// GetPagesBuildVersion returns the PagesBuildVersion field.
+func (c *CreatePagesDeploymentRequest) GetPagesBuildVersion() string {
+	if c == nil {
+		return ""
+	}
+	return c.PagesBuildVersion
+}
+
 // GetCVSSVectorString returns the CVSSVectorString field if it's non-nil, zero value otherwise.
 func (c *CreatePrivateVulnerabilityReportRequest) GetCVSSVectorString() string {
 	if c == nil || c.CVSSVectorString == nil {
@@ -33156,6 +33196,46 @@ func (p *PagesBuild) GetURL() string {
 		return ""
 	}
 	return *p.URL
+}
+
+// GetID returns the ID field.
+func (p *PagesDeployment) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+// GetPageURL returns the PageURL field.
+func (p *PagesDeployment) GetPageURL() string {
+	if p == nil {
+		return ""
+	}
+	return p.PageURL
+}
+
+// GetPreviewURL returns the PreviewURL field if it's non-nil, zero value otherwise.
+func (p *PagesDeployment) GetPreviewURL() string {
+	if p == nil || p.PreviewURL == nil {
+		return ""
+	}
+	return *p.PreviewURL
+}
+
+// GetStatusURL returns the StatusURL field.
+func (p *PagesDeployment) GetStatusURL() string {
+	if p == nil {
+		return ""
+	}
+	return p.StatusURL
+}
+
+// GetStatus returns the Status field if it's non-nil, zero value otherwise.
+func (p *PagesDeploymentStatus) GetStatus() string {
+	if p == nil || p.Status == nil {
+		return ""
+	}
+	return *p.Status
 }
 
 // GetCAAError returns the CAAError field if it's non-nil, zero value otherwise.
