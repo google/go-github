@@ -91,6 +91,8 @@ func (s *DependabotService) TriggerVersionUpdate(ctx context.Context, owner, rep
 
 // TriggerMultiEcosystemGroupUpdate triggers Dependabot version update jobs for a multi-ecosystem group.
 //
+// Note: the group name is URL path escaped for you. See: https://pkg.go.dev/net/url#PathEscape .
+//
 // GitHub API docs: https://docs.github.com/rest/dependabot/updates?apiVersion=2022-11-28#trigger-dependabot-version-updates-for-a-multi-ecosystem-group
 //
 //meta:operation POST /repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}
