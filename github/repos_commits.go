@@ -106,6 +106,9 @@ type CommitsListOptions struct {
 	// Author of by which to filter Commits.
 	Author string `url:"author,omitempty"`
 
+	// Committer by which to filter Commits. Can be a GitHub username or an email address.
+	Committer string `url:"committer,omitempty"`
+
 	// Since when should Commits be included in the response.
 	Since time.Time `url:"since,omitempty"`
 
