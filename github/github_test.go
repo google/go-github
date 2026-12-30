@@ -2226,6 +2226,20 @@ func TestResponse_SinceWithPage(t *testing.T) {
 	}
 }
 
+func TestResponse_commasInLinkTargets(t *testing.T) {
+	t.Parallel()
+	r := &http.Response{Header: make(http.Header)}
+	r.Header.Add("Link", `<https://api.github.com/repos/o/r/issues?labels=bug,help&page=3>; rel="next", <https://api.github.com/repos/o/r/issues?labels=bug,help&page=5>; rel="last"`)
+
+	response := newResponse(r)
+	if got, want := response.NextPage, 3; got != want {
+		t.Errorf("response.NextPage: %v, want %v", got, want)
+	}
+	if got, want := response.LastPage, 5; got != want {
+		t.Errorf("response.LastPage: %v, want %v", got, want)
+	}
+}
+
 func TestResponse_multipleLinkHeaders(t *testing.T) {
 	t.Parallel()
 	r := &http.Response{Header: make(http.Header)}

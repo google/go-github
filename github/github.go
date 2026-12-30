@@ -1234,11 +1234,32 @@ func newResponse(r *http.Response) *Response {
 	return response
 }
 
+// cutLink splits a Link header at the first comma outside a URI reference.
+// A target can itself contain commas, for example in an issue labels filter.
+func cutLink(header string) (link, rest string) {
+	inTarget := false
+	for i, c := range header {
+		switch c {
+		case '<':
+			inTarget = true
+		case '>':
+			inTarget = false
+		case ',':
+			if !inTarget {
+				return header[:i], header[i+1:]
+			}
+		}
+	}
+	return header, ""
+}
+
 // populatePageValues parses the HTTP Link response headers and populates the
 // various pagination link values in the Response.
 func (r *Response) populatePageValues() {
-	if links, ok := r.Response.Header["Link"]; ok && len(links) > 0 {
-		for link := range strings.SplitSeq(strings.Join(links, ","), ",") {
+	for _, header := range r.Response.Header["Link"] {
+		for header != "" {
+			var link string
+			link, header = cutLink(header)
 			segments := strings.Split(strings.TrimSpace(link), ";")
 
 			// link must at least have href and rel
