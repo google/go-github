@@ -10350,6 +10350,14 @@ func TestCommitsListOptions_GetAuthor(tt *testing.T) {
 	c.GetAuthor()
 }
 
+func TestCommitsListOptions_GetCommitter(tt *testing.T) {
+	tt.Parallel()
+	c := &CommitsListOptions{}
+	c.GetCommitter()
+	c = nil
+	c.GetCommitter()
+}
+
 func TestCommitsListOptions_GetPath(tt *testing.T) {
 	tt.Parallel()
 	c := &CommitsListOptions{}

@@ -26,21 +26,23 @@ func TestRepositoriesService_ListCommits(t *testing.T) {
 		testMethod(t, r, "GET")
 		testFormValues(t, r,
 			values{
-				"sha":    "s",
-				"path":   "p",
-				"author": "a",
-				"since":  referenceTimeRaw,
-				"until":  "2007-03-04T15:04:05Z",
+				"sha":       "s",
+				"path":      "p",
+				"author":    "a",
+				"committer": "c",
+				"since":     referenceTimeRaw,
+				"until":     "2007-03-04T15:04:05Z",
 			})
 		fmt.Fprint(w, `[{"sha": "s"}]`)
 	})
 
 	opt := &CommitsListOptions{
-		SHA:    "s",
-		Path:   "p",
-		Author: "a",
-		Since:  referenceTime,
-		Until:  time.Date(2007, time.March, 4, 15, 4, 5, 0, time.UTC),
+		SHA:       "s",
+		Path:      "p",
+		Author:    "a",
+		Committer: "c",
+		Since:     referenceTime,
+		Until:     time.Date(2007, time.March, 4, 15, 4, 5, 0, time.UTC),
 	}
 	ctx := t.Context()
 	commits, _, err := client.Repositories.ListCommits(ctx, "o", "r", opt)

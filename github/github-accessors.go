@@ -8222,6 +8222,14 @@ func (c *CommitsListOptions) GetAuthor() string {
 	return c.Author
 }
 
+// GetCommitter returns the Committer field.
+func (c *CommitsListOptions) GetCommitter() string {
+	if c == nil {
+		return ""
+	}
+	return c.Committer
+}
+
 // GetPath returns the Path field.
 func (c *CommitsListOptions) GetPath() string {
 	if c == nil {
