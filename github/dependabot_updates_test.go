@@ -52,16 +52,16 @@ func TestDependabotService_TriggerVersionUpdate(t *testing.T) {
 	}
 
 	want := &DependabotUpdateJob{
-		JobID:            new(int64(9001)),
-		UpdateConfigID:   new(int64(42)),
-		Status:           new("queued"),
-		Trigger:          new("api"),
+		JobID:            9001,
+		UpdateConfigID:   42,
+		Status:           "queued",
+		Trigger:          "api",
 		PackageEcosystem: new("npm"),
 		Directories:      []string{"/"},
-		TargetBranch:     new("main"),
+		TargetBranch:     "main",
 		PullRequests:     []int{},
 		Errors:           []*DependabotUpdateJobError{},
-		HTMLURL:          new("https://github.com/o/r/network/updates/9001"),
+		HTMLURL:          "https://github.com/o/r/network/updates/9001",
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("Dependabot.TriggerVersionUpdate mismatch (-want +got):\n%v", diff)
@@ -99,16 +99,16 @@ func TestDependabotService_TriggerVersionUpdate_Accepted(t *testing.T) {
 
 	ctx := t.Context()
 	got, resp, err := client.Dependabot.TriggerVersionUpdate(ctx, "o", "r", input)
-	if _, ok := errors.AsType[*AcceptedError](err); !ok {
-		t.Fatalf("Dependabot.TriggerVersionUpdate error = %v, want *AcceptedError", err)
+	if err != nil {
+		t.Fatalf("Dependabot.TriggerVersionUpdate returned error: %v", err)
 	}
 	if resp.StatusCode != http.StatusAccepted {
 		t.Errorf("Dependabot.TriggerVersionUpdate status = %v, want %v", resp.StatusCode, http.StatusAccepted)
 	}
 
 	want := &DependabotUpdateJob{
-		JobID:  new(int64(9002)),
-		Status: new("queued"),
+		JobID:  9002,
+		Status: "queued",
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("Dependabot.TriggerVersionUpdate mismatch (-want +got):\n%v", diff)
@@ -131,7 +131,10 @@ func TestDependabotService_TriggerVersionUpdate_AcceptedInvalidJSON(t *testing.T
 	})
 
 	ctx := t.Context()
-	_, _, err := client.Dependabot.TriggerVersionUpdate(ctx, "o", "r", input)
+	got, _, err := client.Dependabot.TriggerVersionUpdate(ctx, "o", "r", input)
+	if got != nil {
+		t.Errorf("Dependabot.TriggerVersionUpdate = %#v, want nil", got)
+	}
 	if err == nil {
 		t.Fatal("Dependabot.TriggerVersionUpdate expected error on invalid 202 JSON, got nil")
 	}
@@ -172,20 +175,20 @@ func TestDependabotService_TriggerMultiEcosystemGroupUpdate(t *testing.T) {
 	}
 
 	want := &DependabotMultiEcosystemGroupUpdate{
-		MultiEcosystemGroup: new("frontend"),
+		MultiEcosystemGroup: "frontend",
 		Jobs: []*DependabotUpdateJob{
 			{
-				JobID:               new(int64(9001)),
-				UpdateConfigID:      new(int64(42)),
-				Status:              new("queued"),
-				Trigger:             new("api"),
+				JobID:               9001,
+				UpdateConfigID:      42,
+				Status:              "queued",
+				Trigger:             "api",
 				PackageEcosystem:    new("npm"),
 				Directories:         []string{"/"},
-				TargetBranch:        new("main"),
+				TargetBranch:        "main",
 				MultiEcosystemGroup: new("frontend"),
 				PullRequests:        []int{},
 				Errors:              []*DependabotUpdateJobError{},
-				HTMLURL:             new("https://github.com/o/r/network/updates/9001"),
+				HTMLURL:             "https://github.com/o/r/network/updates/9001",
 			},
 		},
 	}
@@ -224,17 +227,17 @@ func TestDependabotService_TriggerMultiEcosystemGroupUpdate_Accepted(t *testing.
 
 	ctx := t.Context()
 	got, resp, err := client.Dependabot.TriggerMultiEcosystemGroupUpdate(ctx, "o", "r", "front end")
-	if _, ok := errors.AsType[*AcceptedError](err); !ok {
-		t.Fatalf("Dependabot.TriggerMultiEcosystemGroupUpdate error = %v, want *AcceptedError", err)
+	if err != nil {
+		t.Fatalf("Dependabot.TriggerMultiEcosystemGroupUpdate returned error: %v", err)
 	}
 	if resp.StatusCode != http.StatusAccepted {
 		t.Errorf("Dependabot.TriggerMultiEcosystemGroupUpdate status = %v, want %v", resp.StatusCode, http.StatusAccepted)
 	}
 
 	want := &DependabotMultiEcosystemGroupUpdate{
-		MultiEcosystemGroup: new("front end"),
+		MultiEcosystemGroup: "front end",
 		Jobs: []*DependabotUpdateJob{
-			{JobID: new(int64(9003)), Status: new("queued")},
+			{JobID: 9003, Status: "queued"},
 		},
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
@@ -253,7 +256,10 @@ func TestDependabotService_TriggerMultiEcosystemGroupUpdate_AcceptedInvalidJSON(
 	})
 
 	ctx := t.Context()
-	_, _, err := client.Dependabot.TriggerMultiEcosystemGroupUpdate(ctx, "o", "r", "frontend")
+	got, _, err := client.Dependabot.TriggerMultiEcosystemGroupUpdate(ctx, "o", "r", "frontend")
+	if got != nil {
+		t.Errorf("Dependabot.TriggerMultiEcosystemGroupUpdate = %#v, want nil", got)
+	}
 	if err == nil {
 		t.Fatal("Dependabot.TriggerMultiEcosystemGroupUpdate expected error on invalid 202 JSON, got nil")
 	}
@@ -293,19 +299,19 @@ func TestDependabotService_GetUpdateJob(t *testing.T) {
 	}
 
 	want := &DependabotUpdateJob{
-		JobID:            new(int64(9001)),
-		UpdateConfigID:   new(int64(42)),
-		Status:           new("completed_with_errors"),
+		JobID:            9001,
+		UpdateConfigID:   42,
+		Status:           "completed_with_errors",
 		FinishedAt:       &Timestamp{finished},
-		Trigger:          new("api"),
+		Trigger:          "api",
 		PackageEcosystem: new("npm"),
 		Directories:      []string{"/"},
-		TargetBranch:     new("main"),
+		TargetBranch:     "main",
 		PullRequests:     []int{412},
 		Errors: []*DependabotUpdateJobError{
-			{Type: new("dependency_file_not_found"), Message: new("No package.json in /")},
+			{Type: "dependency_file_not_found", Message: "No package.json in /"},
 		},
-		HTMLURL: new("https://github.com/o/r/network/updates/9001"),
+		HTMLURL: "https://github.com/o/r/network/updates/9001",
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("Dependabot.GetUpdateJob mismatch (-want +got):\n%v", diff)
@@ -328,23 +334,30 @@ func TestDependabotService_GetUpdateJob(t *testing.T) {
 
 func TestDependabotUpdateJob_Marshal(t *testing.T) {
 	t.Parallel()
-	testJSONMarshal(t, &DependabotUpdateJob{}, "{}")
+	testJSONMarshal(t, &DependabotUpdateJob{}, `{
+		"job_id": 0,
+		"update_config_id": 0,
+		"status": "",
+		"trigger": "",
+		"target_branch": "",
+		"html_url": ""
+	}`)
 
 	u := &DependabotUpdateJob{
-		JobID:               new(int64(9001)),
-		UpdateConfigID:      new(int64(42)),
-		Status:              new("completed"),
+		JobID:               9001,
+		UpdateConfigID:      42,
+		Status:              "completed",
 		FinishedAt:          &Timestamp{referenceTime},
-		Trigger:             new("api"),
+		Trigger:             "api",
 		PackageEcosystem:    new("npm"),
 		Directories:         []string{"/"},
-		TargetBranch:        new("main"),
+		TargetBranch:        "main",
 		MultiEcosystemGroup: new("frontend"),
 		PullRequests:        []int{412},
 		Errors: []*DependabotUpdateJobError{
-			{Type: new("dependency_file_not_found"), Message: new("No package.json in /")},
+			{Type: "dependency_file_not_found", Message: "No package.json in /"},
 		},
-		HTMLURL: new("https://github.com/o/r/network/updates/9001"),
+		HTMLURL: "https://github.com/o/r/network/updates/9001",
 	}
 
 	want := `{
@@ -367,18 +380,25 @@ func TestDependabotUpdateJob_Marshal(t *testing.T) {
 
 func TestDependabotMultiEcosystemGroupUpdate_Marshal(t *testing.T) {
 	t.Parallel()
-	testJSONMarshal(t, &DependabotMultiEcosystemGroupUpdate{}, "{}")
+	testJSONMarshal(t, &DependabotMultiEcosystemGroupUpdate{}, `{"multi_ecosystem_group": ""}`)
 
 	u := &DependabotMultiEcosystemGroupUpdate{
-		MultiEcosystemGroup: new("frontend"),
+		MultiEcosystemGroup: "frontend",
 		Jobs: []*DependabotUpdateJob{
-			{JobID: new(int64(9001)), Status: new("queued")},
+			{JobID: 9001, Status: "queued"},
 		},
 	}
 
 	want := `{
 		"multi_ecosystem_group": "frontend",
-		"jobs": [{"job_id": 9001, "status": "queued"}]
+		"jobs": [{
+			"job_id": 9001,
+			"update_config_id": 0,
+			"status": "queued",
+			"trigger": "",
+			"target_branch": "",
+			"html_url": ""
+		}]
 	}`
 
 	testJSONMarshal(t, u, want)

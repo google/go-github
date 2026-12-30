@@ -7,8 +7,6 @@ package github
 
 import (
 	"context"
-	"encoding/json"
-	"errors"
 	"fmt"
 	"net/url"
 )
@@ -30,8 +28,8 @@ type TriggerDependabotVersionUpdateRequest struct {
 
 // DependabotUpdateJobError represents an error reported by a Dependabot version update job.
 type DependabotUpdateJobError struct {
-	Type    *string `json:"type,omitempty"`
-	Message *string `json:"message,omitempty"`
+	Type    string `json:"type"`
+	Message string `json:"message"`
 }
 
 func (e DependabotUpdateJobError) String() string {
@@ -40,18 +38,18 @@ func (e DependabotUpdateJobError) String() string {
 
 // DependabotUpdateJob represents a Dependabot version update job.
 type DependabotUpdateJob struct {
-	JobID               *int64                      `json:"job_id,omitempty"`
-	UpdateConfigID      *int64                      `json:"update_config_id,omitempty"`
-	Status              *string                     `json:"status,omitempty"`
+	JobID               int64                       `json:"job_id"`
+	UpdateConfigID      int64                       `json:"update_config_id"`
+	Status              string                      `json:"status"`
 	FinishedAt          *Timestamp                  `json:"finished_at,omitempty"`
-	Trigger             *string                     `json:"trigger,omitempty"`
+	Trigger             string                      `json:"trigger"`
 	PackageEcosystem    *string                     `json:"package_ecosystem,omitempty"`
 	Directories         []string                    `json:"directories,omitempty"`
-	TargetBranch        *string                     `json:"target_branch,omitempty"`
+	TargetBranch        string                      `json:"target_branch"`
 	MultiEcosystemGroup *string                     `json:"multi_ecosystem_group,omitempty"`
 	PullRequests        []int                       `json:"pull_requests,omitempty"`
 	Errors              []*DependabotUpdateJobError `json:"errors,omitempty"`
-	HTMLURL             *string                     `json:"html_url,omitempty"`
+	HTMLURL             string                      `json:"html_url"`
 }
 
 func (j DependabotUpdateJob) String() string {
@@ -61,7 +59,7 @@ func (j DependabotUpdateJob) String() string {
 // DependabotMultiEcosystemGroupUpdate represents the Dependabot version update jobs
 // triggered for a multi-ecosystem group, one per member.
 type DependabotMultiEcosystemGroupUpdate struct {
-	MultiEcosystemGroup *string                `json:"multi_ecosystem_group,omitempty"`
+	MultiEcosystemGroup string                 `json:"multi_ecosystem_group"`
 	Jobs                []*DependabotUpdateJob `json:"jobs,omitempty"`
 }
 
@@ -70,10 +68,6 @@ func (u DependabotMultiEcosystemGroupUpdate) String() string {
 }
 
 // TriggerVersionUpdate triggers a Dependabot version update job for a repository.
-//
-// This method might return an *AcceptedError and a status code of 202 when GitHub
-// queues the job asynchronously. In this event, the DependabotUpdateJob value is
-// still returned with details about the queued job.
 //
 // GitHub API docs: https://docs.github.com/rest/dependabot/updates?apiVersion=2022-11-28#trigger-a-dependabot-version-update
 //
@@ -87,15 +81,8 @@ func (s *DependabotService) TriggerVersionUpdate(ctx context.Context, owner, rep
 	}
 
 	var job *DependabotUpdateJob
-	resp, err := s.client.Do(req, &job)
+	resp, err := s.client.doAccepted(req, &job)
 	if err != nil {
-		if aerr, ok := errors.AsType[*AcceptedError](err); ok {
-			if unmarshalErr := json.Unmarshal(aerr.Raw, &job); unmarshalErr != nil {
-				return job, resp, unmarshalErr
-			}
-
-			return job, resp, err
-		}
 		return nil, resp, err
 	}
 
@@ -103,10 +90,6 @@ func (s *DependabotService) TriggerVersionUpdate(ctx context.Context, owner, rep
 }
 
 // TriggerMultiEcosystemGroupUpdate triggers Dependabot version update jobs for a multi-ecosystem group.
-//
-// This method might return an *AcceptedError and a status code of 202 when GitHub
-// queues the jobs asynchronously. In this event, the DependabotMultiEcosystemGroupUpdate
-// value is still returned with details about the queued jobs.
 //
 // GitHub API docs: https://docs.github.com/rest/dependabot/updates?apiVersion=2022-11-28#trigger-dependabot-version-updates-for-a-multi-ecosystem-group
 //
@@ -120,15 +103,8 @@ func (s *DependabotService) TriggerMultiEcosystemGroupUpdate(ctx context.Context
 	}
 
 	var update *DependabotMultiEcosystemGroupUpdate
-	resp, err := s.client.Do(req, &update)
+	resp, err := s.client.doAccepted(req, &update)
 	if err != nil {
-		if aerr, ok := errors.AsType[*AcceptedError](err); ok {
-			if unmarshalErr := json.Unmarshal(aerr.Raw, &update); unmarshalErr != nil {
-				return update, resp, unmarshalErr
-			}
-
-			return update, resp, err
-		}
 		return nil, resp, err
 	}
 

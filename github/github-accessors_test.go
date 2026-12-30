@@ -20802,10 +20802,7 @@ func TestDependabotMultiEcosystemGroupUpdate_GetJobs(tt *testing.T) {
 
 func TestDependabotMultiEcosystemGroupUpdate_GetMultiEcosystemGroup(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue string
-	d := &DependabotMultiEcosystemGroupUpdate{MultiEcosystemGroup: &zeroValue}
-	d.GetMultiEcosystemGroup()
-	d = &DependabotMultiEcosystemGroupUpdate{}
+	d := &DependabotMultiEcosystemGroupUpdate{}
 	d.GetMultiEcosystemGroup()
 	d = nil
 	d.GetMultiEcosystemGroup()
@@ -21046,10 +21043,7 @@ func TestDependabotUpdateJob_GetFinishedAt(tt *testing.T) {
 
 func TestDependabotUpdateJob_GetHTMLURL(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue string
-	d := &DependabotUpdateJob{HTMLURL: &zeroValue}
-	d.GetHTMLURL()
-	d = &DependabotUpdateJob{}
+	d := &DependabotUpdateJob{}
 	d.GetHTMLURL()
 	d = nil
 	d.GetHTMLURL()
@@ -21057,10 +21051,7 @@ func TestDependabotUpdateJob_GetHTMLURL(tt *testing.T) {
 
 func TestDependabotUpdateJob_GetJobID(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue int64
-	d := &DependabotUpdateJob{JobID: &zeroValue}
-	d.GetJobID()
-	d = &DependabotUpdateJob{}
+	d := &DependabotUpdateJob{}
 	d.GetJobID()
 	d = nil
 	d.GetJobID()
@@ -21101,10 +21092,7 @@ func TestDependabotUpdateJob_GetPullRequests(tt *testing.T) {
 
 func TestDependabotUpdateJob_GetStatus(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue string
-	d := &DependabotUpdateJob{Status: &zeroValue}
-	d.GetStatus()
-	d = &DependabotUpdateJob{}
+	d := &DependabotUpdateJob{}
 	d.GetStatus()
 	d = nil
 	d.GetStatus()
@@ -21112,10 +21100,7 @@ func TestDependabotUpdateJob_GetStatus(tt *testing.T) {
 
 func TestDependabotUpdateJob_GetTargetBranch(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue string
-	d := &DependabotUpdateJob{TargetBranch: &zeroValue}
-	d.GetTargetBranch()
-	d = &DependabotUpdateJob{}
+	d := &DependabotUpdateJob{}
 	d.GetTargetBranch()
 	d = nil
 	d.GetTargetBranch()
@@ -21123,10 +21108,7 @@ func TestDependabotUpdateJob_GetTargetBranch(tt *testing.T) {
 
 func TestDependabotUpdateJob_GetTrigger(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue string
-	d := &DependabotUpdateJob{Trigger: &zeroValue}
-	d.GetTrigger()
-	d = &DependabotUpdateJob{}
+	d := &DependabotUpdateJob{}
 	d.GetTrigger()
 	d = nil
 	d.GetTrigger()
@@ -21134,10 +21116,7 @@ func TestDependabotUpdateJob_GetTrigger(tt *testing.T) {
 
 func TestDependabotUpdateJob_GetUpdateConfigID(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue int64
-	d := &DependabotUpdateJob{UpdateConfigID: &zeroValue}
-	d.GetUpdateConfigID()
-	d = &DependabotUpdateJob{}
+	d := &DependabotUpdateJob{}
 	d.GetUpdateConfigID()
 	d = nil
 	d.GetUpdateConfigID()
@@ -21145,10 +21124,7 @@ func TestDependabotUpdateJob_GetUpdateConfigID(tt *testing.T) {
 
 func TestDependabotUpdateJobError_GetMessage(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue string
-	d := &DependabotUpdateJobError{Message: &zeroValue}
-	d.GetMessage()
-	d = &DependabotUpdateJobError{}
+	d := &DependabotUpdateJobError{}
 	d.GetMessage()
 	d = nil
 	d.GetMessage()
@@ -21156,10 +21132,7 @@ func TestDependabotUpdateJobError_GetMessage(tt *testing.T) {
 
 func TestDependabotUpdateJobError_GetType(tt *testing.T) {
 	tt.Parallel()
-	var zeroValue string
-	d := &DependabotUpdateJobError{Type: &zeroValue}
-	d.GetType()
-	d = &DependabotUpdateJobError{}
+	d := &DependabotUpdateJobError{}
 	d.GetType()
 	d = nil
 	d.GetType()

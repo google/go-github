@@ -558,7 +558,7 @@ func TestCreateTeamRequest_String(t *testing.T) {
 func TestDependabotMultiEcosystemGroupUpdate_String(t *testing.T) {
 	t.Parallel()
 	v := DependabotMultiEcosystemGroupUpdate{
-		MultiEcosystemGroup: new(""),
+		MultiEcosystemGroup: "",
 	}
 	want := `github.DependabotMultiEcosystemGroupUpdate{MultiEcosystemGroup:""}`
 	if got := v.String(); got != want {
@@ -580,17 +580,17 @@ func TestDependabotSecurityUpdates_String(t *testing.T) {
 func TestDependabotUpdateJob_String(t *testing.T) {
 	t.Parallel()
 	v := DependabotUpdateJob{
-		JobID:               new(int64(0)),
-		UpdateConfigID:      new(int64(0)),
-		Status:              new(""),
+		JobID:               0,
+		UpdateConfigID:      0,
+		Status:              "",
 		FinishedAt:          &Timestamp{},
-		Trigger:             new(""),
+		Trigger:             "",
 		PackageEcosystem:    new(""),
 		Directories:         []string{""},
-		TargetBranch:        new(""),
+		TargetBranch:        "",
 		MultiEcosystemGroup: new(""),
 		PullRequests:        []int{0},
-		HTMLURL:             new(""),
+		HTMLURL:             "",
 	}
 	want := `github.DependabotUpdateJob{JobID:0, UpdateConfigID:0, Status:"", FinishedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, Trigger:"", PackageEcosystem:"", Directories:[""], TargetBranch:"", MultiEcosystemGroup:"", PullRequests:[0], HTMLURL:""}`
 	if got := v.String(); got != want {
@@ -601,8 +601,8 @@ func TestDependabotUpdateJob_String(t *testing.T) {
 func TestDependabotUpdateJobError_String(t *testing.T) {
 	t.Parallel()
 	v := DependabotUpdateJobError{
-		Type:    new(""),
-		Message: new(""),
+		Type:    "",
+		Message: "",
 	}
 	want := `github.DependabotUpdateJobError{Type:"", Message:""}`
 	if got := v.String(); got != want {
