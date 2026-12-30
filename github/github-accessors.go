@@ -28158,14 +28158,6 @@ func (l *ListRepositorySecurityAdvisoriesOptions) GetState() string {
 	return l.State
 }
 
-// GetSince returns the Since field if it's non-nil, zero value otherwise.
-func (l *ListRepositorySecurityAdvisoryCommentsOptions) GetSince() time.Time {
-	if l == nil || l.Since == nil {
-		return time.Time{}
-	}
-	return *l.Since
-}
-
 // GetActorName returns the ActorName field.
 func (l *ListRuleSuitesOptions) GetActorName() string {
 	if l == nil {
@@ -47764,6 +47756,14 @@ func (s *SecurityAdvisoryEvent) GetSender() *User {
 		return nil
 	}
 	return s.Sender
+}
+
+// GetSince returns the Since field if it's non-nil, zero value otherwise.
+func (s *SecurityAdvisoryListRepositoryCommentsOptions) GetSince() time.Time {
+	if s == nil || s.Since == nil {
+		return time.Time{}
+	}
+	return *s.Since
 }
 
 // GetAccepted returns the Accepted field if it's non-nil, zero value otherwise.

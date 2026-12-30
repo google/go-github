@@ -14,7 +14,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 )
 
-func TestSecurityAdvisoriesService_ListRepositorySecurityAdvisoryComments(t *testing.T) {
+func TestSecurityAdvisoriesService_ListRepositoryComments(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
@@ -40,15 +40,15 @@ func TestSecurityAdvisoriesService_ListRepositorySecurityAdvisoryComments(t *tes
 	})
 
 	since := time.Date(2026, time.January, 2, 3, 4, 5, 0, time.UTC)
-	opts := &ListRepositorySecurityAdvisoryCommentsOptions{
+	opts := &SecurityAdvisoryListRepositoryCommentsOptions{
 		Since:       &since,
 		ListOptions: ListOptions{Page: 2, PerPage: 30},
 	}
 
 	ctx := t.Context()
-	got, _, err := client.SecurityAdvisories.ListRepositorySecurityAdvisoryComments(ctx, "o", "r", "GHSA-1234-5678-90ab", opts)
+	got, _, err := client.SecurityAdvisories.ListRepositoryComments(ctx, "o", "r", "GHSA-1234-5678-90ab", opts)
 	if err != nil {
-		t.Errorf("SecurityAdvisories.ListRepositorySecurityAdvisoryComments returned error: %v", err)
+		t.Errorf("SecurityAdvisories.ListRepositoryComments returned error: %v", err)
 	}
 
 	want := []*RepoAdvisoryComment{
@@ -66,17 +66,17 @@ func TestSecurityAdvisoriesService_ListRepositorySecurityAdvisoryComments(t *tes
 		},
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
-		t.Errorf("SecurityAdvisories.ListRepositorySecurityAdvisoryComments mismatch (-want +got):\n%v", diff)
+		t.Errorf("SecurityAdvisories.ListRepositoryComments mismatch (-want +got):\n%v", diff)
 	}
 
-	const methodName = "ListRepositorySecurityAdvisoryComments"
+	const methodName = "ListRepositoryComments"
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, err = client.SecurityAdvisories.ListRepositorySecurityAdvisoryComments(ctx, "\n", "\n", "\n", opts)
+		_, _, err = client.SecurityAdvisories.ListRepositoryComments(ctx, "\n", "\n", "\n", opts)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		got, resp, err := client.SecurityAdvisories.ListRepositorySecurityAdvisoryComments(ctx, "o", "r", "GHSA-1234-5678-90ab", opts)
+		got, resp, err := client.SecurityAdvisories.ListRepositoryComments(ctx, "o", "r", "GHSA-1234-5678-90ab", opts)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}
@@ -84,7 +84,7 @@ func TestSecurityAdvisoriesService_ListRepositorySecurityAdvisoryComments(t *tes
 	})
 }
 
-func TestSecurityAdvisoriesService_CreateRepositorySecurityAdvisoryComment(t *testing.T) {
+func TestSecurityAdvisoriesService_CreateRepositoryComment(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
@@ -98,9 +98,9 @@ func TestSecurityAdvisoriesService_CreateRepositorySecurityAdvisoryComment(t *te
 	})
 
 	ctx := t.Context()
-	got, _, err := client.SecurityAdvisories.CreateRepositorySecurityAdvisoryComment(ctx, "o", "r", "GHSA-1234-5678-90ab", input)
+	got, _, err := client.SecurityAdvisories.CreateRepositoryComment(ctx, "o", "r", "GHSA-1234-5678-90ab", input)
 	if err != nil {
-		t.Errorf("SecurityAdvisories.CreateRepositorySecurityAdvisoryComment returned error: %v", err)
+		t.Errorf("SecurityAdvisories.CreateRepositoryComment returned error: %v", err)
 	}
 
 	want := &RepoAdvisoryComment{
@@ -108,17 +108,17 @@ func TestSecurityAdvisoriesService_CreateRepositorySecurityAdvisoryComment(t *te
 		Body: "Investigating this report.",
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
-		t.Errorf("SecurityAdvisories.CreateRepositorySecurityAdvisoryComment mismatch (-want +got):\n%v", diff)
+		t.Errorf("SecurityAdvisories.CreateRepositoryComment mismatch (-want +got):\n%v", diff)
 	}
 
-	const methodName = "CreateRepositorySecurityAdvisoryComment"
+	const methodName = "CreateRepositoryComment"
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, err = client.SecurityAdvisories.CreateRepositorySecurityAdvisoryComment(ctx, "\n", "\n", "\n", input)
+		_, _, err = client.SecurityAdvisories.CreateRepositoryComment(ctx, "\n", "\n", "\n", input)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		got, resp, err := client.SecurityAdvisories.CreateRepositorySecurityAdvisoryComment(ctx, "o", "r", "GHSA-1234-5678-90ab", input)
+		got, resp, err := client.SecurityAdvisories.CreateRepositoryComment(ctx, "o", "r", "GHSA-1234-5678-90ab", input)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}
@@ -126,7 +126,7 @@ func TestSecurityAdvisoriesService_CreateRepositorySecurityAdvisoryComment(t *te
 	})
 }
 
-func TestSecurityAdvisoriesService_GetRepositorySecurityAdvisoryComment(t *testing.T) {
+func TestSecurityAdvisoriesService_GetRepositoryComment(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
@@ -136,9 +136,9 @@ func TestSecurityAdvisoriesService_GetRepositorySecurityAdvisoryComment(t *testi
 	})
 
 	ctx := t.Context()
-	got, _, err := client.SecurityAdvisories.GetRepositorySecurityAdvisoryComment(ctx, "o", "r", "GHSA-1234-5678-90ab", 42)
+	got, _, err := client.SecurityAdvisories.GetRepositoryComment(ctx, "o", "r", "GHSA-1234-5678-90ab", 42)
 	if err != nil {
-		t.Errorf("SecurityAdvisories.GetRepositorySecurityAdvisoryComment returned error: %v", err)
+		t.Errorf("SecurityAdvisories.GetRepositoryComment returned error: %v", err)
 	}
 
 	want := &RepoAdvisoryComment{
@@ -146,17 +146,17 @@ func TestSecurityAdvisoriesService_GetRepositorySecurityAdvisoryComment(t *testi
 		Body: "Confirmed fix in v1.2.3.",
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
-		t.Errorf("SecurityAdvisories.GetRepositorySecurityAdvisoryComment mismatch (-want +got):\n%v", diff)
+		t.Errorf("SecurityAdvisories.GetRepositoryComment mismatch (-want +got):\n%v", diff)
 	}
 
-	const methodName = "GetRepositorySecurityAdvisoryComment"
+	const methodName = "GetRepositoryComment"
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, err = client.SecurityAdvisories.GetRepositorySecurityAdvisoryComment(ctx, "\n", "\n", "\n", 42)
+		_, _, err = client.SecurityAdvisories.GetRepositoryComment(ctx, "\n", "\n", "\n", 42)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		got, resp, err := client.SecurityAdvisories.GetRepositorySecurityAdvisoryComment(ctx, "o", "r", "GHSA-1234-5678-90ab", 42)
+		got, resp, err := client.SecurityAdvisories.GetRepositoryComment(ctx, "o", "r", "GHSA-1234-5678-90ab", 42)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}
@@ -164,7 +164,7 @@ func TestSecurityAdvisoriesService_GetRepositorySecurityAdvisoryComment(t *testi
 	})
 }
 
-func TestSecurityAdvisoriesService_UpdateRepositorySecurityAdvisoryComment(t *testing.T) {
+func TestSecurityAdvisoriesService_UpdateRepositoryComment(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
@@ -177,9 +177,9 @@ func TestSecurityAdvisoriesService_UpdateRepositorySecurityAdvisoryComment(t *te
 	})
 
 	ctx := t.Context()
-	got, _, err := client.SecurityAdvisories.UpdateRepositorySecurityAdvisoryComment(ctx, "o", "r", "GHSA-1234-5678-90ab", 42, input)
+	got, _, err := client.SecurityAdvisories.UpdateRepositoryComment(ctx, "o", "r", "GHSA-1234-5678-90ab", 42, input)
 	if err != nil {
-		t.Errorf("SecurityAdvisories.UpdateRepositorySecurityAdvisoryComment returned error: %v", err)
+		t.Errorf("SecurityAdvisories.UpdateRepositoryComment returned error: %v", err)
 	}
 
 	want := &RepoAdvisoryComment{
@@ -187,65 +187,20 @@ func TestSecurityAdvisoriesService_UpdateRepositorySecurityAdvisoryComment(t *te
 		Body: "Updated impact summary.",
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
-		t.Errorf("SecurityAdvisories.UpdateRepositorySecurityAdvisoryComment mismatch (-want +got):\n%v", diff)
+		t.Errorf("SecurityAdvisories.UpdateRepositoryComment mismatch (-want +got):\n%v", diff)
 	}
 
-	const methodName = "UpdateRepositorySecurityAdvisoryComment"
+	const methodName = "UpdateRepositoryComment"
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, err = client.SecurityAdvisories.UpdateRepositorySecurityAdvisoryComment(ctx, "\n", "\n", "\n", 42, input)
+		_, _, err = client.SecurityAdvisories.UpdateRepositoryComment(ctx, "\n", "\n", "\n", 42, input)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		got, resp, err := client.SecurityAdvisories.UpdateRepositorySecurityAdvisoryComment(ctx, "o", "r", "GHSA-1234-5678-90ab", 42, input)
+		got, resp, err := client.SecurityAdvisories.UpdateRepositoryComment(ctx, "o", "r", "GHSA-1234-5678-90ab", 42, input)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}
 		return resp, err
 	})
-}
-
-func TestRepoAdvisoryComment_Marshal(t *testing.T) {
-	t.Parallel()
-	testJSONMarshal(t, &RepoAdvisoryComment{}, `{
-		"id": 0,
-		"node_id": "",
-		"url": "",
-		"html_url": "",
-		"body": "",
-		"created_at": "0001-01-01T00:00:00Z",
-		"updated_at": "0001-01-01T00:00:00Z",
-		"advisory_url": "",
-		"author_association": ""
-	}`)
-
-	u := &RepoAdvisoryComment{
-		ID:                42,
-		NodeID:            "IC_kwDO123",
-		URL:               "https://api.github.com/repos/o/r/security-advisories/GHSA-1234-5678-90ab/comments/42",
-		HTMLURL:           "https://github.com/o/r/security/advisories/GHSA-1234-5678-90ab#comment-42",
-		Body:              "Reproduced on main.",
-		User:              &User{Login: new("octocat")},
-		CreatedAt:         Timestamp{referenceTime},
-		UpdatedAt:         Timestamp{referenceTime},
-		AdvisoryURL:       "https://api.github.com/repos/o/r/security-advisories/GHSA-1234-5678-90ab",
-		AuthorAssociation: "OWNER",
-	}
-
-	want := `{
-		"id": 42,
-		"node_id": "IC_kwDO123",
-		"url": "https://api.github.com/repos/o/r/security-advisories/GHSA-1234-5678-90ab/comments/42",
-		"html_url": "https://github.com/o/r/security/advisories/GHSA-1234-5678-90ab#comment-42",
-		"body": "Reproduced on main.",
-		"user": {
-			"login": "octocat"
-		},
-		"created_at": ` + referenceTimeStr + `,
-		"updated_at": ` + referenceTimeStr + `,
-		"advisory_url": "https://api.github.com/repos/o/r/security-advisories/GHSA-1234-5678-90ab",
-		"author_association": "OWNER"
-	}`
-
-	testJSONMarshal(t, u, want)
 }

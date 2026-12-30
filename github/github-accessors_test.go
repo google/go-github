@@ -35008,17 +35008,6 @@ func TestListRepositorySecurityAdvisoriesOptions_GetState(tt *testing.T) {
 	l.GetState()
 }
 
-func TestListRepositorySecurityAdvisoryCommentsOptions_GetSince(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue time.Time
-	l := &ListRepositorySecurityAdvisoryCommentsOptions{Since: &zeroValue}
-	l.GetSince()
-	l = &ListRepositorySecurityAdvisoryCommentsOptions{}
-	l.GetSince()
-	l = nil
-	l.GetSince()
-}
-
 func TestListRuleSuitesOptions_GetActorName(tt *testing.T) {
 	tt.Parallel()
 	l := &ListRuleSuitesOptions{}
@@ -59195,6 +59184,17 @@ func TestSecurityAdvisoryEvent_GetSender(tt *testing.T) {
 	s.GetSender()
 	s = nil
 	s.GetSender()
+}
+
+func TestSecurityAdvisoryListRepositoryCommentsOptions_GetSince(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue time.Time
+	s := &SecurityAdvisoryListRepositoryCommentsOptions{Since: &zeroValue}
+	s.GetSince()
+	s = &SecurityAdvisoryListRepositoryCommentsOptions{}
+	s.GetSince()
+	s = nil
+	s.GetSince()
 }
 
 func TestSecurityAdvisorySubmission_GetAccepted(tt *testing.T) {
