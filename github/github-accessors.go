@@ -40022,6 +40022,94 @@ func (r *RenameOrgResponse) GetURL() string {
 	return *r.URL
 }
 
+// GetAdvisoryURL returns the AdvisoryURL field.
+func (r *RepoAdvisoryComment) GetAdvisoryURL() string {
+	if r == nil {
+		return ""
+	}
+	return r.AdvisoryURL
+}
+
+// GetAuthorAssociation returns the AuthorAssociation field.
+func (r *RepoAdvisoryComment) GetAuthorAssociation() string {
+	if r == nil {
+		return ""
+	}
+	return r.AuthorAssociation
+}
+
+// GetBody returns the Body field.
+func (r *RepoAdvisoryComment) GetBody() string {
+	if r == nil {
+		return ""
+	}
+	return r.Body
+}
+
+// GetCreatedAt returns the CreatedAt field.
+func (r *RepoAdvisoryComment) GetCreatedAt() Timestamp {
+	if r == nil {
+		return Timestamp{}
+	}
+	return r.CreatedAt
+}
+
+// GetHTMLURL returns the HTMLURL field.
+func (r *RepoAdvisoryComment) GetHTMLURL() string {
+	if r == nil {
+		return ""
+	}
+	return r.HTMLURL
+}
+
+// GetID returns the ID field.
+func (r *RepoAdvisoryComment) GetID() int64 {
+	if r == nil {
+		return 0
+	}
+	return r.ID
+}
+
+// GetNodeID returns the NodeID field.
+func (r *RepoAdvisoryComment) GetNodeID() string {
+	if r == nil {
+		return ""
+	}
+	return r.NodeID
+}
+
+// GetUpdatedAt returns the UpdatedAt field.
+func (r *RepoAdvisoryComment) GetUpdatedAt() Timestamp {
+	if r == nil {
+		return Timestamp{}
+	}
+	return r.UpdatedAt
+}
+
+// GetURL returns the URL field.
+func (r *RepoAdvisoryComment) GetURL() string {
+	if r == nil {
+		return ""
+	}
+	return r.URL
+}
+
+// GetUser returns the User field.
+func (r *RepoAdvisoryComment) GetUser() *User {
+	if r == nil {
+		return nil
+	}
+	return r.User
+}
+
+// GetBody returns the Body field.
+func (r *RepoAdvisoryCommentRequest) GetBody() string {
+	if r == nil {
+		return ""
+	}
+	return r.Body
+}
+
 // GetLogin returns the Login field if it's non-nil, zero value otherwise.
 func (r *RepoAdvisoryCredit) GetLogin() string {
 	if r == nil || r.Login == nil {
@@ -47796,6 +47884,14 @@ func (s *SecurityAdvisoryEvent) GetSender() *User {
 		return nil
 	}
 	return s.Sender
+}
+
+// GetSince returns the Since field if it's non-nil, zero value otherwise.
+func (s *SecurityAdvisoryListRepositoryCommentsOptions) GetSince() time.Time {
+	if s == nil || s.Since == nil {
+		return time.Time{}
+	}
+	return *s.Since
 }
 
 // GetAccepted returns the Accepted field if it's non-nil, zero value otherwise.

@@ -49629,6 +49629,94 @@ func TestRenameOrgResponse_GetURL(tt *testing.T) {
 	r.GetURL()
 }
 
+func TestRepoAdvisoryComment_GetAdvisoryURL(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetAdvisoryURL()
+	r = nil
+	r.GetAdvisoryURL()
+}
+
+func TestRepoAdvisoryComment_GetAuthorAssociation(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetAuthorAssociation()
+	r = nil
+	r.GetAuthorAssociation()
+}
+
+func TestRepoAdvisoryComment_GetBody(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetBody()
+	r = nil
+	r.GetBody()
+}
+
+func TestRepoAdvisoryComment_GetCreatedAt(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetCreatedAt()
+	r = nil
+	r.GetCreatedAt()
+}
+
+func TestRepoAdvisoryComment_GetHTMLURL(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetHTMLURL()
+	r = nil
+	r.GetHTMLURL()
+}
+
+func TestRepoAdvisoryComment_GetID(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetID()
+	r = nil
+	r.GetID()
+}
+
+func TestRepoAdvisoryComment_GetNodeID(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetNodeID()
+	r = nil
+	r.GetNodeID()
+}
+
+func TestRepoAdvisoryComment_GetUpdatedAt(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetUpdatedAt()
+	r = nil
+	r.GetUpdatedAt()
+}
+
+func TestRepoAdvisoryComment_GetURL(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetURL()
+	r = nil
+	r.GetURL()
+}
+
+func TestRepoAdvisoryComment_GetUser(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetUser()
+	r = nil
+	r.GetUser()
+}
+
+func TestRepoAdvisoryCommentRequest_GetBody(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryCommentRequest{}
+	r.GetBody()
+	r = nil
+	r.GetBody()
+}
+
 func TestRepoAdvisoryCredit_GetLogin(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -59245,6 +59333,17 @@ func TestSecurityAdvisoryEvent_GetSender(tt *testing.T) {
 	s.GetSender()
 	s = nil
 	s.GetSender()
+}
+
+func TestSecurityAdvisoryListRepositoryCommentsOptions_GetSince(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue time.Time
+	s := &SecurityAdvisoryListRepositoryCommentsOptions{Since: &zeroValue}
+	s.GetSince()
+	s = &SecurityAdvisoryListRepositoryCommentsOptions{}
+	s.GetSince()
+	s = nil
+	s.GetSince()
 }
 
 func TestSecurityAdvisorySubmission_GetAccepted(tt *testing.T) {

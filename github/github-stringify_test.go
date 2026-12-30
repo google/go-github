@@ -1993,6 +1993,26 @@ func TestRename_String(t *testing.T) {
 	}
 }
 
+func TestRepoAdvisoryComment_String(t *testing.T) {
+	t.Parallel()
+	v := RepoAdvisoryComment{
+		ID:                0,
+		NodeID:            "",
+		URL:               "",
+		HTMLURL:           "",
+		Body:              "",
+		User:              &User{},
+		CreatedAt:         Timestamp{},
+		UpdatedAt:         Timestamp{},
+		AdvisoryURL:       "",
+		AuthorAssociation: "",
+	}
+	want := `github.RepoAdvisoryComment{ID:0, NodeID:"", URL:"", HTMLURL:"", Body:"", User:github.User{}, CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, UpdatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, AdvisoryURL:"", AuthorAssociation:""}`
+	if got := v.String(); got != want {
+		t.Errorf("RepoAdvisoryComment.String = %v, want %v", got, want)
+	}
+}
+
 func TestRepoStats_String(t *testing.T) {
 	t.Parallel()
 	v := RepoStats{
