@@ -224,6 +224,7 @@ linters:
             - AuditEntry.Timestamp
             - CheckSuite.AfterSHA
             - CheckSuite.BeforeSHA
+            - CodeQLVariantAnalysisSkippedRepos.NoCodeQLDBRepos
             - CodeSearchResult.CodeResults
             - CodeSearchResult.Total
             - CommitAuthor.Login
