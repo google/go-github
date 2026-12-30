@@ -11,27 +11,27 @@ import (
 	"time"
 )
 
-// RepositoryAdvisoryComment represents a comment on a repository security advisory.
-type RepositoryAdvisoryComment struct {
-	ID                *int64     `json:"id,omitempty"`
-	NodeID            *string    `json:"node_id,omitempty"`
-	URL               *string    `json:"url,omitempty"`
-	HTMLURL           *string    `json:"html_url,omitempty"`
-	Body              *string    `json:"body,omitempty"`
-	User              *User      `json:"user,omitempty"`
-	CreatedAt         *Timestamp `json:"created_at,omitempty"`
-	UpdatedAt         *Timestamp `json:"updated_at,omitempty"`
-	AdvisoryURL       *string    `json:"advisory_url,omitempty"`
-	AuthorAssociation *string    `json:"author_association,omitempty"`
+// RepoAdvisoryComment represents a comment on a repository security advisory.
+type RepoAdvisoryComment struct {
+	ID                int64     `json:"id"`
+	NodeID            string    `json:"node_id"`
+	URL               string    `json:"url"`
+	HTMLURL           string    `json:"html_url"`
+	Body              string    `json:"body"`
+	User              *User     `json:"user,omitempty"`
+	CreatedAt         Timestamp `json:"created_at"`
+	UpdatedAt         Timestamp `json:"updated_at"`
+	AdvisoryURL       string    `json:"advisory_url"`
+	AuthorAssociation string    `json:"author_association"`
 }
 
-func (c RepositoryAdvisoryComment) String() string {
+func (c RepoAdvisoryComment) String() string {
 	return Stringify(c)
 }
 
-// RepositoryAdvisoryCommentRequest specifies the parameters to the
+// RepoAdvisoryCommentRequest specifies the parameters to the
 // CreateRepositorySecurityAdvisoryComment and UpdateRepositorySecurityAdvisoryComment methods.
-type RepositoryAdvisoryCommentRequest struct {
+type RepoAdvisoryCommentRequest struct {
 	// Body is the contents of the comment.
 	Body string `json:"body"`
 }
@@ -50,7 +50,7 @@ type ListRepositorySecurityAdvisoryCommentsOptions struct {
 // GitHub API docs: https://docs.github.com/rest/security-advisories/repository-advisories?apiVersion=2022-11-28#list-repository-security-advisory-comments
 //
 //meta:operation GET /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments
-func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoryComments(ctx context.Context, owner, repo, ghsaID string, opts *ListRepositorySecurityAdvisoryCommentsOptions) ([]*RepositoryAdvisoryComment, *Response, error) {
+func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoryComments(ctx context.Context, owner, repo, ghsaID string, opts *ListRepositorySecurityAdvisoryCommentsOptions) ([]*RepoAdvisoryComment, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/security-advisories/%v/comments", owner, repo, ghsaID)
 	u, err := addOptions(u, opts)
 	if err != nil {
@@ -62,7 +62,7 @@ func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoryComments(ctx c
 		return nil, nil, err
 	}
 
-	var comments []*RepositoryAdvisoryComment
+	var comments []*RepoAdvisoryComment
 	resp, err := s.client.Do(req, &comments)
 	if err != nil {
 		return nil, resp, err
@@ -76,7 +76,7 @@ func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoryComments(ctx c
 // GitHub API docs: https://docs.github.com/rest/security-advisories/repository-advisories?apiVersion=2022-11-28#create-a-repository-advisory-comment
 //
 //meta:operation POST /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments
-func (s *SecurityAdvisoriesService) CreateRepositorySecurityAdvisoryComment(ctx context.Context, owner, repo, ghsaID string, body RepositoryAdvisoryCommentRequest) (*RepositoryAdvisoryComment, *Response, error) {
+func (s *SecurityAdvisoriesService) CreateRepositorySecurityAdvisoryComment(ctx context.Context, owner, repo, ghsaID string, body RepoAdvisoryCommentRequest) (*RepoAdvisoryComment, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/security-advisories/%v/comments", owner, repo, ghsaID)
 
 	req, err := s.client.NewRequest(ctx, "POST", u, body)
@@ -84,7 +84,7 @@ func (s *SecurityAdvisoriesService) CreateRepositorySecurityAdvisoryComment(ctx 
 		return nil, nil, err
 	}
 
-	var comment *RepositoryAdvisoryComment
+	var comment *RepoAdvisoryComment
 	resp, err := s.client.Do(req, &comment)
 	if err != nil {
 		return nil, resp, err
@@ -98,7 +98,7 @@ func (s *SecurityAdvisoriesService) CreateRepositorySecurityAdvisoryComment(ctx 
 // GitHub API docs: https://docs.github.com/rest/security-advisories/repository-advisories?apiVersion=2022-11-28#get-a-repository-advisory-comment
 //
 //meta:operation GET /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments/{comment_id}
-func (s *SecurityAdvisoriesService) GetRepositorySecurityAdvisoryComment(ctx context.Context, owner, repo, ghsaID string, commentID int64) (*RepositoryAdvisoryComment, *Response, error) {
+func (s *SecurityAdvisoriesService) GetRepositorySecurityAdvisoryComment(ctx context.Context, owner, repo, ghsaID string, commentID int64) (*RepoAdvisoryComment, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/security-advisories/%v/comments/%v", owner, repo, ghsaID, commentID)
 
 	req, err := s.client.NewRequest(ctx, "GET", u, nil)
@@ -106,7 +106,7 @@ func (s *SecurityAdvisoriesService) GetRepositorySecurityAdvisoryComment(ctx con
 		return nil, nil, err
 	}
 
-	var comment *RepositoryAdvisoryComment
+	var comment *RepoAdvisoryComment
 	resp, err := s.client.Do(req, &comment)
 	if err != nil {
 		return nil, resp, err
@@ -120,7 +120,7 @@ func (s *SecurityAdvisoriesService) GetRepositorySecurityAdvisoryComment(ctx con
 // GitHub API docs: https://docs.github.com/rest/security-advisories/repository-advisories?apiVersion=2022-11-28#update-a-repository-advisory-comment
 //
 //meta:operation PATCH /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments/{comment_id}
-func (s *SecurityAdvisoriesService) UpdateRepositorySecurityAdvisoryComment(ctx context.Context, owner, repo, ghsaID string, commentID int64, body RepositoryAdvisoryCommentRequest) (*RepositoryAdvisoryComment, *Response, error) {
+func (s *SecurityAdvisoriesService) UpdateRepositorySecurityAdvisoryComment(ctx context.Context, owner, repo, ghsaID string, commentID int64, body RepoAdvisoryCommentRequest) (*RepoAdvisoryComment, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/security-advisories/%v/comments/%v", owner, repo, ghsaID, commentID)
 
 	req, err := s.client.NewRequest(ctx, "PATCH", u, body)
@@ -128,7 +128,7 @@ func (s *SecurityAdvisoriesService) UpdateRepositorySecurityAdvisoryComment(ctx 
 		return nil, nil, err
 	}
 
-	var comment *RepositoryAdvisoryComment
+	var comment *RepoAdvisoryComment
 	resp, err := s.client.Do(req, &comment)
 	if err != nil {
 		return nil, resp, err

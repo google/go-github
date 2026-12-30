@@ -51,18 +51,18 @@ func TestSecurityAdvisoriesService_ListRepositorySecurityAdvisoryComments(t *tes
 		t.Errorf("SecurityAdvisories.ListRepositorySecurityAdvisoryComments returned error: %v", err)
 	}
 
-	want := []*RepositoryAdvisoryComment{
+	want := []*RepoAdvisoryComment{
 		{
-			ID:                new(int64(42)),
-			NodeID:            new("IC_kwDO123"),
-			URL:               new("https://api.github.com/repos/o/r/security-advisories/GHSA-1234-5678-90ab/comments/42"),
-			HTMLURL:           new("https://github.com/o/r/security/advisories/GHSA-1234-5678-90ab#comment-42"),
-			Body:              new("Reproduced on main."),
+			ID:                42,
+			NodeID:            "IC_kwDO123",
+			URL:               "https://api.github.com/repos/o/r/security-advisories/GHSA-1234-5678-90ab/comments/42",
+			HTMLURL:           "https://github.com/o/r/security/advisories/GHSA-1234-5678-90ab#comment-42",
+			Body:              "Reproduced on main.",
 			User:              &User{Login: new("octocat")},
-			CreatedAt:         &Timestamp{since},
-			UpdatedAt:         &Timestamp{time.Date(2026, time.January, 2, 3, 5, 0, 0, time.UTC)},
-			AdvisoryURL:       new("https://api.github.com/repos/o/r/security-advisories/GHSA-1234-5678-90ab"),
-			AuthorAssociation: new("OWNER"),
+			CreatedAt:         Timestamp{since},
+			UpdatedAt:         Timestamp{time.Date(2026, time.January, 2, 3, 5, 0, 0, time.UTC)},
+			AdvisoryURL:       "https://api.github.com/repos/o/r/security-advisories/GHSA-1234-5678-90ab",
+			AuthorAssociation: "OWNER",
 		},
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
@@ -88,7 +88,7 @@ func TestSecurityAdvisoriesService_CreateRepositorySecurityAdvisoryComment(t *te
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := RepositoryAdvisoryCommentRequest{Body: "Investigating this report."}
+	input := RepoAdvisoryCommentRequest{Body: "Investigating this report."}
 
 	mux.HandleFunc("/repos/o/r/security-advisories/GHSA-1234-5678-90ab/comments", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "POST")
@@ -103,9 +103,9 @@ func TestSecurityAdvisoriesService_CreateRepositorySecurityAdvisoryComment(t *te
 		t.Errorf("SecurityAdvisories.CreateRepositorySecurityAdvisoryComment returned error: %v", err)
 	}
 
-	want := &RepositoryAdvisoryComment{
-		ID:   new(int64(42)),
-		Body: new("Investigating this report."),
+	want := &RepoAdvisoryComment{
+		ID:   42,
+		Body: "Investigating this report.",
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("SecurityAdvisories.CreateRepositorySecurityAdvisoryComment mismatch (-want +got):\n%v", diff)
@@ -141,9 +141,9 @@ func TestSecurityAdvisoriesService_GetRepositorySecurityAdvisoryComment(t *testi
 		t.Errorf("SecurityAdvisories.GetRepositorySecurityAdvisoryComment returned error: %v", err)
 	}
 
-	want := &RepositoryAdvisoryComment{
-		ID:   new(int64(42)),
-		Body: new("Confirmed fix in v1.2.3."),
+	want := &RepoAdvisoryComment{
+		ID:   42,
+		Body: "Confirmed fix in v1.2.3.",
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("SecurityAdvisories.GetRepositorySecurityAdvisoryComment mismatch (-want +got):\n%v", diff)
@@ -168,7 +168,7 @@ func TestSecurityAdvisoriesService_UpdateRepositorySecurityAdvisoryComment(t *te
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := RepositoryAdvisoryCommentRequest{Body: "Updated impact summary."}
+	input := RepoAdvisoryCommentRequest{Body: "Updated impact summary."}
 
 	mux.HandleFunc("/repos/o/r/security-advisories/GHSA-1234-5678-90ab/comments/42", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PATCH")
@@ -182,9 +182,9 @@ func TestSecurityAdvisoriesService_UpdateRepositorySecurityAdvisoryComment(t *te
 		t.Errorf("SecurityAdvisories.UpdateRepositorySecurityAdvisoryComment returned error: %v", err)
 	}
 
-	want := &RepositoryAdvisoryComment{
-		ID:   new(int64(42)),
-		Body: new("Updated impact summary."),
+	want := &RepoAdvisoryComment{
+		ID:   42,
+		Body: "Updated impact summary.",
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("SecurityAdvisories.UpdateRepositorySecurityAdvisoryComment mismatch (-want +got):\n%v", diff)
@@ -205,21 +205,31 @@ func TestSecurityAdvisoriesService_UpdateRepositorySecurityAdvisoryComment(t *te
 	})
 }
 
-func TestRepositoryAdvisoryComment_Marshal(t *testing.T) {
+func TestRepoAdvisoryComment_Marshal(t *testing.T) {
 	t.Parallel()
-	testJSONMarshal(t, &RepositoryAdvisoryComment{}, "{}")
+	testJSONMarshal(t, &RepoAdvisoryComment{}, `{
+		"id": 0,
+		"node_id": "",
+		"url": "",
+		"html_url": "",
+		"body": "",
+		"created_at": "0001-01-01T00:00:00Z",
+		"updated_at": "0001-01-01T00:00:00Z",
+		"advisory_url": "",
+		"author_association": ""
+	}`)
 
-	u := &RepositoryAdvisoryComment{
-		ID:                new(int64(42)),
-		NodeID:            new("IC_kwDO123"),
-		URL:               new("https://api.github.com/repos/o/r/security-advisories/GHSA-1234-5678-90ab/comments/42"),
-		HTMLURL:           new("https://github.com/o/r/security/advisories/GHSA-1234-5678-90ab#comment-42"),
-		Body:              new("Reproduced on main."),
+	u := &RepoAdvisoryComment{
+		ID:                42,
+		NodeID:            "IC_kwDO123",
+		URL:               "https://api.github.com/repos/o/r/security-advisories/GHSA-1234-5678-90ab/comments/42",
+		HTMLURL:           "https://github.com/o/r/security/advisories/GHSA-1234-5678-90ab#comment-42",
+		Body:              "Reproduced on main.",
 		User:              &User{Login: new("octocat")},
-		CreatedAt:         &Timestamp{referenceTime},
-		UpdatedAt:         &Timestamp{referenceTime},
-		AdvisoryURL:       new("https://api.github.com/repos/o/r/security-advisories/GHSA-1234-5678-90ab"),
-		AuthorAssociation: new("OWNER"),
+		CreatedAt:         Timestamp{referenceTime},
+		UpdatedAt:         Timestamp{referenceTime},
+		AdvisoryURL:       "https://api.github.com/repos/o/r/security-advisories/GHSA-1234-5678-90ab",
+		AuthorAssociation: "OWNER",
 	}
 
 	want := `{

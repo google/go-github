@@ -39902,6 +39902,94 @@ func (r *RenameOrgResponse) GetURL() string {
 	return *r.URL
 }
 
+// GetAdvisoryURL returns the AdvisoryURL field.
+func (r *RepoAdvisoryComment) GetAdvisoryURL() string {
+	if r == nil {
+		return ""
+	}
+	return r.AdvisoryURL
+}
+
+// GetAuthorAssociation returns the AuthorAssociation field.
+func (r *RepoAdvisoryComment) GetAuthorAssociation() string {
+	if r == nil {
+		return ""
+	}
+	return r.AuthorAssociation
+}
+
+// GetBody returns the Body field.
+func (r *RepoAdvisoryComment) GetBody() string {
+	if r == nil {
+		return ""
+	}
+	return r.Body
+}
+
+// GetCreatedAt returns the CreatedAt field.
+func (r *RepoAdvisoryComment) GetCreatedAt() Timestamp {
+	if r == nil {
+		return Timestamp{}
+	}
+	return r.CreatedAt
+}
+
+// GetHTMLURL returns the HTMLURL field.
+func (r *RepoAdvisoryComment) GetHTMLURL() string {
+	if r == nil {
+		return ""
+	}
+	return r.HTMLURL
+}
+
+// GetID returns the ID field.
+func (r *RepoAdvisoryComment) GetID() int64 {
+	if r == nil {
+		return 0
+	}
+	return r.ID
+}
+
+// GetNodeID returns the NodeID field.
+func (r *RepoAdvisoryComment) GetNodeID() string {
+	if r == nil {
+		return ""
+	}
+	return r.NodeID
+}
+
+// GetUpdatedAt returns the UpdatedAt field.
+func (r *RepoAdvisoryComment) GetUpdatedAt() Timestamp {
+	if r == nil {
+		return Timestamp{}
+	}
+	return r.UpdatedAt
+}
+
+// GetURL returns the URL field.
+func (r *RepoAdvisoryComment) GetURL() string {
+	if r == nil {
+		return ""
+	}
+	return r.URL
+}
+
+// GetUser returns the User field.
+func (r *RepoAdvisoryComment) GetUser() *User {
+	if r == nil {
+		return nil
+	}
+	return r.User
+}
+
+// GetBody returns the Body field.
+func (r *RepoAdvisoryCommentRequest) GetBody() string {
+	if r == nil {
+		return ""
+	}
+	return r.Body
+}
+
 // GetLogin returns the Login field if it's non-nil, zero value otherwise.
 func (r *RepoAdvisoryCredit) GetLogin() string {
 	if r == nil || r.Login == nil {
@@ -41308,94 +41396,6 @@ func (r *RepositoryActor) GetUserViewType() string {
 		return ""
 	}
 	return *r.UserViewType
-}
-
-// GetAdvisoryURL returns the AdvisoryURL field if it's non-nil, zero value otherwise.
-func (r *RepositoryAdvisoryComment) GetAdvisoryURL() string {
-	if r == nil || r.AdvisoryURL == nil {
-		return ""
-	}
-	return *r.AdvisoryURL
-}
-
-// GetAuthorAssociation returns the AuthorAssociation field if it's non-nil, zero value otherwise.
-func (r *RepositoryAdvisoryComment) GetAuthorAssociation() string {
-	if r == nil || r.AuthorAssociation == nil {
-		return ""
-	}
-	return *r.AuthorAssociation
-}
-
-// GetBody returns the Body field if it's non-nil, zero value otherwise.
-func (r *RepositoryAdvisoryComment) GetBody() string {
-	if r == nil || r.Body == nil {
-		return ""
-	}
-	return *r.Body
-}
-
-// GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
-func (r *RepositoryAdvisoryComment) GetCreatedAt() Timestamp {
-	if r == nil || r.CreatedAt == nil {
-		return Timestamp{}
-	}
-	return *r.CreatedAt
-}
-
-// GetHTMLURL returns the HTMLURL field if it's non-nil, zero value otherwise.
-func (r *RepositoryAdvisoryComment) GetHTMLURL() string {
-	if r == nil || r.HTMLURL == nil {
-		return ""
-	}
-	return *r.HTMLURL
-}
-
-// GetID returns the ID field if it's non-nil, zero value otherwise.
-func (r *RepositoryAdvisoryComment) GetID() int64 {
-	if r == nil || r.ID == nil {
-		return 0
-	}
-	return *r.ID
-}
-
-// GetNodeID returns the NodeID field if it's non-nil, zero value otherwise.
-func (r *RepositoryAdvisoryComment) GetNodeID() string {
-	if r == nil || r.NodeID == nil {
-		return ""
-	}
-	return *r.NodeID
-}
-
-// GetUpdatedAt returns the UpdatedAt field if it's non-nil, zero value otherwise.
-func (r *RepositoryAdvisoryComment) GetUpdatedAt() Timestamp {
-	if r == nil || r.UpdatedAt == nil {
-		return Timestamp{}
-	}
-	return *r.UpdatedAt
-}
-
-// GetURL returns the URL field if it's non-nil, zero value otherwise.
-func (r *RepositoryAdvisoryComment) GetURL() string {
-	if r == nil || r.URL == nil {
-		return ""
-	}
-	return *r.URL
-}
-
-// GetUser returns the User field.
-func (r *RepositoryAdvisoryComment) GetUser() *User {
-	if r == nil {
-		return nil
-	}
-	return r.User
-}
-
-// GetBody returns the Body field.
-func (r *RepositoryAdvisoryCommentRequest) GetBody() string {
-	if r == nil {
-		return ""
-	}
-	return r.Body
 }
 
 // GetAction returns the Action field if it's non-nil, zero value otherwise.

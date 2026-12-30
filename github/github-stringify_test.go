@@ -1949,6 +1949,26 @@ func TestRename_String(t *testing.T) {
 	}
 }
 
+func TestRepoAdvisoryComment_String(t *testing.T) {
+	t.Parallel()
+	v := RepoAdvisoryComment{
+		ID:                0,
+		NodeID:            "",
+		URL:               "",
+		HTMLURL:           "",
+		Body:              "",
+		User:              &User{},
+		CreatedAt:         Timestamp{},
+		UpdatedAt:         Timestamp{},
+		AdvisoryURL:       "",
+		AuthorAssociation: "",
+	}
+	want := `github.RepoAdvisoryComment{ID:0, NodeID:"", URL:"", HTMLURL:"", Body:"", User:github.User{}, CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, UpdatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, AdvisoryURL:"", AuthorAssociation:""}`
+	if got := v.String(); got != want {
+		t.Errorf("RepoAdvisoryComment.String = %v, want %v", got, want)
+	}
+}
+
 func TestRepoStats_String(t *testing.T) {
 	t.Parallel()
 	v := RepoStats{
@@ -2100,26 +2120,6 @@ func TestRepository_String(t *testing.T) {
 	want := `github.Repository{ID:0, NodeID:"", Owner:github.User{}, Name:"", FullName:"", Description:"", Homepage:"", CodeOfConduct:github.CodeOfConduct{}, DefaultBranch:"", MasterBranch:"", CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, PushedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, UpdatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, HTMLURL:"", CloneURL:"", GitURL:"", MirrorURL:"", SSHURL:"", SVNURL:"", Language:"", Fork:false, ForksCount:0, NetworkCount:0, OpenIssuesCount:0, OpenIssues:0, StargazersCount:0, SubscribersCount:0, WatchersCount:0, Watchers:0, Size:0, AutoInit:false, Parent:github.Repository{}, Source:github.Repository{}, TemplateRepository:github.Repository{}, Organization:github.Organization{}, Permissions:github.RepositoryPermissions{}, AllowRebaseMerge:false, AllowUpdateBranch:false, AllowSquashMerge:false, AllowMergeCommit:false, AllowAutoMerge:false, AllowForking:false, WebCommitSignoffRequired:false, DeleteBranchOnMerge:false, UseSquashPRTitleAsDefault:false, SquashMergeCommitTitle:"", SquashMergeCommitMessage:"", MergeCommitTitle:"", MergeCommitMessage:"", Topics:[""], Archived:false, Disabled:false, License:github.License{}, Private:false, HasIssues:false, HasWiki:false, HasPages:false, HasProjects:false, HasDownloads:false, HasDiscussions:false, HasPullRequests:false, PullRequestCreationPolicy:"", IsTemplate:false, LicenseTemplate:"", GitignoreTemplate:"", SecurityAndAnalysis:github.SecurityAndAnalysis{}, TeamID:0, URL:"", ArchiveURL:"", AssigneesURL:"", BlobsURL:"", BranchesURL:"", CollaboratorsURL:"", CommentsURL:"", CommitsURL:"", CompareURL:"", ContentsURL:"", ContributorsURL:"", DeploymentsURL:"", DownloadsURL:"", EventsURL:"", ForksURL:"", GitCommitsURL:"", GitRefsURL:"", GitTagsURL:"", HooksURL:"", IssueCommentURL:"", IssueEventsURL:"", IssuesURL:"", KeysURL:"", LabelsURL:"", LanguagesURL:"", MergesURL:"", MilestonesURL:"", NotificationsURL:"", PullsURL:"", ReleasesURL:"", StargazersURL:"", StatusesURL:"", SubscribersURL:"", SubscriptionURL:"", TagsURL:"", TreesURL:"", TeamsURL:"", Visibility:"", RoleName:""}`
 	if got := v.String(); got != want {
 		t.Errorf("Repository.String = %v, want %v", got, want)
-	}
-}
-
-func TestRepositoryAdvisoryComment_String(t *testing.T) {
-	t.Parallel()
-	v := RepositoryAdvisoryComment{
-		ID:                new(int64(0)),
-		NodeID:            new(""),
-		URL:               new(""),
-		HTMLURL:           new(""),
-		Body:              new(""),
-		User:              &User{},
-		CreatedAt:         &Timestamp{},
-		UpdatedAt:         &Timestamp{},
-		AdvisoryURL:       new(""),
-		AuthorAssociation: new(""),
-	}
-	want := `github.RepositoryAdvisoryComment{ID:0, NodeID:"", URL:"", HTMLURL:"", Body:"", User:github.User{}, CreatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, UpdatedAt:github.Timestamp{0001-01-01 00:00:00 +0000 UTC}, AdvisoryURL:"", AuthorAssociation:""}`
-	if got := v.String(); got != want {
-		t.Errorf("RepositoryAdvisoryComment.String = %v, want %v", got, want)
 	}
 }
 

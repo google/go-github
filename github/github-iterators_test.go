@@ -18363,7 +18363,7 @@ func TestSecurityAdvisoriesService_ListRepositorySecurityAdvisoryCommentsIter(t 
 
 	iter = client.SecurityAdvisories.ListRepositorySecurityAdvisoryCommentsIter(t.Context(), "", "", "", nil)
 	gotItems = 0
-	iter(func(item *RepositoryAdvisoryComment, err error) bool {
+	iter(func(item *RepoAdvisoryComment, err error) bool {
 		gotItems++
 		if err != nil {
 			t.Errorf("Unexpected error: %v", err)

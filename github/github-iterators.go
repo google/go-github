@@ -8528,8 +8528,8 @@ func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoriesForOrgIter(c
 }
 
 // ListRepositorySecurityAdvisoryCommentsIter returns an iterator that paginates through all results of ListRepositorySecurityAdvisoryComments.
-func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoryCommentsIter(ctx context.Context, owner string, repo string, ghsaID string, opts *ListRepositorySecurityAdvisoryCommentsOptions) iter.Seq2[*RepositoryAdvisoryComment, error] {
-	return func(yield func(*RepositoryAdvisoryComment, error) bool) {
+func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoryCommentsIter(ctx context.Context, owner string, repo string, ghsaID string, opts *ListRepositorySecurityAdvisoryCommentsOptions) iter.Seq2[*RepoAdvisoryComment, error] {
+	return func(yield func(*RepoAdvisoryComment, error) bool) {
 		// Create a copy of opts to avoid mutating the caller's struct
 		opts := opts
 		if opts == nil {
