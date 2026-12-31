@@ -2434,6 +2434,9 @@ var runIDFromURLRE = regexp.MustCompile(`repos/.*/actions/runs/(\d+)/deployment_
 
 // GetRunID is a Helper Function used to extract the workflow RunID from the *DeploymentProtectionRuleEvent.DeploymentCallBackURL.
 func (e *DeploymentProtectionRuleEvent) GetRunID() (int64, error) {
+	if e == nil || e.DeploymentCallbackURL == nil {
+		return -1, errors.New("no match")
+	}
 	match := runIDFromURLRE.FindStringSubmatch(*e.DeploymentCallbackURL)
 	if len(match) != 2 {
 		return -1, errors.New("no match")

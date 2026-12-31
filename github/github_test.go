@@ -5824,3 +5824,17 @@ func TestDoAccepted_nilValue(t *testing.T) {
 		t.Errorf("doAccepted returned response %+v, want status %v", resp, http.StatusAccepted)
 	}
 }
+
+func TestDeploymentProtectionRuleEvent_GetRunID_Nil(t *testing.T) {
+	t.Parallel()
+
+	var nilEvent *DeploymentProtectionRuleEvent
+	if got, err := nilEvent.GetRunID(); err == nil || got != -1 {
+		t.Errorf("(*DeploymentProtectionRuleEvent)(nil).GetRunID() = (%d, %v), want (-1, non-nil error)", got, err)
+	}
+
+	emptyEvent := &DeploymentProtectionRuleEvent{}
+	if got, err := emptyEvent.GetRunID(); err == nil || got != -1 {
+		t.Errorf("(&DeploymentProtectionRuleEvent{}).GetRunID() = (%d, %v), want (-1, non-nil error)", got, err)
+	}
+}
