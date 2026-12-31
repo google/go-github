@@ -22,9 +22,9 @@ type DependabotRunnerSettings struct {
 	RunnerGroup *string `json:"runner_group"`
 }
 
-// UpdateDependabotRunnerSettingsRequest specifies the parameters to the
-// DependabotService.UpdateRepoRunnerSettings method.
-type UpdateDependabotRunnerSettingsRequest struct {
+// SetDependabotRunnerSettingsRequest specifies the parameters to the
+// DependabotService.SetRepoRunnerSettings method.
+type SetDependabotRunnerSettingsRequest struct {
 	// RunnerType is "labeled" for labeled runners, or "standard" for standard
 	// GitHub-hosted runners.
 	RunnerType string `json:"runner_type"`
@@ -57,12 +57,12 @@ func (s *DependabotService) GetRepoRunnerSettings(ctx context.Context, owner, re
 	return settings, resp, nil
 }
 
-// UpdateRepoRunnerSettings sets the runner Dependabot uses for a repository.
+// SetRepoRunnerSettings sets the runner Dependabot uses for a repository.
 //
 // GitHub API docs: https://docs.github.com/rest/dependabot/runner-settings?apiVersion=2022-11-28#set-repository-dependabot-runner-settings
 //
 //meta:operation PUT /repos/{owner}/{repo}/dependabot/runner-settings
-func (s *DependabotService) UpdateRepoRunnerSettings(ctx context.Context, owner, repo string, body UpdateDependabotRunnerSettingsRequest) (*DependabotRunnerSettings, *Response, error) {
+func (s *DependabotService) SetRepoRunnerSettings(ctx context.Context, owner, repo string, body SetDependabotRunnerSettingsRequest) (*DependabotRunnerSettings, *Response, error) {
 	u := fmt.Sprintf("repos/%v/%v/dependabot/runner-settings", owner, repo)
 
 	req, err := s.client.NewRequest(ctx, "PUT", u, body)

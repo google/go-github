@@ -60113,6 +60113,36 @@ func TestSetDependabotRepositoryAccessDefaultLevelRequest_GetDefaultLevel(tt *te
 	s.GetDefaultLevel()
 }
 
+func TestSetDependabotRunnerSettingsRequest_GetRunnerGroup(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SetDependabotRunnerSettingsRequest{RunnerGroup: &zeroValue}
+	s.GetRunnerGroup()
+	s = &SetDependabotRunnerSettingsRequest{}
+	s.GetRunnerGroup()
+	s = nil
+	s.GetRunnerGroup()
+}
+
+func TestSetDependabotRunnerSettingsRequest_GetRunnerLabels(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	s := &SetDependabotRunnerSettingsRequest{RunnerLabels: zeroValue}
+	s.GetRunnerLabels()
+	s = &SetDependabotRunnerSettingsRequest{}
+	s.GetRunnerLabels()
+	s = nil
+	s.GetRunnerLabels()
+}
+
+func TestSetDependabotRunnerSettingsRequest_GetRunnerType(tt *testing.T) {
+	tt.Parallel()
+	s := &SetDependabotRunnerSettingsRequest{}
+	s.GetRunnerType()
+	s = nil
+	s.GetRunnerType()
+}
+
 func TestSetMaintenanceStatusRequest_GetEnabled(tt *testing.T) {
 	tt.Parallel()
 	s := &SetMaintenanceStatusRequest{}
@@ -64184,36 +64214,6 @@ func TestUpdateDependabotRepositoryAccessRequest_GetRepositoryIDsToRemove(tt *te
 	u.GetRepositoryIDsToRemove()
 	u = nil
 	u.GetRepositoryIDsToRemove()
-}
-
-func TestUpdateDependabotRunnerSettingsRequest_GetRunnerGroup(tt *testing.T) {
-	tt.Parallel()
-	var zeroValue string
-	u := &UpdateDependabotRunnerSettingsRequest{RunnerGroup: &zeroValue}
-	u.GetRunnerGroup()
-	u = &UpdateDependabotRunnerSettingsRequest{}
-	u.GetRunnerGroup()
-	u = nil
-	u.GetRunnerGroup()
-}
-
-func TestUpdateDependabotRunnerSettingsRequest_GetRunnerLabels(tt *testing.T) {
-	tt.Parallel()
-	zeroValue := []string{}
-	u := &UpdateDependabotRunnerSettingsRequest{RunnerLabels: zeroValue}
-	u.GetRunnerLabels()
-	u = &UpdateDependabotRunnerSettingsRequest{}
-	u.GetRunnerLabels()
-	u = nil
-	u.GetRunnerLabels()
-}
-
-func TestUpdateDependabotRunnerSettingsRequest_GetRunnerType(tt *testing.T) {
-	tt.Parallel()
-	u := &UpdateDependabotRunnerSettingsRequest{}
-	u.GetRunnerType()
-	u = nil
-	u.GetRunnerType()
 }
 
 func TestUpdateDeploymentBranchPolicyRequest_GetName(tt *testing.T) {

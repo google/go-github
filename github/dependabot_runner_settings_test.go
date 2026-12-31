@@ -79,11 +79,11 @@ func TestDependabotService_GetRepoRunnerSettings_standard(t *testing.T) {
 	}
 }
 
-func TestDependabotService_UpdateRepoRunnerSettings(t *testing.T) {
+func TestDependabotService_SetRepoRunnerSettings(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
-	input := UpdateDependabotRunnerSettingsRequest{
+	input := SetDependabotRunnerSettingsRequest{
 		RunnerType:   "labeled",
 		RunnerLabels: []string{"dependabot"},
 		RunnerGroup:  new("private-runners"),
@@ -100,9 +100,9 @@ func TestDependabotService_UpdateRepoRunnerSettings(t *testing.T) {
 	})
 
 	ctx := t.Context()
-	got, _, err := client.Dependabot.UpdateRepoRunnerSettings(ctx, "o", "r", input)
+	got, _, err := client.Dependabot.SetRepoRunnerSettings(ctx, "o", "r", input)
 	if err != nil {
-		t.Errorf("Dependabot.UpdateRepoRunnerSettings returned error: %v", err)
+		t.Errorf("Dependabot.SetRepoRunnerSettings returned error: %v", err)
 	}
 
 	want := &DependabotRunnerSettings{
@@ -111,17 +111,17 @@ func TestDependabotService_UpdateRepoRunnerSettings(t *testing.T) {
 		RunnerGroup:  new("private-runners"),
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
-		t.Errorf("Dependabot.UpdateRepoRunnerSettings mismatch (-want +got):\n%v", diff)
+		t.Errorf("Dependabot.SetRepoRunnerSettings mismatch (-want +got):\n%v", diff)
 	}
 
-	const methodName = "UpdateRepoRunnerSettings"
+	const methodName = "SetRepoRunnerSettings"
 	testBadOptions(t, methodName, func() (err error) {
-		_, _, err = client.Dependabot.UpdateRepoRunnerSettings(ctx, "\n", "\n", input)
+		_, _, err = client.Dependabot.SetRepoRunnerSettings(ctx, "\n", "\n", input)
 		return err
 	})
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
-		got, resp, err := client.Dependabot.UpdateRepoRunnerSettings(ctx, "o", "r", input)
+		got, resp, err := client.Dependabot.SetRepoRunnerSettings(ctx, "o", "r", input)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}
@@ -129,12 +129,12 @@ func TestDependabotService_UpdateRepoRunnerSettings(t *testing.T) {
 	})
 }
 
-func TestDependabotService_UpdateRepoRunnerSettings_standard(t *testing.T) {
+func TestDependabotService_SetRepoRunnerSettings_standard(t *testing.T) {
 	t.Parallel()
 	client, mux, _ := setup(t)
 
 	// "standard" accepts only runner_type, so the labels and group must be left out.
-	input := UpdateDependabotRunnerSettingsRequest{RunnerType: "standard"}
+	input := SetDependabotRunnerSettingsRequest{RunnerType: "standard"}
 
 	mux.HandleFunc("/repos/o/r/dependabot/runner-settings", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "PUT")
@@ -142,9 +142,9 @@ func TestDependabotService_UpdateRepoRunnerSettings_standard(t *testing.T) {
 		fmt.Fprint(w, `{"runner_type": "standard", "runner_labels": [], "runner_group": null}`)
 	})
 
-	got, _, err := client.Dependabot.UpdateRepoRunnerSettings(t.Context(), "o", "r", input)
+	got, _, err := client.Dependabot.SetRepoRunnerSettings(t.Context(), "o", "r", input)
 	if err != nil {
-		t.Errorf("Dependabot.UpdateRepoRunnerSettings returned error: %v", err)
+		t.Errorf("Dependabot.SetRepoRunnerSettings returned error: %v", err)
 	}
 
 	want := &DependabotRunnerSettings{
@@ -152,6 +152,6 @@ func TestDependabotService_UpdateRepoRunnerSettings_standard(t *testing.T) {
 		RunnerLabels: []string{},
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
-		t.Errorf("Dependabot.UpdateRepoRunnerSettings mismatch (-want +got):\n%v", diff)
+		t.Errorf("Dependabot.SetRepoRunnerSettings mismatch (-want +got):\n%v", diff)
 	}
 }
