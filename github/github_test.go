@@ -5830,11 +5830,11 @@ func TestDeploymentProtectionRuleEvent_GetRunID_Nil(t *testing.T) {
 
 	var nilEvent *DeploymentProtectionRuleEvent
 	if got, err := nilEvent.GetRunID(); err == nil || got != -1 {
-		t.Errorf("(*DeploymentProtectionRuleEvent)(nil).GetRunID() = (%d, %v), want (-1, non-nil error)", got, err)
+		t.Errorf("(*DeploymentProtectionRuleEvent)(nil).GetRunID() = (%v, %v), want (-1, non-nil error)", got, err)
 	}
 
 	emptyEvent := &DeploymentProtectionRuleEvent{}
 	if got, err := emptyEvent.GetRunID(); err == nil || got != -1 {
-		t.Errorf("(&DeploymentProtectionRuleEvent{}).GetRunID() = (%d, %v), want (-1, non-nil error)", got, err)
+		t.Errorf("(&DeploymentProtectionRuleEvent{}).GetRunID() = (%v, %v), want (-1, non-nil error)", got, err)
 	}
 }
