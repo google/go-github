@@ -37,7 +37,7 @@ type UpdateDependabotRunnerSettingsRequest struct {
 
 // GetRepoRunnerSettings gets the runner Dependabot uses for a repository.
 //
-// GitHub API docs: https://docs.github.com/rest/dependabot/runner-settings#get-repository-dependabot-runner-settings
+// GitHub API docs: https://docs.github.com/rest/dependabot/runner-settings?apiVersion=2022-11-28#get-repository-dependabot-runner-settings
 //
 //meta:operation GET /repos/{owner}/{repo}/dependabot/runner-settings
 func (s *DependabotService) GetRepoRunnerSettings(ctx context.Context, owner, repo string) (*DependabotRunnerSettings, *Response, error) {
@@ -59,7 +59,7 @@ func (s *DependabotService) GetRepoRunnerSettings(ctx context.Context, owner, re
 
 // UpdateRepoRunnerSettings sets the runner Dependabot uses for a repository.
 //
-// GitHub API docs: https://docs.github.com/rest/dependabot/runner-settings#set-repository-dependabot-runner-settings
+// GitHub API docs: https://docs.github.com/rest/dependabot/runner-settings?apiVersion=2022-11-28#set-repository-dependabot-runner-settings
 //
 //meta:operation PUT /repos/{owner}/{repo}/dependabot/runner-settings
 func (s *DependabotService) UpdateRepoRunnerSettings(ctx context.Context, owner, repo string, body UpdateDependabotRunnerSettingsRequest) (*DependabotRunnerSettings, *Response, error) {

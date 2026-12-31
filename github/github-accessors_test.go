@@ -21292,6 +21292,36 @@ func TestDependabotRepositoryAccess_GetDefaultLevel(tt *testing.T) {
 	d.GetDefaultLevel()
 }
 
+func TestDependabotRunnerSettings_GetRunnerGroup(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DependabotRunnerSettings{RunnerGroup: &zeroValue}
+	d.GetRunnerGroup()
+	d = &DependabotRunnerSettings{}
+	d.GetRunnerGroup()
+	d = nil
+	d.GetRunnerGroup()
+}
+
+func TestDependabotRunnerSettings_GetRunnerLabels(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	d := &DependabotRunnerSettings{RunnerLabels: zeroValue}
+	d.GetRunnerLabels()
+	d = &DependabotRunnerSettings{}
+	d.GetRunnerLabels()
+	d = nil
+	d.GetRunnerLabels()
+}
+
+func TestDependabotRunnerSettings_GetRunnerType(tt *testing.T) {
+	tt.Parallel()
+	d := &DependabotRunnerSettings{}
+	d.GetRunnerType()
+	d = nil
+	d.GetRunnerType()
+}
+
 func TestDependabotSecurityAdvisory_GetClassification(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -64154,6 +64184,36 @@ func TestUpdateDependabotRepositoryAccessRequest_GetRepositoryIDsToRemove(tt *te
 	u.GetRepositoryIDsToRemove()
 	u = nil
 	u.GetRepositoryIDsToRemove()
+}
+
+func TestUpdateDependabotRunnerSettingsRequest_GetRunnerGroup(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateDependabotRunnerSettingsRequest{RunnerGroup: &zeroValue}
+	u.GetRunnerGroup()
+	u = &UpdateDependabotRunnerSettingsRequest{}
+	u.GetRunnerGroup()
+	u = nil
+	u.GetRunnerGroup()
+}
+
+func TestUpdateDependabotRunnerSettingsRequest_GetRunnerLabels(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	u := &UpdateDependabotRunnerSettingsRequest{RunnerLabels: zeroValue}
+	u.GetRunnerLabels()
+	u = &UpdateDependabotRunnerSettingsRequest{}
+	u.GetRunnerLabels()
+	u = nil
+	u.GetRunnerLabels()
+}
+
+func TestUpdateDependabotRunnerSettingsRequest_GetRunnerType(tt *testing.T) {
+	tt.Parallel()
+	u := &UpdateDependabotRunnerSettingsRequest{}
+	u.GetRunnerType()
+	u = nil
+	u.GetRunnerType()
 }
 
 func TestUpdateDeploymentBranchPolicyRequest_GetName(tt *testing.T) {

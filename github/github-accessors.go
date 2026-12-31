@@ -16974,6 +16974,30 @@ func (d *DependabotRepositoryAccess) GetDefaultLevel() string {
 	return *d.DefaultLevel
 }
 
+// GetRunnerGroup returns the RunnerGroup field if it's non-nil, zero value otherwise.
+func (d *DependabotRunnerSettings) GetRunnerGroup() string {
+	if d == nil || d.RunnerGroup == nil {
+		return ""
+	}
+	return *d.RunnerGroup
+}
+
+// GetRunnerLabels returns the RunnerLabels slice if it's non-nil, nil otherwise.
+func (d *DependabotRunnerSettings) GetRunnerLabels() []string {
+	if d == nil || d.RunnerLabels == nil {
+		return nil
+	}
+	return d.RunnerLabels
+}
+
+// GetRunnerType returns the RunnerType field.
+func (d *DependabotRunnerSettings) GetRunnerType() string {
+	if d == nil {
+		return ""
+	}
+	return d.RunnerType
+}
+
 // GetClassification returns the Classification field if it's non-nil, zero value otherwise.
 func (d *DependabotSecurityAdvisory) GetClassification() string {
 	if d == nil || d.Classification == nil {
@@ -51748,6 +51772,30 @@ func (u *UpdateDependabotRepositoryAccessRequest) GetRepositoryIDsToRemove() []i
 		return nil
 	}
 	return u.RepositoryIDsToRemove
+}
+
+// GetRunnerGroup returns the RunnerGroup field if it's non-nil, zero value otherwise.
+func (u *UpdateDependabotRunnerSettingsRequest) GetRunnerGroup() string {
+	if u == nil || u.RunnerGroup == nil {
+		return ""
+	}
+	return *u.RunnerGroup
+}
+
+// GetRunnerLabels returns the RunnerLabels slice if it's non-nil, nil otherwise.
+func (u *UpdateDependabotRunnerSettingsRequest) GetRunnerLabels() []string {
+	if u == nil || u.RunnerLabels == nil {
+		return nil
+	}
+	return u.RunnerLabels
+}
+
+// GetRunnerType returns the RunnerType field.
+func (u *UpdateDependabotRunnerSettingsRequest) GetRunnerType() string {
+	if u == nil {
+		return ""
+	}
+	return u.RunnerType
 }
 
 // GetName returns the Name field.
