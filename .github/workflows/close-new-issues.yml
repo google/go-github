@@ -2,14 +2,20 @@ name: close-new-issues
 
 on:
   issues:
-    types: [opened]
+    types: [opened, reopened]
 
 permissions:
   issues: write
 
 jobs:
   close:
-    if: github.event.issue.user.login != 'gmlewis'
+    if: >-
+      ${{ github.event.sender.login != 'gmlewis'
+      && github.event.sender.login != 'JamBalaya56562'
+      && github.event.sender.login != 'Not-Dhananjay-Mishra'
+      && github.event.sender.login != 'alexandear'
+      && github.event.sender.login != 'stevehipwell'
+      && github.event.sender.login != 'willnorris' }}
     runs-on: ubuntu-latest
     steps:
       - name: Close issue
@@ -19,4 +25,4 @@ jobs:
         run: |
           gh issue close "$ISSUE_URL" \
             --reason "not planned" \
-            --comment "This repository is archived and no longer maintained, so new issues are automatically closed. See [issue #4636](https://github.com/google/go-github/issues/4636) for details."
+            --comment "This repository is archived and no longer maintained, so new or reopened issues are automatically closed. See [issue #4636](https://github.com/google/go-github/issues/4636) for details."
