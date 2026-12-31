@@ -1,0 +1,21 @@
+name: close-new-prs
+
+on:
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close:
+    if: github.event.pull_request.user.login != 'gmlewis'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr close "$PR_URL" \
+            --comment "This repository is archived and no longer maintained, so new pull requests are automatically closed. See [issue #4636](https://github.com/google/go-github/issues/4636) for details."
