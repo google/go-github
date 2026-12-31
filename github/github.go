@@ -619,6 +619,7 @@ func newClient(opts clientOptions) (*Client, error) {
 		apiVersionMax:     api20260310,
 		client:            &http.Client{},
 	}
+	c.client.CheckRedirect = c.checkRedirectBodyDestination
 
 	if opts.transport != nil {
 		c.client.Transport = opts.transport
@@ -841,15 +842,25 @@ func (c *Client) shouldAuthorizeRequest(u *url.URL) bool {
 //
 // Such a request carries the caller's payload to a URL that a response usually
 // chose, and unlike a credential a body cannot be withheld and then have the
-// request still mean anything. So the destination is refused outright rather
-// than quietly sent unauthenticated, and the refusal happens where the request
-// is built, before any byte of the body is written.
+// request still mean anything. Initial destinations are refused where the
+// request is built, before any byte of the body is written; redirect hops use
+// the same rule through checkRedirectBodyDestination.
 func (c *Client) checkBodyDestination(u *url.URL) error {
 	if c.shouldAuthorizeRequest(u) {
 		return nil
 	}
 
 	return fmt.Errorf("%w: %v", ErrUntrustedDestination, u.Redacted())
+}
+
+// checkRedirectBodyDestination applies the body-destination policy to every
+// redirect hop. Bodyless redirects may cross origins because there is no caller
+// payload to disclose.
+func (c *Client) checkRedirectBodyDestination(req *http.Request, _ []*http.Request) error {
+	if req.Body == nil || req.Body == http.NoBody {
+		return nil
+	}
+	return c.checkBodyDestination(req.URL)
 }
 
 // UserAgent returns the User-Agent header value for the client.

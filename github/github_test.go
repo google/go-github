@@ -2133,6 +2133,121 @@ func TestNewUploadRequest_allowsConfiguredDestination(t *testing.T) {
 	}
 }
 
+func TestClient_redirectBodyDestination(t *testing.T) {
+	t.Parallel()
+
+	for _, status := range []int{http.StatusTemporaryRedirect, http.StatusPermanentRedirect} {
+		for _, tt := range []struct {
+			name    string
+			kind    string
+			foreign bool
+			wantErr bool
+		}{
+			{name: "form body to foreign origin", kind: "form", foreign: true, wantErr: true},
+			{name: "upload body to foreign origin", kind: "upload", foreign: true, wantErr: true},
+			{name: "form body to same origin", kind: "form"},
+			{name: "upload body to same origin", kind: "upload"},
+			{name: "bodyless request to foreign origin", kind: "get", foreign: true},
+		} {
+			t.Run(fmt.Sprintf("%v/%v", status, tt.name), func(t *testing.T) {
+				t.Parallel()
+
+				foreignBody := make(chan []byte, 1)
+				foreign := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+					body, err := io.ReadAll(r.Body)
+					if err != nil {
+						t.Error(err)
+					}
+					foreignBody <- body
+					w.WriteHeader(http.StatusOK)
+				}))
+				defer foreign.Close()
+
+				trustedBody := make(chan []byte, 1)
+				var trusted *httptest.Server
+				trusted = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+					switch r.URL.Path {
+					case "/start":
+						target := trusted.URL + "/final"
+						if tt.foreign {
+							target = foreign.URL + "/final"
+						}
+						w.Header().Set("Location", target)
+						w.WriteHeader(status)
+					case "/final":
+						body, err := io.ReadAll(r.Body)
+						if err != nil {
+							t.Error(err)
+						}
+						trustedBody <- body
+						w.WriteHeader(http.StatusOK)
+					default:
+						t.Errorf("unexpected trusted path %q", r.URL.Path)
+						http.NotFound(w, r)
+					}
+				}))
+				defer trusted.Close()
+
+				baseURL := trusted.URL + "/"
+				client := mustNewClient(t, WithURLs(&baseURL, &baseURL))
+				var req *http.Request
+				var err error
+				switch tt.kind {
+				case "form":
+					req, err = client.NewFormRequest(t.Context(), "start", strings.NewReader("payload"))
+				case "upload":
+					req, err = client.NewUploadRequest(t.Context(), "start", strings.NewReader("payload"), 7, "text/plain")
+				case "get":
+					req, err = client.NewRequest(t.Context(), "GET", "start", nil)
+				}
+				if err != nil {
+					t.Fatalf("creating %s request: %v", tt.kind, err)
+				}
+
+				response, err := client.BareDo(req)
+				if tt.wantErr {
+					if !errors.Is(err, ErrUntrustedDestination) {
+						t.Fatalf("BareDo error = %v, want ErrUntrustedDestination", err)
+					}
+					select {
+					case body := <-foreignBody:
+						t.Fatalf("foreign origin received body %q", body)
+					default:
+					}
+					return
+				}
+				if err != nil {
+					t.Fatalf("BareDo returned error: %v", err)
+				}
+				if response == nil {
+					t.Fatal("BareDo returned nil response")
+				}
+				response.Body.Close()
+
+				if tt.foreign {
+					select {
+					case body := <-foreignBody:
+						if len(body) != 0 {
+							t.Errorf("foreign origin received unexpected body %q", body)
+						}
+					default:
+						t.Fatal("foreign bodyless redirect was not followed")
+					}
+					return
+				}
+				select {
+				case body := <-trustedBody:
+					if string(body) != "payload" {
+						t.Errorf("same-origin target received body %q, want payload", body)
+					}
+				default:
+					t.Fatal("same-origin body redirect was not followed")
+				}
+			})
+		}
+	}
+}
+
 func TestResponse_populatePageValues(t *testing.T) {
 	t.Parallel()
 	r := http.Response{
