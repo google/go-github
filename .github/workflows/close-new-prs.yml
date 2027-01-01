@@ -1,0 +1,27 @@
+name: close-new-prs
+
+on: # zizmor: ignore[dangerous-triggers] -- safe: closes PRs only; never checks out or executes PR code
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close:
+    if: >-
+      ${{ github.event.sender.login != 'gmlewis'
+      && github.event.sender.login != 'JamBalaya56562'
+      && github.event.sender.login != 'Not-Dhananjay-Mishra'
+      && github.event.sender.login != 'alexandear'
+      && github.event.sender.login != 'stevehipwell'
+      && github.event.sender.login != 'willnorris' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr close "$PR_URL" \
+            --comment "This repository is archived and no longer maintained, so new or reopened pull requests are automatically closed. See [issue #4636](https://github.com/google/go-github/issues/4636) for details."
