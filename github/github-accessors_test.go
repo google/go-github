@@ -21292,6 +21292,36 @@ func TestDependabotRepositoryAccess_GetDefaultLevel(tt *testing.T) {
 	d.GetDefaultLevel()
 }
 
+func TestDependabotRunnerSettings_GetRunnerGroup(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DependabotRunnerSettings{RunnerGroup: &zeroValue}
+	d.GetRunnerGroup()
+	d = &DependabotRunnerSettings{}
+	d.GetRunnerGroup()
+	d = nil
+	d.GetRunnerGroup()
+}
+
+func TestDependabotRunnerSettings_GetRunnerLabels(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	d := &DependabotRunnerSettings{RunnerLabels: zeroValue}
+	d.GetRunnerLabels()
+	d = &DependabotRunnerSettings{}
+	d.GetRunnerLabels()
+	d = nil
+	d.GetRunnerLabels()
+}
+
+func TestDependabotRunnerSettings_GetRunnerType(tt *testing.T) {
+	tt.Parallel()
+	d := &DependabotRunnerSettings{}
+	d.GetRunnerType()
+	d = nil
+	d.GetRunnerType()
+}
+
 func TestDependabotSecurityAdvisory_GetClassification(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -60081,6 +60111,36 @@ func TestSetDependabotRepositoryAccessDefaultLevelRequest_GetDefaultLevel(tt *te
 	s.GetDefaultLevel()
 	s = nil
 	s.GetDefaultLevel()
+}
+
+func TestSetDependabotRunnerSettingsRequest_GetRunnerGroup(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SetDependabotRunnerSettingsRequest{RunnerGroup: &zeroValue}
+	s.GetRunnerGroup()
+	s = &SetDependabotRunnerSettingsRequest{}
+	s.GetRunnerGroup()
+	s = nil
+	s.GetRunnerGroup()
+}
+
+func TestSetDependabotRunnerSettingsRequest_GetRunnerLabels(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	s := &SetDependabotRunnerSettingsRequest{RunnerLabels: zeroValue}
+	s.GetRunnerLabels()
+	s = &SetDependabotRunnerSettingsRequest{}
+	s.GetRunnerLabels()
+	s = nil
+	s.GetRunnerLabels()
+}
+
+func TestSetDependabotRunnerSettingsRequest_GetRunnerType(tt *testing.T) {
+	tt.Parallel()
+	s := &SetDependabotRunnerSettingsRequest{}
+	s.GetRunnerType()
+	s = nil
+	s.GetRunnerType()
 }
 
 func TestSetMaintenanceStatusRequest_GetEnabled(tt *testing.T) {
